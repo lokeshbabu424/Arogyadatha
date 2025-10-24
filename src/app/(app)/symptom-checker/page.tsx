@@ -274,7 +274,7 @@ export default function SymptomCheckerPage() {
             getAnalysis: "Get AI Analysis",
             analyzing: "Analyzing...",
             analysisResult: "AI Analysis Result",
-            likelyCondition: "Likely Condition",
+            basicSummary: "Basic Summary",
             nextSteps: "Next Steps",
             bookAppointment: "Book Appointment",
             specialistRec: "Based on the analysis, consider booking an appointment with a",
@@ -297,7 +297,7 @@ export default function SymptomCheckerPage() {
             getAnalysis: "AI విశ్లేషణ పొందండి",
             analyzing: "విశ్లేషిస్తోంది...",
             analysisResult: "AI విశ్లేషణ ఫలితం",
-            likelyCondition: "బహుశా వ్యాధి",
+            basicSummary: "ప్రాథమిక సారాంశం",
             nextSteps: "తదుపరి చర్యలు",
             bookAppointment: "అపాయింట్‌మెంట్ బుక్ చేసుకోండి",
             specialistRec: "విశ్లేషణ ఆధారంగా, ఒకరితో అపాయింట్‌మెంట్ బుక్ చేసుకోవడాన్ని పరిగణించండి",
@@ -372,7 +372,7 @@ export default function SymptomCheckerPage() {
     };
 
     const getSectionTitle = (key: string, isDisease: boolean) => {
-        if (key === 'summary') return t.likelyCondition;
+        if (key === 'summary') return t.basicSummary;
         if (key === 'symptoms' && !isDisease) return t.firstAid;
         if (key === 'symptoms' && isDisease) return t.symptoms;
         if (key === 'recommendedDiet') return t.diet;
