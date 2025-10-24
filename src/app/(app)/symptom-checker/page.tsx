@@ -252,11 +252,13 @@ const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
 
 export default function SymptomCheckerPage() {
     const [searchTerm, setSearchTerm] = useState('');
+    const [originalSearchTerm, setOriginalSearchTerm] = useState('');
     const [selectedTopics, setSelectedTopics] = useState<string[]>([]);
     const [analysis, setAnalysis] = useState<DiseaseInfoOutput | null>(null);
     const [isPending, startTransition] = useTransition();
     const [isListening, setIsListening] = useState(false);
     const { language } = useLanguage();
+    const [analysisLanguage, setAnalysisLanguage] = useState<"en" | "te">(language);
     const [activeFilter, setActiveFilter] = useState<string | null>(null);
     
     const recognitionRef = useRef<any>(null);
@@ -323,12 +325,14 @@ export default function SymptomCheckerPage() {
         setSearchTerm(selectedTopics.join(', '));
     }, [selectedTopics]);
 
-    const handleSearch = (term: string) => {
+    const handleSearch = (term: string, lang: "en" | "te" = language) => {
         if (!term) return;
         setSearchTerm(term);
+        setOriginalSearchTerm(term);
+        setAnalysisLanguage(lang);
 
         startTransition(async () => {
-            const result = await getDiseaseInfo({ diseaseName: term, language });
+            const result = await getDiseaseInfo({ diseaseName: term, language: lang });
             setAnalysis(result);
             setTimeout(() => {
                 const searchCardHeight = searchCardRef.current?.offsetHeight || 0;
@@ -350,10 +354,20 @@ export default function SymptomCheckerPage() {
             }
         });
     };
+    
+    const handleLanguageToggle = () => {
+        const newLang = analysisLanguage === 'en' ? 'te' : 'en';
+        setAnalysisLanguage(newLang);
+        startTransition(async () => {
+            const result = await getDiseaseInfo({ diseaseName: originalSearchTerm, language: newLang });
+            setAnalysis(result);
+        });
+    };
 
     const handleBack = () => {
         setAnalysis(null);
         setSearchTerm('');
+        setOriginalSearchTerm('');
         setSelectedTopics([]);
     };
 
@@ -487,12 +501,20 @@ export default function SymptomCheckerPage() {
                     <>
                         <Card className="border">
                             <CardHeader>
-                                <CardTitle className="flex items-center gap-2" style={{color: 'hsl(var(--nav-symptoms))'}}>
-                                    <Sparkles /> {t.analysisResult}
-                                </CardTitle>
-                                <CardDescription>
-                                    Analysis for: <span className="font-bold">{analysis.diseaseName}</span>
-                                </CardDescription>
+                                <div className="flex justify-between items-start">
+                                    <div>
+                                        <CardTitle className="flex items-center gap-2" style={{color: 'hsl(var(--nav-symptoms))'}}>
+                                            <Sparkles /> {t.analysisResult}
+                                        </CardTitle>
+                                        <CardDescription>
+                                            Analysis for: <span className="font-bold">{analysis.diseaseName}</span>
+                                        </CardDescription>
+                                    </div>
+                                    <Button variant="outline" size="sm" onClick={handleLanguageToggle}>
+                                        <Languages className="mr-2 h-4 w-4" />
+                                        {analysisLanguage === 'en' ? 'తెలుగులో' : 'English'}
+                                    </Button>
+                                </div>
                             </CardHeader>
                             <CardContent className="space-y-6">
                                 {Object.entries(analysis).map(([key, value]) => {
