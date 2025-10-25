@@ -54,12 +54,6 @@ const hospitalsData: Record<string, { location: string; address: string; phone: 
         phone: "040 4567 4567",
         website: "https://www.yashodahospitals.com/locations/secunderabad/"
     },
-    "Lalitha Super Specialities Hospital": {
-        location: "Guntur",
-        address: "Brodipet, Guntur, Andhra Pradesh 522002",
-        phone: "0863 224 5678",
-        website: "https://lalithahospital.com"
-    },
     "MaxCure Hospital, Madhapur": {
         location: "Hyderabad",
         address: "Behind Cyber Towers, Lane Next to McDonalds, Madhapur, Hyderabad, Telangana 500081",
@@ -71,12 +65,6 @@ const hospitalsData: Record<string, { location: string; address: string; phone: 
         address: "Rd Number 2, Sri Ram Nagar Colony, Banjara Hills, Hyderabad, Telangana 500034",
         phone: "1800 212 2",
         website: "https://www.rainbowhospitals.in/locations/hyderabad/banjara-hills-flagship"
-    },
-    "KIMS Hospital, Secunderabad": {
-        location: "Hyderabad",
-        address: "1-8-31/1, Minister Rd, Krishna Nagar Colony, Begumpet, Secunderabad, Telangana 500003",
-        phone: "040 4488 5000",
-        website: "https://www.kimshospitals.com/secunderabad/"
     },
 };
 
@@ -738,6 +726,7 @@ export default function AppointmentsPage() {
     const [selectedLocation, setSelectedLocation] = useState('all');
     const [filteredDoctors, setFilteredDoctors] = useState<typeof doctors>([]);
     const [showDoctorList, setShowDoctorList] = useState(false);
+    const [displayedDepartments, setDisplayedDepartments] = useState(uniqueDepartments);
     
     // History filters and state
     const [searchTerm, setSearchTerm] = useState('');
@@ -752,6 +741,17 @@ export default function AppointmentsPage() {
     useEffect(() => {
         setIsClient(true);
     }, []);
+
+    useEffect(() => {
+        if (selectedHospital === 'All Hospitals') {
+            setDisplayedDepartments(uniqueDepartments);
+        } else {
+            const hospitalDoctors = doctors.filter(d => d.hospital === selectedHospital);
+            const hospitalSpecialties = [...new Set(hospitalDoctors.map(d => d.specialty))];
+            const filteredDepts = uniqueDepartments.filter(dept => hospitalSpecialties.includes(dept.label) || hospitalSpecialties.includes(dept.value));
+            setDisplayedDepartments(filteredDepts);
+        }
+    }, [selectedHospital]);
 
 
     const [appointments, setAppointments] = useState(() => 
@@ -974,7 +974,7 @@ export default function AppointmentsPage() {
                     <div className="space-y-6">
                         <Card className="shadow-sm border">
                              <CardContent className="p-4 pt-4">
-                                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 items-end">
+                                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 items-end">
                                     <div className="relative sm:col-span-2 lg:col-span-1">
                                         <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
                                         <Input 
@@ -1010,14 +1010,14 @@ export default function AppointmentsPage() {
                                              <SelectItem value="Guntur">Guntur</SelectItem>
                                         </SelectContent>
                                     </Select>
-                                    <Button className="w-full" style={{backgroundColor: 'hsl(var(--nav-appointments))'}} onClick={handleFilter}>Search</Button>
                                 </div>
-                                {showDoctorList && (
-                                    <Button variant="ghost" onClick={clearDoctorSearch} className="text-sm h-8 px-2 justify-start w-fit mt-2">
+                                <div className="flex justify-between items-center mt-2">
+                                    <Button variant="ghost" onClick={clearDoctorSearch} className="text-sm h-8 px-2 justify-start w-fit">
                                         <X className='mr-2 h-4 w-4' />
-                                        Clear Search & View Departments
+                                        Clear Search & View All
                                     </Button>
-                                )}
+                                    <Button className="w-fit" style={{backgroundColor: 'hsl(var(--nav-appointments))'}} onClick={handleFilter}>Search</Button>
+                                </div>
                             </CardContent>
                         </Card>
                         
@@ -1029,7 +1029,7 @@ export default function AppointmentsPage() {
                                 </CardHeader>
                                 <CardContent>
                                     <div className="grid grid-cols-4 gap-2">
-                                        {uniqueDepartments.filter(dep => dep.value !== 'all').map(dep => (
+                                        {displayedDepartments.filter(dep => dep.value !== 'all').map(dep => (
                                             <div
                                                 key={dep.value}
                                                 className="flex flex-col items-center justify-center text-center gap-1 p-2 rounded-lg cursor-pointer hover:bg-primary/5 transition-colors"
@@ -1487,5 +1487,7 @@ export default function AppointmentsPage() {
         </div>
     );
 }
+
+    
 
     
