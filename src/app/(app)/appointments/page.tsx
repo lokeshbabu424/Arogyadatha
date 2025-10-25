@@ -30,6 +30,7 @@ import { FlowerFall } from '@/components/ui/flower-fall';
 import { analyzeReport, ReportAnalysisOutput } from '@/ai/flows/ai-report-analysis';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import Link from 'next/link';
+import { useLocation } from '@/context/location-context';
 
 const ToothIcon = (props: React.SVGProps<SVGSVGElement>) => (
     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}><path d="M20 20a2 2 0 0 0 2-2V9.3a2 2 0 0 0-.6-1.4l-4.2-4.2a2 2 0 0 0-1.4-.6H8.3a2 2 0 0 0-1.4.6L2.7 7.9a2 2 0 0 0-.6 1.4V18a2 2 0 0 0 2 2Z"/><path d="M22 20H2"/><path d="m5 12 1-2h12l1 2"/><path d="M12 12v8"/></svg>
@@ -719,11 +720,11 @@ export default function AppointmentsPage() {
     const [isBookingOpen, setIsBookingOpen] = useState(false);
     const { toast } = useToast();
     const [isSharing, setIsSharing] = useState(false);
+    const { location } = useLocation();
 
     // Doctor filters
     const [searchQuery, setSearchQuery] = useState('');
     const [selectedHospital, setSelectedHospital] = useState('All Hospitals');
-    const [selectedLocation, setSelectedLocation] = useState('all');
     const [filteredDoctors, setFilteredDoctors] = useState<typeof doctors>([]);
     const [showDoctorList, setShowDoctorList] = useState(false);
     const [displayedDepartments, setDisplayedDepartments] = useState(uniqueDepartments);
@@ -741,6 +742,10 @@ export default function AppointmentsPage() {
     useEffect(() => {
         setIsClient(true);
     }, []);
+
+    useEffect(() => {
+        handleFilter();
+    }, [location]);
 
     useEffect(() => {
         if (selectedHospital === 'All Hospitals') {
@@ -816,7 +821,8 @@ export default function AppointmentsPage() {
             const hospitalFilterMatch = selectedHospital === 'All Hospitals' || doctor.hospital === selectedHospital;
 
             const hospitalDetails = hospitalsData[doctor.hospital];
-            const locationMatch = selectedLocation === 'all' || (hospitalDetails && hospitalDetails.location === selectedLocation);
+            const locationString = location.village || location.mandal || location.district || location.state;
+            const locationMatch = !locationString || (hospitalDetails && hospitalDetails.location.toLowerCase() === locationString.toLowerCase());
 
             return searchMatch && hospitalFilterMatch && locationMatch;
         });
@@ -826,7 +832,9 @@ export default function AppointmentsPage() {
     
     const handleDepartmentSelect = (departmentValue: string) => {
         const filtered = doctors.filter(doctor => {
-            return departmentValue === 'all' || doctor.specialty === departmentValue || (uniqueDepartments.find(d => d.value === departmentValue)?.label === doctor.specialty) || (uniqueDepartments.find(d => d.value === departmentValue)?.label === "Dental" && doctor.specialty.includes("Implantologist"));
+            const hospitalFilterMatch = selectedHospital === 'All Hospitals' || doctor.hospital === selectedHospital;
+            const departmentMatch = departmentValue === 'all' || doctor.specialty === departmentValue || (uniqueDepartments.find(d => d.value === departmentValue)?.label === doctor.specialty) || (uniqueDepartments.find(d => d.value === departmentValue)?.label === "Dental" && doctor.specialty.includes("Implantologist"));
+            return departmentMatch && hospitalFilterMatch;
         });
         setFilteredDoctors(filtered);
         setShowDoctorList(true);
@@ -919,7 +927,6 @@ export default function AppointmentsPage() {
     const clearDoctorSearch = () => {
         setSearchQuery('');
         setSelectedHospital('All Hospitals');
-        setSelectedLocation('all');
         setShowDoctorList(false);
     };
 
@@ -978,8 +985,8 @@ export default function AppointmentsPage() {
                     <div className="space-y-6">
                         <Card className="shadow-sm border">
                              <CardContent className="p-4 pt-4">
-                                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 items-end">
-                                    <div className="relative sm:col-span-2 lg:col-span-1">
+                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 items-end">
+                                    <div className="relative sm:col-span-2">
                                         <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
                                         <Input 
                                             placeholder="Doctor, hospital..." 
@@ -999,19 +1006,6 @@ export default function AppointmentsPage() {
                                             {hospitals.map(hospital => (
                                                 <SelectItem key={hospital} value={hospital}>{hospital}</SelectItem>
                                             ))}
-                                        </SelectContent>
-                                    </Select>
-                                     <Select value={selectedLocation} onValueChange={setSelectedLocation}>
-                                         <SelectTrigger>
-                                            <div className="flex items-center gap-2">
-                                               <MapPin className="h-4 w-4 text-muted-foreground" />
-                                               <SelectValue placeholder="Location" />
-                                            </div>
-                                        </SelectTrigger>
-                                        <SelectContent>
-                                            <SelectItem value="all">All Locations</SelectItem>
-                                            <SelectItem value="Hyderabad">Hyderabad</SelectItem>
-                                             <SelectItem value="Guntur">Guntur</SelectItem>
                                         </SelectContent>
                                     </Select>
                                 </div>
