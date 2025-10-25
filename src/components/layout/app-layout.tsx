@@ -419,7 +419,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
                         </Button>
                     </DropdownMenuTrigger>
                     <DropdownMenuContent className="w-80" align="end" forceMount>
-                        <DropdownMenuItem className="p-0" asChild>
+                        <DropdownMenuItem asChild>
                            <Link href="/profile" className="flex items-start gap-3 p-3 w-full cursor-pointer">
                                 <Avatar className="h-10 w-10">
                                     <AvatarImage src="/images/profile.jpg" />
@@ -436,12 +436,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
                             </Link>
                         </DropdownMenuItem>
                         <DialogTrigger asChild>
-                           <DropdownMenuItem className="p-3 bg-destructive/10 text-destructive-foreground focus:bg-destructive/20"
-                                style={{
-                                  backgroundColor: 'hsl(var(--destructive) / 0.1)',
-                                  color: 'hsl(var(--destructive))'
-                                }}
-                            >
+                           <DropdownMenuItem className="p-3">
                                 <Users className="mr-3" />
                                 <span className="font-semibold">Switch Accounts</span>
                             </DropdownMenuItem>
