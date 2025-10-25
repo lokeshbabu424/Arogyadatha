@@ -989,17 +989,17 @@ export default function AppointmentsPage() {
                 <TabsContent value="find-doctor" className="mt-6">
                     <div className="space-y-6">
                         <Card className="shadow-sm border">
-                             <CardContent className="p-4 pt-4 space-y-2">
-                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 items-end">
-                                    <div className="relative sm:col-span-2">
-                                        <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-                                        <Input 
-                                            placeholder="Doctor, hospital..." 
-                                            className="pl-10" 
-                                            value={searchQuery}
-                                            onChange={(e) => setSearchQuery(e.target.value)}
-                                        />
-                                    </div>
+                             <CardContent className="p-4 pt-4 space-y-4">
+                                <div className="relative sm:col-span-2">
+                                    <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+                                    <Input 
+                                        placeholder="Doctor, hospital..." 
+                                        className="pl-10" 
+                                        value={searchQuery}
+                                        onChange={(e) => setSearchQuery(e.target.value)}
+                                    />
+                                </div>
+                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                     <Select value={selectedHospital} onValueChange={setSelectedHospital}>
                                         <SelectTrigger>
                                             <div className="flex items-center gap-2">
@@ -1013,8 +1013,8 @@ export default function AppointmentsPage() {
                                             ))}
                                         </SelectContent>
                                     </Select>
+                                    <LocationSelector />
                                 </div>
-                                <LocationSelector />
                                 <div className="flex justify-between items-center mt-2">
                                     <Button variant="ghost" onClick={clearDoctorSearch} className="text-sm h-8 px-2 justify-start w-fit">
                                         <X className='mr-2 h-4 w-4' />
