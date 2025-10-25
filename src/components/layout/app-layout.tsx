@@ -419,7 +419,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
                         </Button>
                     </DropdownMenuTrigger>
                     <DropdownMenuContent className="w-80" align="end" forceMount>
-                         <DropdownMenuItem className="p-3" asChild>
+                        <DropdownMenuItem className="p-3" asChild>
                             <Link href="/profile" className="flex items-start gap-3 w-full cursor-pointer">
                                 <Avatar className="h-10 w-10">
                                     <AvatarImage src="/images/profile.jpg" />
@@ -433,18 +433,15 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
                                             <Droplets className="h-3 w-3 text-red-500 flex-shrink-0" />
                                             <span className="flex-shrink-0">O+</span>
                                         </div>
+                                        <DialogTrigger asChild>
+                                            <Button variant="outline" size="sm" className="h-6 px-2 py-0 text-xs" onClick={(e) => e.stopPropagation()}>Switch</Button>
+                                        </DialogTrigger>
                                     </div>
                                 </div>
                             </Link>
                         </DropdownMenuItem>
                         <DropdownMenuSeparator />
                         <div className="p-1 max-h-[60vh] overflow-y-auto">
-                            <DialogTrigger asChild>
-                                <DropdownMenuItem className="p-3">
-                                    <Users className="mr-3 text-primary" />
-                                    <span className="font-semibold">Switch Accounts</span>
-                                </DropdownMenuItem>
-                            </DialogTrigger>
                              <DropdownMenuItem className="p-3">
                                 <Wallet className="mr-3 text-primary" />
                                 <span className="font-semibold">Wallet</span>
