@@ -743,15 +743,10 @@ export default function AppointmentsPage() {
     }, []);
 
     useEffect(() => {
-        handleFilter();
-    }, [location]);
-
-    useEffect(() => {
         if (selectedHospital === 'All Hospitals') {
             setDisplayedDepartments(uniqueDepartments);
             if(showDoctorList) {
-                // if doctor list is shown, re-filter it based on all doctors
-                 handleFilter();
+                handleFilter();
             }
         } else {
             const hospitalDoctors = doctors.filter(d => d.hospital === selectedHospital);
@@ -759,7 +754,6 @@ export default function AppointmentsPage() {
             const filteredDepts = uniqueDepartments.filter(dept => hospitalSpecialties.includes(dept.value) || hospitalSpecialties.includes(dept.label));
             setDisplayedDepartments(filteredDepts);
             if(showDoctorList) {
-                // if doctor list is shown, re-filter it based on the selected hospital
                 handleFilter();
             }
         }
@@ -1495,5 +1489,7 @@ export default function AppointmentsPage() {
         </div>
     );
 }
+
+    
 
     
