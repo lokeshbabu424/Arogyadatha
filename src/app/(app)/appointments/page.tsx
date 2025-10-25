@@ -2,7 +2,7 @@
 
 'use client';
 
-import { useState, useMemo, useEffect, useTransition } from 'react';
+import React, { useState, useMemo, useEffect, useTransition } from 'react';
 import { useRouter } from 'next/navigation';
 import Image from 'next/image';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
@@ -103,7 +103,7 @@ const uniqueDepartments = Array.from(new Map(departments.map(item => [item.label
 
 
 const hospitals = [
-    "All Hospitals",
+    "all",
     ...Object.keys(hospitalsData),
 ];
 
@@ -1057,7 +1057,7 @@ export default function AppointmentsPage() {
                                         </SelectTrigger>
                                         <SelectContent>
                                             <SelectItem value="all">All Hospitals</SelectItem>
-                                            {hospitals.filter(h => h !== "All Hospitals").map(hospital => (
+                                            {hospitals.filter(h => h !== "all").map(hospital => (
                                                 <SelectItem key={hospital} value={hospital}>{hospital}</SelectItem>
                                             ))}
                                         </SelectContent>
