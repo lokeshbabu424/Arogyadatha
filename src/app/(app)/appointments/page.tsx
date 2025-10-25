@@ -83,15 +83,9 @@ const hospitalsData: Record<string, { location: string; address: string; phone: 
 const doctors = [
     { name: "Dr. Padmavathi", specialty: "Gynaecologist", experience: "25 years", hospital: "Padmavathy Super Speciality Hospital", surgeries: "1000+ successful deliveries", mainDealing: "High-risk pregnancies and IVF.", avatar: "https://picsum.photos/seed/doc9/100/100", dataAiHint: "female doctor professional", opFee: 1200, availability: "Tue, Thu, Sat 10AM - 2PM", consultationType: "Offline (Hospital Visit)", },
     { name: "Dr. Rupa", specialty: "Neurologist", experience: "22 years", hospital: "Yashoda Hospital, Secunderabad", surgeries: "400+ successful brain surgeries", mainDealing: "Epilepsy and stroke treatment.", avatar: "https://picsum.photos/seed/doc3/100/100", dataAiHint: "female doctor professional", opFee: 900, availability: "Mon - Fri 2PM - 6PM", consultationType: "Online", },
-    { name: "Dr. Gondi Siva Rama Krishna", specialty: "Nephrologist", experience: "15 years", hospital: "Guntur Kidney & Multispeciality Hospital", surgeries: "N/A", mainDealing: "Nephrology and kidney diseases.", avatar: "https://picsum.photos/seed/doc15/100/100", dataAiHint: "male doctor glasses", opFee: 850, availability: "Mon - Sat 9AM - 1PM", consultationType: "Offline (Hospital Visit)", },
     { name: "Dr. Anjali", specialty: "General Physician", experience: "10 years", hospital: "MaxCure Hospital, Madhapur", surgeries: "N/A", mainDealing: "General health check-ups and infectious diseases.", avatar: "https://picsum.photos/seed/doc4/100/100", dataAiHint: "female doctor smile", opFee: 500, availability: "Mon - Sun 9AM - 9PM", consultationType: "Online", },
-    { name: "Dr. Srinivas", specialty: "General Surgeon", experience: "12 years", hospital: "Lalitha Super Specialities Hospital", surgeries: "700+ various surgeries", mainDealing: "Laparoscopic and general surgery.", avatar: "https://picsum.photos/seed/doc10/100/100", dataAiHint: "male doctor serious", opFee: 750, availability: "Mon - Sat 4PM - 8PM", consultationType: "Offline (Hospital Visit)", },
     { name: "Dr. Anusha", specialty: "Pediatrician", experience: "9 years", hospital: "Rainbow Children's Hospital, Banjara Hills", surgeries: "N/A", mainDealing: "Child care and vaccinations.", avatar: "https://picsum.photos/seed/doc5/100/100", dataAiHint: "female doctor glasses", opFee: 600, availability: "Mon - Sat 9AM - 12PM, 4PM - 7PM", consultationType: "Online", },
     { name: "Dr. V. Venkata Naidu, MS, MCh", specialty: "Urologist", experience: "25+ years", hospital: "Guntur Kidney & Multispeciality Hospital", surgeries: "20,000+ Successful Surgeries", mainDealing: "Urology, advanced surgical procedures, and successful kidney transplants.", avatar: "https://picsum.photos/seed/doc11/100/100", dataAiHint: "male doctor experienced", opFee: 1100, availability: "Mon - Fri 10AM - 1PM", consultationType: "Offline (Hospital Visit)", recommended: true, },
-    { name: "Dr. G. Ravi Shankara Reddy", specialty: "Orthopaedics", experience: "12 years", hospital: "Guntur Kidney & Multispeciality Hospital", surgeries: "N/A", mainDealing: "Orthopaedic consultations and treatments.", avatar: "https://picsum.photos/seed/doc14/100/100", dataAiHint: "male doctor professional", opFee: 650, availability: "Mon, Wed, Fri 5PM - 8PM", consultationType: "Offline (Hospital Visit)", },
-    { name: "Dr. Subbamma", specialty: "Dermatologist", experience: "7 years", hospital: "KIMS Hospital, Secunderabad", surgeries: "100+ cosmetic procedures", mainDealing: "Acne treatment and skin rejuvenation.", avatar: "https://picsum.photos/seed/doc6/100/100", dataAiHint: "female doctor professional", opFee: 550, availability: "Mon - Sat 11AM - 5PM", consultationType: "Online", },
-    { name: "Dr. V. Sasikala", specialty: "Intensivist", experience: "10 years", hospital: "Guntur Kidney & Multispeciality Hospital", surgeries: "N/A", mainDealing: "Critical care and intensive medical treatment.", avatar: "https://picsum.photos/seed/doc12/100/100", dataAiHint: "female doctor serious", opFee: 950, availability: "On-call / Emergency", consultationType: "Offline (Hospital Visit)", },
-    { name: "Dr. K. Sai Mounica Reddy", specialty: "General Physician", experience: "6 years", hospital: "Guntur Kidney & Multispeciality Hospital", surgeries: "N/A", mainDealing: "Diabetes management and general health.", avatar: "https://picsum.photos/seed/doc13/100/100", dataAiHint: "female doctor glasses", opFee: 450, availability: "Mon - Sat 9AM - 6PM", consultationType: "Online", },
 ];
 
 const departments = [
@@ -1493,7 +1487,5 @@ export default function AppointmentsPage() {
         </div>
     );
 }
-
-    
 
     
