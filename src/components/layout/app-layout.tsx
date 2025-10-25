@@ -419,27 +419,33 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
                         </Button>
                     </DropdownMenuTrigger>
                     <DropdownMenuContent className="w-80" align="end" forceMount>
-                        <DropdownMenuItem className="p-3" asChild>
-                            <Link href="/profile" className="flex items-start gap-3 w-full cursor-pointer">
+                        <DropdownMenuItem className="p-0" asChild>
+                           <Link href="/profile" className="flex items-start gap-3 p-3 w-full cursor-pointer">
                                 <Avatar className="h-10 w-10">
                                     <AvatarImage src="/images/profile.jpg" />
                                     <AvatarFallback>CL</AvatarFallback>
                                 </Avatar>
                                 <div className="flex-1 space-y-1 overflow-hidden">
                                     <p className="font-bold truncate">Chinta Lokesh Babu</p>
-                                    <div className="flex items-center justify-between text-xs text-muted-foreground font-semibold">
-                                        <div className='flex items-center gap-2 min-w-0'>
-                                            <span className='truncate'>PAT001</span>
-                                            <Droplets className="h-3 w-3 text-red-500 flex-shrink-0" />
-                                            <span className="flex-shrink-0">O+</span>
-                                        </div>
-                                        <DialogTrigger asChild>
-                                            <Button variant="outline" size="sm" className="h-6 px-2 py-0 text-xs" onClick={(e) => e.stopPropagation()}>Switch</Button>
-                                        </DialogTrigger>
+                                    <div className="flex items-center gap-2 text-xs text-muted-foreground font-semibold">
+                                        <span className='truncate'>PAT001</span>
+                                        <Droplets className="h-3 w-3 text-red-500 flex-shrink-0" />
+                                        <span className="flex-shrink-0">O+</span>
                                     </div>
                                 </div>
                             </Link>
                         </DropdownMenuItem>
+                        <DialogTrigger asChild>
+                           <DropdownMenuItem className="p-3 bg-destructive/10 text-destructive-foreground focus:bg-destructive/20"
+                                style={{
+                                  backgroundColor: 'hsl(var(--destructive) / 0.1)',
+                                  color: 'hsl(var(--destructive))'
+                                }}
+                            >
+                                <Users className="mr-3" />
+                                <span className="font-semibold">Switch Accounts</span>
+                            </DropdownMenuItem>
+                        </DialogTrigger>
                         <DropdownMenuSeparator />
                         <div className="p-1 max-h-[60vh] overflow-y-auto">
                              <DropdownMenuItem className="p-3">
