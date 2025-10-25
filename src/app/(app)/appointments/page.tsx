@@ -1,4 +1,5 @@
 
+
 'use client';
 
 import { useState, useMemo, useEffect, useTransition } from 'react';
@@ -31,6 +32,8 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import Link from 'next/link';
 import { useLocation } from '@/context/location-context';
 import { LocationSelector } from '@/components/layout/location-selector';
+import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from '@/components/ui/command';
+
 
 const ToothIcon = (props: React.SVGProps<SVGSVGElement>) => (
     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}><path d="M20 20a2 2 0 0 0 2-2V9.3a2 2 0 0 0-.6-1.4l-4.2-4.2a2 2 0 0 0-1.4-.6H8.3a2 2 0 0 0-1.4.6L2.7 7.9a2 2 0 0 0-.6 1.4V18a2 2 0 0 0 2 2Z"/><path d="M22 20H2"/><path d="m5 12 1-2h12l1 2"/><path d="M12 12v8"/></svg>
@@ -735,6 +738,7 @@ export default function AppointmentsPage() {
     const [zoomedImage, setZoomedImage] = useState<string | null>(null);
     const [isFormOpen, setIsFormOpen] = useState(false);
     const [editingFollowUp, setEditingFollowUp] = useState<{apptIndex: number, pIndex?: number} | null>(null);
+    const [isSearchOpen, setIsSearchOpen] = useState(false);
 
     const [isClient, setIsClient] = useState(false);
     
@@ -798,13 +802,14 @@ export default function AppointmentsPage() {
     };
 
 
-    const handleFilter = () => {
+    const handleFilter = (query = searchQuery) => {
         setShowDoctorList(true);
-        const lowercasedQuery = searchQuery.toLowerCase();
+        const lowercasedQuery = query.toLowerCase();
         const filtered = doctors.filter(doctor => {
             const nameMatch = doctor.name.toLowerCase().includes(lowercasedQuery);
+            const specialtyMatch = doctor.specialty.toLowerCase().includes(lowercasedQuery);
             const hospitalMatch = doctor.hospital.toLowerCase().includes(lowercasedQuery);
-            const searchMatch = nameMatch || hospitalMatch;
+            const searchMatch = nameMatch || hospitalMatch || specialtyMatch;
             
             const hospitalFilterMatch = !selectedHospital || selectedHospital === 'all' || doctor.hospital === selectedHospital;
 
@@ -953,6 +958,24 @@ export default function AppointmentsPage() {
             });
         });
     };
+
+    const searchSuggestions = useMemo(() => {
+        const hospitalDoctors = selectedHospital === 'all' ? doctors : doctors.filter(d => d.hospital === selectedHospital);
+        const hospitalSpecialties = [...new Set(hospitalDoctors.map(d => d.specialty))];
+    
+        const doctorSuggestions = hospitalDoctors.map(d => ({ type: 'Doctor', value: d.name, icon: StethoscopeIcon }));
+        const hospitalSuggestions = (selectedHospital === 'all' ? Object.keys(hospitalsData) : [selectedHospital]).map(h => ({ type: 'Hospital', value: h, icon: Hospital }));
+        const departmentSuggestions = (selectedHospital === 'all' ? uniqueDepartments : uniqueDepartments.filter(dept => hospitalSpecialties.includes(dept.label))).map(d => ({ type: 'Department', value: d.label, icon: d.Icon }));
+    
+        return [...doctorSuggestions, ...hospitalSuggestions, ...departmentSuggestions];
+    
+    }, [selectedHospital]);
+    
+    const handleSearchSelect = (value: string) => {
+        setSearchQuery(value);
+        setIsSearchOpen(false);
+        handleFilter(value);
+    };
     
     if (!isClient) {
         return (
@@ -977,15 +1000,48 @@ export default function AppointmentsPage() {
                     <div className="space-y-6">
                         <Card className="shadow-sm border">
                              <CardContent className="p-4 pt-4 space-y-4">
-                                <div className="relative sm:col-span-2">
-                                    <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-                                    <Input 
-                                        placeholder="Doctor, hospital..." 
-                                        className="pl-10" 
-                                        value={searchQuery}
-                                        onChange={(e) => setSearchQuery(e.target.value)}
-                                    />
-                                </div>
+                                <Popover open={isSearchOpen} onOpenChange={setIsSearchOpen}>
+                                    <PopoverTrigger asChild>
+                                        <div className="relative">
+                                            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+                                            <Input 
+                                                placeholder="Doctor, hospital..." 
+                                                className="pl-10" 
+                                                value={searchQuery}
+                                                onChange={(e) => {
+                                                    setSearchQuery(e.target.value);
+                                                    if (!isSearchOpen) setIsSearchOpen(true);
+                                                }}
+                                                onFocus={() => setIsSearchOpen(true)}
+                                            />
+                                        </div>
+                                    </PopoverTrigger>
+                                    <PopoverContent className="w-[--radix-popover-trigger-width] p-0">
+                                        <Command>
+                                            <CommandInput placeholder="Search..." value={searchQuery} onValueChange={setSearchQuery} />
+                                            <CommandList>
+                                                <CommandEmpty>No results found.</CommandEmpty>
+                                                <CommandGroup heading="Suggestions">
+                                                    {searchSuggestions
+                                                        .filter(s => s.value.toLowerCase().includes(searchQuery.toLowerCase()))
+                                                        .slice(0, 10)
+                                                        .map((suggestion) => (
+                                                            <CommandItem
+                                                                key={suggestion.value}
+                                                                onSelect={() => handleSearchSelect(suggestion.value)}
+                                                                className="flex items-center gap-2"
+                                                            >
+                                                                <suggestion.icon className="h-4 w-4 text-muted-foreground" />
+                                                                <span>{suggestion.value}</span>
+                                                                <Badge variant="outline" className="ml-auto text-xs">{suggestion.type}</Badge>
+                                                            </CommandItem>
+                                                        ))}
+                                                </CommandGroup>
+                                            </CommandList>
+                                        </Command>
+                                    </PopoverContent>
+                                </Popover>
+
                                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                     <Select value={selectedHospital} onValueChange={setSelectedHospital}>
                                         <SelectTrigger>
@@ -1008,7 +1064,7 @@ export default function AppointmentsPage() {
                                         <X className='mr-2 h-4 w-4' />
                                         Clear
                                     </Button>
-                                    <Button className="w-fit" style={{backgroundColor: 'hsl(var(--nav-appointments))'}} onClick={handleFilter}>Search</Button>
+                                    <Button className="w-fit" style={{backgroundColor: 'hsl(var(--nav-appointments))'}} onClick={() => handleFilter()}>Search</Button>
                                 </div>
                             </CardContent>
                         </Card>
@@ -1484,3 +1540,4 @@ export default function AppointmentsPage() {
         </div>
     );
 }
+
