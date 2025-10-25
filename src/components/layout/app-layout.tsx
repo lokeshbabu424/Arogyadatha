@@ -44,6 +44,7 @@ import {
   HeartHandshake,
   Wallet,
   LocateFixed,
+  Gift,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -418,43 +419,43 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
                         </Button>
                     </DropdownMenuTrigger>
                     <DropdownMenuContent className="w-80" align="end" forceMount>
-                        <DropdownMenuItem className="p-3 focus:bg-transparent" asChild>
-                             <div className="flex items-start gap-3 w-full">
-                                <Link href="/profile" className="flex items-start gap-3 flex-1 min-w-0">
-                                    <Avatar className="h-10 w-10">
-                                        <AvatarImage src="/images/profile.jpg" />
-                                        <AvatarFallback>CL</AvatarFallback>
-                                    </Avatar>
-                                    <div className="flex-1 space-y-1 overflow-hidden">
-                                        <p className="font-bold truncate">Chinta Lokesh Babu</p>
-                                        <div className="flex items-center justify-between text-xs text-muted-foreground font-semibold">
-                                            <div className='flex items-center gap-2 min-w-0'>
-                                                <span className='truncate'>PAT001</span>
-                                                <Droplets className="h-3 w-3 text-red-500 flex-shrink-0" />
-                                                <span className="flex-shrink-0">O+</span>
-                                            </div>
+                         <DropdownMenuItem className="p-3" asChild>
+                            <Link href="/profile" className="flex items-start gap-3 w-full cursor-pointer">
+                                <Avatar className="h-10 w-10">
+                                    <AvatarImage src="/images/profile.jpg" />
+                                    <AvatarFallback>CL</AvatarFallback>
+                                </Avatar>
+                                <div className="flex-1 space-y-1 overflow-hidden">
+                                    <p className="font-bold truncate">Chinta Lokesh Babu</p>
+                                    <div className="flex items-center justify-between text-xs text-muted-foreground font-semibold">
+                                        <div className='flex items-center gap-2 min-w-0'>
+                                            <span className='truncate'>PAT001</span>
+                                            <Droplets className="h-3 w-3 text-red-500 flex-shrink-0" />
+                                            <span className="flex-shrink-0">O+</span>
                                         </div>
                                     </div>
-                                </Link>
-                                <DialogTrigger asChild>
-                                    <Button 
-                                        variant="outline"
-                                        size="sm"
-                                        className="h-auto px-2 py-1 flex items-center gap-1 text-destructive border-destructive/50 hover:bg-destructive/10 hover:text-destructive"
-                                        onClick={(e) => e.stopPropagation()}
-                                    >
-                                        <Users className="h-4 w-4"/> Switch
-                                    </Button>
-                                </DialogTrigger>
-                            </div>
+                                </div>
+                            </Link>
                         </DropdownMenuItem>
                         <DropdownMenuSeparator />
                         <div className="p-1 max-h-[60vh] overflow-y-auto">
-                            <DropdownMenuItem className="p-3">
+                            <DialogTrigger asChild>
+                                <DropdownMenuItem className="p-3">
+                                    <Users className="mr-3 text-primary" />
+                                    <span className="font-semibold">Switch Accounts</span>
+                                </DropdownMenuItem>
+                            </DialogTrigger>
+                             <DropdownMenuItem className="p-3">
                                 <Wallet className="mr-3 text-primary" />
                                 <span className="font-semibold">Wallet</span>
                                 <span className="ml-auto font-bold text-primary">₹150</span>
                             </DropdownMenuItem>
+                             <Link href="/refer-and-earn" passHref>
+                                <DropdownMenuItem className="p-3">
+                                    <Gift className="mr-3 text-primary" />
+                                    <span className="font-semibold">Refer & Earn</span>
+                                </DropdownMenuItem>
+                            </Link>
                             
                             {allMenuItems.filter(item => ['communityFund', 'surgery', 'healthKnowledge', 'bloodBank', 'healthTracker', 'jrDoctors', 'pregnancy', 'insurances'].includes(item.id)).map(item => (
                                 <Link href={item.href} key={item.id} passHref>
