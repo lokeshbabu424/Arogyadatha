@@ -1025,25 +1025,27 @@ export default function AppointmentsPage() {
                                         />
                                     </div>
                                     {showSuggestions && (
-                                        <CommandList className="absolute bg-background w-[--radix-reference-width] mt-1 border rounded-md z-10 shadow-lg">
-                                            <CommandEmpty>No results found.</CommandEmpty>
-                                            <CommandGroup heading="Suggestions">
-                                                {searchSuggestions
-                                                    .filter(s => s.value.toLowerCase().includes(searchQuery.toLowerCase()))
-                                                    .slice(0, 10)
-                                                    .map((suggestion) => (
-                                                        <CommandItem
-                                                            key={suggestion.value}
-                                                            onSelect={() => handleSearchSelect(suggestion.value)}
-                                                            className="flex items-center gap-2"
-                                                        >
-                                                            <suggestion.icon className="h-4 w-4 text-muted-foreground" />
-                                                            <span>{suggestion.value}</span>
-                                                            <Badge variant="outline" className="ml-auto text-xs">{suggestion.type}</Badge>
-                                                        </CommandItem>
-                                                    ))}
-                                            </CommandGroup>
-                                        </CommandList>
+                                        <div className="relative mt-1">
+                                            <CommandList className="absolute bg-background w-full border rounded-md z-10 shadow-lg">
+                                                <CommandEmpty>No results found.</CommandEmpty>
+                                                <CommandGroup heading="Suggestions">
+                                                    {searchSuggestions
+                                                        .filter(s => s.value.toLowerCase().includes(searchQuery.toLowerCase()))
+                                                        .slice(0, 10)
+                                                        .map((suggestion) => (
+                                                            <CommandItem
+                                                                key={suggestion.value}
+                                                                onSelect={() => handleSearchSelect(suggestion.value)}
+                                                                className="flex items-center gap-2"
+                                                            >
+                                                                <suggestion.icon className="h-4 w-4 text-muted-foreground" />
+                                                                <span>{suggestion.value}</span>
+                                                                <Badge variant="outline" className="ml-auto text-xs">{suggestion.type}</Badge>
+                                                            </CommandItem>
+                                                        ))}
+                                                </CommandGroup>
+                                            </CommandList>
+                                        </div>
                                     )}
                                 </Command>
 
