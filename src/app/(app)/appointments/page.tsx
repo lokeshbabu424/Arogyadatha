@@ -1,5 +1,4 @@
 
-
 'use client';
 
 import { useState, useMemo, useEffect, useTransition } from 'react';
@@ -812,6 +811,7 @@ export default function AppointmentsPage() {
 
 
     const handleFilter = () => {
+        setShowDoctorList(true);
         const lowercasedQuery = searchQuery.toLowerCase();
         const filtered = doctors.filter(doctor => {
             const nameMatch = doctor.name.toLowerCase().includes(lowercasedQuery);
@@ -827,7 +827,6 @@ export default function AppointmentsPage() {
             return searchMatch && hospitalFilterMatch && locationMatch;
         });
         setFilteredDoctors(filtered);
-        setShowDoctorList(true);
     };
     
     const handleDepartmentSelect = (departmentValue: string) => {
@@ -1004,7 +1003,7 @@ export default function AppointmentsPage() {
                                         <SelectTrigger>
                                             <div className="flex items-center gap-2">
                                                <Hospital className="h-4 w-4 text-muted-foreground" />
-                                               <SelectValue placeholder="Hospital" />
+                                               <SelectValue placeholder="Select Hospital" />
                                             </div>
                                         </SelectTrigger>
                                         <SelectContent>
@@ -1496,3 +1495,5 @@ export default function AppointmentsPage() {
         </div>
     );
 }
+
+    
