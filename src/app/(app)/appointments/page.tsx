@@ -10,7 +10,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Input } from "@/components/ui/input";
-import { Search, MapPin, HeartPulse, Bone, Brain, Stethoscope as StethoscopeIcon, Baby, Leaf, Phone, Globe, Share2, Copy, Loader2, Star, Calendar, History, ChevronDown, FileText, Pill, CheckCircle, XCircle, Filter, X, PartyPopper, MessageSquare, Upload, Printer, Download, View, XCircleIcon, ImageIcon, File as FileIcon, Sparkles, Map as MapIcon, Clock, PlusCircle, Pencil, Trash2, CreditCard, Lock, Sun, Moon, Separator as SeparatorIcon, ArrowLeft, ChevronRight, HelpCircle, Wifi, Hospital, Briefcase, User, Wallet, Users, HeartHandshake, Bot, Shield, Droplets } from "lucide-react";
+import { Search, MapPin, HeartPulse, Bone, Brain, Stethoscope as StethoscopeIcon, Baby, Leaf, Phone, Globe, Share2, Copy, Loader2, Star, Calendar, History, ChevronDown, FileText, Pill, CheckCircle, XCircle, Filter, X, PartyPopper, MessageSquare, Upload, Printer, Download, View, XCircleIcon, ImageIcon, File as FileIcon, Sparkles, Map as MapIcon, Clock, PlusCircle, Pencil, Trash2, CreditCard, Lock, Sun, Moon, Separator as SeparatorIcon, ArrowLeft, ChevronRight, HelpCircle, Wifi, Hospital, Briefcase, User, Wallet, Users, HeartHandshake, Bot, Shield, Droplets, SlidersHorizontal, ArrowUpDown } from "lucide-react";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger, DialogFooter, DialogClose } from '@/components/ui/dialog';
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogHeader, AlertDialogTitle, AlertDialogFooter, AlertDialogTrigger } from '@/components/ui/alert-dialog';
 import { useToast } from '@/hooks/use-toast';
@@ -33,6 +33,8 @@ import Link from 'next/link';
 import { useLocation } from '@/context/location-context';
 import { LocationSelector } from '@/components/layout/location-selector';
 import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from '@/components/ui/command';
+import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
+import { Checkbox } from '@/components/ui/checkbox';
 
 
 const ToothIcon = (props: React.SVGProps<SVGSVGElement>) => (
@@ -74,11 +76,11 @@ const hospitalsData: Record<string, { location: string; address: string; phone: 
 };
 
 const doctors = [
-    { name: "Dr. Padmavathi", specialty: "Gynaecologist", experience: "25 years", hospital: "Padmavathy Super Speciality Hospital", surgeries: "1000+ successful deliveries", mainDealing: "High-risk pregnancies and IVF.", avatar: "https://picsum.photos/seed/doc9/100/100", dataAiHint: "female doctor professional", opFee: 1200, availability: "Tue, Thu, Sat 10AM - 2PM", consultationType: "Offline (Hospital Visit)", },
-    { name: "Dr. Anjali", specialty: "General Physician", experience: "10 years", hospital: "MaxCure Hospital, Madhapur", surgeries: "N/A", mainDealing: "General health check-ups and infectious diseases.", avatar: "https://picsum.photos/seed/doc4/100/100", dataAiHint: "female doctor smile", opFee: 500, availability: "Mon - Sun 9AM - 9PM", consultationType: "Online", },
-    { name: "Dr. Anusha", specialty: "Pediatrician", experience: "9 years", hospital: "Rainbow Children's Hospital, Banjara Hills", surgeries: "N/A", mainDealing: "Child care and vaccinations.", avatar: "https://picsum.photos/seed/doc5/100/100", dataAiHint: "female doctor glasses", opFee: 600, availability: "Mon - Sat 9AM - 12PM, 4PM - 7PM", consultationType: "Online", },
-    { name: "Dr. V. Venkata Naidu, MS, MCh", specialty: "Urologist", experience: "25+ years", hospital: "Guntur Kidney & Multispeciality Hospital", surgeries: "20,000+ Successful Surgeries", mainDealing: "Urology, advanced surgical procedures, and successful kidney transplants.", avatar: "https://picsum.photos/seed/doc11/100/100", dataAiHint: "male doctor experienced", opFee: 1100, availability: "Mon - Fri 10AM - 1PM", consultationType: "Offline (Hospital Visit)", recommended: true, },
-    { name: "Dr. Rupa", specialty: "Neurologist", experience: "22 years", hospital: "Yashoda Hospital, Secunderabad", surgeries: "400+ successful brain surgeries", mainDealing: "Epilepsy and stroke treatment.", avatar: "https://picsum.photos/seed/doc3/100/100", dataAiHint: "female doctor professional", opFee: 900, availability: "Mon - Fri 2PM - 6PM", consultationType: "Online", },
+    { name: "Dr. Padmavathi", specialty: "Gynaecologist", experience: 25, hospital: "Padmavathy Super Speciality Hospital", surgeries: "1000+ successful deliveries", mainDealing: "High-risk pregnancies and IVF.", avatar: "https://picsum.photos/seed/doc9/100/100", dataAiHint: "female doctor professional", opFee: 1200, availability: "Tue, Thu, Sat", consultationType: "Offline", gender: "Female", rating: 4.9 },
+    { name: "Dr. Anjali", specialty: "General Physician", experience: 10, hospital: "MaxCure Hospital, Madhapur", surgeries: "N/A", mainDealing: "General health check-ups and infectious diseases.", avatar: "https://picsum.photos/seed/doc4/100/100", dataAiHint: "female doctor smile", opFee: 500, availability: "Mon, Tue, Wed, Thu, Fri, Sat, Sun", consultationType: "Online", gender: "Female", rating: 4.5 },
+    { name: "Dr. Anusha", specialty: "Pediatrician", experience: 9, hospital: "Rainbow Children's Hospital, Banjara Hills", surgeries: "N/A", mainDealing: "Child care and vaccinations.", avatar: "https://picsum.photos/seed/doc5/100/100", dataAiHint: "female doctor glasses", opFee: 600, availability: "Mon, Tue, Wed, Thu, Fri, Sat", consultationType: "Online", gender: "Female", rating: 4.6 },
+    { name: "Dr. V. Venkata Naidu, MS, MCh", specialty: "Urologist", experience: 25, hospital: "Guntur Kidney & Multispeciality Hospital", surgeries: "20,000+ Successful Surgeries", mainDealing: "Urology, advanced surgical procedures, and successful kidney transplants.", avatar: "https://picsum.photos/seed/doc11/100/100", dataAiHint: "male doctor experienced", opFee: 1100, availability: "Mon, Tue, Wed, Thu, Fri", consultationType: "Offline", gender: "Male", recommended: true, rating: 4.8 },
+    { name: "Dr. Rupa", specialty: "Neurologist", experience: 22, hospital: "Yashoda Hospital, Secunderabad", surgeries: "400+ successful brain surgeries", mainDealing: "Epilepsy and stroke treatment.", avatar: "https://picsum.photos/seed/doc3/100/100", dataAiHint: "female doctor professional", opFee: 900, availability: "Mon, Tue, Wed, Thu, Fri", consultationType: "Online", gender: "Female", rating: 4.7 },
 ];
 
 const departments = [
@@ -741,6 +743,15 @@ export default function AppointmentsPage() {
     const [isFormOpen, setIsFormOpen] = useState(false);
     const [editingFollowUp, setEditingFollowUp] = useState<{apptIndex: number, pIndex?: number} | null>(null);
 
+    // Advanced Sort & Filter
+    const [sortOption, setSortOption] = useState('recommended');
+    const [isFilterOpen, setFilterOpen] = useState(false);
+    const [advancedFilters, setAdvancedFilters] = useState({
+        consultationType: [] as string[],
+        gender: [] as string[],
+        availableToday: false,
+    });
+    
     const [isClient, setIsClient] = useState(false);
     
     useEffect(() => {
@@ -814,35 +825,72 @@ export default function AppointmentsPage() {
         setIsFormOpen(true);
     };
 
-
     const handleFilter = (query = searchQuery) => {
         setShowDoctorList(true);
         const lowercasedQuery = query.toLowerCase();
-        const filtered = doctors.filter(doctor => {
+        
+        let doctorsToSort = doctors.filter(doctor => {
+            // Main search query
             const nameMatch = doctor.name.toLowerCase().includes(lowercasedQuery);
             const specialtyMatch = doctor.specialty.toLowerCase().includes(lowercasedQuery);
             const hospitalMatch = doctor.hospital.toLowerCase().includes(lowercasedQuery);
             const searchMatch = nameMatch || hospitalMatch || specialtyMatch;
             
+            // Dropdown filters
             const hospitalFilterMatch = !selectedHospital || selectedHospital === 'all' || doctor.hospital === selectedHospital;
-
+    
             const hospitalDetails = hospitalsData[doctor.hospital];
             const locationString = location.village || location.mandal || location.district || location.state;
             const locationMatch = !locationString || (hospitalDetails && hospitalDetails.location.toLowerCase() === locationString.toLowerCase());
-
-            return searchMatch && hospitalFilterMatch && locationMatch;
+    
+            // Advanced filters
+            const consultationTypeMatch = advancedFilters.consultationType.length === 0 || advancedFilters.consultationType.includes(doctor.consultationType);
+            const genderMatch = advancedFilters.gender.length === 0 || advancedFilters.gender.includes(doctor.gender);
+            const availabilityMatch = !advancedFilters.availableToday || doctor.availability.includes(format(new Date(), 'EEE'));
+    
+            return searchMatch && hospitalFilterMatch && locationMatch && consultationTypeMatch && genderMatch && availabilityMatch;
         });
-        setFilteredDoctors(filtered);
+    
+        // Sorting logic
+        switch (sortOption) {
+            case 'price_asc':
+                doctorsToSort.sort((a, b) => a.opFee - b.opFee);
+                break;
+            case 'price_desc':
+                doctorsToSort.sort((a, b) => b.opFee - a.opFee);
+                break;
+            case 'exp_desc':
+                doctorsToSort.sort((a, b) => b.experience - a.experience);
+                break;
+            case 'rating_desc':
+                doctorsToSort.sort((a, b) => b.rating - a.rating);
+                break;
+            case 'recommended':
+                 doctorsToSort.sort((a, b) => (b.recommended ? 1 : 0) - (a.recommended ? 1 : 0));
+                break;
+            default:
+                break;
+        }
+    
+        setFilteredDoctors(doctorsToSort);
     };
     
+    // Re-apply filters when sort or advanced filters change
+    useEffect(() => {
+        if(showDoctorList) {
+            handleFilter();
+        }
+    }, [sortOption, advancedFilters]);
+
+
     const handleDepartmentSelect = (departmentValue: string) => {
+        setShowDoctorList(true);
         const filtered = doctors.filter(doctor => {
             const hospitalFilterMatch = !selectedHospital || selectedHospital === 'all' || doctor.hospital === selectedHospital;
             const departmentMatch = departmentValue === 'all' || doctor.specialty === departmentValue || (uniqueDepartments.find(d => d.value === departmentValue)?.label === doctor.specialty) || (uniqueDepartments.find(d => d.value === departmentValue)?.label === "Dental" && doctor.specialty.includes("Implantologist"));
             return departmentMatch && hospitalFilterMatch;
         });
         setFilteredDoctors(filtered);
-        setShowDoctorList(true);
     };
 
 
@@ -937,6 +985,8 @@ export default function AppointmentsPage() {
     const clearDoctorSearch = () => {
         setSearchQuery('');
         setSelectedHospital('all');
+        setSortOption('recommended');
+        setAdvancedFilters({ consultationType: [], gender: [], availableToday: false });
         setShowDoctorList(false);
     };
 
@@ -989,6 +1039,20 @@ export default function AppointmentsPage() {
         setShowSuggestions(false);
         handleFilter(value);
     };
+
+    const handleAdvancedFilterChange = (filterType: keyof typeof advancedFilters, value: string | boolean) => {
+        setAdvancedFilters(prev => {
+            if (typeof value === 'boolean') {
+                return { ...prev, [filterType]: value };
+            }
+            const currentValues = prev[filterType as 'consultationType' | 'gender'] as string[];
+            const newValues = currentValues.includes(value)
+                ? currentValues.filter(v => v !== value)
+                : [...currentValues, value];
+            return { ...prev, [filterType]: newValues };
+        });
+    };
+
     
     if (!isClient) {
         return (
@@ -1010,7 +1074,7 @@ export default function AppointmentsPage() {
                     </TabsList>
                 </div>
                 <TabsContent value="find-doctor" className="mt-6">
-                    <div className="space-y-6">
+                    <div className="space-y-4">
                         <Card className="shadow-sm border">
                              <CardContent className="p-4 pt-4 space-y-4">
                                 <Command ref={commandRef} className="overflow-visible bg-transparent">
@@ -1101,9 +1165,55 @@ export default function AppointmentsPage() {
                             </Card>
                         ) : (
                             <div>
-                                <Button variant="outline" onClick={handleBackToDepartments} className="mb-4">
-                                    <ArrowLeft className="mr-2 h-4 w-4" /> Back to Departments
-                                </Button>
+                                <div className="flex justify-between items-center mb-4">
+                                    <Button variant="outline" onClick={handleBackToDepartments}>
+                                        <ArrowLeft className="mr-2 h-4 w-4" /> Back to Departments
+                                    </Button>
+                                    <div className="flex gap-2">
+                                        <Popover>
+                                            <PopoverTrigger asChild>
+                                                <Button variant="outline" size="sm" className="text-xs lowercase"><ArrowUpDown className="mr-1 h-3 w-3" />sort</Button>
+                                            </PopoverTrigger>
+                                            <PopoverContent className="w-48 p-2">
+                                                <RadioGroup value={sortOption} onValueChange={setSortOption}>
+                                                    <div className="flex items-center space-x-2 p-2 hover:bg-muted rounded-md"><RadioGroupItem value="recommended" id="r-rec" /><Label htmlFor="r-rec">Recommended</Label></div>
+                                                    <div className="flex items-center space-x-2 p-2 hover:bg-muted rounded-md"><RadioGroupItem value="price_asc" id="r-pasc" /><Label htmlFor="r-pasc">Price: Low to High</Label></div>
+                                                    <div className="flex items-center space-x-2 p-2 hover:bg-muted rounded-md"><RadioGroupItem value="price_desc" id="r-pdesc" /><Label htmlFor="r-pdesc">Price: High to Low</Label></div>
+                                                    <div className="flex items-center space-x-2 p-2 hover:bg-muted rounded-md"><RadioGroupItem value="exp_desc" id="r-exp" /><Label htmlFor="r-exp">Experience</Label></div>
+                                                    <div className="flex items-center space-x-2 p-2 hover:bg-muted rounded-md"><RadioGroupItem value="rating_desc" id="r-rate" /><Label htmlFor="r-rate">Rating</Label></div>
+                                                </RadioGroup>
+                                            </PopoverContent>
+                                        </Popover>
+                                        <Dialog open={isFilterOpen} onOpenChange={setFilterOpen}>
+                                            <DialogTrigger asChild>
+                                                <Button variant="outline" size="sm" className="text-xs lowercase"><SlidersHorizontal className="mr-1 h-3 w-3" />filter</Button>
+                                            </DialogTrigger>
+                                            <DialogContent>
+                                                <DialogHeader><DialogTitle>Advanced Filters</DialogTitle></DialogHeader>
+                                                <div className="space-y-6 py-4">
+                                                    <div>
+                                                        <h4 className="font-semibold mb-2">Consultation Type</h4>
+                                                        <div className="flex items-center space-x-2"><Checkbox id="f-online" checked={advancedFilters.consultationType.includes('Online')} onCheckedChange={() => handleAdvancedFilterChange('consultationType', 'Online')} /><Label htmlFor="f-online">Online</Label></div>
+                                                        <div className="flex items-center space-x-2"><Checkbox id="f-offline" checked={advancedFilters.consultationType.includes('Offline')} onCheckedChange={() => handleAdvancedFilterChange('consultationType', 'Offline')} /><Label htmlFor="f-offline">In-person</Label></div>
+                                                    </div>
+                                                    <div>
+                                                        <h4 className="font-semibold mb-2">Gender</h4>
+                                                        <div className="flex items-center space-x-2"><Checkbox id="f-male" checked={advancedFilters.gender.includes('Male')} onCheckedChange={() => handleAdvancedFilterChange('gender', 'Male')} /><Label htmlFor="f-male">Male</Label></div>
+                                                        <div className="flex items-center space-x-2"><Checkbox id="f-female" checked={advancedFilters.gender.includes('Female')} onCheckedChange={() => handleAdvancedFilterChange('gender', 'Female')} /><Label htmlFor="f-female">Female</Label></div>
+                                                    </div>
+                                                    <div>
+                                                        <h4 className="font-semibold mb-2">Availability</h4>
+                                                        <div className="flex items-center space-x-2"><Checkbox id="f-today" checked={advancedFilters.availableToday} onCheckedChange={(checked) => handleAdvancedFilterChange('availableToday', !!checked)} /><Label htmlFor="f-today">Available Today</Label></div>
+                                                    </div>
+                                                </div>
+                                                <DialogFooter>
+                                                    <Button variant="ghost" onClick={() => setAdvancedFilters({ consultationType: [], gender: [], availableToday: false })}>Clear</Button>
+                                                    <Button onClick={() => setFilterOpen(false)} style={{backgroundColor: 'hsl(var(--nav-appointments))'}}>Apply Filters</Button>
+                                                </DialogFooter>
+                                            </DialogContent>
+                                        </Dialog>
+                                    </div>
+                                </div>
                                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                                     {filteredDoctors.length > 0 ? filteredDoctors.map((doctor, index) => {
                                         return (
@@ -1125,7 +1235,7 @@ export default function AppointmentsPage() {
                                                                 )}
                                                             </div>
                                                             <p style={{color: 'hsl(var(--nav-appointments))'}} className="font-semibold text-sm">{doctor.specialty}</p>
-                                                            <p className="text-xs text-muted-foreground">{doctor.experience} experience</p>
+                                                            <p className="text-xs text-muted-foreground">{doctor.experience} years experience</p>
                                                             <p className="text-xs text-muted-foreground font-medium mt-1">{doctor.hospital}</p>
                                                         </div>
                                                     </div>
@@ -1441,7 +1551,7 @@ export default function AppointmentsPage() {
                                     <div>
                                         <DialogTitle className="text-2xl">{selectedDoctor.name}</DialogTitle>
                                         <DialogDescription className="text-base" style={{color: 'hsl(var(--nav-appointments))'}}>{selectedDoctor.specialty}</DialogDescription>
-                                        <p className="text-sm text-muted-foreground">{selectedDoctor.experience} of experience</p>
+                                        <p className="text-sm text-muted-foreground">{selectedDoctor.experience} years of experience</p>
                                     </div>
                                 </div>
                             </DialogHeader>
