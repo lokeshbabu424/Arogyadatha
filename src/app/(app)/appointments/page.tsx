@@ -31,6 +31,7 @@ import { analyzeReport, ReportAnalysisOutput } from '@/ai/flows/ai-report-analys
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import Link from 'next/link';
 import { useLocation } from '@/context/location-context';
+import { LocationSelector } from '@/components/layout/location-selector';
 
 const ToothIcon = (props: React.SVGProps<SVGSVGElement>) => (
     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}><path d="M20 20a2 2 0 0 0 2-2V9.3a2 2 0 0 0-.6-1.4l-4.2-4.2a2 2 0 0 0-1.4-.6H8.3a2 2 0 0 0-1.4.6L2.7 7.9a2 2 0 0 0-.6 1.4V18a2 2 0 0 0 2 2Z"/><path d="M22 20H2"/><path d="m5 12 1-2h12l1 2"/><path d="M12 12v8"/></svg>
@@ -209,7 +210,6 @@ function UploadDialog({ onUpload, trigger, appointmentId, prescriptionId }: { on
         </Dialog>
     );
 }
-
 function ReportAnalysisDialog({ report, trigger, children }: { report: any, trigger?: React.ReactNode, children?: React.ReactNode }) {
     const [isOpen, setIsOpen] = useState(false);
     const [analysisResult, setAnalysisResult] = useState<ReportAnalysisOutput | null>(null);
@@ -739,8 +739,6 @@ export default function AppointmentsPage() {
 
     const [isClient, setIsClient] = useState(false);
     
-    const locationPath = [location.state, location.district, location.mandal, location.village].filter(Boolean).join(' > ');
-
     useEffect(() => {
         setIsClient(true);
     }, []);
@@ -1016,12 +1014,7 @@ export default function AppointmentsPage() {
                                         </SelectContent>
                                     </Select>
                                 </div>
-                                {locationPath && (
-                                    <div className="flex items-center gap-2 text-sm text-blue-600 font-semibold p-2 bg-blue-50 border border-blue-200 rounded-md">
-                                        <MapPin className="h-4 w-4" />
-                                        <span>{locationPath}</span>
-                                    </div>
-                                )}
+                                <LocationSelector />
                                 <div className="flex justify-between items-center mt-2">
                                     <Button variant="ghost" onClick={clearDoctorSearch} className="text-sm h-8 px-2 justify-start w-fit">
                                         <X className='mr-2 h-4 w-4' />
