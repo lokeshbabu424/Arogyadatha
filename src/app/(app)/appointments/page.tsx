@@ -1,5 +1,4 @@
 
-
 'use client';
 
 import { useState, useMemo, useEffect, useTransition } from 'react';
@@ -724,7 +723,7 @@ export default function AppointmentsPage() {
 
     // Doctor filters
     const [searchQuery, setSearchQuery] = useState('');
-    const [selectedHospital, setSelectedHospital] = useState('All Hospitals');
+    const [selectedHospital, setSelectedHospital] = useState('');
     const [filteredDoctors, setFilteredDoctors] = useState<typeof doctors>([]);
     const [showDoctorList, setShowDoctorList] = useState(false);
     const [displayedDepartments, setDisplayedDepartments] = useState(uniqueDepartments);
@@ -744,7 +743,7 @@ export default function AppointmentsPage() {
     }, []);
 
     useEffect(() => {
-        if (selectedHospital === 'All Hospitals') {
+        if (!selectedHospital) {
             setDisplayedDepartments(uniqueDepartments);
             if(showDoctorList) {
                 handleFilter();
@@ -758,7 +757,7 @@ export default function AppointmentsPage() {
                 handleFilter();
             }
         }
-    }, [selectedHospital]);
+    }, [selectedHospital, showDoctorList]);
 
 
     const [appointments, setAppointments] = useState(() => 
@@ -813,7 +812,7 @@ export default function AppointmentsPage() {
             const hospitalMatch = doctor.hospital.toLowerCase().includes(lowercasedQuery);
             const searchMatch = nameMatch || hospitalMatch;
             
-            const hospitalFilterMatch = selectedHospital === 'All Hospitals' || doctor.hospital === selectedHospital;
+            const hospitalFilterMatch = !selectedHospital || doctor.hospital === selectedHospital;
 
             const hospitalDetails = hospitalsData[doctor.hospital];
             const locationString = location.village || location.mandal || location.district || location.state;
@@ -826,7 +825,7 @@ export default function AppointmentsPage() {
     
     const handleDepartmentSelect = (departmentValue: string) => {
         const filtered = doctors.filter(doctor => {
-            const hospitalFilterMatch = selectedHospital === 'All Hospitals' || doctor.hospital === selectedHospital;
+            const hospitalFilterMatch = !selectedHospital || doctor.hospital === selectedHospital;
             const departmentMatch = departmentValue === 'all' || doctor.specialty === departmentValue || (uniqueDepartments.find(d => d.value === departmentValue)?.label === doctor.specialty) || (uniqueDepartments.find(d => d.value === departmentValue)?.label === "Dental" && doctor.specialty.includes("Implantologist"));
             return departmentMatch && hospitalFilterMatch;
         });
@@ -925,7 +924,7 @@ export default function AppointmentsPage() {
 
     const clearDoctorSearch = () => {
         setSearchQuery('');
-        setSelectedHospital('All Hospitals');
+        setSelectedHospital('');
         setShowDoctorList(false);
     };
 
@@ -1002,7 +1001,8 @@ export default function AppointmentsPage() {
                                             </div>
                                         </SelectTrigger>
                                         <SelectContent>
-                                            {hospitals.map(hospital => (
+                                            <SelectItem value="">All Hospitals</SelectItem>
+                                            {hospitals.filter(h => h !== "All Hospitals").map(hospital => (
                                                 <SelectItem key={hospital} value={hospital}>{hospital}</SelectItem>
                                             ))}
                                         </SelectContent>
