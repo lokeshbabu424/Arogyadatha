@@ -1,5 +1,4 @@
 
-
 'use client';
 
 import React, { useState, useMemo, useEffect, useTransition, useRef } from 'react';
@@ -872,7 +871,7 @@ export default function AppointmentsPage() {
     };
     
     useEffect(() => {
-        if(searchQuery) {
+        if(showDoctorList) {
             handleFilter(searchQuery);
         }
     }, [sortOption, advancedFilters, selectedHospital, location]);
@@ -1113,7 +1112,7 @@ export default function AppointmentsPage() {
                                     )}
                                 </div>
 
-                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                                <div className="grid grid-cols-2 gap-2">
                                     <Select value={selectedHospital} onValueChange={setSelectedHospital}>
                                         <SelectTrigger>
                                             <div className="flex items-center gap-2 text-sm truncate">
@@ -1131,16 +1130,16 @@ export default function AppointmentsPage() {
                                     <LocationSelector />
                                 </div>
                                 <div className="flex justify-between items-center gap-2 mt-2">
-                                     <Button variant="ghost" onClick={clearDoctorSearch} className="text-sm h-8 px-2 justify-start w-fit">
+                                    <Button variant="ghost" onClick={clearDoctorSearch} className="text-sm h-8 px-2 justify-start w-fit">
                                         <X className='mr-2 h-4 w-4' />
                                         Clear
                                     </Button>
                                     <div className='flex items-center gap-2'>
-                                         <Dialog>
+                                        <Dialog>
                                             <DialogTrigger asChild>
                                                  <Button variant="outline" className="h-9 flex-1 sm:flex-none">
-                                                    <ArrowUpDown className="h-4 w-4 sm:mr-2"/>
-                                                    <span className="hidden sm:inline">Sort</span>
+                                                    <ArrowUpDown className="h-4 w-4 mr-2"/>
+                                                    <span>Sort</span>
                                                 </Button>
                                             </DialogTrigger>
                                             <DialogContent className="sm:max-w-xs">
@@ -1160,8 +1159,8 @@ export default function AppointmentsPage() {
                                         <Dialog open={isFilterOpen} onOpenChange={setFilterOpen}>
                                             <DialogTrigger asChild>
                                                 <Button variant="outline" className="h-9 flex-1 sm:flex-none">
-                                                    <SlidersHorizontal className="h-4 w-4 sm:mr-2"/>
-                                                    <span className="hidden sm:inline">Filter</span>
+                                                    <SlidersHorizontal className="h-4 w-4 mr-2"/>
+                                                    <span>Filter</span>
                                                 </Button>
                                             </DialogTrigger>
                                             <DialogContent>
