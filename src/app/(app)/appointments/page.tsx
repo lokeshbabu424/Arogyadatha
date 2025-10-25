@@ -738,6 +738,8 @@ export default function AppointmentsPage() {
     const [editingFollowUp, setEditingFollowUp] = useState<{apptIndex: number, pIndex?: number} | null>(null);
 
     const [isClient, setIsClient] = useState(false);
+    
+    const locationPath = [location.state, location.district, location.mandal, location.village].filter(Boolean).join(' > ');
 
     useEffect(() => {
         setIsClient(true);
@@ -924,6 +926,11 @@ export default function AppointmentsPage() {
         setFilterDate(undefined);
     };
 
+    const handleBackToDepartments = () => {
+        setShowDoctorList(false);
+        clearDoctorSearch();
+    };
+
     const clearDoctorSearch = () => {
         setSearchQuery('');
         setSelectedHospital('All Hospitals');
@@ -984,7 +991,7 @@ export default function AppointmentsPage() {
                 <TabsContent value="find-doctor" className="mt-6">
                     <div className="space-y-6">
                         <Card className="shadow-sm border">
-                             <CardContent className="p-4 pt-4">
+                             <CardContent className="p-4 pt-4 space-y-2">
                                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 items-end">
                                     <div className="relative sm:col-span-2">
                                         <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
@@ -1009,6 +1016,12 @@ export default function AppointmentsPage() {
                                         </SelectContent>
                                     </Select>
                                 </div>
+                                {locationPath && (
+                                    <div className="flex items-center gap-2 text-sm text-blue-600 font-semibold p-2 bg-blue-50 border border-blue-200 rounded-md">
+                                        <MapPin className="h-4 w-4" />
+                                        <span>{locationPath}</span>
+                                    </div>
+                                )}
                                 <div className="flex justify-between items-center mt-2">
                                     <Button variant="ghost" onClick={clearDoctorSearch} className="text-sm h-8 px-2 justify-start w-fit">
                                         <X className='mr-2 h-4 w-4' />
@@ -1044,7 +1057,7 @@ export default function AppointmentsPage() {
                             </Card>
                         ) : (
                             <div>
-                                <Button variant="outline" onClick={() => setShowDoctorList(false)} className="mb-4">
+                                <Button variant="outline" onClick={handleBackToDepartments} className="mb-4">
                                     <ArrowLeft className="mr-2 h-4 w-4" /> Back to Departments
                                 </Button>
                                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
