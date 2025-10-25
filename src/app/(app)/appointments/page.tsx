@@ -1130,16 +1130,19 @@ export default function AppointmentsPage() {
                                     <LocationSelector />
                                 </div>
                                 <div className="flex justify-between items-center gap-2 mt-2">
-                                    <Button variant="ghost" onClick={clearDoctorSearch} className="text-sm h-8 px-2 justify-start w-fit">
+                                    <Button variant="ghost" onClick={clearDoctorSearch} className="text-sm h-9 px-2 justify-start w-fit">
                                         <X className='mr-2 h-4 w-4' />
                                         Clear
                                     </Button>
                                     <div className='flex items-center gap-2'>
+                                        <Button className="h-9 flex-1 sm:flex-none" style={{backgroundColor: 'hsl(var(--nav-appointments))'}} onClick={() => handleFilter()}>
+                                            GO
+                                        </Button>
                                         <Dialog>
                                             <DialogTrigger asChild>
-                                                 <Button variant="outline" className="h-9 flex-1 sm:flex-none">
+                                                    <Button variant="outline" className="h-9 flex-1 sm:flex-none">
                                                     <ArrowUpDown className="h-4 w-4 mr-2"/>
-                                                    <span>Sort</span>
+                                                    <span className="inline">Sort</span>
                                                 </Button>
                                             </DialogTrigger>
                                             <DialogContent className="sm:max-w-xs">
@@ -1160,7 +1163,7 @@ export default function AppointmentsPage() {
                                             <DialogTrigger asChild>
                                                 <Button variant="outline" className="h-9 flex-1 sm:flex-none">
                                                     <SlidersHorizontal className="h-4 w-4 mr-2"/>
-                                                    <span>Filter</span>
+                                                    <span className="inline">Filter</span>
                                                 </Button>
                                             </DialogTrigger>
                                             <DialogContent>
@@ -1187,7 +1190,6 @@ export default function AppointmentsPage() {
                                                 </DialogFooter>
                                             </DialogContent>
                                         </Dialog>
-                                        <Button className="flex-1 h-9" style={{backgroundColor: 'hsl(var(--nav-appointments))'}} onClick={() => handleFilter()}>Search</Button>
                                     </div>
                                 </div>
                             </CardContent>
