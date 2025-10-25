@@ -2,7 +2,7 @@
 
 'use client';
 
-import React, { useState, useMemo, useEffect, useTransition } from 'react';
+import React, { useState, useMemo, useEffect, useTransition, useRef } from 'react';
 import { useRouter } from 'next/navigation';
 import Image from 'next/image';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
@@ -733,7 +733,7 @@ export default function AppointmentsPage() {
     const [showDoctorList, setShowDoctorList] = useState(false);
     const [displayedDepartments, setDisplayedDepartments] = useState(uniqueDepartments);
     const [showSuggestions, setShowSuggestions] = useState(false);
-    const commandRef = React.useRef<HTMLDivElement>(null);
+    const commandRef = useRef<HTMLDivElement>(null);
     
     // History filters and state
     const [historySearchTerm, setHistorySearchTerm] = useState('');
@@ -872,7 +872,9 @@ export default function AppointmentsPage() {
     };
     
     useEffect(() => {
-        handleFilter(searchQuery);
+        if(searchQuery) {
+            handleFilter(searchQuery);
+        }
     }, [sortOption, advancedFilters, selectedHospital, location]);
 
 
@@ -1111,7 +1113,7 @@ export default function AppointmentsPage() {
                                     )}
                                 </div>
 
-                                <div className="grid grid-cols-2 gap-2">
+                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                                     <Select value={selectedHospital} onValueChange={setSelectedHospital}>
                                         <SelectTrigger>
                                             <div className="flex items-center gap-2 text-sm truncate">
@@ -1129,28 +1131,38 @@ export default function AppointmentsPage() {
                                     <LocationSelector />
                                 </div>
                                 <div className="flex justify-between items-center gap-2 mt-2">
-                                    <Button variant="ghost" onClick={clearDoctorSearch} className="text-sm h-8 px-2 justify-start w-fit">
+                                     <Button variant="ghost" onClick={clearDoctorSearch} className="text-sm h-8 px-2 justify-start w-fit">
                                         <X className='mr-2 h-4 w-4' />
                                         Clear
                                     </Button>
                                     <div className='flex items-center gap-2'>
-                                        <Popover>
-                                            <PopoverTrigger asChild>
-                                                <Button variant="outline" size="icon" className="h-9 w-9"><ArrowUpDown className="h-4 w-4" /></Button>
-                                            </PopoverTrigger>
-                                            <PopoverContent className="w-48 p-2">
-                                                <RadioGroup value={sortOption} onValueChange={setSortOption}>
+                                         <Dialog>
+                                            <DialogTrigger asChild>
+                                                 <Button variant="outline" className="h-9 flex-1 sm:flex-none">
+                                                    <ArrowUpDown className="h-4 w-4 sm:mr-2"/>
+                                                    <span className="hidden sm:inline">Sort</span>
+                                                </Button>
+                                            </DialogTrigger>
+                                            <DialogContent className="sm:max-w-xs">
+                                                <DialogHeader>
+                                                    <DialogTitle>Sort by</DialogTitle>
+                                                </DialogHeader>
+                                                <RadioGroup value={sortOption} onValueChange={setSortOption} className="py-4">
                                                     <div className="flex items-center space-x-2 p-2 hover:bg-muted rounded-md"><RadioGroupItem value="recommended" id="r-rec" /><Label htmlFor="r-rec">Recommended</Label></div>
                                                     <div className="flex items-center space-x-2 p-2 hover:bg-muted rounded-md"><RadioGroupItem value="price_asc" id="r-pasc" /><Label htmlFor="r-pasc">Price: Low to High</Label></div>
                                                     <div className="flex items-center space-x-2 p-2 hover:bg-muted rounded-md"><RadioGroupItem value="price_desc" id="r-pdesc" /><Label htmlFor="r-pdesc">Price: High to Low</Label></div>
                                                     <div className="flex items-center space-x-2 p-2 hover:bg-muted rounded-md"><RadioGroupItem value="exp_desc" id="r-exp" /><Label htmlFor="r-exp">Experience</Label></div>
                                                     <div className="flex items-center space-x-2 p-2 hover:bg-muted rounded-md"><RadioGroupItem value="rating_desc" id="r-rate" /><Label htmlFor="r-rate">Rating</Label></div>
                                                 </RadioGroup>
-                                            </PopoverContent>
-                                        </Popover>
+                                            </DialogContent>
+                                        </Dialog>
+
                                         <Dialog open={isFilterOpen} onOpenChange={setFilterOpen}>
                                             <DialogTrigger asChild>
-                                                <Button variant="outline" size="icon" className="h-9 w-9"><SlidersHorizontal className="h-4 w-4" /></Button>
+                                                <Button variant="outline" className="h-9 flex-1 sm:flex-none">
+                                                    <SlidersHorizontal className="h-4 w-4 sm:mr-2"/>
+                                                    <span className="hidden sm:inline">Filter</span>
+                                                </Button>
                                             </DialogTrigger>
                                             <DialogContent>
                                                 <DialogHeader><DialogTitle>Advanced Filters</DialogTitle></DialogHeader>
