@@ -20,9 +20,9 @@ const LocationContext = createContext<LocationContextType | undefined>(undefined
 export function LocationProvider({ children }: { children: ReactNode }) {
     const [location, setLocation] = useState<Location>({
         state: "Andhra Pradesh",
-        district: "Palnadu",
-        mandal: "Rentachintala",
-        village: "Rentala"
+        district: "Guntur",
+        mandal: null,
+        village: null
     });
 
     return (
