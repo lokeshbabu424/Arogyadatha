@@ -63,8 +63,8 @@ export function LocationSelector({ inHeader }: { inHeader?: boolean }) {
         }
     }, [isOpen, location]);
 
-    const displayLocation = [location.state, location.district, location.mandal, location.village].filter(Boolean).join(' > ');
-    const shortDisplayLocation = location.village || location.mandal || location.district || location.state || "Select Location";
+    const displayLocation = [location.village, location.mandal, location.district, location.state].filter(Boolean).join(', ');
+    const shortDisplayLocation = location.village || location.mandal || location.district || "Select Location";
 
     return (
         <Dialog open={isOpen} onOpenChange={setIsOpen}>
@@ -76,9 +76,9 @@ export function LocationSelector({ inHeader }: { inHeader?: boolean }) {
                         <ChevronRight className="h-3 w-3"/>
                     </button>
                 ) : (
-                    <div className="flex items-center gap-2 text-sm font-semibold p-2 bg-blue-50 border border-blue-200 rounded-md cursor-pointer text-blue-600 hover:bg-blue-100">
+                     <div className="flex items-center gap-2 text-sm font-semibold p-2 rounded-md cursor-pointer text-muted-foreground">
                         <MapPin className="h-4 w-4" />
-                        <span className="truncate">{displayLocation || 'Select Location'}</span>
+                        <span className="truncate">{shortDisplayLocation === "Select Location" ? "Select Location" : shortDisplayLocation}</span>
                     </div>
                 )}
             </DialogTrigger>

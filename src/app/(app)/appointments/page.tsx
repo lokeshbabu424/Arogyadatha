@@ -1,4 +1,5 @@
 
+
 'use client';
 
 import { useState, useMemo, useEffect, useTransition } from 'react';
@@ -757,7 +758,7 @@ export default function AppointmentsPage() {
                 handleFilter();
             }
         }
-    }, [selectedHospital, showDoctorList]);
+    }, [selectedHospital]);
 
 
     const [appointments, setAppointments] = useState(() => 
