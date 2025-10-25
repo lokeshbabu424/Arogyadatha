@@ -736,7 +736,7 @@ export default function AppointmentsPage() {
     const commandRef = React.useRef<HTMLDivElement>(null);
     
     // History filters and state
-    const [searchTerm, setSearchTerm] = useState('');
+    const [historySearchTerm, setHistorySearchTerm] = useState('');
     const [filterDoctor, setFilterDoctor] = useState('all');
     const [filterDate, setFilterDate] = useState<Date>();
     const [zoomedImage, setZoomedImage] = useState<string | null>(null);
@@ -830,20 +830,17 @@ export default function AppointmentsPage() {
         const lowercasedQuery = query.toLowerCase();
         
         let doctorsToSort = doctors.filter(doctor => {
-            // Main search query
             const nameMatch = doctor.name.toLowerCase().includes(lowercasedQuery);
             const specialtyMatch = doctor.specialty.toLowerCase().includes(lowercasedQuery);
             const hospitalMatch = doctor.hospital.toLowerCase().includes(lowercasedQuery);
-            const searchMatch = nameMatch || hospitalMatch || specialtyMatch;
+            const searchMatch = nameMatch || hospitalMatch || specialtyMatch || lowercasedQuery === '';
             
-            // Dropdown filters
             const hospitalFilterMatch = !selectedHospital || selectedHospital === 'all' || doctor.hospital === selectedHospital;
     
+            const locationString = location.village || location.mandal || location.district;
             const hospitalDetails = hospitalsData[doctor.hospital];
-            const locationString = location.village || location.mandal || location.district || location.state;
             const locationMatch = !locationString || (hospitalDetails && hospitalDetails.location.toLowerCase() === locationString.toLowerCase());
     
-            // Advanced filters
             const consultationTypeMatch = advancedFilters.consultationType.length === 0 || advancedFilters.consultationType.includes(doctor.consultationType);
             const genderMatch = advancedFilters.gender.length === 0 || advancedFilters.gender.includes(doctor.gender);
             const availabilityMatch = !advancedFilters.availableToday || doctor.availability.includes(format(new Date(), 'EEE'));
@@ -851,7 +848,6 @@ export default function AppointmentsPage() {
             return searchMatch && hospitalFilterMatch && locationMatch && consultationTypeMatch && genderMatch && availabilityMatch;
         });
     
-        // Sorting logic
         switch (sortOption) {
             case 'price_asc':
                 doctorsToSort.sort((a, b) => a.opFee - b.opFee);
@@ -875,12 +871,9 @@ export default function AppointmentsPage() {
         setFilteredDoctors(doctorsToSort);
     };
     
-    // Re-apply filters when sort or advanced filters change
     useEffect(() => {
-        if(showDoctorList) {
-            handleFilter();
-        }
-    }, [sortOption, advancedFilters]);
+        handleFilter(searchQuery);
+    }, [sortOption, advancedFilters, selectedHospital, location]);
 
 
     const handleDepartmentSelect = (departmentValue: string) => {
@@ -922,7 +915,6 @@ export default function AppointmentsPage() {
             title: "Appointment Booked!",
             description: `Your appointment with ${details.doctor.name} on ${format(details.date, "PPP")} at ${details.time} is confirmed.`,
         });
-        // Optionally redirect or update UI
     };
 
     const allDoctors = useMemo(() => {
@@ -939,13 +931,12 @@ export default function AppointmentsPage() {
             const doctorMatch = filterDoctor === 'all' || appt.initialDoctor === filterDoctor || appt.prescriptions.some(p => p.doctor === filterDoctor);
             const dateMatch = !filterDate || format(new Date(appt.date), 'yyyy-MM-dd') === format(new Date(filterDate), 'yyyy-MM-dd');
     
-            if (!searchTerm) {
+            if (!historySearchTerm) {
                 return doctorMatch && dateMatch;
             }
     
-            const lowercasedSearchTerm = searchTerm.toLowerCase();
+            const lowercasedSearchTerm = historySearchTerm.toLowerCase();
             
-            // This is a placeholder for the index logic
             const baseIndex = appointments.indexOf(appt) + 1;
     
             const keywordMatch = (
@@ -968,11 +959,11 @@ export default function AppointmentsPage() {
             );
             return keywordMatch && doctorMatch && dateMatch;
         });
-    }, [appointments, searchTerm, filterDoctor, filterDate]);
+    }, [appointments, historySearchTerm, filterDoctor, filterDate]);
 
 
     const clearFilters = () => {
-        setSearchTerm('');
+        setHistorySearchTerm('');
         setFilterDoctor('all');
         setFilterDate(undefined);
     };
@@ -996,13 +987,12 @@ export default function AppointmentsPage() {
                 if (apptIndex === appointmentId) {
                     const newPrescriptions = appt.prescriptions.map((p, pIndex) => {
                         if (pIndex === prescriptionId) {
-                            // Check if it's a prescription image or a report
                             if(p.prescriptionImages){
                                 return {
                                     ...p,
                                     prescriptionImages: [...p.prescriptionImages, newImage]
                                 };
-                            } else { // This part is for adding new test results
+                            } else { 
                                  const newDetails = [...p.details, {
                                      name: "Uploaded Report",
                                      date: format(reportDate, 'yyyy-MM-dd'),
@@ -1083,44 +1073,49 @@ export default function AppointmentsPage() {
                                         className="pl-10 h-11 text-base"
                                         placeholder="Doctor, hospital..." 
                                         value={searchQuery}
-                                        onChange={(e) => setSearchQuery(e.target.value)}
+                                        onChange={(e) => {
+                                            setSearchQuery(e.target.value);
+                                            setShowSuggestions(true);
+                                        }}
                                         onFocus={() => setShowSuggestions(true)}
                                     />
                                     {showSuggestions && (
-                                        <div className="relative mt-1">
-                                            <CommandList className="absolute bg-background w-full border rounded-md z-10 shadow-lg max-h-60 overflow-y-auto">
-                                                 {searchSuggestions
-                                                    .filter(s => s.value.toLowerCase().includes(searchQuery.toLowerCase()))
-                                                    .length === 0 ? (
-                                                        <CommandEmpty>No results found.</CommandEmpty>
-                                                    ) : (
-                                                    <CommandGroup heading="Suggestions">
-                                                        {searchSuggestions
-                                                            .filter(s => s.value.toLowerCase().includes(searchQuery.toLowerCase()))
-                                                            .slice(0, 10)
-                                                            .map((suggestion) => (
-                                                                <CommandItem
-                                                                    key={suggestion.value}
-                                                                    onSelect={() => handleSearchSelect(suggestion.value)}
-                                                                    className="flex items-center gap-2"
-                                                                >
-                                                                    <suggestion.icon className="h-4 w-4 text-muted-foreground" />
-                                                                    <span>{suggestion.value}</span>
-                                                                    <Badge variant="outline" className="ml-auto text-xs">{suggestion.type}</Badge>
-                                                                </CommandItem>
-                                                            ))}
-                                                    </CommandGroup>
-                                                 )}
-                                            </CommandList>
+                                        <div className="absolute w-full mt-1 z-10">
+                                            <Command className="rounded-lg border bg-background shadow-md">
+                                                <CommandList>
+                                                     {searchSuggestions
+                                                        .filter(s => s.value.toLowerCase().includes(searchQuery.toLowerCase()))
+                                                        .length === 0 ? (
+                                                            <CommandEmpty>No results found.</CommandEmpty>
+                                                        ) : (
+                                                        <CommandGroup heading="Suggestions">
+                                                            {searchSuggestions
+                                                                .filter(s => s.value.toLowerCase().includes(searchQuery.toLowerCase()))
+                                                                .slice(0, 10)
+                                                                .map((suggestion) => (
+                                                                    <CommandItem
+                                                                        key={suggestion.value}
+                                                                        onSelect={() => handleSearchSelect(suggestion.value)}
+                                                                        className="flex items-center gap-2"
+                                                                    >
+                                                                        <suggestion.icon className="h-4 w-4 text-muted-foreground" />
+                                                                        <span>{suggestion.value}</span>
+                                                                        <Badge variant="outline" className="ml-auto text-xs">{suggestion.type}</Badge>
+                                                                    </CommandItem>
+                                                                ))}
+                                                        </CommandGroup>
+                                                     )}
+                                                </CommandList>
+                                            </Command>
                                         </div>
                                     )}
                                 </div>
 
-                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div className="grid grid-cols-2 gap-2">
                                     <Select value={selectedHospital} onValueChange={setSelectedHospital}>
                                         <SelectTrigger>
-                                            <div className="flex items-center gap-2">
-                                               <Hospital className="h-4 w-4 text-muted-foreground" />
+                                            <div className="flex items-center gap-2 text-sm truncate">
+                                               <Hospital className="h-4 w-4 text-muted-foreground flex-shrink-0" />
                                                <SelectValue placeholder="Select Hospital" />
                                             </div>
                                         </SelectTrigger>
@@ -1133,49 +1128,15 @@ export default function AppointmentsPage() {
                                     </Select>
                                     <LocationSelector />
                                 </div>
-                                <div className="flex justify-between items-center mt-2">
+                                <div className="flex justify-between items-center gap-2 mt-2">
                                     <Button variant="ghost" onClick={clearDoctorSearch} className="text-sm h-8 px-2 justify-start w-fit">
                                         <X className='mr-2 h-4 w-4' />
                                         Clear
                                     </Button>
-                                    <Button className="w-fit" style={{backgroundColor: 'hsl(var(--nav-appointments))'}} onClick={() => handleFilter()}>Search</Button>
-                                </div>
-                            </CardContent>
-                        </Card>
-                        
-                        {!showDoctorList ? (
-                            <Card className="border">
-                                <CardHeader>
-                                    <CardTitle>Departments</CardTitle>
-                                    <CardDescription>Select a department to find specialist doctors.</CardDescription>
-                                </CardHeader>
-                                <CardContent>
-                                    <div className="grid grid-cols-4 gap-2">
-                                        {displayedDepartments.filter(dep => dep.value !== 'all').map(dep => (
-                                            <div
-                                                key={dep.value}
-                                                className="flex flex-col items-center justify-center text-center gap-1 p-2 rounded-lg cursor-pointer hover:bg-primary/5 transition-colors"
-                                                onClick={() => handleDepartmentSelect(dep.value)}
-                                            >
-                                                <div className="p-2 rounded-full bg-primary/10">
-                                                     <dep.Icon className="h-6 w-6 text-primary" style={{color: 'hsl(var(--nav-appointments))'}} />
-                                                </div>
-                                                <p className="font-bold text-xs leading-tight">{dep.label}</p>
-                                            </div>
-                                        ))}
-                                    </div>
-                                </CardContent>
-                            </Card>
-                        ) : (
-                            <div>
-                                <div className="flex justify-between items-center mb-4">
-                                    <Button variant="outline" onClick={handleBackToDepartments}>
-                                        <ArrowLeft className="mr-2 h-4 w-4" /> Back to Departments
-                                    </Button>
-                                    <div className="flex gap-2">
+                                    <div className='flex items-center gap-2'>
                                         <Popover>
                                             <PopoverTrigger asChild>
-                                                <Button variant="outline" size="sm" className="text-xs lowercase"><ArrowUpDown className="mr-1 h-3 w-3" />sort</Button>
+                                                <Button variant="outline" size="icon" className="h-9 w-9"><ArrowUpDown className="h-4 w-4" /></Button>
                                             </PopoverTrigger>
                                             <PopoverContent className="w-48 p-2">
                                                 <RadioGroup value={sortOption} onValueChange={setSortOption}>
@@ -1189,7 +1150,7 @@ export default function AppointmentsPage() {
                                         </Popover>
                                         <Dialog open={isFilterOpen} onOpenChange={setFilterOpen}>
                                             <DialogTrigger asChild>
-                                                <Button variant="outline" size="sm" className="text-xs lowercase"><SlidersHorizontal className="mr-1 h-3 w-3" />filter</Button>
+                                                <Button variant="outline" size="icon" className="h-9 w-9"><SlidersHorizontal className="h-4 w-4" /></Button>
                                             </DialogTrigger>
                                             <DialogContent>
                                                 <DialogHeader><DialogTitle>Advanced Filters</DialogTitle></DialogHeader>
@@ -1211,11 +1172,45 @@ export default function AppointmentsPage() {
                                                 </div>
                                                 <DialogFooter>
                                                     <Button variant="ghost" onClick={() => setAdvancedFilters({ consultationType: [], gender: [], availableToday: false })}>Clear</Button>
-                                                    <Button onClick={() => setFilterOpen(false)} style={{backgroundColor: 'hsl(var(--nav-appointments))'}}>Apply Filters</Button>
+                                                    <Button onClick={() => { setFilterOpen(false); handleFilter(); }} style={{backgroundColor: 'hsl(var(--nav-appointments))'}}>Apply Filters</Button>
                                                 </DialogFooter>
                                             </DialogContent>
                                         </Dialog>
+                                        <Button className="flex-1 h-9" style={{backgroundColor: 'hsl(var(--nav-appointments))'}} onClick={() => handleFilter()}>Search</Button>
                                     </div>
+                                </div>
+                            </CardContent>
+                        </Card>
+                        
+                        {!showDoctorList ? (
+                            <Card className="border">
+                                <CardHeader>
+                                    <CardTitle>Departments</CardTitle>
+                                    <CardDescription>Select a department to find specialist doctors.</CardDescription>
+                                </CardHeader>
+                                <CardContent>
+                                    <div className="grid grid-cols-3 sm:grid-cols-4 gap-2">
+                                        {displayedDepartments.filter(dep => dep.value !== 'all').map(dep => (
+                                            <div
+                                                key={dep.value}
+                                                className="flex flex-col items-center justify-center text-center gap-1 p-2 rounded-lg cursor-pointer hover:bg-primary/5 transition-colors"
+                                                onClick={() => handleDepartmentSelect(dep.value)}
+                                            >
+                                                <div className="p-3 rounded-full bg-primary/10">
+                                                     <dep.Icon className="h-6 w-6 text-primary" style={{color: 'hsl(var(--nav-appointments))'}} />
+                                                </div>
+                                                <p className="font-bold text-xs leading-tight">{dep.label}</p>
+                                            </div>
+                                        ))}
+                                    </div>
+                                </CardContent>
+                            </Card>
+                        ) : (
+                            <div>
+                                <div className="flex justify-between items-center mb-4">
+                                    <Button variant="outline" onClick={handleBackToDepartments}>
+                                        <ArrowLeft className="mr-2 h-4 w-4" /> Back to Departments
+                                    </Button>
                                 </div>
                                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                                     {filteredDoctors.length > 0 ? filteredDoctors.map((doctor, index) => {
@@ -1310,8 +1305,8 @@ export default function AppointmentsPage() {
                                     <Input 
                                         placeholder="Search by name, problem..." 
                                         className="pl-10"
-                                        value={searchTerm}
-                                        onChange={(e) => setSearchTerm(e.target.value)}
+                                        value={historySearchTerm}
+                                        onChange={(e) => setHistorySearchTerm(e.target.value)}
                                     />
                                 </div>
                                 <Select value={filterDoctor} onValueChange={setFilterDoctor}>
@@ -1345,7 +1340,7 @@ export default function AppointmentsPage() {
                                     </PopoverContent>
                                 </Popover>
                             </div>
-                            {(searchTerm || filterDoctor !== 'all' || filterDate) && (
+                            {(historySearchTerm || filterDoctor !== 'all' || filterDate) && (
                                 <Button variant="ghost" onClick={clearFilters} className="text-sm h-8 px-2 justify-start w-fit">
                                     <X className='mr-2 h-4 w-4' />
                                     Clear Filters
