@@ -72,10 +72,10 @@ const hospitalsData: Record<string, { location: string; address: string; phone: 
 
 const doctors = [
     { name: "Dr. Padmavathi", specialty: "Gynaecologist", experience: "25 years", hospital: "Padmavathy Super Speciality Hospital", surgeries: "1000+ successful deliveries", mainDealing: "High-risk pregnancies and IVF.", avatar: "https://picsum.photos/seed/doc9/100/100", dataAiHint: "female doctor professional", opFee: 1200, availability: "Tue, Thu, Sat 10AM - 2PM", consultationType: "Offline (Hospital Visit)", },
-    { name: "Dr. Rupa", specialty: "Neurologist", experience: "22 years", hospital: "Yashoda Hospital, Secunderabad", surgeries: "400+ successful brain surgeries", mainDealing: "Epilepsy and stroke treatment.", avatar: "https://picsum.photos/seed/doc3/100/100", dataAiHint: "female doctor professional", opFee: 900, availability: "Mon - Fri 2PM - 6PM", consultationType: "Online", },
     { name: "Dr. Anjali", specialty: "General Physician", experience: "10 years", hospital: "MaxCure Hospital, Madhapur", surgeries: "N/A", mainDealing: "General health check-ups and infectious diseases.", avatar: "https://picsum.photos/seed/doc4/100/100", dataAiHint: "female doctor smile", opFee: 500, availability: "Mon - Sun 9AM - 9PM", consultationType: "Online", },
     { name: "Dr. Anusha", specialty: "Pediatrician", experience: "9 years", hospital: "Rainbow Children's Hospital, Banjara Hills", surgeries: "N/A", mainDealing: "Child care and vaccinations.", avatar: "https://picsum.photos/seed/doc5/100/100", dataAiHint: "female doctor glasses", opFee: 600, availability: "Mon - Sat 9AM - 12PM, 4PM - 7PM", consultationType: "Online", },
     { name: "Dr. V. Venkata Naidu, MS, MCh", specialty: "Urologist", experience: "25+ years", hospital: "Guntur Kidney & Multispeciality Hospital", surgeries: "20,000+ Successful Surgeries", mainDealing: "Urology, advanced surgical procedures, and successful kidney transplants.", avatar: "https://picsum.photos/seed/doc11/100/100", dataAiHint: "male doctor experienced", opFee: 1100, availability: "Mon - Fri 10AM - 1PM", consultationType: "Offline (Hospital Visit)", recommended: true, },
+    { name: "Dr. Rupa", specialty: "Neurologist", experience: "22 years", hospital: "Yashoda Hospital, Secunderabad", surgeries: "400+ successful brain surgeries", mainDealing: "Epilepsy and stroke treatment.", avatar: "https://picsum.photos/seed/doc3/100/100", dataAiHint: "female doctor professional", opFee: 900, availability: "Mon - Fri 2PM - 6PM", consultationType: "Online", },
 ];
 
 const departments = [
@@ -723,7 +723,7 @@ export default function AppointmentsPage() {
 
     // Doctor filters
     const [searchQuery, setSearchQuery] = useState('');
-    const [selectedHospital, setSelectedHospital] = useState('');
+    const [selectedHospital, setSelectedHospital] = useState('all');
     const [filteredDoctors, setFilteredDoctors] = useState<typeof doctors>([]);
     const [showDoctorList, setShowDoctorList] = useState(false);
     const [displayedDepartments, setDisplayedDepartments] = useState(uniqueDepartments);
@@ -743,21 +743,15 @@ export default function AppointmentsPage() {
     }, []);
 
     useEffect(() => {
-        if (!selectedHospital) {
+        if (!selectedHospital || selectedHospital === 'all') {
             setDisplayedDepartments(uniqueDepartments);
-            if(showDoctorList) {
-                handleFilter();
-            }
         } else {
             const hospitalDoctors = doctors.filter(d => d.hospital === selectedHospital);
             const hospitalSpecialties = [...new Set(hospitalDoctors.map(d => d.specialty))];
             const filteredDepts = uniqueDepartments.filter(dept => hospitalSpecialties.includes(dept.value) || hospitalSpecialties.includes(dept.label));
             setDisplayedDepartments(filteredDepts);
-            if(showDoctorList) {
-                handleFilter();
-            }
         }
-    }, [selectedHospital, showDoctorList]);
+    }, [selectedHospital]);
 
 
     const [appointments, setAppointments] = useState(() => 
@@ -812,7 +806,7 @@ export default function AppointmentsPage() {
             const hospitalMatch = doctor.hospital.toLowerCase().includes(lowercasedQuery);
             const searchMatch = nameMatch || hospitalMatch;
             
-            const hospitalFilterMatch = !selectedHospital || doctor.hospital === selectedHospital;
+            const hospitalFilterMatch = !selectedHospital || selectedHospital === 'all' || doctor.hospital === selectedHospital;
 
             const hospitalDetails = hospitalsData[doctor.hospital];
             const locationString = location.village || location.mandal || location.district || location.state;
@@ -825,7 +819,7 @@ export default function AppointmentsPage() {
     
     const handleDepartmentSelect = (departmentValue: string) => {
         const filtered = doctors.filter(doctor => {
-            const hospitalFilterMatch = !selectedHospital || doctor.hospital === selectedHospital;
+            const hospitalFilterMatch = !selectedHospital || selectedHospital === 'all' || doctor.hospital === selectedHospital;
             const departmentMatch = departmentValue === 'all' || doctor.specialty === departmentValue || (uniqueDepartments.find(d => d.value === departmentValue)?.label === doctor.specialty) || (uniqueDepartments.find(d => d.value === departmentValue)?.label === "Dental" && doctor.specialty.includes("Implantologist"));
             return departmentMatch && hospitalFilterMatch;
         });
@@ -924,7 +918,7 @@ export default function AppointmentsPage() {
 
     const clearDoctorSearch = () => {
         setSearchQuery('');
-        setSelectedHospital('');
+        setSelectedHospital('all');
         setShowDoctorList(false);
     };
 
@@ -1001,7 +995,7 @@ export default function AppointmentsPage() {
                                             </div>
                                         </SelectTrigger>
                                         <SelectContent>
-                                            <SelectItem value="">All Hospitals</SelectItem>
+                                            <SelectItem value="all">All Hospitals</SelectItem>
                                             {hospitals.filter(h => h !== "All Hospitals").map(hospital => (
                                                 <SelectItem key={hospital} value={hospital}>{hospital}</SelectItem>
                                             ))}
@@ -1490,7 +1484,3 @@ export default function AppointmentsPage() {
         </div>
     );
 }
-
-    
-
-    
