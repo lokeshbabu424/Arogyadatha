@@ -1077,41 +1077,44 @@ export default function AppointmentsPage() {
                     <div className="space-y-4">
                         <Card className="shadow-sm border">
                              <CardContent className="p-4 pt-4 space-y-4">
-                                <Command ref={commandRef} className="overflow-visible bg-transparent">
-                                    <div className="relative">
-                                        <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-                                        <CommandInput 
-                                            className="pl-10"
-                                            placeholder="Doctor, hospital..." 
-                                            value={searchQuery}
-                                            onValueChange={setSearchQuery}
-                                            onFocus={() => setShowSuggestions(true)}
-                                        />
-                                    </div>
+                                <div ref={commandRef} className="relative">
+                                    <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+                                    <Input 
+                                        className="pl-10 h-11 text-base"
+                                        placeholder="Doctor, hospital..." 
+                                        value={searchQuery}
+                                        onChange={(e) => setSearchQuery(e.target.value)}
+                                        onFocus={() => setShowSuggestions(true)}
+                                    />
                                     {showSuggestions && (
                                         <div className="relative mt-1">
-                                            <CommandList className="absolute bg-background w-full border rounded-md z-10 shadow-lg">
-                                                <CommandEmpty>No results found.</CommandEmpty>
-                                                <CommandGroup heading="Suggestions">
-                                                    {searchSuggestions
-                                                        .filter(s => s.value.toLowerCase().includes(searchQuery.toLowerCase()))
-                                                        .slice(0, 10)
-                                                        .map((suggestion) => (
-                                                            <CommandItem
-                                                                key={suggestion.value}
-                                                                onSelect={() => handleSearchSelect(suggestion.value)}
-                                                                className="flex items-center gap-2"
-                                                            >
-                                                                <suggestion.icon className="h-4 w-4 text-muted-foreground" />
-                                                                <span>{suggestion.value}</span>
-                                                                <Badge variant="outline" className="ml-auto text-xs">{suggestion.type}</Badge>
-                                                            </CommandItem>
-                                                        ))}
-                                                </CommandGroup>
+                                            <CommandList className="absolute bg-background w-full border rounded-md z-10 shadow-lg max-h-60 overflow-y-auto">
+                                                 {searchSuggestions
+                                                    .filter(s => s.value.toLowerCase().includes(searchQuery.toLowerCase()))
+                                                    .length === 0 ? (
+                                                        <CommandEmpty>No results found.</CommandEmpty>
+                                                    ) : (
+                                                    <CommandGroup heading="Suggestions">
+                                                        {searchSuggestions
+                                                            .filter(s => s.value.toLowerCase().includes(searchQuery.toLowerCase()))
+                                                            .slice(0, 10)
+                                                            .map((suggestion) => (
+                                                                <CommandItem
+                                                                    key={suggestion.value}
+                                                                    onSelect={() => handleSearchSelect(suggestion.value)}
+                                                                    className="flex items-center gap-2"
+                                                                >
+                                                                    <suggestion.icon className="h-4 w-4 text-muted-foreground" />
+                                                                    <span>{suggestion.value}</span>
+                                                                    <Badge variant="outline" className="ml-auto text-xs">{suggestion.type}</Badge>
+                                                                </CommandItem>
+                                                            ))}
+                                                    </CommandGroup>
+                                                 )}
                                             </CommandList>
                                         </div>
                                     )}
-                                </Command>
+                                </div>
 
                                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                     <Select value={selectedHospital} onValueChange={setSelectedHospital}>
