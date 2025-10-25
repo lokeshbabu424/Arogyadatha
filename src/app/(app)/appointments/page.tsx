@@ -1112,7 +1112,7 @@ export default function AppointmentsPage() {
                                     )}
                                 </div>
 
-                                <div className="grid grid-cols-2 gap-2">
+                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                                     <Select value={selectedHospital} onValueChange={setSelectedHospital}>
                                         <SelectTrigger>
                                             <div className="flex items-center gap-2 text-sm truncate">
@@ -1127,20 +1127,22 @@ export default function AppointmentsPage() {
                                             ))}
                                         </SelectContent>
                                     </Select>
-                                    <LocationSelector />
+                                    <div className='flex gap-2'>
+                                        <LocationSelector />
+                                        <Button className="h-10 w-16" style={{backgroundColor: 'hsl(var(--nav-appointments))'}} onClick={() => handleFilter()}>
+                                            GO
+                                        </Button>
+                                    </div>
                                 </div>
-                                <div className="flex justify-between items-center gap-2 mt-2">
+                                <div className="flex items-center gap-2 mt-2">
                                     <Button variant="ghost" onClick={clearDoctorSearch} className="text-sm h-9 px-2 justify-start w-fit">
                                         <X className='mr-2 h-4 w-4' />
                                         Clear
                                     </Button>
-                                    <div className='flex items-center gap-2'>
-                                        <Button className="h-9 flex-1 sm:flex-none" style={{backgroundColor: 'hsl(var(--nav-appointments))'}} onClick={() => handleFilter()}>
-                                            GO
-                                        </Button>
+                                    <div className='flex items-center gap-2 ml-auto'>
                                         <Dialog>
                                             <DialogTrigger asChild>
-                                                    <Button variant="outline" className="h-9 flex-1 sm:flex-none">
+                                                <Button variant="outline" className="h-9 flex-1">
                                                     <ArrowUpDown className="h-4 w-4 mr-2"/>
                                                     <span className="inline">Sort</span>
                                                 </Button>
@@ -1161,7 +1163,7 @@ export default function AppointmentsPage() {
 
                                         <Dialog open={isFilterOpen} onOpenChange={setFilterOpen}>
                                             <DialogTrigger asChild>
-                                                <Button variant="outline" className="h-9 flex-1 sm:flex-none">
+                                                <Button variant="outline" className="h-9 flex-1">
                                                     <SlidersHorizontal className="h-4 w-4 mr-2"/>
                                                     <span className="inline">Filter</span>
                                                 </Button>
