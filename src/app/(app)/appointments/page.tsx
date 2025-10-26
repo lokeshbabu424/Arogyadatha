@@ -72,6 +72,18 @@ const hospitalsData: Record<string, { location: string; address: string; phone: 
         phone: "1800 212 2",
         website: "https://www.rainbowhospitals.in/locations/hyderabad/banjara-hills-flagship"
     },
+    "AIMS, Mangalagiri": {
+        location: "Mangalagiri",
+        address: "Mangalagiri, Guntur, Andhra Pradesh 522503",
+        phone: "08645 295 000",
+        website: "https://www.aiimsmangalagiri.edu.in/"
+    },
+    "Guntur Government Hospital": {
+        location: "Guntur",
+        address: "Medical College Rd, Kanna Vari Thota, Guntur, Andhra Pradesh 522004",
+        phone: "0863 223 4594",
+        website: "https://gmc.ap.gov.in/ggh-guntur.html"
+    }
 };
 
 const doctors = [
@@ -80,6 +92,10 @@ const doctors = [
     { name: "Dr. Anusha", specialty: "Pediatrician", experience: 9, hospital: "Rainbow Children's Hospital, Banjara Hills", surgeries: "N/A", mainDealing: "Child care and vaccinations.", avatar: "https://picsum.photos/seed/doc5/100/100", dataAiHint: "female doctor glasses", opFee: 600, availability: "Mon, Tue, Wed, Thu, Fri, Sat", consultationType: "Online", gender: "Female", rating: 4.6 },
     { name: "Dr. V. Venkata Naidu, MS, MCh", specialty: "Urologist", experience: 25, hospital: "Guntur Kidney & Multispeciality Hospital", surgeries: "20,000+ Successful Surgeries", mainDealing: "Urology, advanced surgical procedures, and successful kidney transplants.", avatar: "https://picsum.photos/seed/doc11/100/100", dataAiHint: "male doctor experienced", opFee: 1100, availability: "Mon, Tue, Wed, Thu, Fri", consultationType: "Offline", gender: "Male", recommended: true, rating: 4.8 },
     { name: "Dr. Rupa", specialty: "Neurologist", experience: 22, hospital: "Yashoda Hospital, Secunderabad", surgeries: "400+ successful brain surgeries", mainDealing: "Epilepsy and stroke treatment.", avatar: "https://picsum.photos/seed/doc3/100/100", dataAiHint: "female doctor professional", opFee: 900, availability: "Mon, Tue, Wed, Thu, Fri", consultationType: "Online", gender: "Female", rating: 4.7 },
+    { name: "General Medicine OP", specialty: "General Physician", experience: 15, hospital: "AIMS, Mangalagiri", surgeries: "N/A", mainDealing: "General health consultations and treatment.", avatar: "https://picsum.photos/seed/govdoc1/100/100", dataAiHint: "doctor symbol", opFee: 10, availability: "Mon, Tue, Wed, Thu, Fri, Sat", consultationType: "Offline", gender: "Both", rating: 4.2 },
+    { name: "Orthopedics OP", specialty: "Orthopedic Surgeon", experience: 20, hospital: "AIMS, Mangalagiri", surgeries: "N/A", mainDealing: "Bone, joint, and muscle related issues.", avatar: "https://picsum.photos/seed/govdoc2/100/100", dataAiHint: "hospital icon", opFee: 10, availability: "Mon, Tue, Wed, Thu, Fri", consultationType: "Offline", gender: "Both", rating: 4.4 },
+    { name: "Cardiology OP", specialty: "Cardiologist", experience: 18, hospital: "Guntur Government Hospital", surgeries: "N/A", mainDealing: "Heart-related diseases and check-ups.", avatar: "https://picsum.photos/seed/govdoc3/100/100", dataAiHint: "heart icon", opFee: 10, availability: "Mon, Tue, Wed, Thu, Fri, Sat", consultationType: "Offline", gender: "Both", rating: 4.3 },
+    { name: "Dermatology OP", specialty: "Dermatologist", experience: 12, hospital: "Guntur Government Hospital", surgeries: "N/A", mainDealing: "Skin, hair, and nail problems.", avatar: "https://picsum.photos/seed/govdoc4/100/100", dataAiHint: "medical cross", opFee: 10, availability: "Mon, Wed, Fri", consultationType: "Offline", gender: "Both", rating: 4.1 },
 ];
 
 const departments = [
