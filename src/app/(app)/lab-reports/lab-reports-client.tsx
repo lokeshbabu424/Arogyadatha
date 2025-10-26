@@ -653,7 +653,8 @@ export function LabReportsClient({
                                                             </Badge>
                                                         )}
                                                     </div>
-                                                     <CollapsibleTrigger asChild>
+                                                    <p className="text-sm text-muted-foreground">{lab.location}</p>
+                                                    <CollapsibleTrigger asChild>
                                                         <Button variant="link" className="p-0 h-auto text-sm" style={{color: 'hsl(var(--primary))'}}>
                                                             View Details <ChevronDown className="ml-1 h-4 w-4 transition-transform duration-200 [&[data-state=open]]:-rotate-180" />
                                                         </Button>
