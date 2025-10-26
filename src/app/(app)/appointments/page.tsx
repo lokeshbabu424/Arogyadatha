@@ -1,4 +1,5 @@
 
+
 'use client';
 
 import React, { useState, useMemo, useEffect, useTransition, useRef } from 'react';
@@ -31,7 +32,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import Link from 'next/link';
 import { useLocation } from '@/context/location-context';
 import { LocationSelector } from '@/components/layout/location-selector';
-import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from '@/components/ui/command';
+import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from '@/componentsui/command';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Checkbox } from '@/components/ui/checkbox';
 
@@ -1114,9 +1115,9 @@ export default function AppointmentsPage() {
                                     </Command>
                                 </div>
                                 
-                                <div className="grid grid-cols-[1fr_1fr_auto] gap-2">
+                                <div className="grid grid-cols-[1fr_auto] gap-2">
                                     <Select value={selectedHospital} onValueChange={setSelectedHospital}>
-                                        <SelectTrigger className="h-10 text-xs">
+                                        <SelectTrigger className="h-10 text-xs truncate">
                                             <div className="flex items-center gap-1 truncate">
                                                <Hospital className="h-4 w-4 text-muted-foreground flex-shrink-0" />
                                                <SelectValue placeholder="All Hospitals" />
@@ -1130,10 +1131,10 @@ export default function AppointmentsPage() {
                                         </SelectContent>
                                     </Select>
                                     <LocationSelector />
-                                    <Button className="h-10 px-4" style={{backgroundColor: 'hsl(var(--nav-appointments))'}} onClick={() => handleFilter()}>
-                                        GO
-                                    </Button>
                                 </div>
+                                <Button className="w-full h-10" style={{backgroundColor: 'hsl(var(--nav-appointments))'}} onClick={() => handleFilter()}>
+                                    Search
+                                </Button>
 
                                 <div className="flex items-center gap-2 mt-2">
                                     <Button variant="ghost" onClick={clearDoctorSearch} className="text-sm h-9 px-2 justify-start w-fit">
