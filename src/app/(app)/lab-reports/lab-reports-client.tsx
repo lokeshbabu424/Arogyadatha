@@ -637,36 +637,32 @@ export function LabReportsClient({
                                         onOpenChange={() => setOpenLab(openLab === lab.name ? null : lab.name)}
                                         className="border rounded-lg"
                                     >
-                                        <CollapsibleTrigger asChild>
-                                            <div className="w-full p-4 flex justify-between items-start hover:bg-muted/50 transition-colors cursor-pointer">
-                                                <div className="flex items-start gap-4">
-                                                    <Avatar className="h-12 w-12 border">
-                                                        <AvatarImage src={lab.logo} data-ai-hint={lab.dataAiHint} />
-                                                        <AvatarFallback>{lab.name.substring(0, 2)}</AvatarFallback>
-                                                    </Avatar>
-                                                    <div className='flex-1'>
-                                                        <div className="flex items-center gap-2">
-                                                            <p className="font-bold text-lg text-left">{lab.name}</p>
-                                                            {lab.recommended && (
-                                                                <Badge className="bg-yellow-100 text-yellow-800 border-yellow-200 text-xs px-1.5 py-0.5">
-                                                                    <Star className="h-3 w-3 mr-1" />
-                                                                    Recommended
-                                                                </Badge>
-                                                            )}
-                                                        </div>
-                                                        <Button variant="link" className="p-0 h-auto text-sm" style={{color: 'hsl(var(--primary))'}}>
-                                                            View Details
-                                                        </Button>
+                                        <div className="p-4 flex justify-between items-start">
+                                            <div className="flex items-start gap-4">
+                                                <Avatar className="h-12 w-12 border">
+                                                    <AvatarImage src={lab.logo} data-ai-hint={lab.dataAiHint} />
+                                                    <AvatarFallback>{lab.name.substring(0, 2)}</AvatarFallback>
+                                                </Avatar>
+                                                <div className='flex-1'>
+                                                    <div className="flex items-center gap-2">
+                                                        <p className="font-bold text-lg text-left">{lab.name}</p>
+                                                        {lab.recommended && (
+                                                            <Badge className="bg-yellow-100 text-yellow-800 border-yellow-200 text-xs px-1.5 py-0.5">
+                                                                <Star className="h-3 w-3 mr-1" />
+                                                                Recommended
+                                                            </Badge>
+                                                        )}
                                                     </div>
+                                                     <CollapsibleTrigger asChild>
+                                                        <Button variant="link" className="p-0 h-auto text-sm" style={{color: 'hsl(var(--primary))'}}>
+                                                            View Details <ChevronDown className="ml-1 h-4 w-4 transition-transform duration-200 [&[data-state=open]]:-rotate-180" />
+                                                        </Button>
+                                                    </CollapsibleTrigger>
                                                 </div>
-                                                <Button variant="ghost" size="sm" className="w-9 p-0 self-center">
-                                                    {openLab === lab.name ? <ChevronUp className="h-5 w-5" /> : <ChevronDown className="h-5 w-5" />}
-                                                    <span className="sr-only">Toggle</span>
-                                                </Button>
                                             </div>
-                                        </CollapsibleTrigger>
-                                        <CollapsibleContent className="p-4 border-t">
-                                            <div className="space-y-4 mb-6">
+                                        </div>
+                                        <CollapsibleContent className="px-4 pb-4">
+                                            <div className="space-y-4 pt-4 border-t">
                                                 <h4 className="font-semibold text-base">Lab Information</h4>
                                                 <div className="space-y-2 text-sm text-muted-foreground">
                                                     <p className="flex items-start gap-2"><MapPin className="h-4 w-4 mt-1 flex-shrink-0"/> {lab.address}</p>
@@ -686,7 +682,7 @@ export function LabReportsClient({
                                                 </div>
                                             </div>
 
-                                            <div className="p-4 border rounded-lg bg-muted/30 mb-6">
+                                            <div className="p-4 border rounded-lg bg-muted/30 my-6">
                                                 <h4 className="font-semibold text-base">Have a Prescription?</h4>
                                                 <p className="text-sm text-muted-foreground mb-4">Upload your prescription to get exact prices from the lab reception.</p>
                                                 <Dialog>
