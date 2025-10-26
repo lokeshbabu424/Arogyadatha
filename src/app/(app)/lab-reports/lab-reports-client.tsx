@@ -155,6 +155,29 @@ function ViewReportsDialog({ reports, date, trigger, dummyReportData }: { report
     );
 }
 
+function ParametersDialog({ test, trigger }: { test: any, trigger: React.ReactNode }) {
+    return (
+        <Dialog>
+            <DialogTrigger asChild>{trigger}</DialogTrigger>
+            <DialogContent>
+                <DialogHeader>
+                    <DialogTitle>{test.name} - Parameters</DialogTitle>
+                    <DialogDescription>
+                        This test package includes the following parameters.
+                    </DialogDescription>
+                </DialogHeader>
+                <div className="max-h-60 overflow-y-auto pr-2">
+                    <ul className="list-disc list-inside space-y-2">
+                        {test.parameters?.map((param: string, index: number) => (
+                            <li key={index} className="text-muted-foreground">{param}</li>
+                        ))}
+                    </ul>
+                </div>
+            </DialogContent>
+        </Dialog>
+    )
+}
+
 export function LabReportsClient({
     allReports: initialAllReports,
     diagnosticLabs,
@@ -637,71 +660,70 @@ export function LabReportsClient({
                                         onOpenChange={() => setOpenLab(openLab === lab.name ? null : lab.name)}
                                         className="border rounded-lg"
                                     >
-                                        <div className="p-4 flex items-start">
-                                            <Avatar className="h-12 w-12 border mr-4">
+                                        <div className="p-4 flex items-center gap-3">
+                                            <Avatar className="h-12 w-12 border">
                                                 <AvatarImage src={lab.logo} data-ai-hint={lab.dataAiHint} />
                                                 <AvatarFallback>{lab.name.substring(0, 2)}</AvatarFallback>
                                             </Avatar>
                                             <div className='flex-1'>
                                                 <div className="flex items-center gap-2">
-                                                    <p className="font-bold text-lg text-left">{lab.name}</p>
+                                                    <p className="font-bold text-lg">{lab.name}</p>
                                                     {lab.recommended && (
-                                                        <Badge className="bg-yellow-100 text-yellow-800 border-yellow-200 text-xs px-1 py-0 h-5">
+                                                        <Badge className="bg-yellow-100 text-yellow-800 border-yellow-200 text-xs px-1.5 py-0.5 font-semibold">
                                                             <Star className="h-3 w-3 mr-1" />
                                                             Recommended
                                                         </Badge>
                                                     )}
                                                 </div>
                                                 <p className="text-sm text-muted-foreground">{lab.location}</p>
-                                                <CollapsibleTrigger asChild>
-                                                    <Button variant="link" className="p-0 h-auto text-sm" style={{color: 'hsl(var(--primary))'}}>
-                                                        View Details <ChevronDown className="ml-1 h-4 w-4 transition-transform duration-200 [&[data-state=open]]:-rotate-180" />
-                                                    </Button>
-                                                </CollapsibleTrigger>
                                             </div>
+                                            <CollapsibleTrigger asChild>
+                                                <Button variant="link" className="p-0 h-auto text-sm" style={{color: 'hsl(var(--primary))'}}>
+                                                    View Details <ChevronDown className="ml-1 h-4 w-4 transition-transform duration-200 [&[data-state=open]]:-rotate-180" />
+                                                </Button>
+                                            </CollapsibleTrigger>
                                         </div>
+
                                         <CollapsibleContent className="px-4 pb-4">
                                             <div className="space-y-4 pt-4 border-t">
-                                                <div className="flex flex-wrap gap-2">
-                                                     <Dialog>
-                                                        <DialogTrigger asChild>
-                                                            <Button variant="outline" size="sm">
-                                                                <Info className="mr-2 h-4 w-4"/> Lab Information
-                                                            </Button>
-                                                        </DialogTrigger>
-                                                        <DialogContent className="sm:max-w-md">
-                                                            <DialogHeader>
-                                                                <DialogTitle>{lab.name}</DialogTitle>
-                                                            </DialogHeader>
-                                                            <div className="space-y-4 pt-4">
-                                                                <div className="space-y-2 text-sm text-muted-foreground">
-                                                                    <p className="flex items-start gap-2"><MapPin className="h-4 w-4 mt-1 flex-shrink-0"/> {lab.address}</p>
-                                                                    <p className="flex items-center gap-2"><Phone className="h-4 w-4"/> {lab.phone}</p>
-                                                                    <p className="flex items-center gap-2"><Clock className="h-4 w-4"/> {lab.hours}</p>
-                                                                    <a href={lab.website} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-primary hover:underline" style={{color: 'hsl(var(--primary))'}}>
-                                                                        <Globe className="h-4 w-4"/> Visit Website
-                                                                    </a>
-                                                                </div>
-                                                                <div className="flex gap-2 pt-2">
-                                                                    <Button variant="outline" size="sm" onClick={() => handleAction(() => {})}>
-                                                                        <Share2 className="mr-2 h-4 w-4"/> Share Directions
-                                                                    </Button>
-                                                                    <Button variant="outline" size="sm" onClick={() => handleAction(() => {})}>
-                                                                        <Map className="mr-2 h-4 w-4"/> View Location
-                                                                    </Button>
-                                                                </div>
+                                                <Dialog>
+                                                    <DialogTrigger asChild>
+                                                        <Button variant="outline" size="sm">
+                                                            <Info className="mr-2 h-4 w-4"/> Lab Information
+                                                        </Button>
+                                                    </DialogTrigger>
+                                                    <DialogContent className="sm:max-w-md">
+                                                        <DialogHeader>
+                                                            <DialogTitle>{lab.name}</DialogTitle>
+                                                        </DialogHeader>
+                                                        <div className="space-y-4 pt-4">
+                                                            <div className="space-y-2 text-sm text-muted-foreground">
+                                                                <p className="flex items-start gap-2"><MapPin className="h-4 w-4 mt-1 flex-shrink-0"/> {lab.address}</p>
+                                                                <p className="flex items-center gap-2"><Phone className="h-4 w-4"/> {lab.phone}</p>
+                                                                <p className="flex items-center gap-2"><Clock className="h-4 w-4"/> {lab.hours}</p>
+                                                                <a href={lab.website} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-primary hover:underline" style={{color: 'hsl(var(--primary))'}}>
+                                                                    <Globe className="h-4 w-4"/> Visit Website
+                                                                </a>
                                                             </div>
-                                                        </DialogContent>
-                                                    </Dialog>
-                                                </div>
+                                                            <div className="flex gap-2 pt-2">
+                                                                <Button variant="outline" size="sm" onClick={() => handleAction(() => {})}>
+                                                                    <Share2 className="mr-2 h-4 w-4"/> Share Directions
+                                                                </Button>
+                                                                <Button variant="outline" size="sm" onClick={() => handleAction(() => {})}>
+                                                                    <Map className="mr-2 h-4 w-4"/> View Location
+                                                                </Button>
+                                                            </div>
+                                                        </div>
+                                                    </DialogContent>
+                                                </Dialog>
 
-                                                <div className="p-4 border rounded-lg bg-muted/30 my-6">
-                                                    <h4 className="font-semibold text-base">Have a Prescription?</h4>
-                                                    <p className="text-sm text-muted-foreground mb-4">Upload your prescription to get exact prices from the lab reception.</p>
+                                                <div className="p-3 border rounded-lg bg-muted/30 my-4 text-center">
+                                                    <h4 className="font-semibold text-sm">Have a Prescription?</h4>
+                                                    <p className="text-xs text-muted-foreground mb-3">Upload your prescription to get exact prices.</p>
                                                     <Dialog>
                                                         <DialogTrigger asChild>
-                                                            <Button variant="outline" className="w-full sm:w-auto bg-background">
-                                                                <Upload className="mr-2 h-4 w-4" /> Upload Test Prescription
+                                                            <Button variant="outline" size="sm" className="bg-background">
+                                                                <Upload className="mr-2 h-4 w-4" /> Upload
                                                             </Button>
                                                         </DialogTrigger>
                                                         <DialogContent className="sm:max-w-[425px]">
@@ -738,15 +760,26 @@ export function LabReportsClient({
                                                 <div>
                                                     <h4 className="font-semibold text-base mb-4">Available Tests</h4>
                                                     {lab.tests.map((test: any, index: number) => (
-                                                        <div key={test.name} className="p-4 flex flex-col sm:flex-row justify-between sm:items-center border-t first:border-t-0">
-                                                            <div className="mb-4 sm:mb-0">
+                                                        <div key={test.name} className="p-3 flex flex-col sm:flex-row justify-between sm:items-center border-t first:border-t-0">
+                                                            <div className="mb-3 sm:mb-0">
                                                                 <p className="font-semibold">{index + 1}. {test.name}</p>
-                                                                <Badge variant="outline" className="mt-1">{test.category}</Badge>
+                                                                <div className="flex items-center gap-2 mt-1">
+                                                                    <Badge variant="outline" className="text-xs">{test.category}</Badge>
+                                                                    {test.parameters && (
+                                                                        <ParametersDialog 
+                                                                            test={test}
+                                                                            trigger={
+                                                                                <Button variant="link" size="sm" className="h-auto p-0 text-xs text-primary" style={{color: 'hsl(var(--primary))'}}>View Parameters</Button>
+                                                                            }
+                                                                        />
+                                                                    )}
+                                                                </div>
                                                             </div>
-                                                            <div className="flex items-center gap-4">
-                                                                <p className="text-lg font-bold" style={{color: 'hsl(var(--primary))'}}>₹{test.price}</p>
-                                                                <Button style={{backgroundColor: 'hsl(var(--primary))'}} onClick={() => handleAction(() => {})}>
-                                                                    {isSubmitting ? <><Loader2 className="mr-2 h-4 w-4 animate-spin" /> Booking...</> : 'Book Now'}
+                                                            <div className="flex items-center gap-2 self-end sm:self-center">
+                                                                <p className="text-base font-bold" style={{color: 'hsl(var(--primary))'}}>₹{test.price}</p>
+                                                                <Button size="sm" style={{backgroundColor: 'hsl(var(--primary))'}} onClick={() => handleAction(() => {})}>
+                                                                    {isSubmitting ? <><Loader2 className="mr-1 h-3 w-3 animate-spin" /></> : null}
+                                                                    Book Now
                                                                 </Button>
                                                             </div>
                                                         </div>
