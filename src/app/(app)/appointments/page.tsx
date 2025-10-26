@@ -48,30 +48,6 @@ const hospitalsData: Record<string, { location: string; address: string; phone: 
         phone: "8008334948",
         website: "https://gunturkidneyhospital.com"
     },
-    "Padmavathy Super Speciality Hospital": {
-        location: "Guntur",
-        address: "4/1, Arundelpet, Guntur, Andhra Pradesh 522002",
-        phone: "0863 223 4567",
-        website: "https://padmavathyhospital.com"
-    },
-    "Yashoda Hospital, Secunderabad": {
-        location: "Hyderabad",
-        address: "Alexander Rd, Kummari Guda, Shivaji Nagar, Secunderabad, Telangana 500003",
-        phone: "040 4567 4567",
-        website: "https://www.yashodahospitals.com/locations/secunderabad/"
-    },
-    "MaxCure Hospital, Madhapur": {
-        location: "Hyderabad",
-        address: "Behind Cyber Towers, Lane Next to McDonalds, Madhapur, Hyderabad, Telangana 500081",
-        phone: "040 4242 4242",
-        website: "https://maxcurehospitals.com/"
-    },
-    "Rainbow Children's Hospital, Banjara Hills": {
-        location: "Hyderabad",
-        address: "Rd Number 2, Sri Ram Nagar Colony, Banjara Hills, Hyderabad, Telangana 500034",
-        phone: "1800 212 2",
-        website: "https://www.rainbowhospitals.in/locations/hyderabad/banjara-hills-flagship"
-    },
     "AIMS, Mangalagiri": {
         location: "Mangalagiri",
         address: "Mangalagiri, Guntur, Andhra Pradesh 522503",
@@ -86,12 +62,8 @@ const hospitalsData: Record<string, { location: string; address: string; phone: 
     }
 };
 
-const doctors = [
-    { name: "Dr. Padmavathi", specialty: "Gynaecologist", experience: 25, hospital: "Padmavathy Super Speciality Hospital", surgeries: "1000+ successful deliveries", mainDealing: "High-risk pregnancies and IVF.", avatar: "https://picsum.photos/seed/doc9/100/100", dataAiHint: "female doctor professional", opFee: 1200, availability: "Tue, Thu, Sat", consultationType: "Offline", gender: "Female", rating: 4.9 },
-    { name: "Dr. Anjali", specialty: "General Physician", experience: 10, hospital: "MaxCure Hospital, Madhapur", surgeries: "N/A", mainDealing: "General health check-ups and infectious diseases.", avatar: "https://picsum.photos/seed/doc4/100/100", dataAiHint: "female doctor smile", opFee: 500, availability: "Mon, Tue, Wed, Thu, Fri, Sat, Sun", consultationType: "Online", gender: "Female", rating: 4.5 },
-    { name: "Dr. Anusha", specialty: "Pediatrician", experience: 9, hospital: "Rainbow Children's Hospital, Banjara Hills", surgeries: "N/A", mainDealing: "Child care and vaccinations.", avatar: "https://picsum.photos/seed/doc5/100/100", dataAiHint: "female doctor glasses", opFee: 600, availability: "Mon, Tue, Wed, Thu, Fri, Sat", consultationType: "Online", gender: "Female", rating: 4.6 },
+const initialDoctors = [
     { name: "Dr. V. Venkata Naidu, MS, MCh", specialty: "Urologist", experience: 25, hospital: "Guntur Kidney & Multispeciality Hospital", surgeries: "20,000+ Successful Surgeries", mainDealing: "Urology, advanced surgical procedures, and successful kidney transplants.", avatar: "https://picsum.photos/seed/doc11/100/100", dataAiHint: "male doctor experienced", opFee: 1100, availability: "Mon, Tue, Wed, Thu, Fri", consultationType: "Offline", gender: "Male", recommended: true, rating: 4.8 },
-    { name: "Dr. Rupa", specialty: "Neurologist", experience: 22, hospital: "Yashoda Hospital, Secunderabad", surgeries: "400+ successful brain surgeries", mainDealing: "Epilepsy and stroke treatment.", avatar: "https://picsum.photos/seed/doc3/100/100", dataAiHint: "female doctor professional", opFee: 900, availability: "Mon, Tue, Wed, Thu, Fri", consultationType: "Online", gender: "Female", rating: 4.7 },
     { name: "General Medicine OP", specialty: "General Physician", experience: 15, hospital: "AIMS, Mangalagiri", surgeries: "N/A", mainDealing: "General health consultations and treatment.", avatar: "https://picsum.photos/seed/govdoc1/100/100", dataAiHint: "doctor symbol", opFee: 10, availability: "Mon, Tue, Wed, Thu, Fri, Sat", consultationType: "Offline", gender: "Both", rating: 4.2 },
     { name: "Orthopedics OP", specialty: "Orthopedic Surgeon", experience: 20, hospital: "AIMS, Mangalagiri", surgeries: "N/A", mainDealing: "Bone, joint, and muscle related issues.", avatar: "https://picsum.photos/seed/govdoc2/100/100", dataAiHint: "hospital icon", opFee: 10, availability: "Mon, Tue, Wed, Thu, Fri", consultationType: "Offline", gender: "Both", rating: 4.4 },
     { name: "Cardiology OP", specialty: "Cardiologist", experience: 18, hospital: "Guntur Government Hospital", surgeries: "N/A", mainDealing: "Heart-related diseases and check-ups.", avatar: "https://picsum.photos/seed/govdoc3/100/100", dataAiHint: "heart icon", opFee: 10, availability: "Mon, Tue, Wed, Thu, Fri, Sat", consultationType: "Offline", gender: "Both", rating: 4.3 },
@@ -118,11 +90,11 @@ const departments = [
 
 const uniqueDepartments = Array.from(new Map(departments.map(item => [item.label, item])).values());
 
-
 const hospitals = [
     "all",
     ...Object.keys(hospitalsData),
 ];
+
 
 const getReportStatusBadge = (status: string) => {
     switch (status) {
@@ -512,6 +484,7 @@ function BookingDialog({ open, onOpenChange, doctor, onBookingComplete }: { open
     const [selectedDate, setSelectedDate] = useState(addDays(new Date(), 1));
     const [selectedTime, setSelectedTime] = useState<string | null>(null);
     const [paymentMethod, setPaymentMethod] = useState('Arogyadhatha Wallet');
+    const router = useRouter();
 
     const handleContinue = () => {
         if (!doctor || !selectedTime) return;
@@ -528,6 +501,14 @@ function BookingDialog({ open, onOpenChange, doctor, onBookingComplete }: { open
             date: selectedDate,
             time: selectedTime,
         });
+        const query = new URLSearchParams({
+            doctorName: doctor.name,
+            hospital: doctor.hospital,
+            specialty: doctor.specialty,
+            avatar: doctor.avatar,
+            dataAiHint: doctor.dataAiHint,
+        }).toString();
+        router.push(`/opd-queue?${query}`);
         onOpenChange(false);
     };
     
@@ -733,6 +714,8 @@ function BookingDialog({ open, onOpenChange, doctor, onBookingComplete }: { open
 }
 
 export default function AppointmentsPage() {
+    const router = useRouter();
+    const [doctors, setDoctors] = useState(initialDoctors);
     const [selectedDoctor, setSelectedDoctor] = useState<any | null>(null);
     const [doctorForBooking, setDoctorForBooking] = useState<any | null>(null);
     const [isProfileOpen, setProfileOpen] = useState(false);
@@ -790,7 +773,7 @@ export default function AppointmentsPage() {
             const filteredDepts = uniqueDepartments.filter(dept => hospitalSpecialties.includes(dept.value) || hospitalSpecialties.includes(dept.label));
             setDisplayedDepartments(filteredDepts);
         }
-    }, [selectedHospital]);
+    }, [selectedHospital, doctors]);
     
     useEffect(() => {
       const handleClickOutside = (event: MouseEvent) => {
@@ -898,7 +881,7 @@ export default function AppointmentsPage() {
         if(showDoctorList) {
             handleFilter(searchQuery);
         }
-    }, [sortOption, advancedFilters, selectedHospital, location]);
+    }, [sortOption, advancedFilters, selectedHospital, location, doctors]);
 
 
     const handleDepartmentSelect = (departmentValue: string) => {
@@ -1036,7 +1019,7 @@ export default function AppointmentsPage() {
     
         return [...doctorSuggestions, ...hospitalSuggestions, ...departmentSuggestions];
     
-    }, [selectedHospital]);
+    }, [selectedHospital, doctors]);
     
     const handleSearchSelect = (value: string) => {
         setSearchQuery(value);
@@ -1670,5 +1653,3 @@ export default function AppointmentsPage() {
         </div>
     );
 }
-
-    
