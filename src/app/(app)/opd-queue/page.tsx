@@ -114,7 +114,7 @@ function OpdQueueContent() {
                      <div className={cn('flex items-center gap-3 p-3 mt-4 rounded-lg border', currentStatusInfo.bgColor)}>
                         <StatusIcon className={cn('h-6 w-6', currentStatusInfo.color)}/>
                         <div className='flex-1 flex items-center justify-between'>
-                             <div className="flex items-baseline gap-2">
+                             <div className="flex items-center gap-2">
                                 <p className={cn('font-bold text-lg', currentStatusInfo.color)}>
                                     {doctorStatus}
                                 </p>
@@ -143,32 +143,32 @@ function OpdQueueContent() {
             </Card>
 
             <div className="grid grid-cols-2 gap-4">
-                <Card className="text-center border">
-                    <CardHeader className="pb-2">
-                        <CardTitle className="text-base text-muted-foreground">Currently Serving</CardTitle>
+                <Card className="text-center p-3 border">
+                    <CardHeader className="p-0 mb-1">
+                        <CardTitle className="text-sm font-semibold text-muted-foreground">Currently Serving</CardTitle>
                     </CardHeader>
-                    <CardContent>
+                    <CardContent className="p-0">
                         <p className="text-5xl font-bold" style={{color: 'hsl(var(--nav-chat))'}}>19</p>
                     </CardContent>
                 </Card>
-                 <Card className="text-center border-2 border-primary shadow-lg" style={{borderColor: 'hsl(var(--nav-chat))'}}>
-                    <CardHeader className="pb-2">
-                        <CardTitle className="text-base font-semibold" style={{color: 'hsl(var(--nav-chat))'}}>Your Token</CardTitle>
+                 <Card className="text-center p-3 border-2 border-primary shadow-lg" style={{borderColor: 'hsl(var(--nav-chat))'}}>
+                    <CardHeader className="p-0 mb-1">
+                        <CardTitle className="text-sm font-semibold" style={{color: 'hsl(var(--nav-chat))'}}>Your Token</CardTitle>
                     </CardHeader>
-                    <CardContent>
+                    <CardContent className="p-0">
                         <p className="text-5xl font-bold animation-blink" style={{color: 'hsl(var(--nav-chat))'}}>23</p>
                     </CardContent>
                 </Card>
             </div>
 
-             <Card className="text-center border">
-                <CardHeader className="pb-2">
+             <Card className="text-center p-4 border">
+                <CardHeader className="p-0 mb-2">
                     <CardTitle className="text-base text-muted-foreground flex items-center justify-center gap-2">
                         <Users className="h-5 w-5" />
                         Total OPs for your Doctor
                     </CardTitle>
                 </CardHeader>
-                <CardContent>
+                <CardContent className="p-0">
                     <p className="text-4xl font-bold text-muted-foreground">154</p>
                 </CardContent>
             </Card>
@@ -213,3 +213,5 @@ function OpdQueueSkeleton() {
         </div>
     )
 }
+
+    
