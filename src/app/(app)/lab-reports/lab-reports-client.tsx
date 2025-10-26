@@ -657,67 +657,66 @@ export function LabReportsClient({
                                     <Collapsible 
                                         key={lab.name} 
                                         open={openLab === lab.name}
-                                        onOpenChange={() => setOpenLab(openLab === lab.name ? null : lab.name)}
-                                        className="border rounded-lg"
+                                        onOpenChange={(isOpen) => setOpenLab(isOpen ? lab.name : null)}
+                                        className="border rounded-lg relative"
                                     >
-                                        <div className="p-4 flex items-center gap-3">
+                                        {lab.recommended && (
+                                            <Badge className="absolute -top-2 -right-2 bg-yellow-100 text-yellow-800 border-yellow-200 text-xs px-1.5 py-0.5 font-semibold z-10">
+                                                <Star className="h-3 w-3 mr-1" />
+                                                Recommended
+                                            </Badge>
+                                        )}
+                                        <CollapsibleTrigger className="w-full p-4 flex items-center gap-3 text-left">
                                             <Avatar className="h-12 w-12 border">
                                                 <AvatarImage src={lab.logo} data-ai-hint={lab.dataAiHint} />
                                                 <AvatarFallback>{lab.name.substring(0, 2)}</AvatarFallback>
                                             </Avatar>
                                             <div className='flex-1'>
-                                                <div className="flex items-center gap-2">
-                                                    <p className="font-bold text-lg">{lab.name}</p>
-                                                    {lab.recommended && (
-                                                        <Badge className="bg-yellow-100 text-yellow-800 border-yellow-200 text-xs px-1.5 py-0.5 font-semibold">
-                                                            <Star className="h-3 w-3 mr-1" />
-                                                            Recommended
-                                                        </Badge>
-                                                    )}
-                                                </div>
+                                                <p className="font-bold">{lab.name}</p>
                                                 <p className="text-sm text-muted-foreground">{lab.location}</p>
                                             </div>
-                                            <CollapsibleTrigger asChild>
-                                                <Button variant="link" className="p-0 h-auto text-sm" style={{color: 'hsl(var(--primary))'}}>
-                                                    View Details <ChevronDown className="ml-1 h-4 w-4 transition-transform duration-200 [&[data-state=open]]:-rotate-180" />
-                                                </Button>
-                                            </CollapsibleTrigger>
-                                        </div>
+                                            <div className="flex items-center gap-1 text-sm font-semibold text-primary" style={{color: 'hsl(var(--primary))'}}>
+                                                View Details
+                                                <ChevronDown className="h-4 w-4 transition-transform duration-200 [&[data-state=open]]:-rotate-180" />
+                                            </div>
+                                        </CollapsibleTrigger>
 
                                         <CollapsibleContent className="px-4 pb-4">
                                             <div className="space-y-4 pt-4 border-t">
-                                                <Dialog>
-                                                    <DialogTrigger asChild>
-                                                        <Button variant="outline" size="sm">
-                                                            <Info className="mr-2 h-4 w-4"/> Lab Information
-                                                        </Button>
-                                                    </DialogTrigger>
-                                                    <DialogContent className="sm:max-w-md">
-                                                        <DialogHeader>
-                                                            <DialogTitle>{lab.name}</DialogTitle>
-                                                        </DialogHeader>
-                                                        <div className="space-y-4 pt-4">
-                                                            <div className="space-y-2 text-sm text-muted-foreground">
-                                                                <p className="flex items-start gap-2"><MapPin className="h-4 w-4 mt-1 flex-shrink-0"/> {lab.address}</p>
-                                                                <p className="flex items-center gap-2"><Phone className="h-4 w-4"/> {lab.phone}</p>
-                                                                <p className="flex items-center gap-2"><Clock className="h-4 w-4"/> {lab.hours}</p>
-                                                                <a href={lab.website} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-primary hover:underline" style={{color: 'hsl(var(--primary))'}}>
-                                                                    <Globe className="h-4 w-4"/> Visit Website
-                                                                </a>
+                                                <div className="flex flex-wrap gap-2">
+                                                    <Dialog>
+                                                        <DialogTrigger asChild>
+                                                            <Button variant="outline" size="sm">
+                                                                <Info className="mr-2 h-4 w-4"/> Lab Information
+                                                            </Button>
+                                                        </DialogTrigger>
+                                                        <DialogContent className="sm:max-w-md">
+                                                            <DialogHeader>
+                                                                <DialogTitle>{lab.name}</DialogTitle>
+                                                            </DialogHeader>
+                                                            <div className="space-y-4 pt-4">
+                                                                <div className="space-y-2 text-sm text-muted-foreground">
+                                                                    <p className="flex items-start gap-2"><MapPin className="h-4 w-4 mt-1 flex-shrink-0"/> {lab.address}</p>
+                                                                    <p className="flex items-center gap-2"><Phone className="h-4 w-4"/> {lab.phone}</p>
+                                                                    <p className="flex items-center gap-2"><Clock className="h-4 w-4"/> {lab.hours}</p>
+                                                                    <a href={lab.website} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-primary hover:underline" style={{color: 'hsl(var(--primary))'}}>
+                                                                        <Globe className="h-4 w-4"/> Visit Website
+                                                                    </a>
+                                                                </div>
+                                                                <div className="flex gap-2 pt-2">
+                                                                    <Button variant="outline" size="sm" onClick={() => handleAction(() => {})}>
+                                                                        <Share2 className="mr-2 h-4 w-4"/> Share Directions
+                                                                    </Button>
+                                                                    <Button variant="outline" size="sm" onClick={() => handleAction(() => {})}>
+                                                                        <Map className="mr-2 h-4 w-4"/> View Location
+                                                                    </Button>
+                                                                </div>
                                                             </div>
-                                                            <div className="flex gap-2 pt-2">
-                                                                <Button variant="outline" size="sm" onClick={() => handleAction(() => {})}>
-                                                                    <Share2 className="mr-2 h-4 w-4"/> Share Directions
-                                                                </Button>
-                                                                <Button variant="outline" size="sm" onClick={() => handleAction(() => {})}>
-                                                                    <Map className="mr-2 h-4 w-4"/> View Location
-                                                                </Button>
-                                                            </div>
-                                                        </div>
-                                                    </DialogContent>
-                                                </Dialog>
+                                                        </DialogContent>
+                                                    </Dialog>
+                                                </div>
 
-                                                <div className="p-3 border rounded-lg bg-muted/30 my-4 text-center">
+                                                <Card className="p-3 border rounded-lg bg-muted/30 my-4 text-center">
                                                     <h4 className="font-semibold text-sm">Have a Prescription?</h4>
                                                     <p className="text-xs text-muted-foreground mb-3">Upload your prescription to get exact prices.</p>
                                                     <Dialog>
@@ -755,7 +754,7 @@ export function LabReportsClient({
                                                             </DialogFooter>
                                                         </DialogContent>
                                                     </Dialog>
-                                                </div>
+                                                </Card>
                                                 
                                                 <div>
                                                     <h4 className="font-semibold text-base mb-4">Available Tests</h4>
@@ -895,3 +894,5 @@ export function LabReportsClient({
         </div>
     );
 }
+
+    
