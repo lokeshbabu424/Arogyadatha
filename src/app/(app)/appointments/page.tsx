@@ -756,6 +756,14 @@ export default function AppointmentsPage() {
     useEffect(() => {
         setIsClient(true);
     }, []);
+    
+    const activeFilterCount = useMemo(() => {
+        let count = 0;
+        count += advancedFilters.consultationType.length;
+        count += advancedFilters.gender.length;
+        if (advancedFilters.availableToday) count++;
+        return count;
+    }, [advancedFilters]);
 
     useEffect(() => {
         if (!selectedHospital || selectedHospital === 'all') {
@@ -1069,49 +1077,53 @@ export default function AppointmentsPage() {
                         <Card className="shadow-sm border">
                              <CardContent className="p-4 pt-4 space-y-4">
                                 <div ref={commandRef} className="relative">
-                                    <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-                                    <Input 
-                                        className="pl-10 h-11 text-base"
-                                        placeholder="Doctor, hospital..." 
-                                        value={searchQuery}
-                                        onChange={(e) => {
-                                            setSearchQuery(e.target.value);
-                                            setShowSuggestions(true);
-                                        }}
-                                        onFocus={() => setShowSuggestions(true)}
-                                    />
-                                    {showSuggestions && (
-                                        <div className="absolute w-full mt-1 z-10">
-                                            <Command className="rounded-lg border bg-background shadow-md">
-                                                <CommandList>
-                                                     {searchSuggestions
-                                                        .filter(s => s.value.toLowerCase().includes(searchQuery.toLowerCase()))
-                                                        .length === 0 ? (
-                                                            <CommandEmpty>No results found.</CommandEmpty>
-                                                        ) : (
-                                                        <CommandGroup heading="Suggestions">
-                                                            {searchSuggestions
-                                                                .filter(s => s.value.toLowerCase().includes(searchQuery.toLowerCase()))
-                                                                .slice(0, 10)
-                                                                .map((suggestion) => (
-                                                                    <CommandItem
-                                                                        key={suggestion.value}
-                                                                        onSelect={() => handleSearchSelect(suggestion.value)}
-                                                                        className="flex items-center gap-2"
-                                                                    >
-                                                                        <suggestion.icon className="h-4 w-4 text-muted-foreground" />
-                                                                        <span>{suggestion.value}</span>
-                                                                        <Badge variant="outline" className="ml-auto text-xs">{suggestion.type}</Badge>
-                                                                    </CommandItem>
-                                                                ))}
-                                                        </CommandGroup>
-                                                     )}
-                                                </CommandList>
-                                            </Command>
+                                    <Command>
+                                        <div className="relative">
+                                            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+                                            <CommandInput 
+                                                className="pl-10 h-11 text-base w-full"
+                                                placeholder="Doctor, hospital..." 
+                                                value={searchQuery}
+                                                onValueChange={(val) => {
+                                                    setSearchQuery(val);
+                                                    setShowSuggestions(true);
+                                                }}
+                                                onFocus={() => setShowSuggestions(true)}
+                                            />
                                         </div>
-                                    )}
+                                        {showSuggestions && searchQuery && (
+                                            <div className="absolute w-full mt-1 z-10">
+                                                <Card className="border bg-background shadow-md">
+                                                    <CommandList>
+                                                        {searchSuggestions
+                                                            .filter(s => s.value.toLowerCase().includes(searchQuery.toLowerCase()))
+                                                            .length === 0 ? (
+                                                                <CommandEmpty>No results found.</CommandEmpty>
+                                                            ) : (
+                                                            <CommandGroup heading="Suggestions">
+                                                                {searchSuggestions
+                                                                    .filter(s => s.value.toLowerCase().includes(searchQuery.toLowerCase()))
+                                                                    .slice(0, 10)
+                                                                    .map((suggestion) => (
+                                                                        <CommandItem
+                                                                            key={suggestion.value}
+                                                                            onSelect={() => handleSearchSelect(suggestion.value)}
+                                                                            className="flex items-center gap-2 cursor-pointer"
+                                                                        >
+                                                                            <suggestion.icon className="h-4 w-4 text-muted-foreground" />
+                                                                            <span className="font-semibold text-foreground">{suggestion.value}</span>
+                                                                            <Badge variant="outline" className="ml-auto text-xs">{suggestion.type}</Badge>
+                                                                        </CommandItem>
+                                                                    ))}
+                                                            </CommandGroup>
+                                                        )}
+                                                    </CommandList>
+                                                </Card>
+                                            </div>
+                                        )}
+                                    </Command>
                                 </div>
-
+                                
                                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                                     <Select value={selectedHospital} onValueChange={setSelectedHospital}>
                                         <SelectTrigger>
@@ -1134,6 +1146,7 @@ export default function AppointmentsPage() {
                                         </Button>
                                     </div>
                                 </div>
+
                                 <div className="flex items-center gap-2 mt-2">
                                     <Button variant="ghost" onClick={clearDoctorSearch} className="text-sm h-9 px-2 justify-start w-fit">
                                         <X className='mr-2 h-4 w-4' />
@@ -1142,9 +1155,14 @@ export default function AppointmentsPage() {
                                     <div className='flex items-center gap-2 ml-auto'>
                                         <Dialog>
                                             <DialogTrigger asChild>
-                                                <Button variant="outline" className="h-9 flex-1">
-                                                    <ArrowUpDown className="h-4 w-4 mr-2"/>
-                                                    <span className="inline">Sort</span>
+                                                <Button variant="outline" className="h-9 relative">
+                                                    <ArrowUpDown className="h-4 w-4 mr-1 sm:mr-2"/>
+                                                    <span className="sm:inline">Sort</span>
+                                                    {sortOption !== 'recommended' && (
+                                                        <span className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-primary text-primary-foreground text-xs">
+                                                            1
+                                                        </span>
+                                                    )}
                                                 </Button>
                                             </DialogTrigger>
                                             <DialogContent className="sm:max-w-xs">
@@ -1163,9 +1181,14 @@ export default function AppointmentsPage() {
 
                                         <Dialog open={isFilterOpen} onOpenChange={setFilterOpen}>
                                             <DialogTrigger asChild>
-                                                <Button variant="outline" className="h-9 flex-1">
-                                                    <SlidersHorizontal className="h-4 w-4 mr-2"/>
-                                                    <span className="inline">Filter</span>
+                                                <Button variant="outline" className="h-9 relative">
+                                                    <SlidersHorizontal className="h-4 w-4 mr-1 sm:mr-2"/>
+                                                    <span className="sm:inline">Filter</span>
+                                                    {activeFilterCount > 0 && (
+                                                        <span className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-primary text-primary-foreground text-xs">
+                                                            {activeFilterCount}
+                                                        </span>
+                                                    )}
                                                 </Button>
                                             </DialogTrigger>
                                             <DialogContent>
