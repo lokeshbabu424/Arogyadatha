@@ -32,7 +32,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import Link from 'next/link';
 import { useLocation } from '@/context/location-context';
 import { LocationSelector } from '@/components/layout/location-selector';
-import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from '@/componentsui/command';
+import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from '@/components/ui/command';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Checkbox } from '@/components/ui/checkbox';
 
