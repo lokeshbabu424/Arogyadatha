@@ -974,7 +974,7 @@ export default function AppointmentsPage() {
     const clearFilters = () => {
         setHistorySearchTerm('');
         setFilterDoctor('all');
-        setFilterDate(null);
+        setFilterDate(undefined);
     };
 
     const handleBackToDepartments = () => {
@@ -1028,12 +1028,12 @@ export default function AppointmentsPage() {
         handleFilter(value);
     };
 
-    const handleAdvancedFilterChange = (filterType: string, value: string | boolean) => {
+    const handleAdvancedFilterChange = (filterType: keyof typeof advancedFilters, value: string | boolean) => {
         setAdvancedFilters(prev => {
             if (typeof value === 'boolean') {
                 return { ...prev, [filterType]: value };
             }
-            const currentValues = prev[filterType];
+            const currentValues = prev[filterType as 'consultationType' | 'gender'];
             const newValues = currentValues.includes(value)
                 ? currentValues.filter(v => v !== value)
                 : [...currentValues, value];
@@ -1066,9 +1066,9 @@ export default function AppointmentsPage() {
                         <Card className="shadow-sm border">
                              <CardContent className="p-4 pt-4 space-y-4">
                                 <div ref={commandRef} className="relative">
-                                    <Command>
+                                    <Command className="overflow-visible bg-transparent">
                                         <div className="relative">
-                                            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+                                            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-primary" style={{color: 'hsl(var(--nav-appointments))'}} />
                                             <CommandInput 
                                                 className="pl-10 h-11 text-base w-full"
                                                 placeholder="Doctor, hospital..." 
@@ -1144,7 +1144,7 @@ export default function AppointmentsPage() {
                                             <DialogTrigger asChild>
                                                 <Button variant="outline" className="h-9 relative">
                                                     <ArrowUpDown className="h-4 w-4 mr-1 sm:mr-2"/>
-                                                    <span className="hidden sm:inline">Sort</span>
+                                                    <span>Sort</span>
                                                     {sortOption !== 'recommended' && (
                                                         <span className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-primary text-primary-foreground text-xs">
                                                             1
@@ -1170,7 +1170,7 @@ export default function AppointmentsPage() {
                                             <DialogTrigger asChild>
                                                 <Button variant="outline" className="h-9 relative">
                                                     <SlidersHorizontal className="h-4 w-4 mr-1 sm:mr-2"/>
-                                                    <span className="hidden sm:inline">Filter</span>
+                                                    <span>Filter</span>
                                                     {activeFilterCount > 0 && (
                                                         <span className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-primary text-primary-foreground text-xs">
                                                             {activeFilterCount}
@@ -1680,5 +1680,3 @@ export default function AppointmentsPage() {
         </div>
     );
 }
-
-    
