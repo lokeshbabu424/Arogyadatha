@@ -1255,40 +1255,40 @@ export default function AppointmentsPage() {
                                         <ArrowLeft className="mr-2 h-4 w-4" /> Back to Departments
                                     </Button>
                                 </div>
-                                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                                <div className="grid grid-cols-1 gap-4">
                                     {filteredDoctors.length > 0 ? filteredDoctors.map((doctor, index) => {
                                         return (
-                                            <Card key={index} className="transition-shadow hover:shadow-md border">
+                                            <Card key={index} className="transition-shadow hover:shadow-md border relative">
+                                                {doctor.recommended && (
+                                                    <Badge className="absolute top-2 right-2 bg-yellow-100 text-yellow-800 border-yellow-200 text-xs px-1.5 py-0.5 font-semibold">
+                                                        <Star className="h-3 w-3 mr-1" />
+                                                        Recommended
+                                                    </Badge>
+                                                )}
                                                 <CardContent className="p-4 space-y-3">
-                                                    <div className="flex flex-row items-start gap-3">
-                                                        <Avatar className="h-16 w-16 border flex-shrink-0">
+                                                    <div className="flex flex-row items-start gap-4">
+                                                        <Avatar className="h-20 w-20 border flex-shrink-0">
                                                             <AvatarImage src={doctor.avatar} data-ai-hint={doctor.dataAiHint} />
                                                             <AvatarFallback>{doctor.name.split(' ').map(n => n[0]).join('')}</AvatarFallback>
                                                         </Avatar>
                                                         <div className="flex-1 space-y-0.5">
-                                                            <div className="flex items-center gap-2">
-                                                                <h3 className="font-bold text-base leading-tight">{doctor.name}</h3>
-                                                            </div>
-                                                            <p style={{color: 'hsl(var(--nav-appointments))'}} className="font-semibold text-xs">{doctor.specialty}</p>
-                                                            <p className="text-xs text-muted-foreground">{doctor.experience} years exp.</p>
-                                                            <p className="text-xs text-muted-foreground font-medium">{doctor.hospital}</p>
+                                                            <h3 className="font-bold text-lg leading-tight">{doctor.name}</h3>
+                                                            <p style={{color: 'hsl(var(--nav-appointments))'}} className="font-semibold">{doctor.specialty}</p>
+                                                            <p className="text-sm text-muted-foreground">{doctor.experience} years exp.</p>
+                                                            <p className="text-sm text-muted-foreground font-medium">{doctor.hospital}</p>
                                                         </div>
-                                                        {(doctor as any).recommended && (
-                                                            <Badge className="bg-yellow-100 text-yellow-800 border-yellow-200 text-xs px-1.5 py-0.5 font-semibold">
-                                                                <Star className="h-3 w-3 mr-1" />
-                                                                Recommended
-                                                            </Badge>
-                                                        )}
                                                     </div>
-                                                    <div className="space-y-1 text-xs text-foreground">
+                                                    <div className="space-y-1.5 text-sm font-medium">
                                                         <p><strong className="font-bold">Focus:</strong> {doctor.mainDealing}</p>
                                                         <p><strong className="font-bold">Surgeries:</strong> {doctor.surgeries}</p>
+                                                        <p><strong className="font-bold">Availability:</strong> {doctor.availability}</p>
                                                     </div>
-                                                     <div className="flex flex-col sm:flex-row justify-between items-center gap-2 pt-2 border-t">
-                                                        <p className="text-sm font-bold" style={{color: 'hsl(var(--nav-appointments))'}}>₹{doctor.opFee}</p>
-                                                        <div className="flex w-full sm:w-auto shrink-0 gap-2">
-                                                            <Button variant="outline" size="sm" className="flex-1 sm:flex-auto" onClick={() => handleViewProfile(doctor)}>View Profile</Button>
-                                                            <Button size="sm" className="flex-1 sm:flex-auto" style={{backgroundColor: 'hsl(var(--nav-appointments))'}} onClick={() => handleBookAppointment(doctor)}>
+                                                    <Separator />
+                                                     <div className="flex justify-between items-center gap-2">
+                                                        <p className="text-xl font-bold" style={{color: 'hsl(var(--nav-appointments))'}}>₹{doctor.opFee}</p>
+                                                        <div className="flex shrink-0 gap-2">
+                                                            <Button variant="outline" size="sm" onClick={() => handleViewProfile(doctor)}>View Profile</Button>
+                                                            <Button size="sm" style={{backgroundColor: 'hsl(var(--nav-appointments))'}} onClick={() => handleBookAppointment(doctor)}>
                                                                 Book
                                                             </Button>
                                                         </div>
@@ -1297,7 +1297,7 @@ export default function AppointmentsPage() {
                                             </Card>
                                         )
                                     }) : (
-                                        <div className="text-center p-8 text-muted-foreground lg:col-span-2">
+                                        <div className="text-center p-8 text-muted-foreground">
                                             <p>No doctors found matching your criteria. Try broadening your search.</p>
                                         </div>
                                     )}
@@ -1670,3 +1670,5 @@ export default function AppointmentsPage() {
         </div>
     );
 }
+
+    
