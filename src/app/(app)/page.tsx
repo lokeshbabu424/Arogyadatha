@@ -97,28 +97,11 @@ const carouselSlides = [
 ];
 
 const CircularProgress = ({ percentage, children, size = 100, strokeWidth = 8, color } : { percentage: number | null, children: React.ReactNode, size?: number, strokeWidth?: number, color?: string }) => {
-    if (percentage === null) {
-      return (
-        <div className="relative flex items-center justify-center" style={{width: size, height: size}}>
-           <svg width={size} height={size} className="transform -rotate-90">
-                <circle
-                    className="text-muted/30"
-                    stroke="currentColor"
-                    fill="transparent"
-                    strokeWidth={strokeWidth}
-                    r={(size - strokeWidth) / 2}
-                    cx={size/2}
-                    cy={size/2}
-                />
-            </svg>
-            <div className="absolute">{children}</div>
-        </div>
-      );
-    }
-    
+    const validPercentage = (percentage === null || isNaN(percentage)) ? 0 : percentage;
+
     const radius = (size - strokeWidth) / 2;
     const circumference = radius * 2 * Math.PI;
-    const offset = circumference - (percentage / 100) * circumference;
+    const offset = circumference - (validPercentage / 100) * circumference;
 
     return (
         <div className="relative flex items-center justify-center" style={{width: size, height: size}}>
@@ -132,17 +115,19 @@ const CircularProgress = ({ percentage, children, size = 100, strokeWidth = 8, c
                     cx={size/2}
                     cy={size/2}
                 />
-                <circle
-                    stroke={color || "hsl(var(--primary))"}
-                    fill="transparent"
-                    strokeWidth={strokeWidth}
-                    strokeDasharray={circumference}
-                    strokeDashoffset={offset}
-                    strokeLinecap="round"
-                    r={radius}
-                    cx={size/2}
-                    cy={size/2}
-                />
+                {percentage !== null && (
+                    <circle
+                        stroke={color || "hsl(var(--primary))"}
+                        fill="transparent"
+                        strokeWidth={strokeWidth}
+                        strokeDasharray={circumference}
+                        strokeDashoffset={offset}
+                        strokeLinecap="round"
+                        r={radius}
+                        cx={size/2}
+                        cy={size/2}
+                    />
+                )}
             </svg>
             <div className="absolute">{children}</div>
         </div>

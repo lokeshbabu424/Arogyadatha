@@ -66,9 +66,10 @@ const weekDays = [
 ];
 
 const CircularProgress = ({ percentage, children, size = 100, strokeWidth = 8, color } : { percentage: number, children: React.ReactNode, size?: number, strokeWidth?: number, color?: string }) => {
+    const validPercentage = isNaN(percentage) ? 0 : percentage;
     const radius = (size - strokeWidth) / 2;
     const circumference = radius * 2 * Math.PI;
-    const offset = circumference - (percentage / 100) * circumference;
+    const offset = circumference - (validPercentage / 100) * circumference;
 
     return (
         <div className="relative flex items-center justify-center" style={{width: size, height: size}}>
@@ -431,19 +432,23 @@ export default function HealthTrackerPage() {
                     {organHealthData.map((organ) => (
                          <OrganHealthDialog key={organ.name} organ={organ}>
                             <Card className="p-2 flex flex-col items-center text-center cursor-pointer hover:bg-muted/50 border">
-                                <CircularProgress percentage={organ.health} size={80} strokeWidth={6} color={organ.color}>
+                                <CircularProgress percentage={organ.healthScore} size={60} strokeWidth={5} color={organ.color}>
                                     <Image
                                         src={organ.image}
                                         alt={organ.name}
-                                        width={40}
-                                        height={40}
+                                        width={30}
+                                        height={30}
                                         data-ai-hint={organ.dataAiHint}
                                         className="rounded-full object-cover"
                                     />
                                 </CircularProgress>
-                                <p className="mt-2 text-sm font-bold">{organ.name}</p>
-                                <p className="font-semibold text-base" style={{color: organ.color}}>{organ.health}%</p>
-                                <p className="text-xs text-muted-foreground">Healthy</p>
+                                <p className="mt-2 text-xs font-bold">{organ.name}</p>
+                                {organ.healthScore !== null ? (
+                                    <p className="font-semibold text-sm" style={{color: organ.color}}>{organ.healthScore}%</p>
+                                ) : (
+                                    <p className="font-semibold text-sm" style={{color: organ.color}}>--%</p>
+                                )}
+                                <p className="text-xs font-semibold" style={{color: organ.color}}>{organ.status}</p>
                             </Card>
                         </OrganHealthDialog>
                     ))}
