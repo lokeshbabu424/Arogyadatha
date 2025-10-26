@@ -1259,65 +1259,37 @@ export default function AppointmentsPage() {
                                     {filteredDoctors.length > 0 ? filteredDoctors.map((doctor, index) => {
                                         return (
                                             <Card key={index} className="transition-shadow hover:shadow-md border">
-                                                <CardContent className="p-4">
-                                                    <div className="flex flex-row gap-4">
-                                                        <Avatar className="h-20 w-20 border flex-shrink-0" style={{borderColor: 'hsl(var(--nav-appointments))'}}>
+                                                <CardContent className="p-4 space-y-3">
+                                                    <div className="flex flex-row items-start gap-3">
+                                                        <Avatar className="h-16 w-16 border flex-shrink-0">
                                                             <AvatarImage src={doctor.avatar} data-ai-hint={doctor.dataAiHint} />
                                                             <AvatarFallback>{doctor.name.split(' ').map(n => n[0]).join('')}</AvatarFallback>
                                                         </Avatar>
-                                                        <div className="flex-1">
+                                                        <div className="flex-1 space-y-0.5">
                                                             <div className="flex items-center gap-2">
-                                                                <h3 className="text-xl font-bold">{doctor.name}</h3>
-                                                                {(doctor as any).recommended && (
-                                                                    <Badge className="bg-yellow-100 text-yellow-800 border-yellow-200 hidden sm:flex">
-                                                                        <Star className="h-3 w-3 mr-1" />
-                                                                        Recommended
-                                                                    </Badge>
-                                                                )}
+                                                                <h3 className="font-bold text-base leading-tight">{doctor.name}</h3>
                                                             </div>
-                                                            <p style={{color: 'hsl(var(--nav-appointments))'}} className="font-semibold text-sm">{doctor.specialty}</p>
-                                                            <p className="text-xs text-muted-foreground">{doctor.experience} years experience</p>
-                                                            <p className="text-xs text-muted-foreground font-medium mt-1">{doctor.hospital}</p>
+                                                            <p style={{color: 'hsl(var(--nav-appointments))'}} className="font-semibold text-xs">{doctor.specialty}</p>
+                                                            <p className="text-xs text-muted-foreground">{doctor.experience} years exp.</p>
+                                                            <p className="text-xs text-muted-foreground font-medium">{doctor.hospital}</p>
                                                         </div>
+                                                        {(doctor as any).recommended && (
+                                                            <Badge className="bg-yellow-100 text-yellow-800 border-yellow-200 text-xs px-1.5 py-0.5 font-semibold">
+                                                                <Star className="h-3 w-3 mr-1" />
+                                                                Recommended
+                                                            </Badge>
+                                                        )}
                                                     </div>
-                                                    <div className="mt-4 space-y-2 text-sm">
-                                                        <p className="font-semibold text-foreground">
-                                                            <strong className="font-bold text-foreground">Focus:</strong> {doctor.mainDealing}
-                                                        </p>
-                                                        <p className="font-semibold text-foreground">
-                                                            <strong className="font-bold text-foreground">Surgeries:</strong> {doctor.surgeries}
-                                                        </p>
+                                                    <div className="space-y-1 text-xs text-foreground">
+                                                        <p><strong className="font-bold">Focus:</strong> {doctor.mainDealing}</p>
+                                                        <p><strong className="font-bold">Surgeries:</strong> {doctor.surgeries}</p>
                                                     </div>
-                                                    <div className="mt-4 p-3 rounded-lg bg-muted/50 border flex flex-wrap items-center justify-between gap-2 text-sm">
-                                                        <div className="flex items-center gap-2">
-                                                            <Clock className="h-4 w-4" />
-                                                            <span className="font-semibold text-xs">{doctor.availability}</span>
-                                                        </div>
-                                                        <div className="flex items-center gap-2">
-                                                            {Array.isArray(doctor.consultationType) ? (
-                                                                doctor.consultationType.map(type => (
-                                                                    <Badge key={type} variant="outline" className="text-xs font-semibold" style={{borderColor: 'hsl(var(--nav-appointments))', color: 'hsl(var(--nav-appointments))'}}>
-                                                                        {type === 'Online' ? <Wifi className="h-3 w-3 mr-1" /> : <Hospital className="h-3 w-3 mr-1" />}
-                                                                        {type}
-                                                                    </Badge>
-                                                                ))
-                                                            ) : (
-                                                                <Badge variant="outline" className="text-xs font-semibold" style={{borderColor: 'hsl(var(--nav-appointments))', color: 'hsl(var(--nav-appointments))'}}>
-                                                                    {doctor.consultationType === 'Online' ? <Wifi className="h-3 w-3 mr-1" /> : <Hospital className="h-3 w-3 mr-1" />}
-                                                                    {doctor.consultationType}
-                                                                </Badge>
-                                                            )}
-                                                        </div>
-                                                    </div>
-                                                     <div className="mt-4 flex flex-col sm:flex-row justify-between items-center gap-2">
-                                                        <div className="flex items-baseline gap-2">
-                                                            <p className="text-sm font-semibold text-muted-foreground">Consultation Fee:</p>
-                                                            <p className="text-lg font-bold" style={{color: 'hsl(var(--nav-appointments))'}}>₹{doctor.opFee}</p>
-                                                        </div>
+                                                     <div className="flex flex-col sm:flex-row justify-between items-center gap-2 pt-2 border-t">
+                                                        <p className="text-sm font-bold" style={{color: 'hsl(var(--nav-appointments))'}}>₹{doctor.opFee}</p>
                                                         <div className="flex w-full sm:w-auto shrink-0 gap-2">
-                                                            <Button variant="outline" className="flex-1 sm:flex-auto" onClick={() => handleViewProfile(doctor)}>View Profile</Button>
-                                                            <Button className="flex-1 sm:flex-auto" style={{backgroundColor: 'hsl(var(--nav-appointments))'}} onClick={() => handleBookAppointment(doctor)}>
-                                                                Book Appointment
+                                                            <Button variant="outline" size="sm" className="flex-1 sm:flex-auto" onClick={() => handleViewProfile(doctor)}>View Profile</Button>
+                                                            <Button size="sm" className="flex-1 sm:flex-auto" style={{backgroundColor: 'hsl(var(--nav-appointments))'}} onClick={() => handleBookAppointment(doctor)}>
+                                                                Book
                                                             </Button>
                                                         </div>
                                                     </div>

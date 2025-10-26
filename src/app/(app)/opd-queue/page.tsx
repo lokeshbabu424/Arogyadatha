@@ -86,9 +86,12 @@ export default function OpdQueuePage() {
                      <div className={cn('flex items-center gap-3 p-3 mt-4 rounded-lg border', currentStatusInfo.bgColor)}>
                         <StatusIcon className={cn('h-6 w-6', currentStatusInfo.color)}/>
                         <div className='flex-1'>
-                            <p className={cn('font-bold text-lg', currentStatusInfo.color)}>
-                                {doctorStatus} ({currentStatusInfo.teluguStatus})
-                            </p>
+                             <div className="flex items-baseline gap-2">
+                                <p className={cn('font-bold text-lg', currentStatusInfo.color)}>
+                                    {doctorStatus}
+                                </p>
+                                <p className={cn('font-medium text-xs', currentStatusInfo.color)}>({currentStatusInfo.teluguStatus})</p>
+                            </div>
                             <p className={cn('text-xs font-medium', currentStatusInfo.color)}>{currentStatusInfo.details}</p>
                             <p className={cn('text-xs font-medium', currentStatusInfo.color)}>{currentStatusInfo.teluguDetails}</p>
                         </div>
