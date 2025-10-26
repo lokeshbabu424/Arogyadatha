@@ -95,19 +95,19 @@ function OpdQueueContent() {
     return (
         <div className="max-w-md mx-auto space-y-6">
             <div className="text-center">
-                <h1 className="text-3xl font-bold" style={{color: 'hsl(var(--nav-chat))'}}>Smart OPD Status</h1>
+                <h1 className="text-3xl font-bold" style={{color: 'hsl(var(--primary))'}}>Smart OPD Status</h1>
             </div>
 
             <Card className="border">
                 <CardHeader>
                     <div className="flex items-center gap-4">
-                         <Avatar className="h-16 w-16 border-2" style={{borderColor: 'hsl(var(--nav-chat))'}}>
+                         <Avatar className="h-16 w-16 border-2" style={{borderColor: 'hsl(var(--primary))'}}>
                             <AvatarImage src={avatar} data-ai-hint={dataAiHint} />
                             <AvatarFallback>{doctorName.split(' ').map(n=>n[0]).join('')}</AvatarFallback>
                         </Avatar>
                         <div>
                             <h2 className="font-bold text-xl">{doctorName}</h2>
-                            <p className="font-semibold" style={{color: 'hsl(var(--nav-chat))'}}>{specialty}</p>
+                            <p className="font-semibold" style={{color: 'hsl(var(--primary))'}}>{specialty}</p>
                             <p className="text-muted-foreground font-semibold">{hospitalName}</p>
                         </div>
                     </div>
@@ -148,7 +148,7 @@ function OpdQueueContent() {
                         <CardTitle className="text-xs font-semibold text-muted-foreground">Currently Serving</CardTitle>
                     </CardHeader>
                     <CardContent className="p-0">
-                        <p className="text-4xl font-bold" style={{color: 'hsl(var(--nav-chat))'}}>19</p>
+                        <p className="text-3xl font-bold" style={{color: 'hsl(var(--primary))'}}>19</p>
                     </CardContent>
                 </Card>
                  <Card className="text-center p-2 border">
@@ -159,15 +159,15 @@ function OpdQueueContent() {
                         </CardTitle>
                     </CardHeader>
                     <CardContent className="p-0">
-                        <p className="text-4xl font-bold text-muted-foreground">154</p>
+                        <p className="text-3xl font-bold text-muted-foreground">154</p>
                     </CardContent>
                 </Card>
-                 <Card className="text-center p-2 border-2 border-primary shadow-lg" style={{borderColor: 'hsl(var(--nav-chat))'}}>
+                 <Card className="text-center p-2 border-2 border-primary shadow-lg" style={{borderColor: 'hsl(var(--primary))'}}>
                     <CardHeader className="p-0 mb-1">
-                        <CardTitle className="text-xs font-semibold" style={{color: 'hsl(var(--nav-chat))'}}>Your Token</CardTitle>
+                        <CardTitle className="text-xs font-semibold" style={{color: 'hsl(var(--primary))'}}>Your Token</CardTitle>
                     </CardHeader>
                     <CardContent className="p-0">
-                        <p className="text-4xl font-bold animation-blink" style={{color: 'hsl(var(--nav-chat))'}}>23</p>
+                        <p className="text-3xl font-bold animation-blink" style={{color: 'hsl(var(--primary))'}}>23</p>
                     </CardContent>
                 </Card>
             </div>
