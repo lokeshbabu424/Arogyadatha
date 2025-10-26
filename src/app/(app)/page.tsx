@@ -193,9 +193,9 @@ export default function DashboardPage() {
                         {quickAccessItems.map((item) => (
                             <Link key={item.href} href={item.href} passHref>
                                 <div
-                                className="transition-colors hover:bg-primary/5 cursor-pointer h-full flex flex-col items-center justify-start text-center gap-1 p-2 rounded-lg"
+                                className="transition-colors hover:bg-background cursor-pointer h-full flex flex-col items-center justify-start text-center gap-1 p-2 rounded-lg"
                                 >
-                                <div className="p-3 rounded-full mb-1 bg-primary/10">
+                                <div className="p-3 rounded-full mb-1 bg-background">
                                     <item.icon className="h-6 w-6 text-primary" />
                                 </div>
                                 <p className="font-bold text-xs leading-tight text-foreground">{language === 'en' ? item.label : item.telugu}</p>
@@ -230,7 +230,7 @@ export default function DashboardPage() {
                <div className="grid grid-cols-3 sm:grid-cols-3 md:grid-cols-6 gap-2">
                     {organHealthData.map((organ) => (
                          <OrganHealthDialog key={organ.name} organ={organ}>
-                            <Card className="p-2 flex flex-col items-center text-center cursor-pointer hover:bg-muted/50 border">
+                            <Card className="p-2 flex flex-col items-center text-center cursor-pointer hover:bg-background border">
                                 <CircularProgress percentage={organ.healthScore} size={60} strokeWidth={5} color={organ.color}>
                                     <Image
                                         src={organ.image}
