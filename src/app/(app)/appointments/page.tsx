@@ -3,7 +3,7 @@
 'use client';
 
 import React, { useState, useMemo, useEffect, useTransition, useRef } from 'react';
-import { useRouter } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 import Image from 'next/image';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -35,6 +35,7 @@ import { LocationSelector } from '@/components/layout/location-selector';
 import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from '@/components/ui/command';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Checkbox } from '@/components/ui/checkbox';
+import { Suspense } from 'react';
 
 
 const ToothIcon = (props: React.SVGProps<SVGSVGElement>) => (
@@ -714,8 +715,12 @@ function BookingDialog({ open, onOpenChange, doctor, onBookingComplete }: { open
     );
 }
 
-export default function AppointmentsPage() {
+function AppointmentsPageComponent() {
     const router = useRouter();
+    const searchParams = useSearchParams();
+    
+    const preselectedHospital = searchParams.get('hospital');
+    
     const [doctors, setDoctors] = useState(initialDoctors);
     const [selectedDoctor, setSelectedDoctor] = useState<any | null>(null);
     const [doctorForBooking, setDoctorForBooking] = useState<any | null>(null);
@@ -727,7 +732,8 @@ export default function AppointmentsPage() {
 
     // Doctor filters
     const [searchQuery, setSearchQuery] = useState('');
-    const [selectedHospital, setSelectedHospital] = useState('all');
+    const [selectedHospital, setSelectedHospital] = useState(preselectedHospital || 'all');
+    
     const [filteredDoctors, setFilteredDoctors] = useState<typeof doctors>([]);
     const [showDoctorList, setShowDoctorList] = useState(false);
     const [displayedDepartments, setDisplayedDepartments] = useState(uniqueDepartments);
@@ -836,7 +842,7 @@ export default function AppointmentsPage() {
         setShowDoctorList(true);
         const lowercasedQuery = query.toLowerCase();
         
-        let doctorsToSort = doctors.filter(doctor => {
+        let doctorsToSort = initialDoctors.filter(doctor => {
             const nameMatch = doctor.name.toLowerCase().includes(lowercasedQuery);
             const specialtyMatch = doctor.specialty.toLowerCase().includes(lowercasedQuery);
             const hospitalMatch = doctor.hospital.toLowerCase().includes(lowercasedQuery);
@@ -887,7 +893,7 @@ export default function AppointmentsPage() {
 
     const handleDepartmentSelect = (departmentValue: string) => {
         setShowDoctorList(true);
-        const filtered = doctors.filter(doctor => {
+        const filtered = initialDoctors.filter(doctor => {
             const hospitalFilterMatch = !selectedHospital || selectedHospital === 'all' || doctor.hospital === selectedHospital;
             const departmentMatch = departmentValue === 'all' || doctor.specialty === departmentValue || (uniqueDepartments.find(d => d.value === departmentValue)?.label === doctor.specialty) || (uniqueDepartments.find(d => d.value === departmentValue)?.label === "Dental" && doctor.specialty.includes("Implantologist"));
             return departmentMatch && hospitalFilterMatch;
@@ -1011,7 +1017,7 @@ export default function AppointmentsPage() {
     };
 
     const searchSuggestions = useMemo(() => {
-        const hospitalDoctors = selectedHospital === 'all' ? doctors : doctors.filter(d => d.hospital === selectedHospital);
+        const hospitalDoctors = selectedHospital === 'all' ? initialDoctors : initialDoctors.filter(d => d.hospital === selectedHospital);
         const hospitalSpecialties = [...new Set(hospitalDoctors.map(d => d.specialty))];
     
         const doctorSuggestions = hospitalDoctors.map(d => ({ type: 'Doctor', value: d.name, icon: StethoscopeIcon }));
@@ -1117,7 +1123,7 @@ export default function AppointmentsPage() {
                                 
                                 <div className="grid grid-cols-[1fr_auto] gap-2">
                                     <Select value={selectedHospital} onValueChange={setSelectedHospital}>
-                                        <SelectTrigger className="h-10 text-xs truncate">
+                                        <SelectTrigger className="h-10 text-sm truncate">
                                             <div className="flex items-center gap-1 truncate">
                                                <Hospital className="h-4 w-4 text-muted-foreground flex-shrink-0" />
                                                <span className="truncate">
@@ -1654,3 +1660,13 @@ export default function AppointmentsPage() {
         </div>
     );
 }
+
+export default function AppointmentsPage() {
+    return (
+        <Suspense fallback={<div>Loading...</div>}>
+            <AppointmentsPageComponent />
+        </Suspense>
+    )
+}
+
+    
