@@ -638,26 +638,28 @@ export function LabReportsClient({
                                         className="border rounded-lg"
                                     >
                                         <CollapsibleTrigger asChild>
-                                            <div className="w-full p-4 flex justify-between items-center hover:bg-muted/50 transition-colors cursor-pointer">
-                                                <div className="flex items-center gap-4">
+                                            <div className="w-full p-4 flex justify-between items-start hover:bg-muted/50 transition-colors cursor-pointer">
+                                                <div className="flex items-start gap-4">
                                                     <Avatar className="h-12 w-12 border">
                                                         <AvatarImage src={lab.logo} data-ai-hint={lab.dataAiHint} />
                                                         <AvatarFallback>{lab.name.substring(0, 2)}</AvatarFallback>
                                                     </Avatar>
-                                                    <div>
+                                                    <div className='flex-1'>
                                                         <div className="flex items-center gap-2">
                                                             <p className="font-bold text-lg text-left">{lab.name}</p>
                                                             {lab.recommended && (
-                                                                <Badge className="bg-yellow-100 text-yellow-800 border-yellow-200">
+                                                                <Badge className="bg-yellow-100 text-yellow-800 border-yellow-200 text-xs px-1.5 py-0.5">
                                                                     <Star className="h-3 w-3 mr-1" />
                                                                     Recommended
                                                                 </Badge>
                                                             )}
                                                         </div>
-                                                        <p className="text-sm text-muted-foreground text-left flex items-center gap-1"><MapPin className="h-3 w-3" /> {lab.location}</p>
+                                                        <Button variant="link" className="p-0 h-auto text-sm" style={{color: 'hsl(var(--primary))'}}>
+                                                            View Details
+                                                        </Button>
                                                     </div>
                                                 </div>
-                                                <Button variant="ghost" size="sm" className="w-9 p-0">
+                                                <Button variant="ghost" size="sm" className="w-9 p-0 self-center">
                                                     {openLab === lab.name ? <ChevronUp className="h-5 w-5" /> : <ChevronDown className="h-5 w-5" />}
                                                     <span className="sr-only">Toggle</span>
                                                 </Button>
@@ -850,10 +852,3 @@ export function LabReportsClient({
         </div>
     );
 }
-
-    
-
-    
-
-    
-
