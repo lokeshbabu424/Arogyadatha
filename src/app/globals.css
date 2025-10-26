@@ -5,9 +5,9 @@
 
 @layer base {
   :root {
-    --background: 220 10% 92%;
+    --background: 220 10% 96%; /* Softer light grey background */
     --foreground: 222 84% 4.9%;
-    --card: 0 0% 100%;
+    --card: 0 0% 100%; /* Pure white cards */
     --card-foreground: 222 84% 4.9%;
     --popover: 0 0% 100%;
     --popover-foreground: 222 84% 4.9%;
@@ -46,9 +46,9 @@
   }
 
   .dark {
-    --background: 222 40% 10%;
+    --background: 240 6% 10%; /* Deep dark background like PhonePe */
     --foreground: 210 40% 98%;
-    --card: 216 20% 15%;
+    --card: 240 5% 15%; /* Lighter dark grey for cards */
     --card-foreground: 210 40% 98%;
     --popover: 222 84% 4.9%;
     --popover-foreground: 210 40% 98%;
@@ -211,3 +211,5 @@
         }
     }
 }
+
+    
