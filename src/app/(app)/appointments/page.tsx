@@ -1084,28 +1084,30 @@ export default function AppointmentsPage() {
                                             <div className="absolute w-full mt-1 z-10">
                                                 <Card className="border bg-background shadow-md">
                                                     <CommandList>
-                                                        {searchSuggestions
-                                                            .filter(s => s.value.toLowerCase().includes(searchQuery.toLowerCase()))
-                                                            .length === 0 ? (
-                                                                <CommandEmpty>No results found.</CommandEmpty>
-                                                            ) : (
-                                                            <CommandGroup heading="Suggestions">
-                                                                {searchSuggestions
-                                                                    .filter(s => s.value.toLowerCase().includes(searchQuery.toLowerCase()))
-                                                                    .slice(0, 10)
-                                                                    .map((suggestion) => (
-                                                                        <CommandItem
-                                                                            key={suggestion.value}
-                                                                            onSelect={() => handleSearchSelect(suggestion.value)}
-                                                                            className="flex items-center gap-2 cursor-pointer"
-                                                                        >
-                                                                            <suggestion.icon className="h-4 w-4 text-muted-foreground" />
-                                                                            <span className="font-semibold text-foreground">{suggestion.value}</span>
-                                                                            <Badge variant="outline" className="ml-auto text-xs">{suggestion.type}</Badge>
-                                                                        </CommandItem>
-                                                                    ))}
-                                                            </CommandGroup>
-                                                        )}
+                                                        <Command>
+                                                            {searchSuggestions
+                                                                .filter(s => s.value.toLowerCase().includes(searchQuery.toLowerCase()))
+                                                                .length === 0 ? (
+                                                                    <CommandEmpty>No results found.</CommandEmpty>
+                                                                ) : (
+                                                                <CommandGroup heading="Suggestions">
+                                                                    {searchSuggestions
+                                                                        .filter(s => s.value.toLowerCase().includes(searchQuery.toLowerCase()))
+                                                                        .slice(0, 10)
+                                                                        .map((suggestion) => (
+                                                                            <CommandItem
+                                                                                key={suggestion.value}
+                                                                                onSelect={() => handleSearchSelect(suggestion.value)}
+                                                                                className="flex items-center gap-2 cursor-pointer"
+                                                                            >
+                                                                                <suggestion.icon className="h-4 w-4 text-muted-foreground" />
+                                                                                <span className="font-semibold text-foreground">{suggestion.value}</span>
+                                                                                <Badge variant="outline" className="ml-auto text-xs">{suggestion.type}</Badge>
+                                                                            </CommandItem>
+                                                                        ))}
+                                                                </CommandGroup>
+                                                            )}
+                                                        </Command>
                                                     </CommandList>
                                                 </Card>
                                             </div>
@@ -1113,12 +1115,12 @@ export default function AppointmentsPage() {
                                     </Command>
                                 </div>
                                 
-                                <div className="grid grid-cols-3 gap-2">
+                                <div className="grid grid-cols-[1fr_1fr_auto] gap-2">
                                     <Select value={selectedHospital} onValueChange={setSelectedHospital}>
                                         <SelectTrigger className="h-10 text-xs">
                                             <div className="flex items-center gap-1 truncate">
                                                <Hospital className="h-4 w-4 text-muted-foreground flex-shrink-0" />
-                                               <SelectValue placeholder="Hospital" />
+                                               <SelectValue placeholder="All Hospitals" />
                                             </div>
                                         </SelectTrigger>
                                         <SelectContent>
@@ -1129,7 +1131,7 @@ export default function AppointmentsPage() {
                                         </SelectContent>
                                     </Select>
                                     <LocationSelector />
-                                    <Button className="h-10 w-full" style={{backgroundColor: 'hsl(var(--nav-appointments))'}} onClick={() => handleFilter()}>
+                                    <Button className="h-10 px-4" style={{backgroundColor: 'hsl(var(--nav-appointments))'}} onClick={() => handleFilter()}>
                                         GO
                                     </Button>
                                 </div>
