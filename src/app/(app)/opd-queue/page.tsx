@@ -7,6 +7,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/com
 import { Badge } from "@/components/ui/badge";
 import { User, Clock, Stethoscope, Briefcase, Plane, Users } from "lucide-react";
 import { cn } from '@/lib/utils';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 
 const getStatusInfo = (status: string) => {
     switch (status) {
@@ -68,30 +69,35 @@ export default function OpdQueuePage() {
         <div className="max-w-md mx-auto space-y-6">
             <div className="text-center">
                 <h1 className="text-3xl font-bold" style={{color: 'hsl(var(--nav-chat))'}}>Smart OPD Status</h1>
-                <p className="text-muted-foreground mt-2">
-                    Live updates for AIMS, Mangalagiri
-                </p>
             </div>
 
             <Card className="border">
-                <CardHeader>
-                    <CardTitle className="text-lg text-center">Doctor's Availability</CardTitle>
-                </CardHeader>
-                <CardContent>
-                    <div className={cn('flex flex-col items-center gap-2 p-4 rounded-lg', currentStatusInfo.bgColor)}>
-                        <div className="flex items-center gap-3">
-                            <StatusIcon className={cn('h-6 w-6', currentStatusInfo.color)}/>
-                            <p className={cn('font-bold text-xl', currentStatusInfo.color)}>
-                                {doctorStatus}
-                            </p>
-                            {currentStatusInfo.indicator && (
-                                <span className="relative flex h-3 w-3">
-                                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-500 opacity-75"></span>
-                                    <span className="relative inline-flex rounded-full h-3 w-3 bg-green-600"></span>
-                                </span>
-                            )}
+                <CardContent className="p-4">
+                    <div className="flex items-center gap-4">
+                         <Avatar className="h-16 w-16 border-2" style={{borderColor: 'hsl(var(--nav-chat))'}}>
+                            <AvatarImage src="https://picsum.photos/seed/govdoc2/100/100" data-ai-hint="hospital icon" />
+                            <AvatarFallback>OP</AvatarFallback>
+                        </Avatar>
+                        <div>
+                            <h2 className="font-bold text-xl">Orthopedics OP</h2>
+                            <p className="text-muted-foreground font-semibold">AIMS, Mangalagiri</p>
                         </div>
-                        <p className={cn('text-sm font-medium', currentStatusInfo.color)}>{currentStatusInfo.teluguStatus}</p>
+                    </div>
+                     <div className={cn('flex items-center gap-3 p-3 mt-4 rounded-lg border', currentStatusInfo.bgColor)}>
+                        <StatusIcon className={cn('h-6 w-6', currentStatusInfo.color)}/>
+                        <div className='flex-1'>
+                            <p className={cn('font-bold text-lg', currentStatusInfo.color)}>
+                                {doctorStatus} ({currentStatusInfo.teluguStatus})
+                            </p>
+                            <p className={cn('text-xs font-medium', currentStatusInfo.color)}>{currentStatusInfo.details}</p>
+                            <p className={cn('text-xs font-medium', currentStatusInfo.color)}>{currentStatusInfo.teluguDetails}</p>
+                        </div>
+                        {currentStatusInfo.indicator && (
+                            <span className="relative flex h-3 w-3">
+                                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-500 opacity-75"></span>
+                                <span className="relative inline-flex rounded-full h-3 w-3 bg-green-600"></span>
+                            </span>
+                        )}
                     </div>
                 </CardContent>
             </Card>
@@ -119,7 +125,7 @@ export default function OpdQueuePage() {
                 <CardHeader className="pb-2">
                     <CardTitle className="text-base text-muted-foreground flex items-center justify-center gap-2">
                         <Users className="h-5 w-5" />
-                        Total OPs Today
+                        Total OPs for Doctor Today
                     </CardTitle>
                 </CardHeader>
                 <CardContent>
