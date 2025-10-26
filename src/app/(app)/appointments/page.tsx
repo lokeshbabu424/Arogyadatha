@@ -922,7 +922,7 @@ export default function AppointmentsPage() {
      const handleBookingComplete = (details: any) => {
         toast({
             title: "Appointment Booked!",
-            description: `Your appointment with ${details.doctor.name} on ${format(details.date, "PPP")} at ${details.time} is confirmed.`,
+            description: `Your appointment with ${details.doctor.name} on ${details.date.toLocaleDateString()} at ${details.time} is confirmed.`,
         });
     };
 
@@ -938,7 +938,7 @@ export default function AppointmentsPage() {
     const filteredAppointments = useMemo(() => {
         return appointments.filter((appt) => {
             const doctorMatch = filterDoctor === 'all' || appt.initialDoctor === filterDoctor || appt.prescriptions.some(p => p.doctor === filterDoctor);
-            const dateMatch = !filterDate || format(new Date(appt.date), 'yyyy-MM-dd') === format(new Date(filterDate), 'yyyy-MM-dd');
+            const dateMatch = !filterDate || appt.date === filterDate.toLocaleDateString();
     
             if (!historySearchTerm) {
                 return doctorMatch && dateMatch;
@@ -974,7 +974,7 @@ export default function AppointmentsPage() {
     const clearFilters = () => {
         setHistorySearchTerm('');
         setFilterDoctor('all');
-        setFilterDate(undefined);
+        setFilterDate(null);
     };
 
     const handleBackToDepartments = () => {
@@ -996,21 +996,10 @@ export default function AppointmentsPage() {
                 if (apptIndex === appointmentId) {
                     const newPrescriptions = appt.prescriptions.map((p, pIndex) => {
                         if (pIndex === prescriptionId) {
-                            if(p.prescriptionImages){
-                                return {
-                                    ...p,
-                                    prescriptionImages: [...p.prescriptionImages, newImage]
-                                };
-                            } else { 
-                                 const newDetails = [...p.details, {
-                                     name: "Uploaded Report",
-                                     date: format(reportDate, 'yyyy-MM-dd'),
-                                     status: 'Pending Review',
-                                     labName: labName,
-                                     reportImage: newImage,
-                                 }];
-                                 return {...p, details: newDetails};
-                            }
+                            return {
+                                ...p,
+                                prescriptionImages: [...p.prescriptionImages, newImage]
+                            };
                         }
                         return p;
                     });
@@ -1039,12 +1028,12 @@ export default function AppointmentsPage() {
         handleFilter(value);
     };
 
-    const handleAdvancedFilterChange = (filterType: keyof typeof advancedFilters, value: string | boolean) => {
+    const handleAdvancedFilterChange = (filterType: string, value: string | boolean) => {
         setAdvancedFilters(prev => {
             if (typeof value === 'boolean') {
                 return { ...prev, [filterType]: value };
             }
-            const currentValues = prev[filterType as 'consultationType' | 'gender'] as string[];
+            const currentValues = prev[filterType];
             const newValues = currentValues.includes(value)
                 ? currentValues.filter(v => v !== value)
                 : [...currentValues, value];
@@ -1124,12 +1113,12 @@ export default function AppointmentsPage() {
                                     </Command>
                                 </div>
                                 
-                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                                <div className="grid grid-cols-3 gap-2">
                                     <Select value={selectedHospital} onValueChange={setSelectedHospital}>
-                                        <SelectTrigger>
-                                            <div className="flex items-center gap-2 text-sm truncate">
+                                        <SelectTrigger className="h-10 text-xs">
+                                            <div className="flex items-center gap-1 truncate">
                                                <Hospital className="h-4 w-4 text-muted-foreground flex-shrink-0" />
-                                               <SelectValue placeholder="Select Hospital" />
+                                               <SelectValue placeholder="Hospital" />
                                             </div>
                                         </SelectTrigger>
                                         <SelectContent>
@@ -1139,12 +1128,10 @@ export default function AppointmentsPage() {
                                             ))}
                                         </SelectContent>
                                     </Select>
-                                    <div className='flex gap-2'>
-                                        <LocationSelector />
-                                        <Button className="h-10 w-16" style={{backgroundColor: 'hsl(var(--nav-appointments))'}} onClick={() => handleFilter()}>
-                                            GO
-                                        </Button>
-                                    </div>
+                                    <LocationSelector />
+                                    <Button className="h-10 w-full" style={{backgroundColor: 'hsl(var(--nav-appointments))'}} onClick={() => handleFilter()}>
+                                        GO
+                                    </Button>
                                 </div>
 
                                 <div className="flex items-center gap-2 mt-2">
@@ -1157,7 +1144,7 @@ export default function AppointmentsPage() {
                                             <DialogTrigger asChild>
                                                 <Button variant="outline" className="h-9 relative">
                                                     <ArrowUpDown className="h-4 w-4 mr-1 sm:mr-2"/>
-                                                    <span className="sm:inline">Sort</span>
+                                                    <span className="hidden sm:inline">Sort</span>
                                                     {sortOption !== 'recommended' && (
                                                         <span className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-primary text-primary-foreground text-xs">
                                                             1
@@ -1183,7 +1170,7 @@ export default function AppointmentsPage() {
                                             <DialogTrigger asChild>
                                                 <Button variant="outline" className="h-9 relative">
                                                     <SlidersHorizontal className="h-4 w-4 mr-1 sm:mr-2"/>
-                                                    <span className="sm:inline">Filter</span>
+                                                    <span className="hidden sm:inline">Filter</span>
                                                     {activeFilterCount > 0 && (
                                                         <span className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-primary text-primary-foreground text-xs">
                                                             {activeFilterCount}
@@ -1365,7 +1352,7 @@ export default function AppointmentsPage() {
                                         )}
                                     >
                                         <CalendarIcon className="mr-2 h-4 w-4" />
-                                        {filterDate ? format(filterDate, "dd-MMM-yyyy") : <span>Filter by date</span>}
+                                        {filterDate ? filterDate.toLocaleDateString() : <span>Filter by date</span>}
                                     </Button>
                                     </PopoverTrigger>
                                     <PopoverContent className="w-auto p-0">
@@ -1395,7 +1382,7 @@ export default function AppointmentsPage() {
                                                 <div>
                                                     <p className="text-xl font-bold">{appt.problem}</p>
                                                     <div className="text-base font-semibold text-muted-foreground mt-1">{appt.specialty}</div>
-                                                    <div className="text-sm text-muted-foreground mt-1 flex items-center gap-2"><Calendar className="h-4 w-4"/> First seen: {format(new Date(appt.date), 'dd-MMM-yyyy')} by {appt.initialDoctor}</div>
+                                                    <div className="text-sm text-muted-foreground mt-1 flex items-center gap-2"><Calendar className="h-4 w-4"/> First seen: {appt.date} by {appt.initialDoctor}</div>
                                                 </div>
                                             </div>
                                             <ChevronDown className="h-6 w-6 transition-transform duration-200 [&[data-state=open]]:rotate-180 flex-shrink-0 mt-1" />
@@ -1693,3 +1680,5 @@ export default function AppointmentsPage() {
         </div>
     );
 }
+
+    
