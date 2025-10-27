@@ -6,7 +6,7 @@ import { useState, useEffect, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { User, Clock, Stethoscope, Briefcase, Plane, Users, Globe, Phone, MapPin, HelpCircle } from "lucide-react";
+import { User, Clock, Stethoscope, Briefcase, Plane, Users, Globe, Phone, MapPin, HelpCircle, Video, Hospital as HospitalIcon } from "lucide-react";
 import { cn } from '@/lib/utils';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -89,6 +89,7 @@ function OpdQueueContent() {
     const avatar = searchParams.get('avatar') || "https://picsum.photos/seed/govdoc2/100/100";
     const dataAiHint = searchParams.get('dataAiHint') || "hospital icon";
     const reason = searchParams.get('reason') || "General Consultation";
+    const consultationType = searchParams.get('consultationType') || "Offline";
     const hospitalInfo = hospitalsData[hospitalName];
 
     const currentStatusInfo = getStatusInfo(doctorStatus);
@@ -99,6 +100,10 @@ function OpdQueueContent() {
             <div className="text-center">
                 <h1 className="text-3xl font-bold" style={{color: 'hsl(var(--primary))'}}>Smart OPD Status</h1>
                  <p className="text-lg font-bold mt-2">{reason}</p>
+                 <Badge variant="outline" className="mt-2 font-semibold">
+                    {consultationType === 'Online' ? <Video className="mr-2 h-4 w-4"/> : <HospitalIcon className="mr-2 h-4 w-4"/>}
+                    {consultationType === 'Online' ? 'Online Video Consultation' : 'In-person Hospital Visit'}
+                 </Badge>
             </div>
 
             <Card className="border">

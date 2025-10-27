@@ -10,7 +10,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Input } from "@/components/ui/input";
-import { Search, MapPin, HeartPulse, Bone, Brain, Stethoscope as StethoscopeIcon, Baby, Leaf, Phone, Globe, Share2, Copy, Loader2, Star, Calendar, History, ChevronDown, FileText, Pill, CheckCircle, XCircle, Filter, X, PartyPopper, MessageSquare, Upload, Printer, Download, View, XCircleIcon, ImageIcon, File as FileIcon, Sparkles, Map as MapIcon, Clock, PlusCircle, Pencil, Trash2, CreditCard, Lock, Sun, Moon, Separator as SeparatorIcon, ArrowLeft, ChevronRight, HelpCircle, Wifi, Hospital, Briefcase, User, Wallet, Users, HeartHandshake, Bot, Shield, Droplets, SlidersHorizontal, ArrowUpDown } from "lucide-react";
+import { Search, MapPin, HeartPulse, Bone, Brain, Stethoscope as StethoscopeIcon, Baby, Leaf, Phone, Globe, Share2, Copy, Loader2, Star, Calendar, History, ChevronDown, FileText, Pill, CheckCircle, XCircle, Filter, X, PartyPopper, MessageSquare, Upload, Printer, Download, View, XCircleIcon, ImageIcon, File as FileIcon, Sparkles, Map as MapIcon, Clock, PlusCircle, Pencil, Trash2, CreditCard, Lock, Sun, Moon, Separator as SeparatorIcon, ArrowLeft, ChevronRight, HelpCircle, Wifi, Hospital, Briefcase, User, Wallet, Users, HeartHandshake, Bot, Shield, Droplets, SlidersHorizontal, ArrowUpDown, Video, Landmark } from "lucide-react";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger, DialogFooter, DialogClose } from '@/components/ui/dialog';
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogHeader, AlertDialogTitle, AlertDialogFooter, AlertDialogTrigger } from '@/components/ui/alert-dialog';
 import { useToast } from '@/hooks/use-toast';
@@ -483,26 +483,21 @@ const DateSelector = ({ selectedDate, onSelectDate }: { selectedDate: Date, onSe
 
 function BookingDialog({ open, onOpenChange, doctor, onBookingComplete, existingProblems }: { open: boolean, onOpenChange: (open: boolean) => void, doctor: any | null, onBookingComplete: (details: any) => void, existingProblems: string[] }) {
     const [step, setStep] = useState(1);
+    const [consultationType, setConsultationType] = useState<'Online' | 'Offline' | null>(null);
+    const [paymentMethod, setPaymentMethod] = useState<'Online' | 'Offline' | null>(null);
     const [selectedDate, setSelectedDate] = useState(addDays(new Date(), 1));
     const [selectedTime, setSelectedTime] = useState<string | null>(null);
-    const [paymentMethod, setPaymentMethod] = useState('Arogyadhatha Wallet');
     const [visitReason, setVisitReason] = useState('');
     const [selectedExistingProblem, setSelectedExistingProblem] = useState('');
     
     const router = useRouter();
 
     const handleContinue = () => {
-        if (!doctor || !selectedTime) return;
-        setStep(2);
-    };
-    
-    const handleReasonContinue = () => {
-        if (!visitReason && !selectedExistingProblem) return;
-        setStep(3);
+        setStep(prev => prev + 1);
     };
 
     const handleBack = () => {
-        setStep(step - 1);
+        setStep(prev => prev - 1);
     };
     
     const handlePay = () => {
@@ -514,30 +509,34 @@ function BookingDialog({ open, onOpenChange, doctor, onBookingComplete, existing
             time: selectedTime,
             reason: finalReason,
             isFollowUp,
+            consultationType,
         });
-        const query = new URLSearchParams({
+
+        const queryParams = new URLSearchParams({
             doctorName: doctor.name,
             hospital: doctor.hospital,
             specialty: doctor.specialty,
             avatar: doctor.avatar,
             dataAiHint: doctor.dataAiHint,
-            reason: finalReason
-        }).toString();
-        router.push(`/opd-queue?${query}`);
+            reason: finalReason,
+            consultationType: consultationType || '',
+        });
+
+        if (consultationType === 'Online') {
+            router.push(`/video-call?${queryParams.toString()}`);
+        } else {
+            router.push(`/opd-queue?${queryParams.toString()}`);
+        }
         onOpenChange(false);
     };
     
-    const selectPaymentMethod = (method: string) => {
-        setPaymentMethod(method);
-        setStep(4);
-    };
-
     useEffect(() => {
         if (open) {
             setStep(1);
+            setConsultationType(null);
+            setPaymentMethod(null);
             setSelectedTime(null);
             setSelectedDate(addDays(new Date(), 1));
-            setPaymentMethod('Arogyadhatha Wallet');
             setVisitReason('');
             setSelectedExistingProblem('');
         }
@@ -551,13 +550,19 @@ function BookingDialog({ open, onOpenChange, doctor, onBookingComplete, existing
     
     const getDialogTitle = () => {
         switch (step) {
-            case 1: return 'Book Consult';
+            case 1: return 'Consultation Type';
             case 2: return 'Reason for Visit';
-            case 3: return 'Payment Summary';
-            case 4: return 'Payment Options';
+            case 3: return 'Select Time';
+            case 4: return 'Payment Summary';
+            case 5: return 'Payment Options';
             default: return '';
         }
     };
+
+    const canContinueToReason = step === 1 && consultationType !== null;
+    const canContinueToTime = step === 2 && (visitReason !== '' || selectedExistingProblem !== '');
+    const canContinueToPayment = step === 3 && selectedTime !== null;
+    const canPay = step === 4 && (paymentMethod !== null || consultationType === 'Offline');
 
     return (
         <Dialog open={open} onOpenChange={onOpenChange}>
@@ -575,6 +580,59 @@ function BookingDialog({ open, onOpenChange, doctor, onBookingComplete, existing
 
                 <div className="flex-1 overflow-y-auto">
                     {step === 1 && (
+                        <div className="p-4 space-y-4">
+                            <h3 className="text-center font-semibold">How would you like to consult?</h3>
+                            <Card className={cn("cursor-pointer", consultationType === "Online" && "border-2 border-primary")} onClick={() => setConsultationType("Online")} style={{borderColor: consultationType === 'Online' ? 'hsl(var(--nav-appointments))' : ''}}>
+                                <CardContent className="p-4 flex items-center gap-4">
+                                    <Video className="h-8 w-8 text-primary" style={{color: 'hsl(var(--nav-appointments))'}} />
+                                    <div>
+                                        <p className="font-bold text-lg">Online Video Call</p>
+                                        <p className="text-sm text-muted-foreground">Consult from anywhere</p>
+                                    </div>
+                                </CardContent>
+                            </Card>
+                            <Card className={cn("cursor-pointer", consultationType === "Offline" && "border-2 border-primary")} onClick={() => setConsultationType("Offline")} style={{borderColor: consultationType === 'Offline' ? 'hsl(var(--nav-appointments))' : ''}}>
+                                <CardContent className="p-4 flex items-center gap-4">
+                                    <Hospital className="h-8 w-8 text-primary" style={{color: 'hsl(var(--nav-appointments))'}} />
+                                    <div>
+                                        <p className="font-bold text-lg">In-person Hospital Visit</p>
+                                        <p className="text-sm text-muted-foreground">Visit the doctor at the clinic</p>
+                                    </div>
+                                </CardContent>
+                            </Card>
+                        </div>
+                    )}
+                     {step === 2 && (
+                        <div className="p-4 space-y-4">
+                            <div className="space-y-2">
+                                <Label htmlFor="new-problem" className="text-xl font-bold text-foreground">New Problem / Symptoms</Label>
+                                <Input
+                                    id="new-problem"
+                                    placeholder="e.g., 'Fever and headache'"
+                                    value={visitReason}
+                                    onChange={(e) => { setVisitReason(e.target.value); setSelectedExistingProblem(''); }}
+                                    className="h-12 text-base"
+                                />
+                            </div>
+                            <div className="flex items-center">
+                                <Separator className="flex-1" />
+                                <span className="px-2 text-sm text-muted-foreground">OR</span>
+                                <Separator className="flex-1" />
+                            </div>
+                            <div className="space-y-2">
+                                <Label className="text-xl font-bold text-foreground">Follow-up for Existing Problem</Label>
+                                <RadioGroup value={selectedExistingProblem} onValueChange={(val) => { setSelectedExistingProblem(val); setVisitReason(''); }}>
+                                    {existingProblems.map(problem => (
+                                        <div key={problem} className="flex items-center space-x-3 p-3 rounded-md hover:bg-muted border bg-background">
+                                            <RadioGroupItem value={problem} id={problem} />
+                                            <Label htmlFor={problem} className="font-bold text-lg text-foreground">{problem}</Label>
+                                        </div>
+                                    ))}
+                                </RadioGroup>
+                            </div>
+                        </div>
+                    )}
+                    {step === 3 && (
                          <div className="p-4 space-y-6">
                             <Card>
                                 <CardContent className="p-4 flex justify-between items-center">
@@ -607,36 +665,7 @@ function BookingDialog({ open, onOpenChange, doctor, onBookingComplete, existing
                             <p className="text-xs text-center text-muted-foreground pt-2">*Includes a free chat follow-up for 3 days post-consultation.</p>
                         </div>
                     )}
-                    {step === 2 && (
-                        <div className="p-4 space-y-4">
-                            <div className="space-y-2">
-                                <Label htmlFor="new-problem" className="text-lg font-bold text-foreground">New Problem / Symptoms</Label>
-                                <Input
-                                    id="new-problem"
-                                    placeholder="e.g., 'Fever and headache'"
-                                    value={visitReason}
-                                    onChange={(e) => { setVisitReason(e.target.value); setSelectedExistingProblem(''); }}
-                                />
-                            </div>
-                            <div className="flex items-center">
-                                <Separator className="flex-1" />
-                                <span className="px-2 text-sm text-muted-foreground">OR</span>
-                                <Separator className="flex-1" />
-                            </div>
-                            <div className="space-y-2">
-                                <Label className="text-lg font-bold text-foreground">Follow-up for Existing Problem</Label>
-                                <RadioGroup value={selectedExistingProblem} onValueChange={(val) => { setSelectedExistingProblem(val); setVisitReason(''); }}>
-                                    {existingProblems.map(problem => (
-                                        <div key={problem} className="flex items-center space-x-3 p-2 rounded-md hover:bg-muted">
-                                            <RadioGroupItem value={problem} id={problem} />
-                                            <Label htmlFor={problem} className="font-bold text-base text-foreground">{problem}</Label>
-                                        </div>
-                                    ))}
-                                </RadioGroup>
-                            </div>
-                        </div>
-                    )}
-                    {step === 3 && (
+                    {step === 4 && (
                         <div className="p-4 space-y-4">
                             <Card>
                                 <CardHeader className="pb-2">
@@ -659,15 +688,6 @@ function BookingDialog({ open, onOpenChange, doctor, onBookingComplete, existing
                                 </CardContent>
                             </Card>
                             
-                            <Card>
-                                <CardHeader className="pb-2">
-                                    <CardTitle className="text-base">Reason for Visit</CardTitle>
-                                </CardHeader>
-                                <CardContent>
-                                    <p className="font-semibold text-primary" style={{color: 'hsl(var(--nav-appointments))'}}>{selectedExistingProblem || visitReason}</p>
-                                </CardContent>
-                            </Card>
-
                              <Card>
                                 <CardHeader className="flex-row justify-between items-center pb-2">
                                     <CardTitle className="text-base">Your Details</CardTitle>
@@ -679,48 +699,43 @@ function BookingDialog({ open, onOpenChange, doctor, onBookingComplete, existing
                                 </CardContent>
                             </Card>
 
-                             <Card className="cursor-pointer hover:bg-muted/50" onClick={() => setStep(4)}>
+                            <h3 className="font-bold text-lg">Payment Method</h3>
+                             {consultationType === 'Offline' && (
+                                <Card className={cn("cursor-pointer", paymentMethod === 'Offline' && 'border-2 border-primary')} onClick={() => setPaymentMethod('Offline')} style={{borderColor: paymentMethod === 'Offline' ? 'hsl(var(--nav-appointments))' : ''}}>
+                                    <CardContent className="p-4 flex items-center gap-3">
+                                        <Landmark className="h-6 w-6 text-muted-foreground" />
+                                        <div>
+                                            <p className="font-bold">Pay at Hospital</p>
+                                            <p className="text-sm text-muted-foreground">Pay directly at the hospital counter</p>
+                                        </div>
+                                    </CardContent>
+                                </Card>
+                            )}
+
+                             <Card className={cn("cursor-pointer", paymentMethod === 'Online' && 'border-2 border-primary')} onClick={() => setStep(5)} style={{borderColor: paymentMethod === 'Online' ? 'hsl(var(--nav-appointments))' : ''}}>
                                 <CardContent className="p-4 flex justify-between items-center">
                                     <div className="flex items-center gap-3">
-                                        {paymentMethod.includes('Wallet') ? <Wallet className="h-6 w-6 text-muted-foreground" /> : <CreditCard className="h-6 w-6 text-muted-foreground" />}
+                                        <CreditCard className="h-6 w-6 text-muted-foreground" />
                                         <div>
-                                            <p className="font-bold">{paymentMethod}</p>
-                                            {paymentMethod.includes('Wallet') && <p className="text-sm text-muted-foreground">Balance: <span className="font-semibold text-green-600">₹150.00</span></p>}
+                                            <p className="font-bold">Pay Online</p>
+                                            <p className="text-sm text-muted-foreground">UPI, Credit/Debit Card</p>
                                         </div>
                                     </div>
                                     <ChevronRight className="h-5 w-5 text-muted-foreground" />
                                 </CardContent>
                             </Card>
+
                          </div>
                     )}
-                    {step === 4 && (
+                     {step === 5 && (
                         <div className='p-4 space-y-6'>
                              <p className="font-bold text-center -mb-2">₹{totalPaid.toFixed(2)}</p>
                              <div>
                                 <h3 className='font-bold text-lg mb-2'>UPI Apps</h3>
                                 <div className='space-y-1'>
-                                    <Button variant="ghost" className='w-full justify-start h-14' onClick={() => selectPaymentMethod('Google Pay')}>
-                                        <Image src="https://picsum.photos/seed/gpay/40/40" alt="GPay" width={24} height={24} className='mr-4' data-ai-hint="google pay logo"/> Google Pay
-                                        <ChevronRight className='ml-auto h-5 w-5 text-muted-foreground'/>
-                                    </Button>
+                                    <Button variant="ghost" className='w-full justify-start h-14' onClick={() => { setPaymentMethod('Online'); handlePay(); }}><Image src="https://picsum.photos/seed/gpay/40/40" alt="GPay" width={24} height={24} className='mr-4' data-ai-hint="google pay logo"/> Google Pay<ChevronRight className='ml-auto h-5 w-5 text-muted-foreground'/></Button>
                                     <Separator/>
-                                    <Button variant="ghost" className='w-full justify-start h-14' onClick={() => selectPaymentMethod('PhonePe')}>
-                                        <Image src="https://picsum.photos/seed/phonepe/40/40" alt="PhonePe" width={24} height={24} className='mr-4' data-ai-hint="phonepe logo"/> PhonePe
-                                         <ChevronRight className='ml-auto h-5 w-5 text-muted-foreground'/>
-                                    </Button>
-                                    <Separator/>
-                                    <Button variant="ghost" className='w-full justify-start h-14' onClick={() => selectPaymentMethod('Paytm')}>
-                                        <Image src="https://picsum.photos/seed/paytm/40/40" alt="Paytm" width={24} height={24} className='mr-4' data-ai-hint="paytm logo"/> Paytm
-                                         <ChevronRight className='ml-auto h-5 w-5 text-muted-foreground'/>
-                                    </Button>
-                                    <Separator/>
-                                     <Button variant="ghost" className='w-full justify-start h-14 text-primary' style={{color: 'hsl(var(--nav-appointments))'}}>
-                                        <PlusCircle className="mr-4 h-6 w-6"/> 
-                                        <div>
-                                            <p className='font-bold text-left'>Add New UPI ID</p>
-                                            <p className='text-xs text-muted-foreground font-normal'>You need to have a registered UPI ID</p>
-                                        </div>
-                                    </Button>
+                                    <Button variant="ghost" className='w-full justify-start h-14' onClick={() => { setPaymentMethod('Online'); handlePay(); }}><Image src="https://picsum.photos/seed/phonepe/40/40" alt="PhonePe" width={24} height={24} className='mr-4' data-ai-hint="phonepe logo"/> PhonePe<ChevronRight className='ml-auto h-5 w-5 text-muted-foreground'/></Button>
                                 </div>
                              </div>
                              <div>
@@ -740,25 +755,18 @@ function BookingDialog({ open, onOpenChange, doctor, onBookingComplete, existing
                 </div>
 
                 <DialogFooter className="p-4 border-t bg-background">
-                    {step === 1 && (
-                        <Button onClick={handleContinue} disabled={!selectedTime} className="w-full h-12 text-lg" style={{backgroundColor: 'hsl(var(--nav-appointments))'}}>
-                            Continue
-                        </Button>
-                    )}
-                    {step === 2 && (
-                         <Button onClick={handleReasonContinue} disabled={!visitReason && !selectedExistingProblem} className="w-full h-12 text-lg" style={{backgroundColor: 'hsl(var(--nav-appointments))'}}>
-                            Continue
-                        </Button>
-                    )}
-                    {step === 3 && (
-                         <div className="flex justify-between items-center w-full">
+                    {step === 1 && <Button onClick={handleContinue} disabled={!canContinueToReason} className="w-full h-12 text-lg" style={{backgroundColor: 'hsl(var(--nav-appointments))'}}>Continue</Button>}
+                    {step === 2 && <Button onClick={handleContinue} disabled={!canContinueToTime} className="w-full h-12 text-lg" style={{backgroundColor: 'hsl(var(--nav-appointments))'}}>Continue</Button>}
+                    {step === 3 && <Button onClick={handleContinue} disabled={!canContinueToPayment} className="w-full h-12 text-lg" style={{backgroundColor: 'hsl(var(--nav-appointments))'}}>Continue</Button>}
+                    {step === 4 && (
+                        <div className="flex justify-between items-center w-full">
                             <div>
                                 <p className="text-xl font-bold">₹{totalPaid.toFixed(2)}</p>
-                                <button className="text-xs text-primary font-semibold" style={{color: 'hsl(var(--nav-appointments))'}} onClick={() => setStep(4)}>Payment method</button>
+                                <button className="text-xs text-primary font-semibold" style={{color: 'hsl(var(--nav-appointments))'}} onClick={() => {}}>Payment method</button>
                             </div>
-                            <Button className="h-12 px-6" style={{backgroundColor: 'hsl(var(--nav-appointments))'}} onClick={handlePay}>
+                            <Button className="h-12 px-6" style={{backgroundColor: 'hsl(var(--nav-appointments))'}} onClick={handlePay} disabled={paymentMethod !== 'Offline'}>
                                 <div className="flex flex-col items-end -my-1">
-                                    <span className="text-lg font-bold leading-tight">Pay Now</span>
+                                    <span className="text-lg font-bold leading-tight">{paymentMethod === 'Offline' ? "Confirm Booking" : "Pay Now"}</span>
                                 </div>
                                 <ChevronRight className="ml-2 h-5 w-5" />
                             </Button>
@@ -984,7 +992,7 @@ function AppointmentsPageComponent() {
      const handleBookingComplete = (details: any) => {
         toast({
             title: "Appointment Booked!",
-            description: `Your appointment for ${details.reason} with ${details.doctor.name} on ${details.date.toLocaleDateString()} at ${details.time} is confirmed.`,
+            description: `Your ${details.consultationType} appointment for ${details.reason} with ${details.doctor.name} on ${details.date.toLocaleDateString()} at ${details.time} is confirmed.`,
         });
 
         if (details.isFollowUp) {
@@ -995,7 +1003,7 @@ function AppointmentsPageComponent() {
                         status: 'Active',
                         date: format(details.date, 'MMM d, yyyy'),
                         doctor: details.doctor.name,
-                        summary: `Booked a new consultation.`,
+                        summary: `Booked a new ${details.consultationType} consultation.`,
                         medicines: [],
                         prescriptionImages: [],
                         details: []
@@ -1016,7 +1024,7 @@ function AppointmentsPageComponent() {
                         status: "Active",
                         date: format(details.date, 'MMM d, yyyy'),
                         doctor: details.doctor.name,
-                        summary: `Initial consultation booked for "${details.reason}".`,
+                        summary: `Initial ${details.consultationType} consultation booked for "${details.reason}".`,
                         medicines: [],
                         prescriptionImages: [],
                         details: [],
