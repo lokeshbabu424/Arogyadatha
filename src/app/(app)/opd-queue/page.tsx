@@ -233,7 +233,6 @@ function OpdQueueContent() {
         <div className="max-w-4xl mx-auto space-y-6">
             <div className="text-center">
                 <h1 className="text-3xl font-bold" style={{color: 'hsl(var(--primary))'}}>Live Consultations</h1>
-                 <p className="text-muted-foreground mt-2">Track your upcoming appointments and video calls.</p>
             </div>
             
             <Tabs defaultValue={defaultTab} className="w-full">
