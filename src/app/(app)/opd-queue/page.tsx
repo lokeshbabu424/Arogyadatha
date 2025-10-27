@@ -237,16 +237,18 @@ function OpdQueueContent() {
             </div>
             
             <Tabs defaultValue={defaultTab} className="w-full">
-                <TabsList className="grid w-full grid-cols-2">
-                    <TabsTrigger value="opd-status">
-                        <HospitalIcon className="mr-2 h-4 w-4"/> In-person Hospital Visit
-                         {opdAppointments.length > 0 && <Badge className="ml-2 rounded-full">{opdAppointments.length}</Badge>}
-                    </TabsTrigger>
-                    <TabsTrigger value="video-call">
-                        <Video className="mr-2 h-4 w-4"/> Video Call Service
-                         {videoAppointments.length > 0 && <Badge className="ml-2 rounded-full">{videoAppointments.length}</Badge>}
-                    </TabsTrigger>
-                </TabsList>
+                <div className="border rounded-lg p-1 bg-muted">
+                    <TabsList className="grid w-full grid-cols-2">
+                        <TabsTrigger value="opd-status" className="font-bold flex items-center gap-2">
+                            <HospitalIcon className="h-4 w-4"/> Hospital Visit
+                             {opdAppointments.length > 0 && <Badge className="ml-1 h-5 w-5 p-0 flex items-center justify-center rounded-full">{opdAppointments.length}</Badge>}
+                        </TabsTrigger>
+                        <TabsTrigger value="video-call" className="font-bold flex items-center gap-2">
+                            <Video className="h-4 w-4"/> Video Call
+                             {videoAppointments.length > 0 && <Badge className="ml-1 h-5 w-5 p-0 flex items-center justify-center rounded-full">{videoAppointments.length}</Badge>}
+                        </TabsTrigger>
+                    </TabsList>
+                </div>
                 <TabsContent value="opd-status" className="mt-6">
                     <div className="space-y-6">
                         {opdAppointments.length > 0 ? opdAppointments.map((appt, index) => (
@@ -256,8 +258,8 @@ function OpdQueueContent() {
                            </div>
                         )) : (
                             <Card className="text-center p-8">
-                                <CardTitle>No In-person Appointments</CardTitle>
-                                <CardDescription>You have no upcoming hospital visits.</CardDescription>
+                                <CardTitle>No Hospital Visits</CardTitle>
+                                <CardDescription>You have no upcoming hospital appointments.</CardDescription>
                             </Card>
                         )}
                     </div>
@@ -301,3 +303,5 @@ function OpdQueueSkeleton() {
         </div>
     )
 }
+
+    
