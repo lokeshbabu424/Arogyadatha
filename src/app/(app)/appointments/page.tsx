@@ -562,13 +562,13 @@ function BookingDialog({ open, onOpenChange, doctor, onBookingComplete, existing
     return (
         <Dialog open={open} onOpenChange={onOpenChange}>
             <DialogContent className="sm:max-w-md p-0 flex flex-col h-auto max-h-[90vh]">
-                <DialogHeader className="p-4 border-b flex-row items-center">
+                <DialogHeader className="p-4 border-b flex flex-row items-center space-y-0">
                     {step > 1 && (
-                        <Button variant="ghost" size="icon" onClick={handleBack} className="mr-2">
+                        <Button variant="ghost" size="icon" onClick={handleBack} className="mr-2 h-8 w-8">
                             <ArrowLeft className="h-5 w-5" />
                         </Button>
                     )}
-                    <DialogTitle className={cn("text-xl", step > 1 && "text-center flex-1")}>
+                    <DialogTitle className={cn("text-xl", step > 1 && "flex-1 text-center")}>
                         {getDialogTitle()}
                     </DialogTitle>
                 </DialogHeader>
@@ -610,7 +610,7 @@ function BookingDialog({ open, onOpenChange, doctor, onBookingComplete, existing
                     {step === 2 && (
                         <div className="p-4 space-y-4">
                             <div className="space-y-2">
-                                <Label htmlFor="new-problem">New Problem / Symptoms</Label>
+                                <Label htmlFor="new-problem" className="text-lg font-bold text-foreground">New Problem / Symptoms</Label>
                                 <Input
                                     id="new-problem"
                                     placeholder="e.g., 'Fever and headache'"
@@ -624,12 +624,12 @@ function BookingDialog({ open, onOpenChange, doctor, onBookingComplete, existing
                                 <Separator className="flex-1" />
                             </div>
                             <div className="space-y-2">
-                                <Label>Follow-up for Existing Problem</Label>
+                                <Label className="text-lg font-bold text-foreground">Follow-up for Existing Problem</Label>
                                 <RadioGroup value={selectedExistingProblem} onValueChange={(val) => { setSelectedExistingProblem(val); setVisitReason(''); }}>
                                     {existingProblems.map(problem => (
-                                        <div key={problem} className="flex items-center space-x-2 p-2 rounded-md hover:bg-muted">
+                                        <div key={problem} className="flex items-center space-x-3 p-2 rounded-md hover:bg-muted">
                                             <RadioGroupItem value={problem} id={problem} />
-                                            <Label htmlFor={problem} className="font-normal">{problem}</Label>
+                                            <Label htmlFor={problem} className="font-bold text-base text-foreground">{problem}</Label>
                                         </div>
                                     ))}
                                 </RadioGroup>
