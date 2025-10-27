@@ -481,16 +481,24 @@ const DateSelector = ({ selectedDate, onSelectDate }: { selectedDate: Date, onSe
     );
 };
 
-function BookingDialog({ open, onOpenChange, doctor, onBookingComplete }: { open: boolean, onOpenChange: (open: boolean) => void, doctor: any | null, onBookingComplete: (details: any) => void }) {
+function BookingDialog({ open, onOpenChange, doctor, onBookingComplete, existingProblems }: { open: boolean, onOpenChange: (open: boolean) => void, doctor: any | null, onBookingComplete: (details: any) => void, existingProblems: string[] }) {
     const [step, setStep] = useState(1);
     const [selectedDate, setSelectedDate] = useState(addDays(new Date(), 1));
     const [selectedTime, setSelectedTime] = useState<string | null>(null);
     const [paymentMethod, setPaymentMethod] = useState('Arogyadhatha Wallet');
+    const [visitReason, setVisitReason] = useState('');
+    const [selectedExistingProblem, setSelectedExistingProblem] = useState('');
+    
     const router = useRouter();
 
     const handleContinue = () => {
         if (!doctor || !selectedTime) return;
         setStep(2);
+    };
+    
+    const handleReasonContinue = () => {
+        if (!visitReason && !selectedExistingProblem) return;
+        setStep(3);
     };
 
     const handleBack = () => {
@@ -498,10 +506,14 @@ function BookingDialog({ open, onOpenChange, doctor, onBookingComplete }: { open
     };
     
     const handlePay = () => {
-         onBookingComplete({
+        const finalReason = selectedExistingProblem || visitReason;
+        const isFollowUp = !!selectedExistingProblem;
+        onBookingComplete({
             doctor,
             date: selectedDate,
             time: selectedTime,
+            reason: finalReason,
+            isFollowUp,
         });
         const query = new URLSearchParams({
             doctorName: doctor.name,
@@ -509,6 +521,7 @@ function BookingDialog({ open, onOpenChange, doctor, onBookingComplete }: { open
             specialty: doctor.specialty,
             avatar: doctor.avatar,
             dataAiHint: doctor.dataAiHint,
+            reason: finalReason
         }).toString();
         router.push(`/opd-queue?${query}`);
         onOpenChange(false);
@@ -516,7 +529,7 @@ function BookingDialog({ open, onOpenChange, doctor, onBookingComplete }: { open
     
     const selectPaymentMethod = (method: string) => {
         setPaymentMethod(method);
-        setStep(2);
+        setStep(4);
     };
 
     useEffect(() => {
@@ -525,6 +538,8 @@ function BookingDialog({ open, onOpenChange, doctor, onBookingComplete }: { open
             setSelectedTime(null);
             setSelectedDate(addDays(new Date(), 1));
             setPaymentMethod('Arogyadhatha Wallet');
+            setVisitReason('');
+            setSelectedExistingProblem('');
         }
     }, [open]);
 
@@ -537,8 +552,9 @@ function BookingDialog({ open, onOpenChange, doctor, onBookingComplete }: { open
     const getDialogTitle = () => {
         switch (step) {
             case 1: return 'Book Consult';
-            case 2: return 'Payment Summary';
-            case 3: return 'Payment Options';
+            case 2: return 'Reason for Visit';
+            case 3: return 'Payment Summary';
+            case 4: return 'Payment Options';
             default: return '';
         }
     };
@@ -598,6 +614,35 @@ function BookingDialog({ open, onOpenChange, doctor, onBookingComplete }: { open
                     )}
                     {step === 2 && (
                         <div className="p-4 space-y-4">
+                            <div className="space-y-2">
+                                <Label htmlFor="new-problem">New Problem / Symptoms</Label>
+                                <Input
+                                    id="new-problem"
+                                    placeholder="e.g., 'Fever and headache'"
+                                    value={visitReason}
+                                    onChange={(e) => { setVisitReason(e.target.value); setSelectedExistingProblem(''); }}
+                                />
+                            </div>
+                            <div className="flex items-center">
+                                <Separator className="flex-1" />
+                                <span className="px-2 text-sm text-muted-foreground">OR</span>
+                                <Separator className="flex-1" />
+                            </div>
+                            <div className="space-y-2">
+                                <Label>Follow-up for Existing Problem</Label>
+                                <RadioGroup value={selectedExistingProblem} onValueChange={(val) => { setSelectedExistingProblem(val); setVisitReason(''); }}>
+                                    {existingProblems.map(problem => (
+                                        <div key={problem} className="flex items-center space-x-2 p-2 rounded-md hover:bg-muted">
+                                            <RadioGroupItem value={problem} id={problem} />
+                                            <Label htmlFor={problem} className="font-normal">{problem}</Label>
+                                        </div>
+                                    ))}
+                                </RadioGroup>
+                            </div>
+                        </div>
+                    )}
+                    {step === 3 && (
+                        <div className="p-4 space-y-4">
                             <Card>
                                 <CardHeader className="pb-2">
                                     <CardTitle className="text-base">Payment Details</CardTitle>
@@ -618,6 +663,15 @@ function BookingDialog({ open, onOpenChange, doctor, onBookingComplete }: { open
                                     </div>
                                 </CardContent>
                             </Card>
+                            
+                            <Card>
+                                <CardHeader className="pb-2">
+                                    <CardTitle className="text-base">Reason for Visit</CardTitle>
+                                </CardHeader>
+                                <CardContent>
+                                    <p className="font-semibold text-primary" style={{color: 'hsl(var(--nav-appointments))'}}>{selectedExistingProblem || visitReason}</p>
+                                </CardContent>
+                            </Card>
 
                              <Card>
                                 <CardHeader className="flex-row justify-between items-center pb-2">
@@ -630,7 +684,7 @@ function BookingDialog({ open, onOpenChange, doctor, onBookingComplete }: { open
                                 </CardContent>
                             </Card>
 
-                             <Card className="cursor-pointer hover:bg-muted/50" onClick={() => setStep(3)}>
+                             <Card className="cursor-pointer hover:bg-muted/50" onClick={() => setStep(4)}>
                                 <CardContent className="p-4 flex justify-between items-center">
                                     <div className="flex items-center gap-3">
                                         {paymentMethod.includes('Wallet') ? <Wallet className="h-6 w-6 text-muted-foreground" /> : <CreditCard className="h-6 w-6 text-muted-foreground" />}
@@ -644,7 +698,7 @@ function BookingDialog({ open, onOpenChange, doctor, onBookingComplete }: { open
                             </Card>
                          </div>
                     )}
-                    {step === 3 && (
+                    {step === 4 && (
                         <div className='p-4 space-y-6'>
                              <p className="font-bold text-center -mb-2">₹{totalPaid.toFixed(2)}</p>
                              <div>
@@ -691,15 +745,21 @@ function BookingDialog({ open, onOpenChange, doctor, onBookingComplete }: { open
                 </div>
 
                 <DialogFooter className="p-4 border-t bg-background">
-                    {step === 1 ? (
+                    {step === 1 && (
                         <Button onClick={handleContinue} disabled={!selectedTime} className="w-full h-12 text-lg" style={{backgroundColor: 'hsl(var(--nav-appointments))'}}>
                             Continue
                         </Button>
-                    ) : step === 2 ? (
+                    )}
+                    {step === 2 && (
+                         <Button onClick={handleReasonContinue} disabled={!visitReason && !selectedExistingProblem} className="w-full h-12 text-lg" style={{backgroundColor: 'hsl(var(--nav-appointments))'}}>
+                            Continue
+                        </Button>
+                    )}
+                    {step === 3 && (
                          <div className="flex justify-between items-center w-full">
                             <div>
                                 <p className="text-xl font-bold">₹{totalPaid.toFixed(2)}</p>
-                                <button className="text-xs text-primary font-semibold" style={{color: 'hsl(var(--nav-appointments))'}} onClick={() => setStep(3)}>Payment method</button>
+                                <button className="text-xs text-primary font-semibold" style={{color: 'hsl(var(--nav-appointments))'}} onClick={() => setStep(4)}>Payment method</button>
                             </div>
                             <Button className="h-12 px-6" style={{backgroundColor: 'hsl(var(--nav-appointments))'}} onClick={handlePay}>
                                 <div className="flex flex-col items-end -my-1">
@@ -708,7 +768,7 @@ function BookingDialog({ open, onOpenChange, doctor, onBookingComplete }: { open
                                 <ChevronRight className="ml-2 h-5 w-5" />
                             </Button>
                         </div>
-                    ) : null}
+                    )}
                 </DialogFooter>
             </DialogContent>
         </Dialog>
@@ -762,6 +822,16 @@ function AppointmentsPageComponent() {
     useEffect(() => {
         setIsClient(true);
     }, []);
+
+    const [appointments, setAppointments] = useState(() => 
+        initialAppointmentsData.map(appt => ({
+            ...appt,
+            prescriptions: appt.prescriptions.map(p => ({
+                ...p,
+                prescriptionImages: Array.isArray(p.prescriptionImages) ? p.prescriptionImages : (p.prescriptionImage ? [{ url: p.prescriptionImage, dataAiHint: p.dataAiHint || 'medical prescription' }] : [])
+            }))
+        }))
+    );
     
     const activeFilterCount = useMemo(() => {
         let count = 0;
@@ -795,15 +865,6 @@ function AppointmentsPageComponent() {
     }, [commandRef]);
 
 
-    const [appointments, setAppointments] = useState(() => 
-        initialAppointmentsData.map(appt => ({
-            ...appt,
-            prescriptions: appt.prescriptions.map(p => ({
-                ...p,
-                prescriptionImages: Array.isArray(p.prescriptionImages) ? p.prescriptionImages : (p.prescriptionImage ? [{ url: p.prescriptionImage, dataAiHint: p.dataAiHint || 'medical prescription' }] : [])
-            }))
-        }))
-    );
     
     const handleSaveFollowUp = (apptIndex: number, followUp: any) => {
         setAppointments(prev => prev.map((appt, i) => {
@@ -928,8 +989,47 @@ function AppointmentsPageComponent() {
      const handleBookingComplete = (details: any) => {
         toast({
             title: "Appointment Booked!",
-            description: `Your appointment with ${details.doctor.name} on ${details.date.toLocaleDateString()} at ${details.time} is confirmed.`,
+            description: `Your appointment for ${details.reason} with ${details.doctor.name} on ${details.date.toLocaleDateString()} at ${details.time} is confirmed.`,
         });
+
+        if (details.isFollowUp) {
+             setAppointments(prev => prev.map(appt => {
+                if (appt.problem === details.reason) {
+                    const newFollowUp = {
+                        title: `${appt.prescriptions.length + 1}th Follow-up`,
+                        status: 'Active',
+                        date: format(details.date, 'MMM d, yyyy'),
+                        doctor: details.doctor.name,
+                        summary: `Booked a new consultation.`,
+                        medicines: [],
+                        prescriptionImages: [],
+                        details: []
+                    };
+                    return { ...appt, prescriptions: [...appt.prescriptions, newFollowUp] };
+                }
+                return appt;
+            }));
+        } else {
+            const newAppointment = {
+                problem: details.reason,
+                specialty: details.doctor.specialty,
+                date: format(new Date(), "yyyy-MM-dd"),
+                initialDoctor: details.doctor.name,
+                prescriptions: [
+                     {
+                        title: "1st Follow-up (Consultation Booked)",
+                        status: "Active",
+                        date: format(details.date, 'MMM d, yyyy'),
+                        doctor: details.doctor.name,
+                        summary: `Initial consultation booked for "${details.reason}".`,
+                        medicines: [],
+                        prescriptionImages: [],
+                        details: [],
+                    }
+                ]
+            };
+            setAppointments(prev => [newAppointment, ...prev]);
+        }
     };
 
     const allDoctors = useMemo(() => {
@@ -1059,7 +1159,6 @@ function AppointmentsPageComponent() {
 
     return (
         <div className="space-y-6">
-
             <Tabs defaultValue="find-doctor" className="w-full">
                  <div className="border rounded-lg p-1 bg-muted">
                     <TabsList className="grid w-full grid-cols-2">
@@ -1539,6 +1638,7 @@ function AppointmentsPageComponent() {
                 onOpenChange={setIsBookingOpen}
                 doctor={doctorForBooking}
                 onBookingComplete={handleBookingComplete}
+                existingProblems={appointments.map(a => a.problem)}
             />
 
             <Dialog open={isProfileOpen} onOpenChange={setProfileOpen}>
@@ -1656,7 +1756,6 @@ function AppointmentsPageComponent() {
                     )}
                 </DialogContent>
             </Dialog>
-
         </div>
     );
 }
@@ -1668,5 +1767,3 @@ export default function AppointmentsPage() {
         </Suspense>
     )
 }
-
-    

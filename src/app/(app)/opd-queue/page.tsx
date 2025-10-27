@@ -1,11 +1,12 @@
 
+
 'use client';
 
 import { useState, useEffect, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { User, Clock, Stethoscope, Briefcase, Plane, Users, Globe, Phone, MapPin } from "lucide-react";
+import { User, Clock, Stethoscope, Briefcase, Plane, Users, Globe, Phone, MapPin, HelpCircle } from "lucide-react";
 import { cn } from '@/lib/utils';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -87,6 +88,7 @@ function OpdQueueContent() {
     const specialty = searchParams.get('specialty') || "Orthopedic Surgeon";
     const avatar = searchParams.get('avatar') || "https://picsum.photos/seed/govdoc2/100/100";
     const dataAiHint = searchParams.get('dataAiHint') || "hospital icon";
+    const reason = searchParams.get('reason') || "General Consultation";
     const hospitalInfo = hospitalsData[hospitalName];
 
     const currentStatusInfo = getStatusInfo(doctorStatus);
@@ -95,19 +97,20 @@ function OpdQueueContent() {
     return (
         <div className="max-w-md mx-auto space-y-6">
             <div className="text-center">
-                <h1 className="text-3xl font-bold" style={{color: 'hsl(var(--primary))'}}>Smart OPD Status</h1>
+                <h1 className="text-3xl font-bold" style={{color: 'hsl(var(--nav-appointments))'}}>Smart OPD Status</h1>
+                 <p className="text-lg font-bold mt-2">{reason}</p>
             </div>
 
             <Card className="border">
                 <CardHeader>
                     <div className="flex items-center gap-4">
-                         <Avatar className="h-16 w-16 border-2" style={{borderColor: 'hsl(var(--primary))'}}>
+                         <Avatar className="h-16 w-16 border-2" style={{borderColor: 'hsl(var(--nav-appointments))'}}>
                             <AvatarImage src={avatar} data-ai-hint={dataAiHint} />
                             <AvatarFallback>{doctorName.split(' ').map(n=>n[0]).join('')}</AvatarFallback>
                         </Avatar>
                         <div>
                             <h2 className="font-bold text-xl">{doctorName}</h2>
-                            <p className="font-semibold" style={{color: 'hsl(var(--primary))'}}>{specialty}</p>
+                            <p className="font-semibold" style={{color: 'hsl(var(--nav-appointments))'}}>{specialty}</p>
                             <p className="text-muted-foreground font-semibold">{hospitalName}</p>
                         </div>
                     </div>
@@ -148,7 +151,7 @@ function OpdQueueContent() {
                         <CardTitle className="text-xs font-semibold text-muted-foreground">Currently Serving</CardTitle>
                     </CardHeader>
                     <CardContent className="p-0">
-                        <p className="text-3xl font-bold" style={{color: 'hsl(var(--primary))'}}>19</p>
+                        <p className="text-3xl font-bold" style={{color: 'hsl(var(--nav-appointments))'}}>19</p>
                     </CardContent>
                 </Card>
                  <Card className="text-center p-2 border">
@@ -162,16 +165,15 @@ function OpdQueueContent() {
                         <p className="text-3xl font-bold text-muted-foreground">154</p>
                     </CardContent>
                 </Card>
-                 <Card className="text-center p-2 border-2 border-primary shadow-lg" style={{borderColor: 'hsl(var(--primary))'}}>
+                 <Card className="text-center p-2 border-2 border-primary shadow-lg" style={{borderColor: 'hsl(var(--nav-appointments))'}}>
                     <CardHeader className="p-0 mb-1">
-                        <CardTitle className="text-xs font-semibold" style={{color: 'hsl(var(--primary))'}}>Your Token</CardTitle>
+                        <CardTitle className="text-xs font-semibold" style={{color: 'hsl(var(--nav-appointments))'}}>Your Token</CardTitle>
                     </CardHeader>
                     <CardContent className="p-0">
-                        <p className="text-3xl font-bold animation-blink" style={{color: 'hsl(var(--primary))'}}>23</p>
+                        <p className="text-3xl font-bold animation-blink" style={{color: 'hsl(var(--nav-appointments))'}}>23</p>
                     </CardContent>
                 </Card>
             </div>
-
         </div>
     );
 }
