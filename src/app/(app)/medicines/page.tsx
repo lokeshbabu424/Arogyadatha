@@ -1,4 +1,5 @@
 
+
 'use client';
 
 import React, { useState, useTransition } from 'react';
@@ -748,13 +749,9 @@ export default function MyMedicinesPage() {
             
             {zoomedImage && (
                 <Dialog open={!!zoomedImage} onOpenChange={() => setZoomedImage(null)}>
-                    <DialogContent className="max-w-md flex flex-col p-0 border-0">
+                    <DialogContent className="max-w-md flex flex-col p-0">
                          <DialogHeader className="p-4 bg-background rounded-t-lg z-10 shadow-sm flex-row items-center justify-between">
                             <DialogTitle>{zoomedImage.name}</DialogTitle>
-                            <DialogClose className="relative right-0 top-0 rounded-sm opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:pointer-events-none data-[state=open]:bg-accent data-[state=open]:text-muted-foreground">
-                                <X className="h-6 w-6" />
-                                <span className="sr-only">Close</span>
-                            </DialogClose>
                          </DialogHeader>
                         <div className="flex-1 relative bg-muted/20 flex items-center justify-center p-4">
                             <Image

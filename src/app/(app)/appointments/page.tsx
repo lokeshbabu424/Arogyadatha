@@ -571,11 +571,6 @@ function BookingDialog({ open, onOpenChange, doctor, onBookingComplete, existing
                     <DialogTitle className={cn("text-xl", step > 1 && "text-center flex-1")}>
                         {getDialogTitle()}
                     </DialogTitle>
-                     <DialogClose asChild>
-                        <Button variant="ghost" size="icon" className="ml-auto absolute right-4 top-4">
-                            <X className="h-5 w-5" />
-                        </Button>
-                    </DialogClose>
                 </DialogHeader>
 
                 <div className="flex-1 overflow-y-auto">
@@ -933,7 +928,7 @@ function AppointmentsPageComponent() {
                 doctorsToSort.sort((a, b) => b.experience - a.experience);
                 break;
             case 'rating_desc':
-                doctorsToSort.sort((a, b) => b.rating - a.rating);
+                 doctorsToSort.sort((a, b) => b.rating - a.rating);
                 break;
             case 'recommended':
                  doctorsToSort.sort((a, b) => (b.recommended ? 1 : 0) - (a.recommended ? 1 : 0));
@@ -1715,14 +1710,10 @@ function AppointmentsPageComponent() {
             </Dialog>
 
              <Dialog open={zoomedImage !== null} onOpenChange={() => setZoomedImage(null)}>
-                <DialogContent className="max-w-5xl h-[90vh] flex flex-col p-0 border-0">
+                <DialogContent className="max-w-5xl h-[90vh] flex flex-col p-0">
                      <DialogHeader className="p-4 bg-background rounded-t-lg z-10 shadow-sm flex-row items-center justify-between">
                         <DialogTitle>Prescription Viewer</DialogTitle>
                         <DialogDescription>Full-size view of the prescription.</DialogDescription>
-                        <DialogClose className="relative right-0 top-0 rounded-sm opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:pointer-events-none data-[state=open]:bg-accent data-[state=open]:text-muted-foreground">
-                            <X className="h-6 w-6" />
-                            <span className="sr-only">Close</span>
-                        </DialogClose>
                      </DialogHeader>
                     <div className="flex-1 relative bg-muted/20">
                         {zoomedImage && (
