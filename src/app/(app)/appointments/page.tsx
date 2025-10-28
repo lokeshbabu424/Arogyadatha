@@ -1234,10 +1234,10 @@ function AppointmentsPageComponent() {
                 </div>
                 <TabsContent value="find-doctor" className="mt-6">
                     <div className="space-y-4">
-                        <Card className="shadow-sm border">
+                        <Card className="shadow-sm">
                             <CardContent className="p-4 pt-4 space-y-4">
                                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                                    <div className="sm:col-span-1">
+                                    <div className="sm:col-span-1 md:col-span-1">
                                         <Dialog open={showSearchDialog} onOpenChange={setShowSearchDialog}>
                                             <DialogTrigger asChild>
                                                 <Button variant="outline" className="w-full h-11 justify-start text-muted-foreground text-sm">
@@ -1321,11 +1321,11 @@ function AppointmentsPageComponent() {
                                                     )}
                                                 </Button>
                                             </DialogTrigger>
-                                            <DialogContent className="sm:max-w-md p-0 flex flex-col h-[70vh] sm:h-auto">
+                                            <DialogContent className="sm:max-w-md p-0 flex flex-col h-[80vh] sm:h-[60vh]">
                                                 <DialogHeader className="p-4 border-b">
                                                     <DialogTitle>Advanced Filters</DialogTitle>
                                                 </DialogHeader>
-                                                <div className="flex-1 flex">
+                                                <div className="flex-1 flex overflow-hidden">
                                                     <div className="w-1/3 bg-muted/50 border-r overflow-y-auto">
                                                         <button className={cn("w-full text-left p-3 font-semibold text-sm", activeFilterCategory === 'sort' && 'bg-background')} onClick={() => setActiveFilterCategory('sort')}>Sort</button>
                                                         <button className={cn("w-full text-left p-3 font-semibold text-sm", activeFilterCategory === 'consultation' && 'bg-background')} onClick={() => setActiveFilterCategory('consultation')}>Consultation</button>
@@ -1373,7 +1373,7 @@ function AppointmentsPageComponent() {
                         </Card>
                         
                         {!showDoctorList ? (
-                            <Card className="border">
+                            <Card>
                                 <CardHeader>
                                     <CardTitle>Departments</CardTitle>
                                     <CardDescription>Select a department to find specialist doctors.</CardDescription>
@@ -1404,7 +1404,7 @@ function AppointmentsPageComponent() {
                                 </div>
                                 <div className="grid grid-cols-1 gap-4">
                                     {filteredDoctors.length > 0 ? filteredDoctors.map((doctor, index) => (
-                                        <Card key={index} className="transition-shadow hover:shadow-md border relative overflow-hidden">
+                                        <Card key={index} className="transition-shadow hover:shadow-md relative overflow-hidden">
                                             {doctor.recommended && (
                                                 <Badge className="absolute top-2 right-2 text-xs px-1.5 py-0.5 font-semibold z-10" variant="secondary">
                                                     <Star className="h-3 w-3 mr-1 text-yellow-500 fill-yellow-400" />
@@ -1510,7 +1510,7 @@ function AppointmentsPageComponent() {
                         <CardContent>
                              <div className="grid grid-cols-1 gap-6">
                                 {filteredAppointments.length > 0 ? filteredAppointments.map((appt: any, index) => (
-                                    <Collapsible key={index} className="rounded-lg bg-background border">
+                                    <Collapsible key={index} className="rounded-lg bg-background">
                                         <CollapsibleTrigger className="w-full p-4 hover:bg-muted/50 transition-colors flex items-start justify-between text-left">
                                             <div className="flex-1 flex items-start gap-3">
                                                 <span className="text-2xl font-bold text-blue-900 dark:text-blue-400">{filteredAppointments.indexOf(appt) + 1})</span>
@@ -1678,7 +1678,7 @@ function AppointmentsPageComponent() {
             />
 
             <Dialog open={isProfileOpen} onOpenChange={setProfileOpen}>
-                <DialogContent className="sm:max-w-2xl border">
+                <DialogContent className="sm:max-w-2xl">
                     {selectedDoctor && (
                         <>
                             <DialogHeader>
