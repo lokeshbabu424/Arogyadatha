@@ -533,13 +533,13 @@ export default function MyMedicinesPage() {
 
     const openAddDialog = () => {
         setEditingMedicine(null);
-        setIsFormOpen(true);
+        setIsFormOpen(false);
     };
 
     return (
         <Dialog open={isFormOpen} onOpenChange={setIsFormOpen}>
              <div>
-                 <div className="sticky top-16 z-10 bg-background text-center space-y-2">
+                <div className="text-center space-y-2">
                     <h1 className="text-xl font-bold" style={{color: 'hsl(var(--nav-medicines))'}}>{t.title}</h1>
                     <div className="border rounded-lg p-1 bg-muted">
                         <Tabs defaultValue="my-schedule" className="w-full">
@@ -557,7 +557,7 @@ export default function MyMedicinesPage() {
                                 <Card>
                                     <CardHeader>
                                         <div className="space-y-4">
-                                            <div className="flex items-start justify-between">
+                                            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
                                                 <div className="space-y-1">
                                                     <CardTitle className="text-xl">{t.currentPrescription}</CardTitle>
                                                     <div className="flex items-center gap-2">
@@ -679,8 +679,8 @@ export default function MyMedicinesPage() {
                                         <div>
                                             <Label>{t.recoveryProb} ({t.probTelugu})</Label>
                                             <div className="flex items-center gap-2 mt-1">
-                                                <Progress value={85} className="w-full" />
-                                                <span className="font-bold" style={{color: 'hsl(var(--nav-medicines))'}}>85%</span>
+                                                <Progress value={90} className="w-full" />
+                                                <span className="font-bold" style={{color: 'hsl(var(--nav-medicines))'}}>90%</span>
                                             </div>
                                         </div>
                                         <div>
