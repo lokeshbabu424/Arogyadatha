@@ -62,7 +62,13 @@ const hospitalsData: Record<string, { location: string; address: string; phone: 
         address: "Medical College Rd, Kanna Vari Thota, Guntur, Andhra Pradesh 522004",
         phone: "0863 223 4594",
         website: "https://gmc.ap.gov.in/ggh-guntur.html"
-    }
+    },
+    "Aster Ramesh Multispeciality Hospital": {
+        location: "Guntur",
+        address: "Ring Road, Guntur, Andhra Pradesh 522007",
+        phone: "0863 222 3333",
+        website: "https://www.asterramesh.com"
+    },
 };
 
 const initialDoctors = [
@@ -71,6 +77,13 @@ const initialDoctors = [
     { name: "Orthopedics OP", specialty: "Orthopedic Surgeon", experience: 20, hospital: "AIMS, Mangalagiri", surgeries: "N/A", mainDealing: "Bone, joint, and muscle related issues.", avatar: "https://picsum.photos/seed/govdoc2/100/100", dataAiHint: "hospital icon", opFee: 10, availability: "Mon - Fri, 9 AM - 1 PM", consultationType: "Offline", gender: "Both", rating: 4.4 },
     { name: "Cardiology OP", specialty: "Cardiologist", experience: 18, hospital: "Guntur Government Hospital", surgeries: "N/A", mainDealing: "Heart-related diseases and check-ups.", avatar: "https://picsum.photos/seed/govdoc3/100/100", dataAiHint: "heart icon", opFee: 10, availability: "Mon - Sat, 10 AM - 2 PM", consultationType: "Offline", gender: "Both", rating: 4.3 },
     { name: "Dermatology OP", specialty: "Dermatologist", experience: 12, hospital: "Guntur Government Hospital", surgeries: "N/A", mainDealing: "Skin, hair, and nail problems.", avatar: "https://picsum.photos/seed/govdoc4/100/100", dataAiHint: "medical cross", opFee: 10, availability: "Mon, Wed, Fri, 2 PM - 5 PM", consultationType: "Offline", gender: "Both", rating: 4.1 },
+    { name: "Dr. Ramana", specialty: "Cardiologist", experience: 15, hospital: "Aster Ramesh Multispeciality Hospital", surgeries: "500+ Angioplasties", mainDealing: "Interventional Cardiology, Heart Failure Management.", avatar: "https://picsum.photos/seed/doc_ramana/100/100", dataAiHint: "male doctor serious", opFee: 800, availability: "Mon - Sat, 9 AM - 5 PM", consultationType: "Offline", gender: "Male", recommended: true, rating: 4.9 },
+    { name: "Dr. Lakshminarayana", specialty: "Orthopedic Surgeon", experience: 22, hospital: "Aster Ramesh Multispeciality Hospital", surgeries: "1000+ Joint Replacements", mainDealing: "Knee and Hip Replacement, Trauma Surgery.", avatar: "https://picsum.photos/seed/doc_lakshmi/100/100", dataAiHint: "male doctor experienced", opFee: 750, availability: "Mon - Fri, 10 AM - 4 PM", consultationType: "Offline", gender: "Male", recommended: true, rating: 4.8 },
+    { name: "Dr. Ashok", specialty: "Neurologist", experience: 18, hospital: "Aster Ramesh Multispeciality Hospital", surgeries: "N/A", mainDealing: "Stroke, Epilepsy, Headache Management.", avatar: "https://picsum.photos/seed/doc_ashok/100/100", dataAiHint: "male doctor thinking", opFee: 900, availability: "Tue, Thu, Sat, 11 AM - 3 PM", consultationType: "Offline", gender: "Male", recommended: false, rating: 4.7 },
+    { name: "Dr. Siva Parvathi", specialty: "Gynaecologist", experience: 20, hospital: "Aster Ramesh Multispeciality Hospital", surgeries: "2000+ Deliveries", mainDealing: "High-risk Pregnancy, Infertility.", avatar: "https://picsum.photos/seed/doc_siva/100/100", dataAiHint: "female doctor smiling", opFee: 700, availability: "Mon - Sat, 10 AM - 5 PM", consultationType: "Offline", gender: "Female", recommended: true, rating: 4.9 },
+    { name: "Dr. Sathyam", specialty: "General Physician", experience: 12, hospital: "Aster Ramesh Multispeciality Hospital", surgeries: "N/A", mainDealing: "Diabetes, Hypertension, Infectious Diseases.", avatar: "https://picsum.photos/seed/doc_sathyam/100/100", dataAiHint: "male doctor friendly", opFee: 600, availability: "Mon - Sat, 9 AM - 6 PM", consultationType: "Offline", gender: "Male", recommended: false, rating: 4.6 },
+    { name: "Dr. Ramana", specialty: "Pediatrician", experience: 10, hospital: "Aster Ramesh Multispeciality Hospital", surgeries: "N/A", mainDealing: "General Pediatrics, Vaccinations.", avatar: "https://picsum.photos/seed/doc_ramana_ped/100/100", dataAiHint: "male doctor with child", opFee: 650, availability: "Mon - Fri, 9 AM - 1 PM", consultationType: "Offline", gender: "Male", recommended: false, rating: 4.5 },
+    { name: "Dr. Lakshminarayana", specialty: "Dermatologist", experience: 8, hospital: "Aster Ramesh Multispeciality Hospital", surgeries: "N/A", mainDealing: "Acne, Psoriasis, Skin Allergies.", avatar: "https://picsum.photos/seed/doc_lakshmi_derm/100/100", dataAiHint: "doctor examining skin", opFee: 700, availability: "Mon, Wed, Fri, 3 PM - 6 PM", consultationType: "Offline", gender: "Male", recommended: false, rating: 4.4 },
 ];
 
 const departments = [
