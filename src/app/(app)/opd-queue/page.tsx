@@ -113,8 +113,8 @@ const InPersonCard = ({ appointment }: { appointment: any }) => {
                         <p className="font-bold text-lg mt-1" style={{color: 'hsl(var(--primary))'}}>{appointment.doctorStatus}</p>
                     </div>
                      <div className="p-3 rounded-lg bg-muted/40 text-center">
-                        <p className="text-sm font-semibold text-muted-foreground">Approx. Wait</p>
-                        <p className="font-bold text-lg mt-1" style={{color: 'hsl(var(--primary))'}}>{appointment.eta}</p>
+                        <p className="text-sm font-semibold text-muted-foreground">Appointment Time</p>
+                        <p className="font-bold text-lg mt-1" style={{color: 'hsl(var(--primary))'}}>{appointment.appointmentTime}</p>
                     </div>
                 </div>
 
@@ -261,7 +261,7 @@ function OpdQueueContent() {
             reason: searchParams.get('reason') || "Knee Pain",
             consultationType: searchParams.get('consultationType') || "Offline",
             token: "23",
-            eta: "15 mins",
+            appointmentTime: "11:30 AM",
             doctorStatus: "Available"
         },
         {
@@ -274,7 +274,7 @@ function OpdQueueContent() {
             reason: "Follow-up for Viral Fever",
             consultationType: "Online",
             token: "N/A",
-            eta: "Starts in 5 mins"
+            appointmentTime: "Starts in 5 mins"
         }
     ];
     
@@ -356,5 +356,3 @@ function OpdQueueSkeleton() {
         </div>
     )
 }
-
-    
