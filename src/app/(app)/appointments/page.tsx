@@ -1437,7 +1437,7 @@ function AppointmentsPageComponent() {
                                                 <span className="text-2xl font-bold text-blue-900 dark:text-blue-400">{filteredAppointments.indexOf(appt) + 1})</span>
                                                 <div>
                                                     <p className="text-xl font-bold">{appt.problem}</p>
-                                                    {appt.technicalName && <p className="text-md font-semibold text-muted-foreground italic">({appt.technicalName})</p>}
+                                                    {appt.technicalName && <p className="text-base font-normal text-blue-600 dark:text-blue-400">({appt.technicalName})</p>}
                                                     <div className="text-base font-semibold text-muted-foreground mt-1">{appt.specialty}</div>
                                                     <div className="text-sm text-muted-foreground mt-1 flex items-center gap-2"><Calendar className="h-4 w-4"/> First seen: {appt.date} by {appt.initialDoctor}</div>
                                                 </div>
