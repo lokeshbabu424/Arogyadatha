@@ -1480,7 +1480,7 @@ function AppointmentsPageComponent() {
                                                     <p className="text-xl font-bold">{appt.problem}</p>
                                                     {appt.technicalName && (
                                                         <div className="flex items-center gap-2">
-                                                            <p className="font-normal text-blue-600 dark:text-blue-400">({appt.technicalName})</p>
+                                                             <p className="font-normal text-blue-600 dark:text-blue-400">({appt.technicalName})</p>
                                                             <AiDeepDiveDialog
                                                                 diseaseName={appt.problem}
                                                                 trigger={
@@ -1568,23 +1568,23 @@ function AppointmentsPageComponent() {
                                                                         </AlertDialog>
                                                                     </div>
                                                                     <CollapsibleContent className="mt-4 pt-4 space-y-2">
-                                                                        <div className="py-4 space-y-2">
-                                                                            <h4 className="font-semibold text-base mb-2 underline underline-offset-4">Summary</h4>
+                                                                        <div className="pb-2 border-b">
+                                                                            <h4 className="font-semibold text-base underline underline-offset-4 mb-1">Summary</h4>
                                                                             <p className="text-sm text-muted-foreground">{item.summary}</p>
                                                                         </div>
 
                                                                         {item.medicines.length > 0 && (
-                                                                            <div className="py-4 space-y-2">
-                                                                                <h4 className="font-semibold text-base mb-2 underline underline-offset-4">Medicines</h4>
+                                                                            <div className="py-2 border-b">
+                                                                                <h4 className="font-semibold text-base underline underline-offset-4 mb-1">Medicines</h4>
                                                                                 <div className="flex flex-wrap gap-2">
-                                                                                    {item.medicines.map((med: string, i: number) => <Badge key={i} variant="secondary" className="text-sm font-normal">{med}</Badge>)}
+                                                                                    {item.medicines.map((med: string, i: number) => <Badge key={i} variant="secondary" className="font-normal">{med}</Badge>)}
                                                                                 </div>
                                                                             </div>
                                                                         )}
 
                                                                         {item.prescriptionImages && item.prescriptionImages.length > 0 && (
-                                                                            <div className="py-4 space-y-2">
-                                                                                <h4 className="font-semibold text-base mb-2 underline underline-offset-4">Prescriptions</h4>
+                                                                            <div className="py-2 border-b">
+                                                                                <h4 className="font-semibold text-base underline underline-offset-4 mb-1">Prescriptions</h4>
                                                                                 <div className="flex flex-wrap gap-2">
                                                                                     {item.prescriptionImages.map((img: {url: string, dataAiHint: string}, i: number) => (
                                                                                         <Image key={i} src={img.url} alt={`Prescription ${i+1}`} width={80} height={110} data-ai-hint={img.dataAiHint} className="rounded-md border-2 cursor-pointer" onClick={() => setZoomedImage(img.url)} />
@@ -1594,9 +1594,9 @@ function AppointmentsPageComponent() {
                                                                         )}
                                                                         
                                                                         {item.details && item.details.length > 0 && (
-                                                                            <div className="py-4 space-y-2">
-                                                                                <h4 className="font-semibold text-base mb-2 underline underline-offset-4">Lab Reports</h4>
-                                                                                <div className="space-y-2">
+                                                                            <div className="pt-2">
+                                                                                <h4 className="font-semibold text-base underline underline-offset-4 mb-1">Lab Reports</h4>
+                                                                                <div className="space-y-1">
                                                                                     {item.details.map((detail: any, i: number) => (
                                                                                         <div key={i} className="flex items-center justify-between p-2 rounded-lg bg-background">
                                                                                             <p className="font-semibold text-sm">{detail.name}</p>
@@ -1761,6 +1761,8 @@ export default function AppointmentsPage() {
         </Suspense>
     )
 }
+
+    
 
     
 
