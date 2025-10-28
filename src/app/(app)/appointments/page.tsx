@@ -1472,7 +1472,7 @@ function AppointmentsPageComponent() {
                         <CardContent>
                              <div className="grid grid-cols-1 gap-6">
                                 {filteredAppointments.length > 0 ? filteredAppointments.map((appt: any, index) => (
-                                    <Collapsible key={index} className="border rounded-lg bg-background">
+                                    <Collapsible key={index} className="rounded-lg bg-background">
                                         <CollapsibleTrigger className="w-full p-4 hover:bg-muted/50 transition-colors flex items-start justify-between text-left">
                                             <div className="flex-1 flex items-start gap-3">
                                                 <span className="text-2xl font-bold text-blue-900 dark:text-blue-400">{filteredAppointments.indexOf(appt) + 1})</span>
@@ -1518,7 +1518,7 @@ function AppointmentsPageComponent() {
                                                                  </div>
                                                             ) : (
                                                                 <Collapsible className="p-4 border bg-background rounded-lg">
-                                                                    <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 mb-4">
+                                                                    <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 mb-2">
                                                                         <div>
                                                                              <p className="text-lg font-bold">
                                                                                 <span className="font-bold text-blue-600 dark:text-blue-400">{filteredAppointments.indexOf(appt) + 1}.{pIndex + 1})</span> {item.title}
@@ -1528,7 +1528,7 @@ function AppointmentsPageComponent() {
                                                                         <Badge variant={item.status === 'Completed' ? 'secondary' : 'default'} className={cn('w-fit mt-2 sm:mt-0', item.status === 'Active' ? 'bg-green-100 text-green-800' : '', item.status === 'Improved' || item.status === 'Resolved' ? 'bg-blue-100 text-blue-800' : '', item.status === 'Action Required' ? 'bg-yellow-100 text-yellow-800' : '')}>{item.status}</Badge>
                                                                     </div>
                                                                     
-                                                                    <div className="flex items-center gap-2 flex-wrap">
+                                                                    <div className="flex items-center gap-2 flex-wrap mb-4">
                                                                         <CollapsibleTrigger asChild>
                                                                             <Button size="sm" style={{backgroundColor: 'hsl(var(--nav-appointments))'}}>
                                                                                 <View className="mr-2 h-4 w-4" /> View Details
@@ -1567,23 +1567,23 @@ function AppointmentsPageComponent() {
                                                                             </AlertDialogContent>
                                                                         </AlertDialog>
                                                                     </div>
-                                                                    <CollapsibleContent className="mt-4 pt-4 space-y-1">
-                                                                        <div className="pb-2">
+                                                                    <CollapsibleContent className="space-y-1">
+                                                                        <div className="py-2 border-b">
                                                                             <h4 className="font-semibold text-base underline underline-offset-4 mb-1">Summary</h4>
                                                                             <p className="text-sm text-muted-foreground">{item.summary}</p>
                                                                         </div>
 
                                                                         {item.medicines.length > 0 && (
-                                                                            <div className="py-2">
+                                                                            <div className="py-2 border-b">
                                                                                 <h4 className="font-semibold text-base underline underline-offset-4 mb-1">Medicines</h4>
                                                                                 <div className="flex flex-wrap gap-2">
-                                                                                    {item.medicines.map((med: string, i: number) => <Badge key={i} variant="secondary" className="font-normal">{med}</Badge>)}
+                                                                                    {item.medicines.map((med: string, i: number) => <Badge key={i} variant="secondary">{med}</Badge>)}
                                                                                 </div>
                                                                             </div>
                                                                         )}
 
                                                                         {item.prescriptionImages && item.prescriptionImages.length > 0 && (
-                                                                            <div className="py-2">
+                                                                            <div className="py-2 border-b">
                                                                                 <h4 className="font-semibold text-base underline underline-offset-4 mb-1">Prescriptions</h4>
                                                                                 <div className="flex flex-wrap gap-2">
                                                                                     {item.prescriptionImages.map((img: {url: string, dataAiHint: string}, i: number) => (
@@ -1761,6 +1761,8 @@ export default function AppointmentsPage() {
         </Suspense>
     )
 }
+
+    
 
     
 
