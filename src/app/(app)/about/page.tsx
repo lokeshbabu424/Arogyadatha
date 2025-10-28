@@ -61,7 +61,7 @@ export default function AboutPage() {
                 <p className="text-muted-foreground text-lg">{t.subtitle}</p>
             </div>
 
-            <Card className="shadow-md border">
+            <Card className="shadow-md border-2 border-foreground">
                 <CardHeader>
                     <CardTitle>{t.introductionTitle}</CardTitle>
                 </CardHeader>
@@ -71,7 +71,7 @@ export default function AboutPage() {
                 </CardContent>
             </Card>
 
-             <Card className="shadow-md border">
+             <Card className="shadow-md border-2 border-foreground">
                 <CardHeader>
                     <CardTitle>{t.coreFeaturesTitle}</CardTitle>
                 </CardHeader>

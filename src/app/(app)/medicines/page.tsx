@@ -177,13 +177,13 @@ function DietPlanDialog() {
                                 <div>
                                     <Label>{t.conditions}</Label>
                                     <div className="flex flex-wrap gap-2">
-                                        {userHealthProfile.conditions.map(c => <Badge key={c} variant="outline">{c}</Badge>)}
+                                        {userHealthProfile.conditions.map(c => <Badge key={c} variant="outline" className="border">{c}</Badge>)}
                                     </div>
                                 </div>
                                 <div>
                                     <Label>{t.medications}</Label>
                                     <div className="flex flex-wrap gap-2">
-                                        {userHealthProfile.medications.map(m => <Badge key={m} variant="secondary">{m}</Badge>)}
+                                        {userHealthProfile.medications.map(m => <Badge key={m} variant="secondary" className="border">{m}</Badge>)}
                                     </div>
                                 </div>
                             </div>
@@ -233,10 +233,10 @@ function DietPlanDialog() {
                                     <CardTitle>Save Plan</CardTitle>
                                 </CardHeader>
                                 <CardContent className="grid grid-cols-2 gap-2">
-                                     <Button variant="outline" onClick={handleDownload}>
+                                     <Button variant="outline" className="border" onClick={handleDownload}>
                                         <Download className="mr-2 h-4 w-4" /> Download as Word
                                     </Button>
-                                    <Button variant="outline" onClick={handleCopyToClipboard}>
+                                    <Button variant="outline" className="border" onClick={handleCopyToClipboard}>
                                         <Copy className="mr-2 h-4 w-4" /> Copy to Clipboard
                                     </Button>
                                 </CardContent>
@@ -247,7 +247,7 @@ function DietPlanDialog() {
                         </div>
                     )}
 
-                    <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-4 mt-6">
+                    <div className="bg-yellow-50 border-yellow-200 rounded-lg p-4 mt-6 border">
                         <div className="flex items-start gap-3">
                             <AlertTriangle className="h-5 w-5 text-yellow-700 mt-1 flex-shrink-0"/>
                             <div>
@@ -557,7 +557,7 @@ export default function MyMedicinesPage() {
                                     <div className="space-y-1">
                                         <CardTitle className="text-xl">{t.currentPrescription}</CardTitle>
                                         <div className="flex items-center gap-2">
-                                            <Badge className="bg-green-100 text-green-800">{t.active}</Badge> 
+                                            <Badge className="bg-green-100 text-green-800 border">{t.active}</Badge> 
                                             <CardDescription>{t.startedOn}</CardDescription>
                                         </div>
                                     </div>
@@ -715,7 +715,7 @@ export default function MyMedicinesPage() {
                                         <div className="flex-1">
                                             <h3 className="text-lg font-bold">{pharmacy.name}</h3>
                                             <p className="text-sm text-muted-foreground flex items-center gap-1.5"><MapPin className="h-4 w-4" />{pharmacy.location}</p>
-                                            <Badge className="mt-2 bg-green-100 text-green-800 border-green-200">
+                                            <Badge className="mt-2 bg-green-100 text-green-800 border-green-200 border">
                                                 <Tag className="h-4 w-4 mr-1.5"/>{pharmacy.discount}
                                             </Badge>
                                         </div>

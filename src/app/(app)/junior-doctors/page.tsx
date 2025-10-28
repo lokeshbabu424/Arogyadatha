@@ -1,4 +1,5 @@
 
+
 'use client';
 
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
@@ -82,7 +83,7 @@ export default function JuniorDoctorsPage() {
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {doctors.map((doctor, index) => (
-                    <Card key={index} className="flex flex-col transition-shadow hover:shadow-md border">
+                    <Card key={index} className="flex flex-col transition-shadow hover:shadow-md border-2 border-foreground shadow-md">
                         <CardHeader className="flex flex-row items-center gap-4">
                             <Avatar className="h-16 w-16 border" style={{borderColor: 'hsl(var(--nav-junior-doctors))'}}>
                                 <AvatarImage src={doctor.avatar} data-ai-hint={doctor.dataAiHint} />
@@ -103,7 +104,7 @@ export default function JuniorDoctorsPage() {
                                     {t.online}
                                 </div>
                             ) : (
-                                <Badge variant='secondary' className="ml-auto">
+                                <Badge variant='secondary' className="ml-auto border">
                                     {t.offline}
                                 </Badge>
                             )}

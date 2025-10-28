@@ -440,7 +440,7 @@ export default function SymptomCheckerPage() {
                 <div className="text-center">
                     <h1 className="text-xl font-bold" style={{color: 'hsl(var(--nav-symptoms))'}}>{t.title}</h1>
                 </div>
-                <div className="mt-2 bg-yellow-50 border-yellow-200 text-yellow-900 dark:bg-yellow-900/20 dark:border-yellow-800/50 dark:text-yellow-300 rounded-lg p-2 text-xs">
+                <div className="mt-2 bg-yellow-50 border-yellow-200 text-yellow-900 dark:bg-yellow-900/20 dark:border-yellow-800/50 dark:text-yellow-300 rounded-lg p-2 text-xs border">
                    <div className="flex items-start gap-2">
                         <AlertTriangle className="h-4 w-4 mt-0.5 flex-shrink-0"/>
                         <div>
@@ -460,7 +460,7 @@ export default function SymptomCheckerPage() {
                         <div className="relative">
                             <Textarea 
                                 placeholder={t.searchPlaceholder}
-                                className="min-h-[80px] pr-24 text-base"
+                                className="min-h-[80px] pr-24 text-base border"
                                 value={searchTerm}
                                 onChange={(e) => setSearchTerm(e.target.value)}
                                 onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); handleSearch(searchTerm); }}}
@@ -492,7 +492,7 @@ export default function SymptomCheckerPage() {
                                     size="sm"
                                     variant={activeFilter === letter || (activeFilter === null && letter === 'All') ? 'default' : 'outline'}
                                     onClick={() => setActiveFilter(letter === 'All' ? null : letter)}
-                                    className="h-8 w-full p-0"
+                                    className="h-8 w-full p-0 border"
                                 >
                                     {letter}
                                 </Button>
@@ -508,7 +508,7 @@ export default function SymptomCheckerPage() {
                                             key={topic.english}
                                             variant={isSelected ? "default" : "outline"}
                                             size="sm"
-                                            className="h-auto"
+                                            className="h-auto border"
                                             onClick={() => handleTopicClick(currentTopic)}
                                         >
                                             <div className="text-center p-1">
@@ -537,7 +537,7 @@ export default function SymptomCheckerPage() {
                                             Analysis for: <span className="font-bold">{analysis.diseaseName}</span>
                                         </CardDescription>
                                     </div>
-                                    <Button variant="outline" size="sm" onClick={handleLanguageToggle}>
+                                    <Button variant="outline" size="sm" onClick={handleLanguageToggle} className="border">
                                         <Languages className="mr-2 h-4 w-4" />
                                         {analysisLanguage === 'en' ? 'తెలుగులో' : 'English'}
                                     </Button>
@@ -571,7 +571,7 @@ export default function SymptomCheckerPage() {
                                     );
                                 })}
                             </CardContent>
-                            <CardFooter className="flex-col items-start gap-2 bg-muted/40 p-4">
+                            <CardFooter className="flex-col items-start gap-2 bg-muted/40 p-4 border-t">
                                  <p className="text-sm font-semibold text-muted-foreground">
                                     {t.specialistRec}
                                 </p>

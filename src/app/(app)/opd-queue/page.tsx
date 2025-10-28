@@ -1,4 +1,5 @@
 
+
 'use client';
 
 import { useState, useEffect, Suspense } from 'react';
@@ -124,10 +125,10 @@ const InPersonCard = ({ appointment }: { appointment: any }) => {
                 </div>
             </CardContent>
              <CardFooter className="grid grid-cols-2 gap-2 p-4">
-                <Button variant="outline" className="border-green-500 text-green-600 hover:bg-green-50 hover:text-green-700">
+                <Button variant="outline" className="border-green-500 text-green-600 hover:bg-green-50 hover:text-green-700 border">
                     <CheckCircle className="mr-2 h-4 w-4" /> Completed
                 </Button>
-                <Button variant="outline" className="border-yellow-500 text-yellow-600 hover:bg-yellow-50 hover:text-yellow-700">
+                <Button variant="outline" className="border-yellow-500 text-yellow-600 hover:bg-yellow-50 hover:text-yellow-700 border">
                     <Clock className="mr-2 h-4 w-4" /> Pending
                 </Button>
             </CardFooter>
@@ -211,7 +212,7 @@ const VideoCallCard = ({ appointment }: { appointment: any }) => {
                 </CardContent>
             </Card>
             
-            <Card className="bg-yellow-50 border-yellow-200">
+            <Card className="bg-yellow-50 border-yellow-200 border">
                 <CardContent className="p-4">
                     <div className="flex items-start gap-3">
                         <AlertTriangle className="h-5 w-5 text-yellow-700 mt-1 flex-shrink-0"/>

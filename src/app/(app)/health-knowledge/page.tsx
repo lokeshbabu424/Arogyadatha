@@ -1,4 +1,5 @@
 
+
 'use client';
 
 import React, { useState, useTransition, useMemo, useRef } from 'react';
@@ -75,7 +76,7 @@ const HealthKnowledgeCategory = ({ icon: Icon, title, description, children, col
 );
 
 const PlaceholderContent = ({ featureName }: { featureName: string }) => (
-    <div className="text-center p-8 bg-muted/40 rounded-lg">
+    <div className="text-center p-8 bg-muted/40 rounded-lg border">
         <p className="font-semibold">Content for {featureName} is coming soon!</p>
         <p className="text-sm text-muted-foreground">This section is under development.</p>
     </div>
@@ -206,13 +207,13 @@ export default function HealthKnowledgePage() {
                             <Input
                                 type="search"
                                 placeholder="Search diseases..."
-                                className="pl-8"
+                                className="pl-8 border"
                                 value={searchTerm}
                                 onChange={(e) => setSearchTerm(e.target.value)}
                             />
                         </div>
-                        <ScrollArea className="h-[40vh]">
-                            <div className="flex flex-row flex-wrap gap-2 pr-4">
+                        <ScrollArea className="h-[40vh] border rounded-md">
+                            <div className="flex flex-row flex-wrap gap-2 p-4">
                                 {filteredDiseases.map((disease) => (
                                     <Button
                                         key={disease}

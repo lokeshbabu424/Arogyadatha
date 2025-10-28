@@ -465,14 +465,14 @@ export default function HealthTrackerPage() {
                              <div className="flex items-center gap-2 text-sm font-semibold mb-2 text-muted-foreground"><Scale className="h-4 w-4" />Last BMI Reading</div>
                              <div className="text-center">
                                 <p className="text-3xl font-bold">{latestBmi}</p>
-                                <Badge className={`mt-2 text-xs ${bmiInfo.className}`}>{bmiInfo.category}</Badge>
+                                <Badge className={`mt-2 text-xs border ${bmiInfo.className}`}>{bmiInfo.category}</Badge>
                             </div>
                         </div>
                         <div className="rounded-lg border bg-card text-card-foreground shadow-sm p-4">
                              <div className="flex items-center gap-2 text-sm font-semibold mb-2 text-muted-foreground"><Heart className="h-4 w-4" />Last Blood Pressure</div>
                             <div className="text-center">
                                 <p className="text-3xl font-bold">{latestBp.systolic}/{latestBp.diastolic} <span className="text-lg text-muted-foreground">mmHg</span></p>
-                                <Badge className={`mt-2 text-xs ${bpInfo.className}`}>{bpInfo.category}</Badge>
+                                <Badge className={`mt-2 text-xs border ${bpInfo.className}`}>{bpInfo.category}</Badge>
                             </div>
                         </div>
                     </div>
@@ -490,25 +490,25 @@ export default function HealthTrackerPage() {
                                 <div className="flex justify-between items-center">
                                     <Label htmlFor="height">Height</Label>
                                     <Tabs defaultValue={heightUnit} onValueChange={setHeightUnit} className="w-auto">
-                                        <TabsList className="h-7 text-xs">
+                                        <TabsList className="h-7 text-xs border">
                                             <TabsTrigger value="cm" className="h-5 px-2">cm</TabsTrigger>
                                             <TabsTrigger value="ft" className="h-5 px-2">ft</TabsTrigger>
                                         </TabsList>
                                     </Tabs>
                                 </div>
-                                <Input id="height" type="number" placeholder={heightPlaceholders[heightUnit]} value={height} onChange={(e) => setHeight(e.target.value)} />
+                                <Input id="height" type="number" placeholder={heightPlaceholders[heightUnit]} value={height} onChange={(e) => setHeight(e.target.value)} className="border" />
                             </div>
                             <div className="space-y-2">
                                 <div className="flex justify-between items-center">
                                     <Label htmlFor="calc-weight">Weight</Label>
                                     <Tabs defaultValue={weightUnit} onValueChange={setWeightUnit} className="w-auto">
-                                        <TabsList className="h-7 text-xs">
+                                        <TabsList className="h-7 text-xs border">
                                             <TabsTrigger value="kg" className="h-5 px-2">kg</TabsTrigger>
                                             <TabsTrigger value="lbs" className="h-5 px-2">lbs</TabsTrigger>
                                         </TabsList>
                                     </Tabs>
                                 </div>
-                                <Input id="calc-weight" type="number" placeholder={weightPlaceholders[weightUnit]} value={weight} onChange={(e) => setWeight(e.target.value)} />
+                                <Input id="calc-weight" type="number" placeholder={weightPlaceholders[weightUnit]} value={weight} onChange={(e) => setWeight(e.target.value)} className="border" />
                             </div>
                         </div>
                         <div className="flex flex-col items-center justify-center pt-4 md:pt-0">
@@ -538,16 +538,16 @@ export default function HealthTrackerPage() {
                 <CardContent className="grid sm:grid-cols-2 md:grid-cols-3 gap-4 items-end">
                     <div className="space-y-2">
                         <Label htmlFor="weight">Weight (kg)</Label>
-                        <Input id="weight" type="number" placeholder="e.g., 75" />
+                        <Input id="weight" type="number" placeholder="e.g., 75" className="border" />
                     </div>
                     <div className="grid grid-cols-2 gap-2">
                          <div className="space-y-2">
                             <Label htmlFor="bpSystolic">BP Systolic</Label>
-                            <Input id="bpSystolic" type="number" placeholder="e.g., 120" />
+                            <Input id="bpSystolic" type="number" placeholder="e.g., 120" className="border" />
                         </div>
                          <div className="space-y-2">
                             <Label htmlFor="bpDiastolic">BP Diastolic</Label>
-                            <Input id="bpDiastolic" type="number" placeholder="e.g., 80" />
+                            <Input id="bpDiastolic" type="number" placeholder="e.g., 80" className="border" />
                         </div>
                     </div>
                     <Button className="w-full sm:w-auto" style={{backgroundColor: 'hsl(var(--nav-profile))'}} onClick={handleSaveMeasurement} disabled={isSaving}>
@@ -578,7 +578,7 @@ export default function HealthTrackerPage() {
                                     <TableCell>{entry.weight}</TableCell>
                                     <TableCell>{entry.bp}</TableCell>
                                     <TableCell>
-                                        <Badge variant="outline" className={getBmiCategory(entry.bmi).className}>{entry.bmi}</Badge>
+                                        <Badge variant="outline" className={`border ${getBmiCategory(entry.bmi).className}`}>{entry.bmi}</Badge>
                                     </TableCell>
                                 </TableRow>
                             ))}
@@ -623,3 +623,4 @@ export default function HealthTrackerPage() {
 
 
     
+

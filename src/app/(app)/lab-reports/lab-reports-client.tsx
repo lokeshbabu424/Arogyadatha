@@ -87,9 +87,9 @@ function ViewReportDialog({ report, trigger, children, dummyReportData }: { repo
                     </Button>
                     <Dialog>
                         <DialogTrigger asChild>
-                            <Button variant="outline" className="w-full sm:w-auto"><FileDown className="mr-2 h-4 w-4" />Download</Button>
+                            <Button variant="outline" className="w-full sm:w-auto border"><FileDown className="mr-2 h-4 w-4" />Download</Button>
                         </DialogTrigger>
-                        <DialogContent className="sm:max-w-xs">
+                        <DialogContent className="sm:max-w-xs border">
                             <DialogHeader>
                                 <DialogTitle>Download Report</DialogTitle>
                                 <DialogDescription>Choose a format to download.</DialogDescription>
@@ -149,7 +149,7 @@ function ViewReportsDialog({ reports, date, trigger, dummyReportData }: { report
                     )}
                 </div>
                 <DialogFooter className="p-4 border-t">
-                    <Button variant="outline"><FileDown className="mr-2 h-4 w-4" /> Download All</Button>
+                    <Button variant="outline" className="border"><FileDown className="mr-2 h-4 w-4" /> Download All</Button>
                 </DialogFooter>
             </DialogContent>
         </Dialog>
@@ -376,7 +376,7 @@ export function LabReportsClient({
                      <Button 
                          variant={initialDate ? 'ghost' : 'outline'} 
                          size="sm" 
-                         className={cn("text-xs", !initialDate && "border-primary")}
+                         className={cn("text-xs border", !initialDate && "border-primary")}
                          style={{color: 'hsl(var(--primary))'}}
                      >
                         <Upload className="mr-2 h-4 w-4" /> {initialDate ? 'Upload' : 'Upload New Report'}
@@ -497,7 +497,7 @@ export function LabReportsClient({
                                     </div>
                                 </CollapsibleTrigger>
                                 <div className="flex items-center gap-2 mx-auto">
-                                    <Badge className={cn("text-sm", getStatusBadgeClass(groupStatus))}>{groupStatus}</Badge>
+                                    <Badge className={cn("text-sm border", getStatusBadgeClass(groupStatus))}>{groupStatus}</Badge>
                                 </div>
                                 <div className="flex items-center gap-1 flex-shrink-0 ml-auto">
                                      <ViewReportsDialog
@@ -532,7 +532,7 @@ export function LabReportsClient({
                                                 <div className="flex justify-between items-center gap-2">
                                                     <div className="flex-1 min-w-0">
                                                         <p className="font-semibold truncate">{index + 1}. {report.testName}</p>
-                                                        <Badge variant="outline" className={cn("mt-1", getStatusBadgeClass(report.status))}>
+                                                        <Badge variant="outline" className={cn("mt-1 border", getStatusBadgeClass(report.status))}>
                                                             {report.status}
                                                         </Badge>
                                                     </div>
@@ -664,7 +664,7 @@ export function LabReportsClient({
                                         className="border rounded-lg relative"
                                     >
                                         {lab.recommended && (
-                                            <Badge className="absolute -top-2 -right-2 bg-yellow-100 text-yellow-800 border-yellow-200 text-xs px-1.5 py-0.5 font-semibold z-10">
+                                            <Badge className="absolute -top-2 -right-2 bg-yellow-100 text-yellow-800 border-yellow-200 text-xs px-1.5 py-0.5 font-semibold z-10 border">
                                                 <Star className="h-3 w-3 mr-1" />
                                                 Recommended
                                             </Badge>
@@ -689,7 +689,7 @@ export function LabReportsClient({
                                                 <div className="flex flex-wrap gap-2">
                                                     <Dialog>
                                                         <DialogTrigger asChild>
-                                                            <Button variant="outline" size="sm">
+                                                            <Button variant="outline" size="sm" className="border">
                                                                 <Info className="mr-2 h-4 w-4"/> Lab Information
                                                             </Button>
                                                         </DialogTrigger>
@@ -707,10 +707,10 @@ export function LabReportsClient({
                                                                     </a>
                                                                 </div>
                                                                 <div className="flex gap-2 pt-2">
-                                                                    <Button variant="outline" size="sm" onClick={() => handleAction(() => {})}>
+                                                                    <Button variant="outline" size="sm" onClick={() => handleAction(() => {})} className="border">
                                                                         <Share2 className="mr-2 h-4 w-4"/> Share Directions
                                                                     </Button>
-                                                                    <Button variant="outline" size="sm" onClick={() => handleAction(() => {})}>
+                                                                    <Button variant="outline" size="sm" onClick={() => handleAction(() => {})} className="border">
                                                                         <Map className="mr-2 h-4 w-4"/> View Location
                                                                     </Button>
                                                                 </div>
@@ -724,7 +724,7 @@ export function LabReportsClient({
                                                     <p className="text-xs text-muted-foreground mb-3">Upload your prescription to get exact prices.</p>
                                                     <Dialog>
                                                         <DialogTrigger asChild>
-                                                            <Button variant="outline" size="sm" className="bg-background">
+                                                            <Button variant="outline" size="sm" className="bg-background border">
                                                                 <Upload className="mr-2 h-4 w-4" /> Upload
                                                             </Button>
                                                         </DialogTrigger>
@@ -766,7 +766,7 @@ export function LabReportsClient({
                                                             <div className="mb-3 sm:mb-0">
                                                                 <p className="font-semibold">{index + 1}. {test.name}</p>
                                                                 <div className="flex items-center gap-2 mt-1">
-                                                                    <Badge variant="outline" className="text-xs">{test.category}</Badge>
+                                                                    <Badge variant="outline" className="text-xs border">{test.category}</Badge>
                                                                     {test.parameters && (
                                                                         <ParametersDialog 
                                                                             test={test}
