@@ -1047,6 +1047,7 @@ function AppointmentsPageComponent() {
                 appt.problem.toLowerCase().includes(lowercasedSearchTerm) ||
                 appt.initialDoctor.toLowerCase().includes(lowercasedSearchTerm) ||
                 appt.specialty.toLowerCase().includes(lowercasedSearchTerm) ||
+                (appt.technicalName && appt.technicalName.toLowerCase().includes(lowercasedSearchTerm)) ||
                 appt.date.toLowerCase().includes(lowercasedSearchTerm) ||
                 appt.prescriptions.some((p, pIndex) => {
                     const subSerialNumber = `${baseIndex}.${pIndex + 1}`;
@@ -1429,13 +1430,14 @@ function AppointmentsPageComponent() {
                         </CardHeader>
                         <CardContent>
                              <div className="grid grid-cols-1 gap-6">
-                                {filteredAppointments.length > 0 ? filteredAppointments.map((appt, index) => (
+                                {filteredAppointments.length > 0 ? filteredAppointments.map((appt: any, index) => (
                                     <Collapsible key={index} className="border rounded-lg bg-background">
                                         <CollapsibleTrigger className="w-full p-4 hover:bg-muted/50 transition-colors flex items-start justify-between text-left">
                                             <div className="flex-1 flex items-start gap-3">
                                                 <span className="text-2xl font-bold text-blue-900 dark:text-blue-400">{filteredAppointments.indexOf(appt) + 1})</span>
                                                 <div>
                                                     <p className="text-xl font-bold">{appt.problem}</p>
+                                                    {appt.technicalName && <p className="text-md font-semibold text-muted-foreground italic">({appt.technicalName})</p>}
                                                     <div className="text-base font-semibold text-muted-foreground mt-1">{appt.specialty}</div>
                                                     <div className="text-sm text-muted-foreground mt-1 flex items-center gap-2"><Calendar className="h-4 w-4"/> First seen: {appt.date} by {appt.initialDoctor}</div>
                                                 </div>
@@ -1739,3 +1741,5 @@ export default function AppointmentsPage() {
         </Suspense>
     )
 }
+
+    
