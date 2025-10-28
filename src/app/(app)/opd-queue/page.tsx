@@ -1,4 +1,5 @@
 
+
 'use client';
 
 import { useState, useEffect, Suspense } from 'react';
@@ -7,6 +8,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/com
 import { Badge } from "@/components/ui/badge";
 import { User, Clock, Stethoscope, Video, Hospital as HospitalIcon, Send, Phone, MapPin, Globe, AlertTriangle } from "lucide-react";
 import { cn } from '@/lib/utils';
+import Image from 'next/image';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Button } from '@/components/ui/button';
@@ -110,7 +112,7 @@ const InPersonCard = ({ appointment }: { appointment: any }) => {
                     </div>
                 </div>
 
-                <div className="grid grid-cols-3 gap-2">
+                <div className="grid grid-cols-2 gap-2">
                     <Card className="text-center p-2 border">
                         <CardHeader className="p-0 mb-1">
                             <CardTitle className="text-xs font-semibold text-muted-foreground">Currently Serving</CardTitle>
@@ -119,23 +121,15 @@ const InPersonCard = ({ appointment }: { appointment: any }) => {
                             <p className="text-3xl font-bold" style={{color: 'hsl(var(--primary))'}}>19</p>
                         </CardContent>
                     </Card>
-                    <Card className="text-center p-2 border">
+                    <Card className="text-center p-2 border-2 shadow-lg" style={{borderColor: 'hsl(var(--primary))'}}>
                         <CardHeader className="p-0 mb-1">
-                            <CardTitle className="text-xs font-semibold text-muted-foreground flex items-center justify-center gap-1">
-                                <User className="h-3 w-3" />
-                                Total OPs
+                            <CardTitle className="text-xs font-semibold flex items-center justify-center gap-1.5" style={{color: 'hsl(var(--primary))'}}>
+                                {appointment.abhaToken && <Image src="https://abdm.gov.in/assets/img/abdm_logo.png" alt="ABHA Logo" width={20} height={20} data-ai-hint="ABHA logo" />}
+                                {appointment.abhaToken ? "ABHA Token" : "Your Token"}
                             </CardTitle>
                         </CardHeader>
                         <CardContent className="p-0">
-                            <p className="text-3xl font-bold text-muted-foreground">154</p>
-                        </CardContent>
-                    </Card>
-                    <Card className="text-center p-2 border-2 shadow-lg" style={{borderColor: 'hsl(var(--primary))'}}>
-                        <CardHeader className="p-0 mb-1">
-                            <CardTitle className="text-xs font-semibold" style={{color: 'hsl(var(--primary))'}}>Your Token</CardTitle>
-                        </CardHeader>
-                        <CardContent className="p-0">
-                            <p className="text-3xl font-bold animation-blink" style={{color: 'hsl(var(--primary))'}}>{appointment.token}</p>
+                            <p className="text-3xl font-bold animation-blink" style={{color: 'hsl(var(--primary))'}}>{appointment.abhaToken || appointment.token}</p>
                         </CardContent>
                     </Card>
                 </div>
@@ -252,7 +246,8 @@ function OpdQueueContent() {
             dataAiHint: searchParams.get('dataAiHint') || "hospital icon",
             reason: searchParams.get('reason') || "Knee Pain",
             consultationType: searchParams.get('consultationType') || "Offline",
-            token: "23",
+            token: "N/A",
+            abhaToken: "AIMS-54",
             appointmentTime: "11:30 AM",
             doctorStatus: "Available"
         },
