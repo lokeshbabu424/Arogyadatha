@@ -1,5 +1,4 @@
 
-
 'use client';
 
 import { useState, useEffect, Suspense } from 'react';
@@ -47,7 +46,7 @@ const InPersonCard = ({ appointment }: { appointment: any }) => {
     const hospitalInfo = hospitalsData[appointment.hospital];
     
     return (
-        <Card className="border">
+        <Card className="border-2 border-foreground shadow-md">
             <CardHeader>
                 <div className="flex justify-between items-start">
                     <div className="flex items-center gap-4">
@@ -76,7 +75,7 @@ const InPersonCard = ({ appointment }: { appointment: any }) => {
             )}
              <CardContent>
                 <div className="grid grid-cols-3 gap-2 mb-4">
-                    <div className="p-2 rounded-lg bg-muted/40 text-center">
+                    <div className="p-2 rounded-lg bg-muted/40 text-center border">
                         <p className="text-xs font-semibold text-muted-foreground flex items-center justify-center gap-1.5">
                             <span className={cn("relative flex h-3 w-3", appointment.doctorStatus !== 'Available' && 'text-red-500')}>
                                 {appointment.doctorStatus === 'Available' ? (
@@ -89,11 +88,11 @@ const InPersonCard = ({ appointment }: { appointment: any }) => {
                         </p>
                         <p className={cn("font-bold text-base mt-1", appointment.doctorStatus !== 'Available' ? "text-red-500" : "text-primary")}>{appointment.doctorStatus}</p>
                     </div>
-                     <div className="p-2 rounded-lg bg-muted/40 text-center">
+                     <div className="p-2 rounded-lg bg-muted/40 text-center border">
                         <p className="text-xs font-semibold text-muted-foreground">Approx. Wait</p>
                         <p className="font-bold text-base mt-1" style={{color: 'hsl(var(--primary))'}}>{appointment.approxWait}</p>
                     </div>
-                     <div className="p-2 rounded-lg bg-muted/40 text-center">
+                     <div className="p-2 rounded-lg bg-muted/40 text-center border">
                         <p className="text-xs font-semibold text-muted-foreground">Appointment Time</p>
                         <p className="font-bold text-base mt-1" style={{color: 'hsl(var(--primary))'}}>{appointment.appointmentTime}</p>
                     </div>
@@ -153,7 +152,7 @@ const VideoCallCard = ({ appointment }: { appointment: any }) => {
 
     return (
         <div className="space-y-4">
-             <Card className="border">
+             <Card className="border-2 border-foreground shadow-md">
                 <CardHeader>
                     <div className="flex items-center gap-4">
                         <Avatar className="h-12 w-12 border-2" style={{borderColor: 'hsl(var(--primary))'}}>
@@ -168,7 +167,7 @@ const VideoCallCard = ({ appointment }: { appointment: any }) => {
                 </CardHeader>
             </Card>
 
-            <Card className="border overflow-hidden">
+            <Card className="border-2 border-foreground shadow-md overflow-hidden">
                 <div className="aspect-video bg-black relative flex items-center justify-center">
                     <p className="text-white z-10">Doctor's video will appear here</p>
                     <div className="absolute bottom-4 right-4 h-24 w-20 bg-gray-700 rounded-lg border-2 border-white">
@@ -177,7 +176,7 @@ const VideoCallCard = ({ appointment }: { appointment: any }) => {
                 </div>
             </Card>
             
-            <Card className="border">
+            <Card className="border-2 border-foreground shadow-md">
                  <CardContent className="p-4 flex flex-col sm:flex-row items-center justify-between gap-4">
                     <div className="flex items-center gap-4">
                         <Clock className="h-8 w-8 text-primary" style={{color: 'hsl(var(--primary))'}}/>
@@ -198,7 +197,7 @@ const VideoCallCard = ({ appointment }: { appointment: any }) => {
                 </CardContent>
             </Card>
 
-             <Card className="border">
+             <Card className="border-2 border-foreground shadow-md">
                 <CardHeader><CardTitle>Chat</CardTitle></CardHeader>
                 <CardContent className="space-y-4">
                     <div className="h-40 overflow-y-auto p-2 border rounded-md bg-muted/40">
@@ -206,7 +205,7 @@ const VideoCallCard = ({ appointment }: { appointment: any }) => {
                          <p className="text-sm text-muted-foreground text-center pt-12">Chat with your doctor during the call.</p>
                     </div>
                     <div className="flex items-center gap-2">
-                        <Textarea placeholder="Type your message..." className="resize-none" rows={1}/>
+                        <Textarea placeholder="Type your message..." className="resize-none border" rows={1}/>
                         <Button size="icon"><Send className="h-4 w-4"/></Button>
                     </div>
                 </CardContent>
@@ -312,7 +311,7 @@ function OpdQueueContent() {
                                 <InPersonCard appointment={appt} />
                            </div>
                         )) : (
-                            <Card className="text-center p-8">
+                            <Card className="text-center p-8 border-2 border-foreground shadow-md">
                                 <CardTitle>No Hospital Visits</CardTitle>
                                 <CardDescription>You have no upcoming hospital appointments.</CardDescription>
                             </Card>
@@ -327,7 +326,7 @@ function OpdQueueContent() {
                                 <VideoCallCard appointment={appt} />
                            </div>
                         )) : (
-                            <Card className="text-center p-8">
+                            <Card className="text-center p-8 border-2 border-foreground shadow-md">
                                 <CardTitle>No Video Calls Scheduled</CardTitle>
                                 <CardDescription>You have no upcoming video consultations.</CardDescription>
                             </Card>
@@ -358,5 +357,7 @@ function OpdQueueSkeleton() {
         </div>
     )
 }
+
+    
 
     

@@ -56,7 +56,7 @@ function ViewReportDialog({ report, trigger, children, dummyReportData }: { repo
             <DialogTrigger asChild onClick={() => setIsOpen(true)}>
                 {trigger || children}
             </DialogTrigger>
-            <DialogContent className="sm:max-w-2xl">
+            <DialogContent className="sm:max-w-2xl border">
                 <DialogHeader>
                     <DialogTitle>View Report: {report.testName}</DialogTitle>
                     <DialogDescription>
@@ -76,7 +76,7 @@ function ViewReportDialog({ report, trigger, children, dummyReportData }: { repo
                             />
                          </div>
                     ) : (
-                        <div className="h-64 flex items-center justify-center bg-muted/30 rounded-lg">
+                        <div className="h-64 flex items-center justify-center bg-muted/30 rounded-lg border">
                             <p className="text-muted-foreground">No image available for this report.</p>
                         </div>
                     )}
@@ -126,7 +126,7 @@ function ViewReportsDialog({ reports, date, trigger, dummyReportData }: { report
                                 {images.map((image, index) => (
                                     <CarouselItem key={index} className="h-full">
                                         <div className="p-4 h-full">
-                                            <div className="relative w-full h-full bg-muted/30 rounded-lg overflow-hidden">
+                                            <div className="relative w-full h-full bg-muted/30 rounded-lg overflow-hidden border">
                                                 <Image
                                                     src={image}
                                                     alt={`Report ${index + 1}`}
@@ -143,7 +143,7 @@ function ViewReportsDialog({ reports, date, trigger, dummyReportData }: { report
                             <CarouselNext className="absolute right-2 top-1/2 -translate-y-1/2 z-10" />
                         </Carousel>
                     ) : (
-                        <div className="h-full flex items-center justify-center text-muted-foreground">
+                        <div className="h-full flex items-center justify-center text-muted-foreground border m-4 rounded-lg">
                             No images available for these reports.
                         </div>
                     )}
@@ -160,7 +160,7 @@ function ParametersDialog({ test, trigger }: { test: any, trigger: React.ReactNo
     return (
         <Dialog>
             <DialogTrigger asChild>{trigger}</DialogTrigger>
-            <DialogContent>
+            <DialogContent className="border">
                 <DialogHeader>
                     <DialogTitle>{test.name} - Parameters</DialogTitle>
                     <DialogDescription>
@@ -382,7 +382,7 @@ export function LabReportsClient({
                         <Upload className="mr-2 h-4 w-4" /> {initialDate ? 'Upload' : 'Upload New Report'}
                     </Button>
                 </DialogTrigger>
-                <DialogContent className="sm:max-w-md">
+                <DialogContent className="sm:max-w-md border">
                     <DialogHeader>
                         <DialogTitle>Upload a New Report</DialogTitle>
                         <DialogDescription>Manually add a report from an image or PDF file.</DialogDescription>
@@ -390,11 +390,11 @@ export function LabReportsClient({
                     <form onSubmit={handleSubmit} className="space-y-4 py-4">
                         <div className="space-y-2">
                             <Label htmlFor="testName">Test Name</Label>
-                            <Input id="testName" value={testName} onChange={e => setTestName(e.target.value)} placeholder="e.g., Complete Blood Count" required />
+                            <Input id="testName" value={testName} onChange={e => setTestName(e.target.value)} placeholder="e.g., Complete Blood Count" required className="border" />
                         </div>
                         <div className="space-y-2">
                             <Label htmlFor="doctor">Ordered By (Doctor)</Label>
-                            <Input id="doctor" value={doctor} onChange={e => setDoctor(e.target.value)} placeholder="e.g., Dr. Rajesh Kumar" required />
+                            <Input id="doctor" value={doctor} onChange={e => setDoctor(e.target.value)} placeholder="e.g., Dr. Rajesh Kumar" required className="border"/>
                         </div>
                          <div className="grid grid-cols-2 gap-4">
                             <div className="space-y-2">
@@ -404,7 +404,7 @@ export function LabReportsClient({
                                     <Button
                                         variant={"outline"}
                                         className={cn(
-                                        "w-full justify-start text-left font-normal",
+                                        "w-full justify-start text-left font-normal border",
                                         !date && "text-muted-foreground"
                                         )}
                                     >
@@ -412,7 +412,7 @@ export function LabReportsClient({
                                         {date ? format(date, "PPP") : <span>Pick a date</span>}
                                     </Button>
                                     </PopoverTrigger>
-                                    <PopoverContent className="w-auto p-0">
+                                    <PopoverContent className="w-auto p-0 border">
                                     <CalendarComponent
                                         mode="single"
                                         selected={date}
@@ -429,7 +429,7 @@ export function LabReportsClient({
                             <div className="space-y-2">
                                 <Label>Status</Label>
                                 <Select value={status} onValueChange={setStatus}>
-                                    <SelectTrigger>
+                                    <SelectTrigger className="border">
                                         <SelectValue placeholder="Select status" />
                                     </SelectTrigger>
                                     <SelectContent>
@@ -443,7 +443,7 @@ export function LabReportsClient({
                         <div className="space-y-2">
                             <Label>Report File</Label>
                             <div className="flex items-center gap-2">
-                                <Button asChild variant="outline" className="flex-1">
+                                <Button asChild variant="outline" className="flex-1 border">
                                     <label htmlFor="file-upload" className="cursor-pointer">
                                         <Upload className="mr-2 h-4 w-4" />
                                         {fileName || 'Choose File'}
@@ -485,7 +485,7 @@ export function LabReportsClient({
                 {groupedReports.length > 0 ? groupedReports.map(([date, reports]) => {
                     const groupStatus = getGroupStatus(reports);
                     return (
-                     <Card key={date} className="border bg-background overflow-hidden">
+                     <Card key={date} className="border-2 border-foreground shadow-md bg-background overflow-hidden">
                         <Collapsible>
                             <div className="flex items-center p-4">
                                 <CollapsibleTrigger asChild className="flex-1">
@@ -552,7 +552,7 @@ export function LabReportsClient({
                                                                     <Pencil className="h-4 w-4" />
                                                                 </Button>
                                                             </DialogTrigger>
-                                                            <DialogContent>
+                                                            <DialogContent className="border">
                                                                 <DialogHeader>
                                                                     <DialogTitle>Edit Report</DialogTitle>
                                                                 </DialogHeader>
@@ -587,7 +587,7 @@ export function LabReportsClient({
                         </Collapsible>
                     </Card>
                 )}) : (
-                    <div className="text-center p-8 text-muted-foreground">No reports found.</div>
+                    <div className="text-center p-8 text-muted-foreground border-2 border-foreground shadow-md rounded-lg">No reports found.</div>
                 )}
             </div>
         );
@@ -612,7 +612,7 @@ export function LabReportsClient({
                 </div>
 
                 <TabsContent value="find-lab" className="mt-6">
-                    <Card>
+                    <Card className="border-2 border-foreground shadow-md">
                         <CardHeader>
                             <CardTitle>Find a Diagnostic Lab</CardTitle>
                             <CardDescription>Search for labs and the tests they offer.</CardDescription>
@@ -623,13 +623,13 @@ export function LabReportsClient({
                                     <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
                                     <Input 
                                         placeholder="Search by lab name..." 
-                                        className="pl-10"
+                                        className="pl-10 border"
                                         value={searchTerm}
                                         onChange={(e) => setSearchTerm(e.target.value)}
                                     />
                                 </div>
                                 <Select onValueChange={setSelectedCategory} defaultValue="All">
-                                    <SelectTrigger>
+                                    <SelectTrigger className="border">
                                         <div className="flex items-center gap-2">
                                             <TestTube className="h-4 w-4" />
                                             <SelectValue placeholder="Filter by Test Type" />
@@ -642,7 +642,7 @@ export function LabReportsClient({
                                     </SelectContent>
                                 </Select>
                                 <Select>
-                                    <SelectTrigger>
+                                    <SelectTrigger className="border">
                                         <div className="flex items-center gap-2">
                                             <MapPin className="h-4 w-4" />
                                             <SelectValue placeholder="Location" />
@@ -693,7 +693,7 @@ export function LabReportsClient({
                                                                 <Info className="mr-2 h-4 w-4"/> Lab Information
                                                             </Button>
                                                         </DialogTrigger>
-                                                        <DialogContent className="sm:max-w-md">
+                                                        <DialogContent className="sm:max-w-md border">
                                                             <DialogHeader>
                                                                 <DialogTitle>{lab.name}</DialogTitle>
                                                             </DialogHeader>
@@ -728,7 +728,7 @@ export function LabReportsClient({
                                                                 <Upload className="mr-2 h-4 w-4" /> Upload
                                                             </Button>
                                                         </DialogTrigger>
-                                                        <DialogContent className="sm:max-w-[425px]">
+                                                        <DialogContent className="sm:max-w-[425px] border">
                                                             <DialogHeader>
                                                                 <DialogTitle>Upload for {lab.name}</DialogTitle>
                                                                 <DialogDescription>
@@ -739,7 +739,7 @@ export function LabReportsClient({
                                                                 <div className="grid grid-cols-4 items-center gap-4">
                                                                     <Label htmlFor="prescription-file" className="text-right">File</Label>
                                                                     <div className="col-span-3">
-                                                                        <Button asChild variant="outline">
+                                                                        <Button asChild variant="outline" className="border">
                                                                             <label htmlFor="prescription-upload" className="cursor-pointer w-full">
                                                                                 <Upload className="mr-2 h-4 w-4" />
                                                                                 {prescriptionFileName || 'Choose File'}
@@ -807,7 +807,7 @@ export function LabReportsClient({
             </Tabs>
             
             <Dialog open={isAnalyzeOpen} onOpenChange={setAnalyzeOpen}>
-                <DialogContent className="sm:max-w-4xl">
+                <DialogContent className="sm:max-w-4xl border">
                     <DialogHeader>
                         <DialogTitle className="flex items-center gap-2 text-primary" style={{color: 'hsl(var(--primary))'}}><Sparkles /> AI Analysis</DialogTitle>
                         <DialogDescription>Analyzing: {selectedReport?.testName}</DialogDescription>
@@ -827,7 +827,7 @@ export function LabReportsClient({
                                 </div>
                             ) : (
                                 <Textarea 
-                                    className="h-96 font-mono text-xs" 
+                                    className="h-96 font-mono text-xs border" 
                                     value={reportContent} 
                                     onChange={(e) => setReportContent(e.target.value)}
                                 />
@@ -851,7 +851,7 @@ export function LabReportsClient({
                             )}
                             {analysisResult ? (
                                 <div className="space-y-4">
-                                    <Card>
+                                    <Card className="border">
                                         <CardHeader className="pb-2">
                                             <CardTitle className="text-lg">Summary</CardTitle>
                                         </CardHeader>
@@ -860,7 +860,7 @@ export function LabReportsClient({
                                         </CardContent>
                                     </Card>
                                     {analysisResult.abnormalities.length > 0 ? (
-                                        <Card>
+                                        <Card className="border">
                                             <CardHeader className="pb-2">
                                                 <CardTitle className="text-lg">Abnormal Findings</CardTitle>
                                             </CardHeader>
@@ -878,7 +878,7 @@ export function LabReportsClient({
                                             </CardContent>
                                         </Card>
                                     ) : (
-                                        <Card>
+                                        <Card className="border">
                                             <CardContent className="p-4 text-center">
                                                 <p className="font-semibold text-green-600">No major abnormalities were found in this report.</p>
                                             </CardContent>
@@ -897,5 +897,7 @@ export function LabReportsClient({
         </div>
     );
 }
+
+    
 
     

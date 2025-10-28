@@ -1,4 +1,5 @@
 
+
 'use client';
 
 import React, { useState, useTransition } from 'react';
@@ -161,7 +162,7 @@ function DietPlanDialog() {
                     </Button>
                 </div>
             </DialogTrigger>
-            <DialogContent className="sm:max-w-2xl">
+            <DialogContent className="sm:max-w-2xl border">
                 <DialogHeader>
                     <DialogTitle className="flex items-center gap-2" style={{color: 'hsl(var(--nav-medicines))'}}><Sparkles /> {t.title}</DialogTitle>
                     <DialogDescription>
@@ -203,7 +204,7 @@ function DietPlanDialog() {
                     {dietPlan && (
                         <div className="space-y-6">
                             {dietPlan.plan.map((meal, index) => (
-                                <Card key={index} className="bg-muted/30">
+                                <Card key={index} className="bg-muted/30 border">
                                     <CardHeader>
                                         <CardTitle className="text-lg">{meal.meal}</CardTitle>
                                     </CardHeader>
@@ -211,13 +212,13 @@ function DietPlanDialog() {
                                         <ul className="list-disc list-inside text-muted-foreground space-y-1 mb-3">
                                             {meal.items.map((item, i) => <li key={i}>{item}</li>)}
                                         </ul>
-                                        <p className="text-sm font-semibold italic p-2 rounded-lg bg-background">
+                                        <p className="text-sm font-semibold italic p-2 rounded-lg bg-background border">
                                             <strong>{t.reason}:</strong> {meal.reason}
                                         </p>
                                     </CardContent>
                                 </Card>
                             ))}
-                            <Card>
+                            <Card className="border">
                                 <CardHeader>
                                     <CardTitle className="text-lg">{t.advice}</CardTitle>
                                 </CardHeader>
@@ -227,7 +228,7 @@ function DietPlanDialog() {
                                     </ul>
                                 </CardContent>
                             </Card>
-                            <Card>
+                            <Card className="border">
                                 <CardHeader>
                                     <CardTitle>Save Plan</CardTitle>
                                 </CardHeader>
@@ -295,27 +296,27 @@ function MedicineForm({ medicine, onSave }: { medicine?: any; onSave: (med: any)
         <form onSubmit={handleSubmit} className="space-y-4">
             <div className="space-y-2">
                 <Label htmlFor="med-name">Medicine Name</Label>
-                <Input id="med-name" value={name} onChange={(e) => setName(e.target.value)} placeholder="e.g., Paracetamol" required />
+                <Input id="med-name" value={name} onChange={(e) => setName(e.target.value)} placeholder="e.g., Paracetamol" required className="border"/>
             </div>
             <div className="space-y-2">
                 <Label htmlFor="med-telugu-name">Medicine Name (Telugu)</Label>
-                <Input id="med-telugu-name" value={teluguName} onChange={(e) => setTeluguName(e.target.value)} placeholder="ఉదా., పారాసిటమాల్" />
+                <Input id="med-telugu-name" value={teluguName} onChange={(e) => setTeluguName(e.target.value)} placeholder="ఉదా., పారాసిటమాల్" className="border" />
             </div>
             <div className="space-y-2">
                 <Label htmlFor="med-use">Use (English)</Label>
-                <Input id="med-use" value={medicineUse} onChange={(e) => setMedicineUse(e.target.value)} placeholder="e.g., For fever and pain relief" />
+                <Input id="med-use" value={medicineUse} onChange={(e) => setMedicineUse(e.target.value)} placeholder="e.g., For fever and pain relief" className="border" />
             </div>
              <div className="space-y-2">
                 <Label htmlFor="med-telugu-use">Use (Telugu)</Label>
-                <Input id="med-telugu-use" value={teluguUse} onChange={(e) => setTeluguUse(e.target.value)} placeholder="ఉదా., జ్వరం మరియు నొప్పి నివారణకు" />
+                <Input id="med-telugu-use" value={teluguUse} onChange={(e) => setTeluguUse(e.target.value)} placeholder="ఉదా., జ్వరం మరియు నొప్పి నివారణకు" className="border" />
             </div>
             <div className="space-y-2">
                 <Label htmlFor="med-dosage">Dosage</Label>
-                <Input id="med-dosage" value={dosage} onChange={(e) => setDosage(e.target.value)} placeholder="e.g., 500mg" />
+                <Input id="med-dosage" value={dosage} onChange={(e) => setDosage(e.target.value)} placeholder="e.g., 500mg" className="border" />
             </div>
             <div className="space-y-2">
                 <Label htmlFor="med-frequency">Frequency</Label>
-                <Input id="med-frequency" value={frequency} onChange={(e) => setFrequency(e.target.value)} placeholder="e.g., Twice a day" />
+                <Input id="med-frequency" value={frequency} onChange={(e) => setFrequency(e.target.value)} placeholder="e.g., Twice a day" className="border" />
             </div>
             <DialogFooter>
                 <DialogClose asChild>
@@ -376,7 +377,7 @@ function OrderDialog({ pharmacy, trigger }: { pharmacy: any; trigger: React.Reac
     return (
         <Dialog open={isOpen} onOpenChange={(open) => { setIsOpen(open); if (!open) resetState(); }}>
             <DialogTrigger asChild>{trigger}</DialogTrigger>
-            <DialogContent className="sm:max-w-lg">
+            <DialogContent className="sm:max-w-lg border">
                 <DialogHeader>
                     <DialogTitle>Order from {pharmacy.name}</DialogTitle>
                     {step === 1 && <DialogDescription>Upload your prescription to start.</DialogDescription>}
@@ -409,7 +410,7 @@ function OrderDialog({ pharmacy, trigger }: { pharmacy: any; trigger: React.Reac
                             ))}
                         </div>
                         <div className="flex items-center gap-2">
-                            <Textarea placeholder="Type your message..." value={message} onChange={(e) => setMessage(e.target.value)} className="resize-none" rows={1}/>
+                            <Textarea placeholder="Type your message..." value={message} onChange={(e) => setMessage(e.target.value)} className="resize-none border" rows={1}/>
                             <Button size="icon" onClick={handleSendMessage}><Send className="h-4 w-4"/></Button>
                         </div>
                          <Button className="w-full" onClick={handleProceedToPay} disabled={isSubmitting} style={{ backgroundColor: 'hsl(var(--nav-medicines))' }}>
@@ -551,7 +552,7 @@ export default function MyMedicinesPage() {
                 <TabsContent value="my-schedule" className="mt-0">
                     <div className="grid lg:grid-cols-3 gap-8 items-start">
                         <div className="lg:col-span-2 space-y-8">
-                            <Card>
+                            <Card className="border-2 border-foreground shadow-md">
                                 <CardHeader>
                                     <div className="space-y-1">
                                         <CardTitle className="text-xl">{t.currentPrescription}</CardTitle>
@@ -561,7 +562,7 @@ export default function MyMedicinesPage() {
                                         </div>
                                     </div>
                                     <div className="flex justify-end pt-2">
-                                        <Button variant="outline" size="sm" onClick={openAddDialog}>
+                                        <Button variant="outline" size="sm" onClick={openAddDialog} className="border">
                                             <PlusCircle className="mr-2 h-4 w-4" /> {t.addMedicine}
                                         </Button>
                                     </div>
@@ -598,11 +599,11 @@ export default function MyMedicinesPage() {
                                                 <div className="flex items-center gap-2 mt-4 flex-wrap">
                                                     <Dialog>
                                                         <DialogTrigger asChild>
-                                                            <Button variant="outline" size="sm" className="h-8 text-xs">
+                                                            <Button variant="outline" size="sm" className="h-8 text-xs border">
                                                                 <History className="mr-1.5 h-3 w-3" /> History
                                                             </Button>
                                                         </DialogTrigger>
-                                                        <DialogContent>
+                                                        <DialogContent className="border">
                                                             <DialogHeader>
                                                                 <DialogTitle>History for {med.name}</DialogTitle>
                                                             </DialogHeader>
@@ -628,7 +629,7 @@ export default function MyMedicinesPage() {
                                                             </div>
                                                         </DialogContent>
                                                     </Dialog>
-                                                    <Button variant="outline" size="sm" className="h-8 text-xs" onClick={() => openEditDialog(med)}>
+                                                    <Button variant="outline" size="sm" className="h-8 text-xs border" onClick={() => openEditDialog(med)}>
                                                         <Pencil className="mr-1.5 h-3 w-3" /> Edit
                                                     </Button>
                                                 </div>
@@ -642,10 +643,10 @@ export default function MyMedicinesPage() {
                                                         <Badge 
                                                             key={alert.time}
                                                             onClick={() => toggleAlertStatus(med.name, alert.time)}
-                                                            className={cn("text-base px-3 py-1 cursor-pointer transition-colors", {
+                                                            className={cn("text-base px-3 py-1 cursor-pointer transition-colors border", {
                                                                 "bg-green-100 text-green-800 hover:bg-green-200 border-green-200": alert.status === 'taken',
                                                                 "bg-red-100 text-red-800 hover:bg-red-200 border-red-200": alert.status === 'missed',
-                                                                "bg-muted text-muted-foreground hover:bg-muted/80 border": alert.status === 'pending'
+                                                                "bg-muted text-muted-foreground hover:bg-muted/80": alert.status === 'pending'
                                                             })}
                                                         >
                                                             {alert.time}
@@ -661,7 +662,7 @@ export default function MyMedicinesPage() {
                         </div>
 
                         <div className="space-y-8">
-                            <Card>
+                            <Card className="border-2 border-foreground shadow-md">
                                 <CardHeader>
                                     <CardTitle>{t.dietTitle} ({t.dietTelugu})</CardTitle>
                                 </CardHeader>
@@ -675,7 +676,7 @@ export default function MyMedicinesPage() {
                                     </div>
                                     <div>
                                         <h3 className="font-semibold flex items-center gap-2 mb-2"><Utensils style={{color: 'hsl(var(--nav-medicines))'}}/> {t.dietRec} ({t.dietRecTelugu})</h3>
-                                        <div className="text-sm text-muted-foreground p-3 bg-muted/40 rounded-lg space-y-1">
+                                        <div className="text-sm text-muted-foreground p-3 bg-muted/40 rounded-lg space-y-1 border">
                                             <p>• {t.dietInfo}</p>
                                             <p>• {t.dietAI}</p>
                                         </div>
@@ -684,12 +685,12 @@ export default function MyMedicinesPage() {
                                 </CardContent>
                             </Card>
                             
-                            <Card>
+                            <Card className="border-2 border-foreground shadow-md">
                                 <CardHeader><CardTitle>{t.assistanceTitle}</CardTitle></CardHeader>
                                 <CardContent className="space-y-3">
                                 {medicineAssistanceItems.map((item) => (
                                     <Link key={item.label} href={item.href} passHref>
-                                        <Button variant="outline" className="w-full justify-start gap-3">
+                                        <Button variant="outline" className="w-full justify-start gap-3 border">
                                             <item.icon className="h-5 w-5" style={{color: 'hsl(var(--nav-medicines))'}} />
                                             <span>{item.label}</span>
                                         </Button>
@@ -701,14 +702,14 @@ export default function MyMedicinesPage() {
                     </div>
                 </TabsContent>
                 <TabsContent value="order-pharmacy" className="mt-6">
-                    <Card>
+                    <Card className="border-2 border-foreground shadow-md">
                         <CardHeader>
                             <CardTitle>Order From Local Pharmacies</CardTitle>
                             <CardDescription>Get your medicines delivered from trusted pharmacies in Guntur.</CardDescription>
                         </CardHeader>
                         <CardContent className="space-y-4">
                             {pharmacies.map((pharmacy) => (
-                                <Card key={pharmacy.name} className="p-4">
+                                <Card key={pharmacy.name} className="p-4 border">
                                     <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
                                         <Image src={pharmacy.logo} alt={pharmacy.name} width={80} height={80} data-ai-hint={pharmacy.dataAiHint} className="rounded-lg border-2 border-background flex-shrink-0" />
                                         <div className="flex-1">
@@ -722,9 +723,9 @@ export default function MyMedicinesPage() {
                                     <CardFooter className="p-0 pt-4 mt-4 border-t flex-col sm:flex-row gap-2">
                                         <Dialog>
                                             <DialogTrigger asChild>
-                                                <Button variant="outline" className="w-full sm:w-auto"><Package className="mr-2 h-4 w-4"/>Track Order</Button>
+                                                <Button variant="outline" className="w-full sm:w-auto border"><Package className="mr-2 h-4 w-4"/>Track Order</Button>
                                             </DialogTrigger>
-                                            <DialogContent>
+                                            <DialogContent className="border">
                                                 <DialogHeader>
                                                     <DialogTitle>Track Delivery</DialogTitle>
                                                     <DialogDescription>Status for Order ID: {activeOrder.orderId}</DialogDescription>
@@ -734,7 +735,7 @@ export default function MyMedicinesPage() {
                                                         {activeOrder.steps.map((step, index) => (
                                                             <li key={index} className="flex items-start gap-4">
                                                                 <div className="flex flex-col items-center">
-                                                                    <div className={cn("h-8 w-8 rounded-full flex items-center justify-center", step.completed ? "bg-primary" : "bg-muted border-2")} style={{backgroundColor: step.completed ? 'hsl(var(--nav-medicines))' : ''}}>
+                                                                    <div className={cn("h-8 w-8 rounded-full flex items-center justify-center border", step.completed ? "bg-primary" : "bg-muted ")} style={{backgroundColor: step.completed ? 'hsl(var(--nav-medicines))' : ''}}>
                                                                         {step.completed ? <CheckCircle className="h-5 w-5 text-primary-foreground" /> : <Package className="h-5 w-5 text-muted-foreground"/>}
                                                                     </div>
                                                                     {index < activeOrder.steps.length - 1 && <div className="w-0.5 h-12 mt-1 bg-border"/>}
@@ -751,9 +752,9 @@ export default function MyMedicinesPage() {
                                         </Dialog>
                                         <Dialog>
                                             <DialogTrigger asChild>
-                                                <Button variant="outline" className="w-full sm:w-auto"><History className="mr-2 h-4 w-4"/>Order History</Button>
+                                                <Button variant="outline" className="w-full sm:w-auto border"><History className="mr-2 h-4 w-4"/>Order History</Button>
                                             </DialogTrigger>
-                                            <DialogContent>
+                                            <DialogContent className="border">
                                                 <DialogHeader>
                                                     <DialogTitle>Order History with {pharmacy.name}</DialogTitle>
                                                 </DialogHeader>
@@ -784,7 +785,7 @@ export default function MyMedicinesPage() {
                 </TabsContent>
             </Tabs>
 
-            <DialogContent>
+            <DialogContent className="border">
                 <DialogHeader>
                     <DialogTitle>{editingMedicine ? t.editTitle : t.addTitle}</DialogTitle>
                     <DialogDescription>
@@ -796,7 +797,7 @@ export default function MyMedicinesPage() {
             
             {zoomedImage && (
                 <Dialog open={!!zoomedImage} onOpenChange={() => setZoomedImage(null)}>
-                    <DialogContent className="max-w-md flex flex-col p-0">
+                    <DialogContent className="max-w-md flex flex-col p-0 border">
                          <DialogHeader className="p-4 bg-background rounded-t-lg z-10 shadow-sm flex-row items-center justify-between">
                             <DialogTitle>{zoomedImage.name}</DialogTitle>
                          </DialogHeader>
@@ -816,3 +817,5 @@ export default function MyMedicinesPage() {
         </Dialog>
     );
 }
+
+    
