@@ -1200,9 +1200,9 @@ function AppointmentsPageComponent() {
                 <TabsContent value="find-doctor" className="mt-6">
                     <div className="space-y-4">
                         <Card className="shadow-sm border">
-                             <CardContent className="p-4 pt-4 space-y-4">
-                               <div className="grid grid-cols-1 sm:grid-cols-[1fr_auto] gap-2">
-                                     <Dialog open={showSearchDialog} onOpenChange={setShowSearchDialog}>
+                            <CardContent className="p-4 pt-4 space-y-4">
+                                <div className="grid grid-cols-1 sm:grid-cols-[1fr_auto_auto] gap-2 items-center">
+                                    <Dialog open={showSearchDialog} onOpenChange={setShowSearchDialog}>
                                         <DialogTrigger asChild>
                                             <Button variant="outline" className="w-full h-11 justify-start text-muted-foreground text-base">
                                                 <Search className="mr-2 h-5 w-5 text-primary" style={{color: 'hsl(var(--nav-appointments))'}} />
@@ -1214,7 +1214,17 @@ function AppointmentsPageComponent() {
                                                 <CommandInput 
                                                     placeholder="Search doctor, hospital..."
                                                     value={searchQuery}
-                                                    onValueChange={setSearchQuery}
+                                                    onValueChange={(value) => {
+                                                        setSearchQuery(value);
+                                                        if (value.trim() === '') {
+                                                            handleFilter('');
+                                                        }
+                                                    }}
+                                                    onKeyDown={(e) => {
+                                                      if (e.key === 'Enter') {
+                                                        handleSearchSelect(searchQuery);
+                                                      }
+                                                    }}
                                                 />
                                                 <CommandList>
                                                     <CommandEmpty>No results found.</CommandEmpty>
@@ -1238,13 +1248,8 @@ function AppointmentsPageComponent() {
                                             </Command>
                                         </DialogContent>
                                     </Dialog>
-                                    <Button className="w-full sm:w-auto h-11" style={{backgroundColor: 'hsl(var(--nav-appointments))'}} onClick={() => handleFilter()}>
-                                        Search
-                                    </Button>
-                                </div>
-                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                                     <Select value={selectedHospital} onValueChange={setSelectedHospital}>
-                                        <SelectTrigger className="h-10 text-sm truncate">
+                                        <SelectTrigger className="h-11 text-sm truncate">
                                             <div className="flex items-center gap-1 truncate">
                                                <Hospital className="h-4 w-4 text-muted-foreground flex-shrink-0" />
                                                <span className="truncate">
@@ -1261,13 +1266,12 @@ function AppointmentsPageComponent() {
                                     </Select>
                                     <LocationSelector />
                                 </div>
-                                
-                                <div className="flex items-center gap-2 mt-2">
+                                <div className="flex items-center justify-between gap-2 mt-2">
                                     <Button variant="ghost" onClick={clearDoctorSearch} className="text-sm h-9 px-2 justify-start w-fit">
                                         <X className='mr-2 h-4 w-4' />
                                         Clear
                                     </Button>
-                                    <div className='flex items-center gap-2 ml-auto'>
+                                    <div className='flex items-center gap-2'>
                                         <Dialog>
                                             <DialogTrigger asChild>
                                                 <Button variant="outline" className="h-9 relative">
@@ -1415,7 +1419,7 @@ function AppointmentsPageComponent() {
                     </div>
                 </TabsContent>
                 <TabsContent value="history" className="mt-6">
-                     <Card className="border-0 shadow-none">
+                     <Card>
                         <CardHeader>
                              <div className="flex items-center gap-2">
                                 <History className="h-6 w-6"/>
@@ -1569,14 +1573,14 @@ function AppointmentsPageComponent() {
                                                                         </AlertDialog>
                                                                     </div>
                                                                     <CollapsibleContent className="space-y-1">
-                                                                        <div className="pb-2 mb-2 border-b">
-                                                                            <h4 className="font-semibold text-base mb-1">Summary</h4>
+                                                                        <div className="py-2 space-y-1 border-b">
+                                                                            <h4 className="font-bold text-base underline">Summary</h4>
                                                                             <p className="text-sm text-muted-foreground">{item.summary}</p>
                                                                         </div>
 
                                                                         {item.medicines.length > 0 && (
-                                                                            <div className="pb-2 mb-2 border-b">
-                                                                                <h4 className="font-semibold text-base mb-1">Medicines</h4>
+                                                                            <div className="py-2 space-y-1 border-b">
+                                                                                <h4 className="font-bold text-base underline">Medicines</h4>
                                                                                 <div className="flex flex-wrap gap-2">
                                                                                     {item.medicines.map((med: string, i: number) => <Badge key={i} variant="secondary">{med}</Badge>)}
                                                                                 </div>
@@ -1584,8 +1588,8 @@ function AppointmentsPageComponent() {
                                                                         )}
 
                                                                         {item.prescriptionImages && item.prescriptionImages.length > 0 && (
-                                                                            <div className="pb-2 mb-2 border-b">
-                                                                                <h4 className="font-semibold text-base mb-1">Prescriptions</h4>
+                                                                            <div className="py-2 space-y-1 border-b">
+                                                                                <h4 className="font-bold text-base underline">Prescriptions</h4>
                                                                                 <div className="flex flex-wrap gap-2">
                                                                                     {item.prescriptionImages.map((img: {url: string, dataAiHint: string}, i: number) => (
                                                                                         <Image key={i} src={img.url} alt={`Prescription ${i+1}`} width={80} height={110} data-ai-hint={img.dataAiHint} className="rounded-md border-2 cursor-pointer" onClick={() => setZoomedImage(img.url)} />
@@ -1595,9 +1599,9 @@ function AppointmentsPageComponent() {
                                                                         )}
                                                                         
                                                                         {item.details && item.details.length > 0 && (
-                                                                            <div className="pt-2">
-                                                                                <h4 className="font-semibold text-base mb-1">Lab Reports</h4>
-                                                                                <div className="space-y-1">
+                                                                            <div className="py-2 space-y-2">
+                                                                                <h4 className="font-bold text-base underline">Lab Reports</h4>
+                                                                                <div className="space-y-2">
                                                                                     {item.details.map((detail: any, i: number) => (
                                                                                         <div key={i} className="flex items-center justify-between p-2 rounded-lg bg-background">
                                                                                             <p className="font-semibold text-sm">{detail.name}</p>
