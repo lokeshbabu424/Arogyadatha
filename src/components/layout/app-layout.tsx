@@ -190,16 +190,13 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
 
   React.useEffect(() => {
     setIsClient(true);
-    const savedNavSettings = localStorage.getItem('navSettings');
-    let settings: Record<string, boolean>;
-    if (savedNavSettings) {
-        settings = JSON.parse(savedNavSettings);
-    } else {
-        settings = {};
-        allMenuItems.forEach(item => {
-            settings[item.id] = item.defaultVisible;
-        });
-    }
+    // Force reset of nav settings from local storage
+    localStorage.removeItem('navSettings');
+
+    const settings: Record<string, boolean> = {};
+    allMenuItems.forEach(item => {
+        settings[item.id] = item.defaultVisible;
+    });
     setNavSettings(settings);
 
     const finalVisibleItems = allMenuItems.filter(item => settings[item.id] !== false);
