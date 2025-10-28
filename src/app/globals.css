@@ -21,7 +21,7 @@
     --accent-foreground: 222.2 47.4% 11.2%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 210 40% 98%;
-    --border: 222 84% 10%;
+    --border: 220 13% 91%;
     --input: 220 13% 75%;
     --ring: 145 60% 30%;
     --radius: 0.75rem;
@@ -62,7 +62,7 @@
     --accent-foreground: 210 40% 98%;
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 210 40% 98%;
-    --border: 210 40% 88%;
+    --border: 217.2 32.6% 27.5%;
     --input: 217.2 32.6% 30.5%;
     --ring: 145 60% 35%;
     --chart-1: 220 70% 50%;
@@ -196,8 +196,8 @@
     .flower:nth-child(9)::after { background-color: #a5d6a7; }
 
     .flower:nth-child(10) { left: 5%; animation-delay: 5.5s; background-color: #90caf9; }
-    .flower:nth-child(10)::before { background-color: #90caf9; }
-    .flower:nth-child(10)::after { background-color: #90caf9; }
+    .flower:nth-child(10):before { background-color: #90caf9; }
+    .flower:nth-child(10):after { background-color: #90caf9; }
 
 
     @keyframes flower-fall {
@@ -211,5 +211,3 @@
         }
     }
 }
-
-    

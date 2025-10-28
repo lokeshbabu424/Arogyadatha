@@ -417,7 +417,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
         </div>
       </header>
       <main className="flex-1 bg-muted/20">
-        <div className="py-4 sm:px-6 lg:px-8 pb-32 sm:pb-36">
+        <div className="px-2 py-4 sm:px-6 lg:px-8 pb-32 sm:pb-36">
           {children}
         </div>
       </main>
