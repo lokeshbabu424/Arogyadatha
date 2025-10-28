@@ -354,8 +354,13 @@ export default function SymptomCheckerPage() {
 
     const t = translations[language];
 
+    const combinedFilters = useMemo(() => {
+        const filters = ['All', ...alphabet];
+        return filters;
+    }, []);
+
     const filteredTopics = useMemo(() => {
-        if (!activeFilter) return allTopics;
+        if (!activeFilter || activeFilter === 'All') return allTopics;
         return allTopics.filter(topic => topic.english.toUpperCase().startsWith(activeFilter!));
     }, [activeFilter]);
 
@@ -402,13 +407,6 @@ export default function SymptomCheckerPage() {
         });
     };
 
-    const handleBack = () => {
-        setAnalysis(null);
-        setSearchTerm('');
-        setOriginalSearchTerm('');
-        setSelectedTopics([]);
-    };
-
     const getSectionTitle = (key: string, isDisease: boolean) => {
         if (key === 'summary') return t.basicSummary;
         if (key === 'symptoms' && !isDisease) return t.firstAid;
@@ -443,17 +441,17 @@ export default function SymptomCheckerPage() {
             )}
             <div className="space-y-2 text-center">
                  <h1 className="text-2xl font-bold" style={{color: 'hsl(var(--nav-symptoms))'}}>{t.title}</h1>
-                <div className="bg-yellow-50 border-yellow-200 text-yellow-900 dark:bg-yellow-900/20 dark:border-yellow-800/50 dark:text-yellow-300 rounded-lg p-3">
-                   <div className="flex items-start gap-3">
-                        <AlertTriangle className="h-5 w-5 mt-0.5 flex-shrink-0"/>
-                        <div>
-                            <h4 className="font-bold text-sm text-left">{t.disclaimerTitle}</h4>
-                            <p className="text-xs text-left">
-                               {t.disclaimerText}
-                            </p>
-                        </div>
-                   </div>
-                </div>
+            </div>
+             <div className="bg-yellow-50 border-yellow-200 text-yellow-900 dark:bg-yellow-900/20 dark:border-yellow-800/50 dark:text-yellow-300 rounded-lg p-3">
+               <div className="flex items-start gap-3">
+                    <AlertTriangle className="h-5 w-5 mt-0.5 flex-shrink-0"/>
+                    <div>
+                        <h4 className="font-bold text-sm text-left">{t.disclaimerTitle}</h4>
+                        <p className="text-xs text-left">
+                           {t.disclaimerText}
+                        </p>
+                    </div>
+               </div>
             </div>
 
 
@@ -488,21 +486,13 @@ export default function SymptomCheckerPage() {
                         <CardTitle>{t.commonTopics}</CardTitle>
                     </CardHeader>
                     <CardContent>
-                        <div className="grid grid-cols-[repeat(auto-fit,minmax(32px,1fr))] gap-2 mb-4">
-                            <Button
-                                size="sm"
-                                variant={activeFilter === null ? 'default' : 'outline'}
-                                onClick={() => setActiveFilter(null)}
-                                className="h-8 px-3"
-                            >
-                               All
-                            </Button>
-                            {alphabet.map(letter => (
+                        <div className="grid grid-cols-9 gap-1 mb-4">
+                            {combinedFilters.map(letter => (
                                 <Button
                                     key={letter}
                                     size="sm"
-                                    variant={activeFilter === letter ? 'default' : 'outline'}
-                                    onClick={() => setActiveFilter(letter)}
+                                    variant={activeFilter === letter || (activeFilter === null && letter === 'All') ? 'default' : 'outline'}
+                                    onClick={() => setActiveFilter(letter === 'All' ? null : letter)}
                                     className="h-8 w-full p-0"
                                 >
                                     {letter}
@@ -582,14 +572,11 @@ export default function SymptomCheckerPage() {
                                     );
                                 })}
                             </CardContent>
-                            <CardFooter className="flex-col items-start gap-4 bg-muted/40 p-4">
-                                <div>
-                                    <h4 className="font-semibold">{t.nextSteps}</h4>
-                                     <p className="text-sm text-muted-foreground">
-                                        Consider an appointment with a:
-                                    </p>
-                                    <p className="font-bold text-lg" style={{color: 'hsl(var(--nav-symptoms))'}}>{analysis.recommendedSpecialist}.</p>
-                                </div>
+                            <CardFooter className="flex-col items-start gap-2 bg-muted/40 p-4">
+                                <p className="text-sm text-muted-foreground">
+                                    {t.specialistRec}
+                                </p>
+                                <p className="font-bold text-lg" style={{color: 'hsl(var(--nav-symptoms))'}}>{analysis.recommendedSpecialist}.</p>
                                 <Link href="/appointments" className="w-full">
                                     <Button className="w-full" style={{backgroundColor: 'hsl(var(--nav-symptoms))'}}>
                                        {t.bookAppointment}
@@ -603,5 +590,3 @@ export default function SymptomCheckerPage() {
         </div>
     );
 }
-
-    
