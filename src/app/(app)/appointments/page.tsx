@@ -1,4 +1,5 @@
 
+
 'use client';
 
 import React, { useState, useMemo, useEffect, useTransition, useRef } from 'react';
@@ -1414,7 +1415,7 @@ function AppointmentsPageComponent() {
                     </div>
                 </TabsContent>
                 <TabsContent value="history" className="mt-6">
-                     <Card>
+                     <Card className="border-0 shadow-none">
                         <CardHeader>
                              <div className="flex items-center gap-2">
                                 <History className="h-6 w-6"/>
@@ -1568,14 +1569,14 @@ function AppointmentsPageComponent() {
                                                                         </AlertDialog>
                                                                     </div>
                                                                     <CollapsibleContent className="space-y-1">
-                                                                        <div className="py-2 border-b">
-                                                                            <h4 className="font-semibold text-base underline underline-offset-4 mb-1">Summary</h4>
+                                                                        <div className="pb-2 mb-2 border-b">
+                                                                            <h4 className="font-semibold text-base mb-1">Summary</h4>
                                                                             <p className="text-sm text-muted-foreground">{item.summary}</p>
                                                                         </div>
 
                                                                         {item.medicines.length > 0 && (
-                                                                            <div className="py-2 border-b">
-                                                                                <h4 className="font-semibold text-base underline underline-offset-4 mb-1">Medicines</h4>
+                                                                            <div className="pb-2 mb-2 border-b">
+                                                                                <h4 className="font-semibold text-base mb-1">Medicines</h4>
                                                                                 <div className="flex flex-wrap gap-2">
                                                                                     {item.medicines.map((med: string, i: number) => <Badge key={i} variant="secondary">{med}</Badge>)}
                                                                                 </div>
@@ -1583,8 +1584,8 @@ function AppointmentsPageComponent() {
                                                                         )}
 
                                                                         {item.prescriptionImages && item.prescriptionImages.length > 0 && (
-                                                                            <div className="py-2 border-b">
-                                                                                <h4 className="font-semibold text-base underline underline-offset-4 mb-1">Prescriptions</h4>
+                                                                            <div className="pb-2 mb-2 border-b">
+                                                                                <h4 className="font-semibold text-base mb-1">Prescriptions</h4>
                                                                                 <div className="flex flex-wrap gap-2">
                                                                                     {item.prescriptionImages.map((img: {url: string, dataAiHint: string}, i: number) => (
                                                                                         <Image key={i} src={img.url} alt={`Prescription ${i+1}`} width={80} height={110} data-ai-hint={img.dataAiHint} className="rounded-md border-2 cursor-pointer" onClick={() => setZoomedImage(img.url)} />
@@ -1595,7 +1596,7 @@ function AppointmentsPageComponent() {
                                                                         
                                                                         {item.details && item.details.length > 0 && (
                                                                             <div className="pt-2">
-                                                                                <h4 className="font-semibold text-base underline underline-offset-4 mb-1">Lab Reports</h4>
+                                                                                <h4 className="font-semibold text-base mb-1">Lab Reports</h4>
                                                                                 <div className="space-y-1">
                                                                                     {item.details.map((detail: any, i: number) => (
                                                                                         <div key={i} className="flex items-center justify-between p-2 rounded-lg bg-background">
@@ -1761,6 +1762,8 @@ export default function AppointmentsPage() {
         </Suspense>
     )
 }
+
+    
 
     
 
