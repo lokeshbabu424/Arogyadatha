@@ -495,26 +495,28 @@ export default function SymptomCheckerPage() {
                         <CardTitle>{t.commonTopics}</CardTitle>
                     </CardHeader>
                     <CardContent>
-                        <div className="flex flex-wrap gap-1 mb-4">
+                        <div className="grid grid-cols-[auto_1fr] gap-2 mb-4">
                             <Button
                                 size="sm"
                                 variant={activeFilter === null ? 'default' : 'outline'}
                                 onClick={() => setActiveFilter(null)}
-                                className="h-8 w-8 p-0"
+                                className="h-8 px-3"
                             >
                                All
                             </Button>
-                            {alphabet.map(letter => (
-                                <Button
-                                    key={letter}
-                                    size="sm"
-                                    variant={activeFilter === letter ? 'default' : 'outline'}
-                                    onClick={() => setActiveFilter(letter)}
-                                    className="h-8 w-8 p-0"
-                                >
-                                    {letter}
-                                </Button>
-                            ))}
+                            <div className="grid grid-cols-[repeat(auto-fit,minmax(32px,1fr))] gap-1">
+                                {alphabet.map(letter => (
+                                    <Button
+                                        key={letter}
+                                        size="sm"
+                                        variant={activeFilter === letter ? 'default' : 'outline'}
+                                        onClick={() => setActiveFilter(letter)}
+                                        className="h-8 w-full p-0"
+                                    >
+                                        {letter}
+                                    </Button>
+                                ))}
+                            </div>
                         </div>
                         <div className="max-h-60 overflow-y-auto pr-2">
                             <div className="flex flex-wrap gap-2">
