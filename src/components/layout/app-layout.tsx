@@ -1,5 +1,4 @@
 
-
 "use client";
 
 import Link from "next/link";
@@ -418,7 +417,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
         </div>
       </header>
       <main className="flex-1 bg-muted/20">
-        <div className="p-4 sm:p-6 lg:p-8 pb-32 sm:pb-36">
+        <div className="py-4 sm:px-6 lg:px-8 pb-32 sm:pb-36">
           {children}
         </div>
       </main>
