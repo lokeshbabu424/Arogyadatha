@@ -17,7 +17,7 @@ export const organHealthData = [
       ],
       image: "https://picsum.photos/seed/heart/100/100",
       dataAiHint: "heart organ",
-      color: "#f59e0b", // Amber 500 for Needs Monitoring
+      color: "#22c55e", // Green 500 for Good/Excellent
     },
     {
       name: "Liver",
@@ -34,7 +34,7 @@ export const organHealthData = [
       ],
       image: "https://picsum.photos/seed/liver/100/100",
       dataAiHint: "liver organ",
-      color: "#ef4444", // Red 500 for Critical
+      color: "#22c55e", // Green 500 for Good/Excellent
     },
     {
       name: "Kidneys",
