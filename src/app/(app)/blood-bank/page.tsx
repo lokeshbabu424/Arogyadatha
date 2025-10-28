@@ -137,7 +137,7 @@ export default function BloodBankPage() {
                 </div>
                 
                 <TabsContent value="donors" className="mt-6">
-                    <Card>
+                    <Card className="border-2 border-foreground shadow-md">
                         <CardHeader>
                             <CardTitle className="font-extrabold text-2xl">Find a Donor</CardTitle>
                             <CardDescription>Connect with donors or request blood.</CardDescription>
@@ -163,13 +163,13 @@ export default function BloodBankPage() {
                                                 </div>
                                                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                                                     <Select value={selectedBloodType} onValueChange={setSelectedBloodType}>
-                                                        <SelectTrigger><SelectValue placeholder="Blood Type" /></SelectTrigger>
+                                                        <SelectTrigger className="border"><SelectValue placeholder="Blood Type" /></SelectTrigger>
                                                         <SelectContent>
                                                             {bloodGroups.map(bg => <SelectItem key={bg} value={bg}>{bg === 'All' ? 'All Blood Types' : bg}</SelectItem>)}
                                                         </SelectContent>
                                                     </Select>
                                                     <Select value={selectedCity} onValueChange={setSelectedCity}>
-                                                        <SelectTrigger><SelectValue placeholder="City" /></SelectTrigger>
+                                                        <SelectTrigger className="border"><SelectValue placeholder="City" /></SelectTrigger>
                                                         <SelectContent>
                                                             {cities.map(city => <SelectItem key={city} value={city}>{city === 'All' ? 'All Cities' : city}</SelectItem>)}
                                                         </SelectContent>
@@ -184,7 +184,7 @@ export default function BloodBankPage() {
                                                     </div>
                                                 )}
                                                 {filteredBloodRequests.map((req, index) => (
-                                                    <Card key={index} className="p-4 shadow-sm">
+                                                    <Card key={index} className="p-4 shadow-sm border">
                                                         <div className="flex justify-between items-start">
                                                             <div>
                                                                 <p className="font-extrabold text-lg flex items-center gap-2"><User className="h-4 w-4"/> {req.id}. {req.patientName}</p>
@@ -208,18 +208,18 @@ export default function BloodBankPage() {
                                     </TabsContent>
                                     <TabsContent value="request" className="mt-0">
                                         <form className="space-y-4" onSubmit={(e) => handleSubmit(e, "Your blood request has been posted successfully.")}>
-                                            <div className="space-y-2"><Label htmlFor="patientName">Patient Name</Label><Input id="patientName" placeholder="Enter patient's name" /></div>
+                                            <div className="space-y-2"><Label htmlFor="patientName">Patient Name</Label><Input id="patientName" placeholder="Enter patient's name" className="border" /></div>
                                             <div className="grid grid-cols-2 gap-4">
                                                 <div className="space-y-2">
                                                     <Label htmlFor="bloodType">Blood Group</Label>
-                                                    <Select><SelectTrigger id="bloodType"><SelectValue placeholder="Select" /></SelectTrigger><SelectContent>{bloodGroups.slice(1).map(bg => <SelectItem key={bg} value={bg}>{bg}</SelectItem>)}</SelectContent></Select>
+                                                    <Select><SelectTrigger id="bloodType" className="border"><SelectValue placeholder="Select" /></SelectTrigger><SelectContent>{bloodGroups.slice(1).map(bg => <SelectItem key={bg} value={bg}>{bg}</SelectItem>)}</SelectContent></Select>
                                                 </div>
                                                 <div className="space-y-2">
                                                     <Label htmlFor="city">City</Label>
-                                                    <Select><SelectTrigger id="city"><SelectValue placeholder="Select City" /></SelectTrigger><SelectContent>{cities.slice(1).map(city => <SelectItem key={city} value={city}>{city}</SelectItem>)}</SelectContent></Select>
+                                                    <Select><SelectTrigger id="city" className="border"><SelectValue placeholder="Select City" /></SelectTrigger><SelectContent>{cities.slice(1).map(city => <SelectItem key={city} value={city}>{city}</SelectItem>)}</SelectContent></Select>
                                                 </div>
                                             </div>
-                                            <div className="space-y-2"><Label htmlFor="contactInfo">Contact Info (Phone or Email)</Label><Input id="contactInfo" placeholder="Enter contact details" /></div>
+                                            <div className="space-y-2"><Label htmlFor="contactInfo">Contact Info (Phone or Email)</Label><Input id="contactInfo" placeholder="Enter contact details" className="border" /></div>
                                             <Button type="submit" className="w-full" style={{backgroundColor: 'hsl(var(--nav-blood-bank))'}} disabled={isSubmitting}>
                                                 {isSubmitting ? <><Loader2 className="mr-2 h-4 w-4 animate-spin" /> Posting...</> : 'Post Blood Request'}
                                             </Button>
@@ -227,18 +227,18 @@ export default function BloodBankPage() {
                                     </TabsContent>
                                     <TabsContent value="register" className="mt-0">
                                         <form className="space-y-6" onSubmit={(e) => handleSubmit(e, "You have been registered as a donor. Thank you!")}>
-                                            <div className="space-y-2"><Label htmlFor="donorName">Full Name</Label><Input id="donorName" placeholder="Enter your full name" /></div>
+                                            <div className="space-y-2"><Label htmlFor="donorName">Full Name</Label><Input id="donorName" placeholder="Enter your full name" className="border"/></div>
                                             <div className="grid grid-cols-2 gap-4">
                                                 <div className="space-y-2">
                                                     <Label htmlFor="donorBloodType">Blood Group</Label>
-                                                    <Select><SelectTrigger id="donorBloodType"><SelectValue placeholder="Select" /></SelectTrigger><SelectContent>{bloodGroups.slice(1).map(bg => <SelectItem key={bg} value={bg}>{bg}</SelectItem>)}</SelectContent></Select>
+                                                    <Select><SelectTrigger id="donorBloodType" className="border"><SelectValue placeholder="Select" /></SelectTrigger><SelectContent>{bloodGroups.slice(1).map(bg => <SelectItem key={bg} value={bg}>{bg}</SelectItem>)}</SelectContent></Select>
                                                 </div>
                                                 <div className="space-y-2">
                                                     <Label htmlFor="donorCity">City</Label>
-                                                    <Select><SelectTrigger id="donorCity"><SelectValue placeholder="Select City" /></SelectTrigger><SelectContent>{cities.slice(1).map(city => <SelectItem key={city} value={city}>{city}</SelectItem>)}</SelectContent></Select>
+                                                    <Select><SelectTrigger id="donorCity" className="border"><SelectValue placeholder="Select City" /></SelectTrigger><SelectContent>{cities.slice(1).map(city => <SelectItem key={city} value={city}>{city}</SelectItem>)}</SelectContent></Select>
                                                 </div>
                                             </div>
-                                            <div className="space-y-2"><Label htmlFor="donorContact">Contact Info (Phone or Email)</Label><Input id="donorContact" placeholder="Enter contact details" /></div>
+                                            <div className="space-y-2"><Label htmlFor="donorContact">Contact Info (Phone or Email)</Label><Input id="donorContact" placeholder="Enter contact details" className="border"/></div>
                                             <div className="flex items-center space-x-4 rounded-md border p-4"><UserPlus className="h-6 w-6"/><div className="flex-1 space-y-1"><p className="text-sm font-medium leading-none">Available to Donate</p><p className="text-sm text-muted-foreground">Enable this to appear in searches for nearby donation requests.</p></div><Switch id="availability-mode" /></div>
                                             <Button type="submit" className="w-full" style={{backgroundColor: 'hsl(var(--nav-blood-bank))'}} disabled={isSubmitting}>
                                                 {isSubmitting ? <><Loader2 className="mr-2 h-4 w-4 animate-spin" /> Registering...</> : 'Register as a Donor'}
@@ -252,14 +252,14 @@ export default function BloodBankPage() {
                 </TabsContent>
                 
                 <TabsContent value="centers" className="mt-6">
-                     <Card>
+                     <Card className="border-2 border-foreground shadow-md">
                         <CardHeader>
                             <CardTitle className="text-xl font-bold">Blood Bank Centers</CardTitle>
                             <CardDescription>Contact these blood banks directly for urgent needs.</CardDescription>
                         </CardHeader>
                         <CardContent className="space-y-3">
                             {bloodBankContacts.map((bank, index) => (
-                                <Card key={index} className="p-4 shadow-sm">
+                                <Card key={index} className="p-4 shadow-sm border">
                                     <div className="flex justify-between items-center">
                                         <div>
                                             <p className="font-bold text-base">{bank.name}</p>

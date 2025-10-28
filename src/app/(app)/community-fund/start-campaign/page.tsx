@@ -1,4 +1,5 @@
 
+
 'use client';
 
 import { useState } from 'react';
@@ -25,7 +26,7 @@ export default function StartCampaignPage() {
                 <p className="text-muted-foreground mt-2">Raise funds from our community with a simple, verified process.</p>
             </div>
 
-            <Card className="border">
+            <Card className="border-2 border-foreground shadow-md">
                 <CardHeader>
                     <CardTitle>Patient & Campaign Details</CardTitle>
                     <CardDescription>Fill in the details below. Fields marked with * are required.</CardDescription>
@@ -35,22 +36,22 @@ export default function StartCampaignPage() {
                         <div className="grid grid-cols-2 gap-4">
                             <div className="space-y-2">
                                 <Label htmlFor="patient-name">Patient Name *</Label>
-                                <Input id="patient-name" placeholder="Enter patient's full name" />
+                                <Input id="patient-name" placeholder="Enter patient's full name" className="border" />
                             </div>
                             <div className="space-y-2">
                                 <Label htmlFor="patient-age">Patient Age *</Label>
-                                <Input id="patient-age" type="number" placeholder="e.g., 8" />
+                                <Input id="patient-age" type="number" placeholder="e.g., 8" className="border"/>
                             </div>
                         </div>
 
                          <div className="space-y-2">
                             <Label htmlFor="campaign-title">Campaign Title *</Label>
-                            <Input id="campaign-title" placeholder="e.g., Help Lakshmi Fight Liver Disease" />
+                            <Input id="campaign-title" placeholder="e.g., Help Lakshmi Fight Liver Disease" className="border"/>
                         </div>
 
                         <div className="space-y-2">
                             <Label htmlFor="patient-story">Patient's Story *</Label>
-                            <Textarea id="patient-story" placeholder="Share the patient's journey, their current struggle, and their hope for the future. A heartfelt story helps donors connect." rows={5} />
+                            <Textarea id="patient-story" placeholder="Share the patient's journey, their current struggle, and their hope for the future. A heartfelt story helps donors connect." rows={5} className="border"/>
                         </div>
                     </div>
 
@@ -60,11 +61,11 @@ export default function StartCampaignPage() {
                          <div className="grid grid-cols-2 gap-4">
                             <div className="space-y-2">
                                 <Label htmlFor="funding-goal">Funding Goal (INR) *</Label>
-                                <Input id="funding-goal" type="number" placeholder="e.g., 350000" />
+                                <Input id="funding-goal" type="number" placeholder="e.g., 350000" className="border"/>
                             </div>
                              <div className="space-y-2">
                                 <Label htmlFor="end-date">Campaign End Date *</Label>
-                                <Input id="end-date" type="date" />
+                                <Input id="end-date" type="date" className="border"/>
                             </div>
                         </div>
                     </div>
@@ -73,7 +74,7 @@ export default function StartCampaignPage() {
 
                     <div className="space-y-4">
                          <h3 className="font-medium">Verification Documents</h3>
-                         <Alert className="bg-blue-50 border-blue-200 text-blue-800 [&>svg]:text-blue-600">
+                         <Alert className="bg-blue-50 border-blue-200 text-blue-800 [&>svg]:text-blue-600 border">
                             <Info className="h-4 w-4" />
                             <AlertTitle className="font-bold">Transparency is Key</AlertTitle>
                             <AlertDescription>
@@ -103,9 +104,9 @@ export default function StartCampaignPage() {
                          <div className="space-y-2">
                             <Label>Patient Photos/Videos (up to 3)</Label>
                              <div className="grid grid-cols-3 gap-2">
-                                <Button variant="outline" className="h-24 border-dashed"><PlusCircle className="h-6 w-6 text-muted-foreground"/></Button>
-                                <Button variant="outline" className="h-24 border-dashed"><PlusCircle className="h-6 w-6 text-muted-foreground"/></Button>
-                                <Button variant="outline" className="h-24 border-dashed"><PlusCircle className="h-6 w-6 text-muted-foreground"/></Button>
+                                <Button variant="outline" className="h-24 border-dashed border"><PlusCircle className="h-6 w-6 text-muted-foreground"/></Button>
+                                <Button variant="outline" className="h-24 border-dashed border"><PlusCircle className="h-6 w-6 text-muted-foreground"/></Button>
+                                <Button variant="outline" className="h-24 border-dashed border"><PlusCircle className="h-6 w-6 text-muted-foreground"/></Button>
                              </div>
                         </div>
                     </div>
@@ -123,13 +124,13 @@ export default function StartCampaignPage() {
                 </CardFooter>
             </Card>
 
-             <Card className="border">
+             <Card className="border-2 border-foreground shadow-md">
                 <CardHeader>
                     <CardTitle>Need Help?</CardTitle>
                     <CardDescription>For any assistance with your campaign, please contact us.</CardDescription>
                 </CardHeader>
                 <CardContent>
-                    <Button asChild variant="outline" className="w-full">
+                    <Button asChild variant="outline" className="w-full border">
                         <a href="tel:8008334948">
                             <Phone className="mr-2 h-4 w-4"/> Call Support
                         </a>

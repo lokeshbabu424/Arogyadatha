@@ -1,4 +1,5 @@
 
+
 'use client';
 
 import { useState } from 'react';
@@ -112,7 +113,7 @@ const campaigns = [
 
 
 const FilterButton = ({ children }: { children: React.ReactNode }) => (
-  <Button variant="outline" className="h-auto py-1.5 px-3 text-sm">{children}</Button>
+  <Button variant="outline" className="h-auto py-1.5 px-3 text-sm border">{children}</Button>
 );
 
 const QrCodeIcon = (props: React.SVGProps<SVGSVGElement>) => (
@@ -150,7 +151,7 @@ function DonationDialog() {
             <DialogTrigger asChild>
                 <Button size="sm" className="w-full text-base h-10 bg-primary"><Heart className="mr-2 h-4 w-4" />Donate to Community</Button>
             </DialogTrigger>
-            <DialogContent className="sm:max-w-md">
+            <DialogContent className="sm:max-w-md border">
                 <DialogHeader>
                     <DialogTitle>Donate to the Community Fund</DialogTitle>
                     <DialogDescription>
@@ -171,7 +172,7 @@ function DonationDialog() {
                         <Label className="text-base">Pay to UPI ID</Label>
                         <div className="flex items-center gap-2">
                             <p className="font-mono text-base p-2 bg-muted rounded-md flex-1">{bankDetails.upi}</p>
-                            <Button variant="outline" size="icon" onClick={() => copyToClipboard(bankDetails.upi, 'UPI ID')}><Copy className="h-4 w-4"/></Button>
+                            <Button variant="outline" size="icon" onClick={() => copyToClipboard(bankDetails.upi, 'UPI ID')} className="border"><Copy className="h-4 w-4"/></Button>
                         </div>
                     </div>
                     <Separator />
@@ -183,7 +184,7 @@ function DonationDialog() {
                            <p><strong>A/C No:</strong> {bankDetails.acc}</p>
                            <p><strong>IFSC:</strong> {bankDetails.ifsc}</p>
                         </div>
-                        <Button variant="outline" className="w-full" onClick={copyAllDetails}>
+                        <Button variant="outline" className="w-full border" onClick={copyAllDetails}>
                             <Copy className="mr-2 h-4 w-4" /> Copy All Bank Details
                         </Button>
                     </div>
@@ -216,7 +217,7 @@ function CampaignDetailsDialog({ campaign, children }: { campaign: typeof campai
                     <DialogDescription>A verified case by Arogyadhatha</DialogDescription>
                 </DialogHeader>
                 <div className='max-h-[70vh] overflow-y-auto px-6 space-y-4'>
-                    <Carousel className="w-full rounded-lg overflow-hidden">
+                    <Carousel className="w-full rounded-lg overflow-hidden border">
                         <CarouselContent>
                             {campaign.media.map((item, index) => (
                                 <CarouselItem key={index}>
@@ -241,12 +242,12 @@ function CampaignDetailsDialog({ campaign, children }: { campaign: typeof campai
                         <div className="flex items-center gap-2 text-sm"><User className="h-4 w-4 text-primary" /> Doctor: <span className="font-medium">{campaign.doctor}</span></div>
                         <div className="flex items-center gap-2 text-sm"><Hospital className="h-4 w-4 text-primary" /> Hospital: <span className="font-medium">{campaign.hospital}</span></div>
                         <div className="flex gap-2">
-                             <Button variant="outline" className="flex-1"><FileText className="mr-2 h-4 w-4" /> View Reports</Button>
-                             <Button variant="outline" className="flex-1" onClick={handleShare}><Share2 className="mr-2 h-4 w-4" /> Share Campaign</Button>
+                             <Button variant="outline" className="flex-1 border"><FileText className="mr-2 h-4 w-4" /> View Reports</Button>
+                             <Button variant="outline" className="flex-1 border" onClick={handleShare}><Share2 className="mr-2 h-4 w-4" /> Share Campaign</Button>
                         </div>
                     </div>
                 </div>
-                 <DialogFooter className="p-6 bg-muted/50">
+                 <DialogFooter className="p-6 bg-muted/50 border-t">
                     <Button className="w-full h-12 text-lg bg-primary">
                         Donate Now
                     </Button>
@@ -278,10 +279,10 @@ export default function CommunityFundPage() {
         </p>
         
         <div className="sticky top-16 z-10 bg-background py-4 space-y-4">
-            <Card>
+            <Card className="border-2 border-foreground shadow-md">
                 <CardContent className="p-2 grid sm:grid-cols-2 gap-2">
                     <DonationDialog />
-                    <Button asChild className="w-full text-base h-10" variant="outline">
+                    <Button asChild className="w-full text-base h-10 border" variant="outline">
                         <Link href="/community-fund/start-campaign">
                             <PlusCircle className="mr-2 h-4 w-4"/>
                             Start a Campaign
@@ -303,7 +304,7 @@ export default function CommunityFundPage() {
                 const progress = (campaign.raised / campaign.goal) * 100;
                 return (
                     <CampaignDetailsDialog key={index} campaign={campaign}>
-                         <Card className="overflow-hidden flex flex-col cursor-pointer transition-shadow hover:shadow-lg border">
+                         <Card className="overflow-hidden flex flex-col cursor-pointer transition-shadow hover:shadow-lg border-2 border-foreground shadow-md">
                             <CardHeader className="p-0 relative">
                                 <Carousel className="w-full">
                                     <CarouselContent>
@@ -325,7 +326,7 @@ export default function CommunityFundPage() {
                             <CardContent className="p-4 flex flex-col flex-grow">
                                 <div className="flex flex-wrap gap-1">
                                     {campaign.tags.map(tag => (
-                                        <Badge key={tag} variant="secondary" className="text-xs">{tag}</Badge>
+                                        <Badge key={tag} variant="secondary" className="text-xs border">{tag}</Badge>
                                     ))}
                                 </div>
                                 

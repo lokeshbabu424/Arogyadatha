@@ -1,4 +1,5 @@
 
+
 'use client';
 
 import { useState, useEffect, useMemo } from 'react';
@@ -181,7 +182,7 @@ export default function OldAgeAssistantPage() {
                                 <TabsTrigger value="directory">Find a Provider</TabsTrigger>
                             </TabsList>
                              <TabsContent value="form" className="mt-6">
-                                <Card className="border">
+                                <Card className="border-2 border-foreground shadow-md">
                                     <CardHeader>
                                         <CardTitle>Book a Service for Your Parents</CardTitle>
                                         <CardDescription>Tell us who needs the service and what you're looking for.</CardDescription>
@@ -218,7 +219,7 @@ export default function OldAgeAssistantPage() {
                                 </Card>
                             </TabsContent>
                             <TabsContent value="directory" className="mt-6">
-                                 <Card className="border">
+                                 <Card className="border-2 border-foreground shadow-md">
                                     <CardHeader>
                                         <CardTitle>Find a Service Provider</CardTitle>
                                         <CardDescription>Browse our network to find the right care.</CardDescription>
@@ -278,7 +279,7 @@ export default function OldAgeAssistantPage() {
                                                             </div>
                                                              <div className="flex flex-wrap gap-1 mt-2">
                                                                 {provider.skills.map(skill => (
-                                                                    <Badge key={skill} variant="secondary" className="text-xs">{skill}</Badge>
+                                                                    <Badge key={skill} variant="secondary" className="text-xs border">{skill}</Badge>
                                                                 ))}
                                                             </div>
                                                         </div>
@@ -290,7 +291,7 @@ export default function OldAgeAssistantPage() {
                                                             <p><span className="font-bold">₹{provider.pricing.month}</span><span className="text-muted-foreground">/month</span></p>
                                                          </div>
                                                         <div className="flex items-center gap-2">
-                                                            <Button variant="outline" size="icon" asChild className="h-9 w-9">
+                                                            <Button variant="outline" size="icon" asChild className="h-9 w-9 border">
                                                                 <a href={`tel:${provider.contact}`}><Phone className="h-4 w-4"/></a>
                                                             </Button>
                                                             <Button size="sm" className="h-9" style={{backgroundColor: 'hsl(var(--nav-old-age))'}} onClick={() => handleBookProvider(provider)}>Book Now</Button>
@@ -306,7 +307,7 @@ export default function OldAgeAssistantPage() {
                     )}
 
                     {serviceBookingStep === 'tracking' && assignedProvider && (
-                        <Card className="border max-w-4xl mx-auto">
+                        <Card className="border-2 border-foreground shadow-md max-w-4xl mx-auto">
                             <CardHeader>
                                 <div className="flex items-center justify-between">
                                     <div>
@@ -331,18 +332,18 @@ export default function OldAgeAssistantPage() {
                                             <h3 className="font-bold text-xl">{assignedProvider.name}</h3>
                                             <div className="flex items-center justify-center sm:justify-start gap-2">
                                                 {assignedProvider.skills.map((skill:string) => (
-                                                    <Badge key={skill} variant="secondary">{skill}</Badge>
+                                                    <Badge key={skill} variant="secondary" className="border">{skill}</Badge>
                                                 ))}
                                             </div>
                                         </div>
                                         <div className="flex gap-2">
-                                            <Button variant="outline" asChild><a href={`tel:${assignedProvider.contact}`}><Phone/></a></Button>
-                                            <Button variant="outline"><MessageSquare/></Button>
+                                            <Button variant="outline" asChild className="border"><a href={`tel:${assignedProvider.contact}`}><Phone/></a></Button>
+                                            <Button variant="outline" className="border"><MessageSquare/></Button>
                                         </div>
                                     </div>
                                 </Card>
 
-                                <Card>
+                                <Card className="border">
                                     <CardHeader>
                                         <CardTitle>Peace of Mind, Guaranteed</CardTitle>
                                     </CardHeader>
@@ -354,7 +355,7 @@ export default function OldAgeAssistantPage() {
                                     </CardContent>
                                 </Card>
 
-                                <Card>
+                                <Card className="border">
                                     <CardHeader>
                                         <CardTitle>Attendance</CardTitle>
                                     </CardHeader>
@@ -366,7 +367,7 @@ export default function OldAgeAssistantPage() {
                                     </CardContent>
                                 </Card>
 
-                                <Card>
+                                <Card className="border">
                                     <CardHeader>
                                         <CardTitle>Hourly Updates</CardTitle>
                                     </CardHeader>
@@ -387,7 +388,7 @@ export default function OldAgeAssistantPage() {
                                                                 {update.photo && (
                                                                      <Dialog>
                                                                         <DialogTrigger asChild>
-                                                                            <Button variant="outline" size="sm" className="h-auto px-2 py-1 text-xs">
+                                                                            <Button variant="outline" size="sm" className="h-auto px-2 py-1 text-xs border">
                                                                                 <ImageIcon className="h-3 w-3 mr-1"/> View Photo
                                                                             </Button>
                                                                         </DialogTrigger>
@@ -413,7 +414,7 @@ export default function OldAgeAssistantPage() {
                 </TabsContent>
 
                 <TabsContent value="become-provider" className="mt-6">
-                    <Card className="border max-w-4xl mx-auto">
+                    <Card className="border-2 border-foreground shadow-md max-w-4xl mx-auto">
                         {providerApplicationStatus === 'form' && (
                             <>
                                 <CardHeader>
@@ -448,7 +449,7 @@ export default function OldAgeAssistantPage() {
                                         </div>
                                         <div className="space-y-4">
                                             <Label>Verification Documents *</Label>
-                                            <Alert className="bg-blue-50 border-blue-200 text-blue-800 [&>svg]:text-blue-600">
+                                            <Alert className="bg-blue-50 border-blue-200 text-blue-800 [&>svg]:text-blue-600 border">
                                                 <Info className="h-4 w-4" />
                                                 <AlertTitle className="font-bold">Our Process</AlertTitle>
                                                 <AlertDescription>
@@ -457,14 +458,14 @@ export default function OldAgeAssistantPage() {
                                             </Alert>
                                             <div className="space-y-2">
                                                 <Label htmlFor="doc-aadhar">Aadhar Card</Label>
-                                                <Button asChild variant="outline" className="w-full justify-start text-left border-dashed">
+                                                <Button asChild variant="outline" className="w-full justify-start text-left border-dashed border">
                                                     <label htmlFor="doc-aadhar" className="cursor-pointer text-muted-foreground"><Upload className="mr-2 h-4 w-4" /> Upload Aadhar Card</label>
                                                 </Button>
                                                 <input id="doc-aadhar" type="file" className="hidden" />
                                             </div>
                                             <div className="space-y-2">
                                                 <Label htmlFor="doc-professional">Professional Certificate (for Nurses)</Label>
-                                                <Button asChild variant="outline" className="w-full justify-start text-left border-dashed">
+                                                <Button asChild variant="outline" className="w-full justify-start text-left border-dashed border">
                                                     <label htmlFor="doc-professional" className="cursor-pointer text-muted-foreground"><Upload className="mr-2 h-4 w-4" /> Upload Nursing/Other Certificate</label>
                                                 </Button>
                                                 <input id="doc-professional" type="file" className="hidden" />
@@ -503,7 +504,7 @@ export default function OldAgeAssistantPage() {
                                    </div>
                                 </CardHeader>
                                 <CardContent className="space-y-6">
-                                     <Alert className="bg-green-50 border-green-200 text-green-800 [&>svg]:text-green-600">
+                                     <Alert className="bg-green-50 border-green-200 text-green-800 [&>svg]:text-green-600 border">
                                         <CheckCircle className="h-4 w-4" />
                                         <AlertTitle className="font-bold">Welcome, Bala Krishna! (ID: PROV151)</AlertTitle>
                                         <AlertDescription>
@@ -511,7 +512,7 @@ export default function OldAgeAssistantPage() {
                                         </AlertDescription>
                                     </Alert>
                                     
-                                     <Card>
+                                     <Card className="border">
                                         <CardHeader>
                                             <CardTitle>Current Assignment</CardTitle>
                                         </CardHeader>
@@ -521,7 +522,7 @@ export default function OldAgeAssistantPage() {
                                         </CardContent>
                                     </Card>
 
-                                    <Card>
+                                    <Card className="border">
                                         <CardHeader>
                                             <CardTitle>Submit Update</CardTitle>
                                         </CardHeader>
@@ -532,8 +533,8 @@ export default function OldAgeAssistantPage() {
                                                     Any misconduct, failure to provide updates, or theft will result in immediate account suspension and will be legally proceeded with according to the law.
                                                 </AlertDescription>
                                             </Alert>
-                                            <Textarea placeholder="Enter status update... e.g., Patient had lunch." rows={2} />
-                                             <Button variant="outline" asChild className="w-full justify-start text-left border-dashed">
+                                            <Textarea placeholder="Enter status update... e.g., Patient had lunch." rows={2} className="border"/>
+                                             <Button variant="outline" asChild className="w-full justify-start text-left border-dashed border">
                                                 <label className="cursor-pointer">
                                                     <Camera className="mr-2 h-4 w-4"/>
                                                     <span>Upload Photo (Optional)</span>
