@@ -277,23 +277,25 @@ export default function CommunityFundPage() {
             All campaigns are Arogyadhatha Verified. We confirm each case with doctor reports and BPL status to ensure every contribution goes to a <span className="font-bold text-green-600">100% genuine need</span>. Your donation is tax-deductible under Section 80G.
         </p>
         
-        <Card>
-            <CardContent className="p-2 grid sm:grid-cols-2 gap-2">
-                <DonationDialog />
-                 <Button asChild className="w-full text-base h-10" variant="outline">
-                    <Link href="/community-fund/start-campaign">
-                        <PlusCircle className="mr-2 h-4 w-4"/>
-                        Start a Campaign
-                    </Link>
-                </Button>
-            </CardContent>
-        </Card>
-        
-        <div className="flex flex-wrap items-center gap-2">
-            <FilterButton>All Critical Cases</FilterButton>
-            <FilterButton>Organ Transplants</FilterButton>
-            <FilterButton>Rare Diseases</FilterButton>
-            <FilterButton>BPL Priority (High Need)</FilterButton>
+        <div className="sticky top-16 z-10 bg-background py-4 space-y-4">
+            <Card>
+                <CardContent className="p-2 grid sm:grid-cols-2 gap-2">
+                    <DonationDialog />
+                    <Button asChild className="w-full text-base h-10" variant="outline">
+                        <Link href="/community-fund/start-campaign">
+                            <PlusCircle className="mr-2 h-4 w-4"/>
+                            Start a Campaign
+                        </Link>
+                    </Button>
+                </CardContent>
+            </Card>
+            
+            <div className="flex flex-wrap items-center gap-2">
+                <FilterButton>All Critical Cases</FilterButton>
+                <FilterButton>Organ Transplants</FilterButton>
+                <FilterButton>Rare Diseases</FilterButton>
+                <FilterButton>BPL Priority (High Need)</FilterButton>
+            </div>
         </div>
         
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">

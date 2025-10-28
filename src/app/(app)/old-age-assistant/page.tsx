@@ -164,11 +164,13 @@ export default function OldAgeAssistantPage() {
             </div>
 
             <Tabs defaultValue="book-service" className="w-full">
-                <div className="p-1 border bg-muted rounded-lg max-w-md mx-auto">
-                    <TabsList className="grid w-full grid-cols-2">
-                        <TabsTrigger value="book-service" className="font-bold">Book a Service</TabsTrigger>
-                        <TabsTrigger value="become-provider" className="font-bold">Become a Provider</TabsTrigger>
-                    </TabsList>
+                <div className="sticky top-16 z-10 bg-background pt-2">
+                    <div className="p-1 border bg-muted rounded-lg max-w-md mx-auto">
+                        <TabsList className="grid w-full grid-cols-2">
+                            <TabsTrigger value="book-service" className="font-bold">Book a Service</TabsTrigger>
+                            <TabsTrigger value="become-provider" className="font-bold">Become a Provider</TabsTrigger>
+                        </TabsList>
+                    </div>
                 </div>
                 
                 <TabsContent value="book-service" className="mt-6">
