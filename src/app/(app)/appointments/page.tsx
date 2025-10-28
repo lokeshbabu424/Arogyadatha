@@ -36,6 +36,7 @@ import { Command, CommandDialog, CommandEmpty, CommandGroup, CommandInput, Comma
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Suspense } from 'react';
+import { getDeepDive, DeepDiveOutput } from '@/ai/flows/ai-deep-dive';
 
 
 const ToothIcon = (props: React.SVGProps<SVGSVGElement>) => (
@@ -1135,6 +1136,47 @@ function AppointmentsPageComponent() {
             return { ...prev, [filterType]: newValues };
         });
     };
+    
+    const AiDeepDiveDialog = ({ diseaseName, trigger }: { diseaseName: string; trigger: React.ReactNode }) => {
+        const [isOpen, setIsOpen] = useState(false);
+        const [isPending, startTransition] = useTransition();
+        const [result, setResult] = useState<DeepDiveOutput | null>(null);
+
+        const handleOpen = () => {
+            setIsOpen(true);
+            if (!result) { // Only fetch if no result yet
+                startTransition(async () => {
+                    const res = await getDeepDive({ diseaseName, topic: 'summary of follow-ups', language: 'en' });
+                    setResult(res);
+                });
+            }
+        };
+
+        return (
+            <Dialog open={isOpen} onOpenChange={setIsOpen}>
+                <DialogTrigger asChild onClick={handleOpen}>
+                    {trigger}
+                </DialogTrigger>
+                <DialogContent>
+                    <DialogHeader>
+                        <DialogTitle>AI Analysis: {diseaseName}</DialogTitle>
+                        <DialogDescription>A deep-dive summary of your treatment history.</DialogDescription>
+                    </DialogHeader>
+                    <div className="max-h-[60vh] overflow-y-auto p-1">
+                        {isPending ? (
+                            <div className="flex justify-center items-center h-40">
+                                <Loader2 className="h-8 w-8 animate-spin" />
+                            </div>
+                        ) : result ? (
+                            <div className="whitespace-pre-wrap text-sm text-muted-foreground">{result.details}</div>
+                        ) : (
+                            <p>No analysis available.</p>
+                        )}
+                    </div>
+                </DialogContent>
+            </Dialog>
+        );
+    };
 
     
     if (!isClient) {
@@ -1437,7 +1479,19 @@ function AppointmentsPageComponent() {
                                                 <span className="text-2xl font-bold text-blue-900 dark:text-blue-400">{filteredAppointments.indexOf(appt) + 1})</span>
                                                 <div>
                                                     <p className="text-xl font-bold">{appt.problem}</p>
-                                                    {appt.technicalName && <p className="text-base font-normal text-blue-600 dark:text-blue-400">({appt.technicalName})</p>}
+                                                    {appt.technicalName && (
+                                                        <div className="flex items-center gap-2">
+                                                            <p className="font-normal text-blue-600 dark:text-blue-400">({appt.technicalName})</p>
+                                                            <AiDeepDiveDialog
+                                                                diseaseName={appt.problem}
+                                                                trigger={
+                                                                    <Button variant="ghost" size="icon" className="h-6 w-6">
+                                                                        <Sparkles className="h-4 w-4 text-blue-600" />
+                                                                    </Button>
+                                                                }
+                                                            />
+                                                        </div>
+                                                    )}
                                                     <div className="text-base font-semibold text-muted-foreground mt-1">{appt.specialty}</div>
                                                     <div className="text-sm text-muted-foreground mt-1 flex items-center gap-2"><Calendar className="h-4 w-4"/> First seen: {appt.date} by {appt.initialDoctor}</div>
                                                 </div>
@@ -1464,7 +1518,7 @@ function AppointmentsPageComponent() {
                                                                     </div>
                                                                  </div>
                                                             ) : (
-                                                                <div className='p-4 border bg-background rounded-lg'>
+                                                                <Collapsible className="p-4 border bg-background rounded-lg">
                                                                     <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 mb-4">
                                                                         <div>
                                                                             <p className="text-lg font-bold">
@@ -1476,9 +1530,11 @@ function AppointmentsPageComponent() {
                                                                     </div>
                                                                     
                                                                     <div className="flex items-center gap-2 flex-wrap">
-                                                                        <Button size="sm" style={{backgroundColor: 'hsl(var(--nav-appointments))'}}>
-                                                                            <View className="mr-2 h-4 w-4" /> View Details
-                                                                        </Button>
+                                                                        <CollapsibleTrigger asChild>
+                                                                            <Button size="sm" style={{backgroundColor: 'hsl(var(--nav-appointments))'}}>
+                                                                                <View className="mr-2 h-4 w-4" /> View Details
+                                                                            </Button>
+                                                                        </CollapsibleTrigger>
                                                                         <UploadDialog
                                                                             trigger={
                                                                                 <Button variant="outline" size="sm">
@@ -1512,7 +1568,49 @@ function AppointmentsPageComponent() {
                                                                             </AlertDialogContent>
                                                                         </AlertDialog>
                                                                     </div>
-                                                                </div>
+                                                                    <CollapsibleContent className="mt-4 space-y-4 pt-4 border-t">
+                                                                        <div>
+                                                                            <h4 className="font-semibold mb-2">Summary</h4>
+                                                                            <p className="text-sm text-muted-foreground">{item.summary}</p>
+                                                                        </div>
+                                                                        {item.medicines.length > 0 && (
+                                                                            <div>
+                                                                                <h4 className="font-semibold mb-2">Medicines</h4>
+                                                                                <div className="flex flex-wrap gap-2">
+                                                                                    {item.medicines.map((med: string, i: number) => <Badge key={i} variant="secondary">{med}</Badge>)}
+                                                                                </div>
+                                                                            </div>
+                                                                        )}
+                                                                        {item.prescriptionImages && item.prescriptionImages.length > 0 && (
+                                                                            <div>
+                                                                                <h4 className="font-semibold mb-2">Prescriptions</h4>
+                                                                                <div className="flex flex-wrap gap-2">
+                                                                                    {item.prescriptionImages.map((img: {url: string, dataAiHint: string}, i: number) => (
+                                                                                        <Image key={i} src={img.url} alt={`Prescription ${i+1}`} width={80} height={110} data-ai-hint={img.dataAiHint} className="rounded-md border-2 cursor-pointer" onClick={() => setZoomedImage(img.url)} />
+                                                                                    ))}
+                                                                                </div>
+                                                                            </div>
+                                                                        )}
+                                                                        {item.details && item.details.length > 0 && (
+                                                                            <div>
+                                                                                <h4 className="font-semibold mb-2">Lab Reports</h4>
+                                                                                <div className="space-y-2">
+                                                                                    {item.details.map((detail: any, i: number) => (
+                                                                                        <div key={i} className="flex items-center justify-between p-2 rounded-lg bg-muted/30">
+                                                                                            <p className="font-semibold text-sm">{detail.name}</p>
+                                                                                            <div className="flex items-center gap-2">
+                                                                                                <Badge variant={getReportStatusBadge(detail.status)}>{detail.status}</Badge>
+                                                                                                <ViewReportDialog report={detail}>
+                                                                                                    <Button variant="ghost" size="icon" className="h-8 w-8"><View className="h-4 w-4 text-primary" style={{color: 'hsl(var(--nav-appointments))'}} /></Button>
+                                                                                                </ViewReportDialog>
+                                                                                            </div>
+                                                                                        </div>
+                                                                                    ))}
+                                                                                </div>
+                                                                            </div>
+                                                                        )}
+                                                                    </CollapsibleContent>
+                                                                </Collapsible>
                                                             )}
                                                         </div>
                                                     ))}
@@ -1665,3 +1763,4 @@ export default function AppointmentsPage() {
     
 
     
+
