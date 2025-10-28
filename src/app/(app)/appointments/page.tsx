@@ -51,7 +51,7 @@ const hospitalsData: Record<string, { location: string; address: string; phone: 
         phone: "8008334948",
         website: "https://gunturkidneyhospital.com"
     },
-    "AIMS, Mangalagiri": {
+    "AIIMS, Mangalagiri": {
         location: "Mangalagiri",
         address: "Mangalagiri, Guntur, Andhra Pradesh 522503",
         phone: "08645 295 000",
@@ -1250,7 +1250,7 @@ function AppointmentsPageComponent() {
 
                 <TabsContent value="find-doctor" className="mt-6">
                     <div className="space-y-4">
-                        <Card className="shadow-sm border-2 border-foreground">
+                        <Card className="shadow-md">
                             <CardContent className="p-4 pt-4 space-y-4">
                                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                                     <div className="sm:col-span-1 md:col-span-1">
@@ -1389,7 +1389,7 @@ function AppointmentsPageComponent() {
                         </Card>
                         
                         {!showDoctorList ? (
-                            <Card className="border-2 border-foreground">
+                            <Card>
                                 <CardHeader>
                                     <CardTitle>Departments</CardTitle>
                                     <CardDescription>Select a department to find specialist doctors.</CardDescription>
@@ -1468,7 +1468,7 @@ function AppointmentsPageComponent() {
                     </div>
                 </TabsContent>
                 <TabsContent value="history" className="mt-6">
-                     <Card className="border-2 border-foreground">
+                     <Card>
                         <CardHeader>
                              <div className="flex items-center gap-2">
                                 <History className="h-6 w-6"/>

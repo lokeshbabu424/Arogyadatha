@@ -93,6 +93,9 @@
   body {
     @apply bg-background text-foreground;
   }
+  .card {
+    @apply border-2;
+  }
 }
 
 @layer utilities {
