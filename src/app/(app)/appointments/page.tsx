@@ -1158,8 +1158,8 @@ function AppointmentsPageComponent() {
                     <div className="space-y-4">
                         <Card className="shadow-sm border">
                              <CardContent className="p-4 pt-4 space-y-4">
-                                <div className="grid grid-cols-1 sm:grid-cols-[1fr_auto] gap-2">
-                                    <Dialog open={showSearchDialog} onOpenChange={setShowSearchDialog}>
+                                <div className="space-y-2">
+                                     <Dialog open={showSearchDialog} onOpenChange={setShowSearchDialog}>
                                         <DialogTrigger asChild>
                                             <Button variant="outline" className="w-full h-11 justify-start text-muted-foreground text-base">
                                                 <Search className="mr-2 h-5 w-5 text-primary" style={{color: 'hsl(var(--nav-appointments))'}} />
@@ -1195,11 +1195,11 @@ function AppointmentsPageComponent() {
                                             </Command>
                                         </DialogContent>
                                     </Dialog>
-                                     <Button className="w-full h-11 sm:w-auto" style={{backgroundColor: 'hsl(var(--nav-appointments))'}} onClick={() => handleFilter()}>
+                                     <Button className="w-full h-11" style={{backgroundColor: 'hsl(var(--nav-appointments))'}} onClick={() => handleFilter()}>
                                         Search
                                     </Button>
                                 </div>
-                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                                <div className="grid grid-cols-2 gap-2">
                                     <Select value={selectedHospital} onValueChange={setSelectedHospital}>
                                         <SelectTrigger className="h-10 text-sm truncate">
                                             <div className="flex items-center gap-1 truncate">
@@ -1739,11 +1739,3 @@ export default function AppointmentsPage() {
         </Suspense>
     )
 }
-
-    
-
-    
-
-    
-
-
