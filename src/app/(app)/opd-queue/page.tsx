@@ -3,9 +3,9 @@
 
 import { useState, useEffect, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { User, Clock, Stethoscope, Video, Hospital as HospitalIcon, Send, Phone, MapPin, Globe, AlertTriangle } from "lucide-react";
+import { User, Clock, Stethoscope, Video, Hospital as HospitalIcon, Send, Phone, MapPin, Globe, AlertTriangle, CheckCircle } from "lucide-react";
 import { cn } from '@/lib/utils';
 import Image from 'next/image';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
@@ -40,22 +40,6 @@ const hospitalsData: Record<string, { location: string; address: string; phone: 
         phone: "0863 222 3333",
         website: "https://www.asterramesh.com"
     },
-};
-
-const DoctorStatus = ({ status }: { status: string }) => {
-    const getStatusStyles = () => {
-        switch (status) {
-            case "Available":
-                return "bg-green-100 text-green-800 border-green-300";
-            case "In Surgery":
-                return "bg-red-100 text-red-800 border-red-300";
-            case "Running 15 mins late":
-                return "bg-yellow-100 text-yellow-800 border-yellow-300";
-            default:
-                return "bg-gray-100 text-gray-800 border-gray-300";
-        }
-    };
-    return <Badge className={cn("text-base font-bold", getStatusStyles())}>{status}</Badge>;
 };
 
 const InPersonCard = ({ appointment }: { appointment: any }) => {
@@ -135,6 +119,14 @@ const InPersonCard = ({ appointment }: { appointment: any }) => {
                     </Card>
                 </div>
             </CardContent>
+             <CardFooter className="grid grid-cols-2 gap-2 p-4">
+                <Button variant="outline" className="border-green-500 text-green-600 hover:bg-green-50 hover:text-green-700">
+                    <CheckCircle className="mr-2 h-4 w-4" /> Completed
+                </Button>
+                <Button variant="outline" className="border-yellow-500 text-yellow-600 hover:bg-yellow-50 hover:text-yellow-700">
+                    <Clock className="mr-2 h-4 w-4" /> Pending
+                </Button>
+            </CardFooter>
         </Card>
     );
 };
@@ -263,7 +255,7 @@ function OpdQueueContent() {
             reason: "Heart Pain",
             consultationType: "Offline",
             token: "24",
-            appointmentTime: "12:00 PM",
+            appointmentTime: "04:30 PM",
             doctorStatus: "Available",
             approxWait: "50 min"
         },
