@@ -76,7 +76,7 @@ export function LocationSelector({ inHeader }: { inHeader?: boolean }) {
                         <ChevronRight className="h-3 w-3"/>
                     </button>
                 ) : (
-                     <div className="flex items-center gap-2 cursor-pointer text-muted-foreground w-full h-10 rounded-md border-2 border-input bg-background px-3 py-2 text-sm ring-offset-background">
+                     <div className="flex items-center gap-2 cursor-pointer text-muted-foreground w-full h-10 rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background">
                         <MapPin className="h-4 w-4" />
                         <span className="truncate flex-1 text-left">{shortDisplayLocation || 'Select Location'}</span>
                     </div>
@@ -87,7 +87,7 @@ export function LocationSelector({ inHeader }: { inHeader?: boolean }) {
                     <DialogTitle>Select Your Location</DialogTitle>
                 </DialogHeader>
                 <div className="space-y-4 py-4">
-                     <Button variant="outline" className="w-full justify-start gap-2 border-2">
+                     <Button variant="outline" className="w-full justify-start gap-2">
                         <LocateFixed className="h-4 w-4 text-primary" /> Use my current location
                     </Button>
                     <div className="space-y-2">
@@ -119,7 +119,7 @@ export function LocationSelector({ inHeader }: { inHeader?: boolean }) {
                                     <Search className="absolute left-2 top-2.5 h-4 w-4 text-muted-foreground" />
                                     <Input placeholder='Search or type Village/Town...' className="pl-8" value={villageSearch} onChange={(e) => setVillageSearch(e.target.value)} />
                                 </div>
-                                <ScrollArea className="h-40 w-full rounded-md border-2 p-2">
+                                <ScrollArea className="h-40 w-full rounded-md border p-2">
                                      {villages.map(village => (
                                         <Button key={village} variant="ghost" className="w-full justify-start" onClick={() => handleSetLocation(village)}>
                                             {village}

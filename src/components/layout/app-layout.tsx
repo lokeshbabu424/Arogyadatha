@@ -135,7 +135,7 @@ function AiAssistantDialog() {
                                     <AvatarFallback><Sparkles className="h-4 w-4" /></AvatarFallback>
                                 </Avatar>
                             )}
-                            <div className={cn("max-w-sm lg:max-w-md rounded-lg px-4 py-2", msg.role === 'user' ? 'bg-primary text-primary-foreground' : 'bg-background border-2')}>
+                            <div className={cn("max-w-sm lg:max-w-md rounded-lg px-4 py-2", msg.role === 'user' ? 'bg-primary text-primary-foreground' : 'bg-background border')}>
                                 <p className="text-sm whitespace-pre-wrap">{msg.content}</p>
                             </div>
                              {msg.role === 'user' && (
@@ -151,7 +151,7 @@ function AiAssistantDialog() {
                             <Avatar className="h-8 w-8 border-2 border-primary">
                                <AvatarFallback><Sparkles className="h-4 w-4" /></AvatarFallback>
                             </Avatar>
-                            <div className="max-w-sm rounded-lg px-4 py-2 bg-background border-2 flex items-center">
+                            <div className="max-w-sm rounded-lg px-4 py-2 bg-background border flex items-center">
                                 <Loader2 className="h-5 w-5 animate-spin text-primary" />
                             </div>
                         </div>
@@ -163,12 +163,12 @@ function AiAssistantDialog() {
                         value={input}
                         onChange={(e) => setInput(e.target.value)}
                         placeholder="e.g., What was my last blood pressure reading?"
-                        className="flex-1 resize-none border-2"
+                        className="flex-1 resize-none"
                         rows={1}
                         disabled={isPending}
                          onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); handleSubmit(e); }}}
                     />
-                    <Button type="submit" size="icon" disabled={isPending || !input.trim()} className="border-2">
+                    <Button type="submit" size="icon" disabled={isPending || !input.trim()}>
                         <Send className="h-4 w-4" />
                     </Button>
                 </form>
@@ -302,11 +302,11 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
                             </Avatar>
                         </Button>
                     </DropdownMenuTrigger>
-                    <DropdownMenuContent className="w-80 border-2" align="end" forceMount>
+                    <DropdownMenuContent className="w-80 border" align="end" forceMount>
                         <DropdownMenuItem className="p-0 focus:bg-transparent">
                             <div className="flex items-center justify-between w-full p-3">
                                 <Link href="/profile" className="flex items-start gap-3 cursor-pointer flex-1 overflow-hidden">
-                                    <Avatar className="h-10 w-10 border-2">
+                                    <Avatar className="h-10 w-10 border">
                                         <AvatarImage src="/images/profile.jpg" />
                                         <AvatarFallback>CL</AvatarFallback>
                                     </Avatar>
@@ -320,7 +320,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
                                     </div>
                                 </Link>
                                 <DialogTrigger asChild>
-                                    <Button size="sm" className="ml-2 h-8 bg-destructive hover:bg-destructive/90 border-2">Switch</Button>
+                                    <Button size="sm" className="ml-2 h-8 bg-destructive hover:bg-destructive/90">Switch</Button>
                                 </DialogTrigger>
                             </div>
                         </DropdownMenuItem>
@@ -390,7 +390,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
                     </DialogHeader>
                     <div className="space-y-3">
                         {familyAccounts.map((account, index) => (
-                            <div key={index} className={cn("p-3 rounded-lg flex items-center justify-between border-2", account.isCurrentUser ? "bg-primary/10 border-primary/20" : "bg-muted/50")}>
+                            <div key={index} className={cn("p-3 rounded-lg flex items-center justify-between border", account.isCurrentUser ? "bg-primary/10 border-primary/20" : "bg-muted/50")}>
                                 <div className="flex items-center gap-3">
                                     <Avatar>
                                         <AvatarImage src={account.avatar} />
@@ -404,7 +404,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
                                         Current
                                     </div>
                                 ) : (
-                                    <Button variant="outline" size="sm" className="border-2">Switch</Button>
+                                    <Button variant="outline" size="sm">Switch</Button>
                                 )}
                             </div>
                         ))}
@@ -419,10 +419,10 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
         </div>
       </main>
       <AiAssistantDialog />
-      <footer className="fixed bottom-0 z-20 w-full bg-background border-t-2">
+      <footer className="fixed bottom-0 z-20 w-full bg-background border-t">
         <div className="relative">
             <div className="absolute top-0 left-0 h-full flex items-center pl-2 bg-gradient-to-r from-background via-background to-transparent w-12 z-10">
-                <Button variant="ghost" size="icon" className="bg-background hover:bg-muted rounded-full h-8 w-8 border-2" onClick={handleScrollLeft}>
+                <Button variant="ghost" size="icon" className="bg-background hover:bg-muted rounded-full h-8 w-8 border" onClick={handleScrollLeft}>
                     <ChevronLeft className="h-5 w-5 text-foreground" />
                 </Button>
             </div>
@@ -461,7 +461,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
                 <ScrollBar orientation="horizontal" className="invisible" />
             </ScrollArea>
              <div className="absolute top-0 right-0 h-full flex items-center pr-2 bg-gradient-to-l from-background via-background to-transparent w-12 z-10">
-                <Button variant="ghost" size="icon" className="bg-background hover:bg-muted rounded-full h-8 w-8 border-2" onClick={handleScrollRight}>
+                <Button variant="ghost" size="icon" className="bg-background hover:bg-muted rounded-full h-8 w-8 border" onClick={handleScrollRight}>
                     <ChevronRight className="h-5 w-5 text-foreground" />
                 </Button>
             </div>
