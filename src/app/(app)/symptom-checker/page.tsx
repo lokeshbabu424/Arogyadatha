@@ -308,7 +308,6 @@ export default function SymptomCheckerPage() {
     const translations = {
         en: {
             title: "AI Symptom Checker",
-            description: "Describe your symptoms or search for a health condition to get AI-powered information.",
             searchPlaceholder: "e.g., 'fever and headache' or 'Diabetes'",
             commonTopics: "Common Symptoms and Diseases",
             getAnalysis: "Get AI Analysis",
@@ -319,7 +318,7 @@ export default function SymptomCheckerPage() {
             bookAppointment: "Book Appointment",
             specialistRec: "Based on the analysis, consider booking an appointment with a",
             disclaimerTitle: "Disclaimer",
-            disclaimerText: "Always consult a qualified human doctor for any health concerns or before taking any action. This tool is intended to help you understand your symptoms better and guide you to the right specialist.",
+            disclaimerText: "This AI tool helps suggest the right specialist. It is not a medical diagnosis. Always consult a doctor.",
             symptoms: "Symptoms",
             firstAid: "Suggested First Aid",
             diet: "Recommended Diet",
@@ -331,7 +330,6 @@ export default function SymptomCheckerPage() {
         },
         te: {
             title: "AI లక్షణాల తనిఖీ",
-            description: "AI-ఆధారిత సమాచారం పొందడానికి మీ లక్షణాలను వివరించండి లేదా ఆరోగ్య పరిస్థితి కోసం శోధించండి.",
             searchPlaceholder: "ఉదా., 'జ్వరం మరియు తలనొప్పి' లేదా 'డయాబెటిస్'",
             commonTopics: "సాధారణ లక్షణాలు మరియు వ్యాధులు",
             getAnalysis: "AI విశ్లేషణ పొందండి",
@@ -342,7 +340,7 @@ export default function SymptomCheckerPage() {
             bookAppointment: "అపాయింట్‌మెంట్ బుక్ చేసుకోండి",
             specialistRec: "విశ్లేషణ ఆధారంగా, ఒకరితో అపాయింట్‌మెంట్ బుక్ చేసుకోవడాన్ని పరిగణించండి",
             disclaimerTitle: "గమనిక",
-            disclaimerText: "ఏవైనా ఆరోగ్య సమస్యల కోసం లేదా ఏదైనా చర్య తీసుకునే ముందు ఎల్లప్పుడూ అర్హతగల మానవ వైద్యుడిని సంప్రదించండి. ఈ సాధనం మీ లక్షణాలను బాగా అర్థం చేసుకోవడానికి మరియు మిమ్మల్ని సరైన నిపుణుడి వద్దకు మార్గనిర్దేశం చేయడానికి ఉద్దేశించబడింది.",
+            disclaimerText: "ఈ AI సాధనం సరైన నిపుణుడిని సూచించడంలో సహాయపడుతుంది. ఇది వైద్య నిర్ధారణ కాదు. ఎల్లప్పుడూ వైద్యుడిని సంప్రదించండి.",
             symptoms: "లక్షణాలు",
             firstAid: "సూచించబడిన ప్రథమ చికిత్స",
             diet: "సిఫార్సు చేయబడిన ఆహారం",
@@ -444,7 +442,7 @@ export default function SymptomCheckerPage() {
                 </div>
             )}
             <div className="space-y-2 text-center">
-                <h1 className="text-2xl font-bold" style={{color: 'hsl(var(--nav-symptoms))'}}>{t.title}</h1>
+                 <h1 className="text-2xl font-bold" style={{color: 'hsl(var(--nav-symptoms))'}}>{t.title}</h1>
                 <div className="bg-yellow-50 border-yellow-200 text-yellow-900 dark:bg-yellow-900/20 dark:border-yellow-800/50 dark:text-yellow-300 rounded-lg p-3">
                    <div className="flex items-start gap-3">
                         <AlertTriangle className="h-5 w-5 mt-0.5 flex-shrink-0"/>
