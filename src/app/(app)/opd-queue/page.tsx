@@ -77,12 +77,16 @@ const InPersonCard = ({ appointment }: { appointment: any }) => {
                 <div className="grid grid-cols-3 gap-2 mb-4">
                     <div className="p-2 rounded-lg bg-muted/40 text-center">
                         <p className="text-xs font-semibold text-muted-foreground flex items-center justify-center gap-1.5">
-                            <span className="relative flex h-3 w-3">
-                                <span className="relative inline-flex rounded-full h-3 w-3 bg-green-600"></span>
+                            <span className={cn("relative flex h-3 w-3", appointment.doctorStatus !== 'Available' && 'text-red-500')}>
+                                {appointment.doctorStatus === 'Available' ? (
+                                    <span className="relative inline-flex rounded-full h-3 w-3 bg-green-600"></span>
+                                ) : (
+                                    <span className="relative inline-flex rounded-full h-3 w-3 bg-red-500"></span>
+                                )}
                             </span>
                             Doctor's Status
                         </p>
-                        <p className="font-bold text-base mt-1" style={{color: 'hsl(var(--primary))'}}>{appointment.doctorStatus}</p>
+                        <p className={cn("font-bold text-base mt-1", appointment.doctorStatus !== 'Available' ? "text-red-500" : "text-primary")}>{appointment.doctorStatus}</p>
                     </div>
                      <div className="p-2 rounded-lg bg-muted/40 text-center">
                         <p className="text-xs font-semibold text-muted-foreground">Approx. Wait</p>
@@ -256,8 +260,8 @@ function OpdQueueContent() {
             consultationType: "Offline",
             token: "24",
             appointmentTime: "04:30 PM",
-            doctorStatus: "Available",
-            approxWait: "50 min"
+            doctorStatus: "In Surgery",
+            approxWait: "1-2 hours"
         },
         {
             id: 2,
