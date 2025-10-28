@@ -1567,14 +1567,14 @@ function AppointmentsPageComponent() {
                                                                             </AlertDialogContent>
                                                                         </AlertDialog>
                                                                     </div>
-                                                                    <CollapsibleContent className="mt-4 pt-4 space-y-2">
-                                                                        <div className="pb-2 border-b">
+                                                                    <CollapsibleContent className="mt-4 pt-4 space-y-1">
+                                                                        <div className="pb-2">
                                                                             <h4 className="font-semibold text-base underline underline-offset-4 mb-1">Summary</h4>
                                                                             <p className="text-sm text-muted-foreground">{item.summary}</p>
                                                                         </div>
 
                                                                         {item.medicines.length > 0 && (
-                                                                            <div className="py-2 border-b">
+                                                                            <div className="py-2">
                                                                                 <h4 className="font-semibold text-base underline underline-offset-4 mb-1">Medicines</h4>
                                                                                 <div className="flex flex-wrap gap-2">
                                                                                     {item.medicines.map((med: string, i: number) => <Badge key={i} variant="secondary" className="font-normal">{med}</Badge>)}
@@ -1583,7 +1583,7 @@ function AppointmentsPageComponent() {
                                                                         )}
 
                                                                         {item.prescriptionImages && item.prescriptionImages.length > 0 && (
-                                                                            <div className="py-2 border-b">
+                                                                            <div className="py-2">
                                                                                 <h4 className="font-semibold text-base underline underline-offset-4 mb-1">Prescriptions</h4>
                                                                                 <div className="flex flex-wrap gap-2">
                                                                                     {item.prescriptionImages.map((img: {url: string, dataAiHint: string}, i: number) => (
@@ -1761,6 +1761,8 @@ export default function AppointmentsPage() {
         </Suspense>
     )
 }
+
+    
 
     
 
