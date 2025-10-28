@@ -1148,7 +1148,7 @@ function AppointmentsPageComponent() {
     return (
         <div className="space-y-6">
             <Tabs defaultValue="find-doctor" className="w-full">
-                <div className="border-2 border-black rounded-lg p-1 bg-muted">
+                <div className="p-1 border bg-muted rounded-lg">
                     <TabsList className="grid w-full grid-cols-2">
                         <TabsTrigger value="find-doctor" className="font-bold">Find a Doctor</TabsTrigger>
                         <TabsTrigger value="history" className="font-bold">Appointments History</TabsTrigger>
@@ -1158,44 +1158,48 @@ function AppointmentsPageComponent() {
                     <div className="space-y-4">
                         <Card className="shadow-sm border">
                              <CardContent className="p-4 pt-4 space-y-4">
-                                <Dialog open={showSearchDialog} onOpenChange={setShowSearchDialog}>
-                                    <DialogTrigger asChild>
-                                        <Button variant="outline" className="w-full h-11 justify-start text-muted-foreground text-base">
-                                            <Search className="mr-2 h-5 w-5 text-primary" style={{color: 'hsl(var(--nav-appointments))'}} />
-                                            {searchQuery || "Doctor, hospital..."}
-                                        </Button>
-                                    </DialogTrigger>
-                                    <DialogContent className="p-0">
-                                        <Command>
-                                            <CommandInput 
-                                                placeholder="Search doctor, hospital..."
-                                                value={searchQuery}
-                                                onValueChange={setSearchQuery}
-                                            />
-                                            <CommandList>
-                                                <CommandEmpty>No results found.</CommandEmpty>
-                                                <CommandGroup heading="Suggestions">
-                                                    {searchSuggestions
-                                                        .filter(s => s.value.toLowerCase().includes(searchQuery.toLowerCase()))
-                                                        .slice(0, 10)
-                                                        .map((suggestion) => (
-                                                            <CommandItem
-                                                                key={suggestion.value}
-                                                                onSelect={() => handleSearchSelect(suggestion.value)}
-                                                                className="flex items-center gap-2 cursor-pointer"
-                                                            >
-                                                                <suggestion.icon className="h-4 w-4 text-muted-foreground" />
-                                                                <span className="font-semibold text-foreground">{suggestion.value}</span>
-                                                                <Badge variant="outline" className="ml-auto text-xs">{suggestion.type}</Badge>
-                                                            </CommandItem>
-                                                    ))}
-                                                </CommandGroup>
-                                            </CommandList>
-                                        </Command>
-                                    </DialogContent>
-                                </Dialog>
-                                
-                                <div className="grid grid-cols-[1fr_auto] gap-2">
+                                <div className="grid grid-cols-1 sm:grid-cols-[2fr_1fr] gap-2">
+                                    <Dialog open={showSearchDialog} onOpenChange={setShowSearchDialog}>
+                                        <DialogTrigger asChild>
+                                            <Button variant="outline" className="w-full h-11 justify-start text-muted-foreground text-base">
+                                                <Search className="mr-2 h-5 w-5 text-primary" style={{color: 'hsl(var(--nav-appointments))'}} />
+                                                {searchQuery || "Doctor, hospital..."}
+                                            </Button>
+                                        </DialogTrigger>
+                                        <DialogContent className="p-0">
+                                            <Command>
+                                                <CommandInput 
+                                                    placeholder="Search doctor, hospital..."
+                                                    value={searchQuery}
+                                                    onValueChange={setSearchQuery}
+                                                />
+                                                <CommandList>
+                                                    <CommandEmpty>No results found.</CommandEmpty>
+                                                    <CommandGroup heading="Suggestions">
+                                                        {searchSuggestions
+                                                            .filter(s => s.value.toLowerCase().includes(searchQuery.toLowerCase()))
+                                                            .slice(0, 10)
+                                                            .map((suggestion) => (
+                                                                <CommandItem
+                                                                    key={suggestion.value}
+                                                                    onSelect={() => handleSearchSelect(suggestion.value)}
+                                                                    className="flex items-center gap-2 cursor-pointer"
+                                                                >
+                                                                    <suggestion.icon className="h-4 w-4 text-muted-foreground" />
+                                                                    <span className="font-semibold text-foreground">{suggestion.value}</span>
+                                                                    <Badge variant="outline" className="ml-auto text-xs">{suggestion.type}</Badge>
+                                                                </CommandItem>
+                                                        ))}
+                                                    </CommandGroup>
+                                                </CommandList>
+                                            </Command>
+                                        </DialogContent>
+                                    </Dialog>
+                                     <Button className="w-full h-11" style={{backgroundColor: 'hsl(var(--nav-appointments))'}} onClick={() => handleFilter()}>
+                                        Search
+                                    </Button>
+                                </div>
+                                <div className="grid grid-cols-1 sm:grid-cols-[2fr_1fr] gap-2">
                                     <Select value={selectedHospital} onValueChange={setSelectedHospital}>
                                         <SelectTrigger className="h-10 text-sm truncate">
                                             <div className="flex items-center gap-1 truncate">
@@ -1214,10 +1218,7 @@ function AppointmentsPageComponent() {
                                     </Select>
                                     <LocationSelector />
                                 </div>
-                                <Button className="w-full h-10" style={{backgroundColor: 'hsl(var(--nav-appointments))'}} onClick={() => handleFilter()}>
-                                    Search
-                                </Button>
-
+                                
                                 <div className="flex items-center gap-2 mt-2">
                                     <Button variant="ghost" onClick={clearDoctorSearch} className="text-sm h-9 px-2 justify-start w-fit">
                                         <X className='mr-2 h-4 w-4' />
@@ -1744,3 +1745,4 @@ export default function AppointmentsPage() {
     
 
     
+
