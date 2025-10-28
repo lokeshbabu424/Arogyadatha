@@ -22,6 +22,7 @@ import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious
 import Autoplay from "embla-carousel-autoplay";
 import { Separator } from '@/components/ui/separator';
 import { useLanguage } from '@/context/language-context';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 
 
 const quickAccessItems = [
@@ -195,17 +196,19 @@ export default function DashboardPage() {
         <section>
           <Card className="border">
             <CardHeader className="pb-2">
-                <h2 className="text-lg font-semibold">{language === 'en' ? 'Organ Health Overview' : 'అవయవాల ఆరోగ్య స్థూలదృష్టి'}</h2>
-                 <div className="bg-yellow-50 border-yellow-200 rounded-lg p-2 text-xs">
-                   <div className="flex items-start gap-2">
-                        <AlertTriangle className="h-4 w-4 text-yellow-700 mt-0.5 flex-shrink-0"/>
-                        <p className="text-yellow-800">
-                            {language === 'en' 
-                                ? "I am an AI, and my analysis is based on your uploaded health data—it is not a medical diagnosis. You must always consult a qualified human doctor."
-                                : "నేను AIని, నా విశ్లేషణ మీ డేటాపై ఆధారపడి ఉంటుంది—ఇది వైద్య నిర్ధారణ కాదు. మీరు ఎల్లప్పుడూ అర్హతగల మానవ వైద్యుడిని సంప్రదించాలి."
-                            }
-                        </p>
-                   </div>
+                 <div className="space-y-1.5">
+                    <h2 className="text-lg font-semibold">{language === 'en' ? 'Organ Health Overview' : 'అవయవాల ఆరోగ్య స్థూలదృష్టి'}</h2>
+                    <div className="bg-yellow-50 border-yellow-200 rounded-lg p-2 text-xs">
+                        <div className="flex items-start gap-2">
+                            <AlertTriangle className="h-4 w-4 text-yellow-700 mt-0.5 flex-shrink-0"/>
+                            <p className="text-yellow-800">
+                                {language === 'en' 
+                                    ? "I am an AI, and my analysis is based on your uploaded health data—it is not a medical diagnosis. You must always consult a qualified human doctor."
+                                    : "నేను AIని, మరియు నా విశ్లేషణ మీ అప్‌లోడ్ చేసిన ఆరోగ్య డేటాపై ఆధారపడి ఉంటుంది—ఇది వైద్య నిర్ధారణ కాదు. మీరు ఎల్లప్పుడూ అర్హతగల మానవ వైద్యుడిని సంప్రదించాలి."
+                                }
+                            </p>
+                        </div>
+                    </div>
                 </div>
             </CardHeader>
             <CardContent>
@@ -224,10 +227,10 @@ export default function DashboardPage() {
                                     />
                                 </CircularProgress>
                                 <p className="mt-2 text-xs font-bold">{organ.name}</p>
-                                {organ.healthScore !== null ? (
-                                    <p className="font-semibold text-sm" style={{color: organ.color}}>{organ.healthScore}%</p>
-                                ) : (
-                                    <p className="font-semibold text-sm" style={{color: organ.color}}>--%</p>
+                                {(organ.healthScore === null || organ.healthScore >= 85) && (
+                                     <p className="font-semibold text-sm" style={{color: organ.color}}>
+                                        {organ.healthScore !== null ? `${organ.healthScore}%` : '--%'}
+                                     </p>
                                 )}
                                 <p className="text-xs font-semibold" style={{color: organ.color}}>{organ.status}</p>
                             </Card>
@@ -236,6 +239,45 @@ export default function DashboardPage() {
                 </div>
             </CardContent>
           </Card>
+        </section>
+
+        <section>
+            <Card className='border'>
+                <CardHeader>
+                    <CardTitle className="text-base">Health Score Guide</CardTitle>
+                    <CardDescription className="text-xs">
+                        This guide helps you understand the scores. Do not worry about low scores; a human doctor can help solve these problems.
+                    </CardDescription>
+                </CardHeader>
+                <CardContent className="p-0">
+                    <Table>
+                        <TableHeader>
+                            <TableRow>
+                                <TableHead className="font-bold">Score Range</TableHead>
+                                <TableHead className="font-bold">Meaning</TableHead>
+                            </TableRow>
+                        </TableHeader>
+                        <TableBody>
+                            <TableRow>
+                                <TableCell className="font-medium">90% - 95%</TableCell>
+                                <TableCell>Excellent</TableCell>
+                            </TableRow>
+                             <TableRow>
+                                <TableCell className="font-medium">80% - 89%</TableCell>
+                                <TableCell>Good</TableCell>
+                            </TableRow>
+                             <TableRow>
+                                <TableCell className="font-medium">70% - 79%</TableCell>
+                                <TableCell>Somewhat Good</TableCell>
+                            </TableRow>
+                             <TableRow>
+                                <TableCell className="font-medium">50% - 69%</TableCell>
+                                <TableCell>Needs Consultation</TableCell>
+                            </TableRow>
+                        </TableBody>
+                    </Table>
+                </CardContent>
+            </Card>
         </section>
 
         <div className="space-y-2">
