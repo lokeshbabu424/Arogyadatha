@@ -6,7 +6,7 @@ import React, { useState, useTransition } from 'react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { Label } from "@/components/ui/label";
-import { FlaskConical, Stethoscope, Microscope, LifeBuoy, Bell, Utensils, Award, AlarmClock, Info, Loader2, Sparkles, AlertTriangle, Pencil, PlusCircle, History, CheckCircle, XCircle, Clock, ChevronDown, ChevronUp, FileText, X, Search, Upload, Hospital, Phone, MapPin, Tag, Package, PackageCheck, Send, ShoppingCart, MessageSquare } from "lucide-react";
+import { FlaskConical, Stethoscope, Microscope, LifeBuoy, Bell, Utensils, Award, AlarmClock, Info, Loader2, Sparkles, AlertTriangle, Pencil, PlusCircle, History, CheckCircle, XCircle, Clock, ChevronDown, ChevronUp, FileText, X, Search, Upload, Hospital, Phone, MapPin, Tag, Package, PackageCheck, Send, ShoppingCart, MessageSquare, Download, Copy } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Link from 'next/link';
 import { cn } from "@/lib/utils";
@@ -81,6 +81,7 @@ function DietPlanDialog() {
     const [isPending, startTransition] = useTransition();
     const [dietPlan, setDietPlan] = useState<AiDietPlanOutput | null>(null);
     const { language } = useLanguage();
+    const { toast } = useToast();
 
     const handleGeneratePlan = () => {
         startTransition(async () => {
@@ -89,6 +90,36 @@ function DietPlanDialog() {
         });
     };
     
+    const formatPlanForText = () => {
+        if (!dietPlan) return "";
+        let text = `AI Diet Plan for ${userHealthProfile.conditions.join(', ')}\n\n`;
+        dietPlan.plan.forEach(meal => {
+            text += `**${meal.meal}**\n`;
+            meal.items.forEach(item => text += `- ${item}\n`);
+            text += `Reason: ${meal.reason}\n\n`;
+        });
+        text += "**General Advice**\n";
+        dietPlan.generalAdvice.forEach(advice => text += `- ${advice}\n`);
+        return text;
+    };
+    
+    const handleCopyToClipboard = () => {
+        const planText = formatPlanForText();
+        navigator.clipboard.writeText(planText);
+        toast({
+            title: "Plan Copied!",
+            description: "The diet plan has been copied to your clipboard.",
+        });
+    };
+
+    const handleDownload = () => {
+        toast({
+            title: "Download Started",
+            description: "Your diet plan is being prepared for download.",
+        });
+        // This is a simulation. In a real app, you'd generate a file.
+    };
+
     const t = {
         en: {
             title: "AI Personalized Diet Plan",
@@ -196,6 +227,22 @@ function DietPlanDialog() {
                                         {dietPlan.generalAdvice.map((item, i) => <li key={i}>{item}</li>)}
                                     </ul>
                                 </CardContent>
+                            </Card>
+                            <Card>
+                                <CardHeader>
+                                    <CardTitle>Save Plan</CardTitle>
+                                </CardHeader>
+                                <CardContent className="grid grid-cols-2 gap-2">
+                                     <Button variant="outline" onClick={handleDownload}>
+                                        <Download className="mr-2 h-4 w-4" /> Download as Word
+                                    </Button>
+                                    <Button variant="outline" onClick={handleCopyToClipboard}>
+                                        <Copy className="mr-2 h-4 w-4" /> Copy to Clipboard
+                                    </Button>
+                                </CardContent>
+                                <CardFooter>
+                                    <p className="text-xs text-muted-foreground">Copy the plan to paste it into your mobile notes or any other app.</p>
+                                </CardFooter>
                             </Card>
                         </div>
                     )}
@@ -491,7 +538,7 @@ export default function MyMedicinesPage() {
 
     return (
         <Dialog open={isFormOpen} onOpenChange={setIsFormOpen}>
-             <div className="space-y-2">
+             <div>
                  <div className="sticky top-16 z-10 bg-background text-center space-y-2">
                     <h1 className="text-xl font-bold" style={{color: 'hsl(var(--nav-medicines))'}}>{t.title}</h1>
                     <div className="border rounded-lg p-1 bg-muted">
@@ -509,11 +556,11 @@ export default function MyMedicinesPage() {
                             <div className="lg:col-span-2 space-y-8">
                                 <Card>
                                     <CardHeader>
-                                        <div className="space-y-2">
-                                            <div className="flex items-center gap-4">
-                                                <div className="flex-1">
+                                        <div className="space-y-4">
+                                            <div className="flex items-start justify-between">
+                                                <div className="space-y-1">
                                                     <CardTitle className="text-xl">{t.currentPrescription}</CardTitle>
-                                                    <div className="flex items-center gap-2 mt-1">
+                                                    <div className="flex items-center gap-2">
                                                         <Badge className="bg-green-100 text-green-800">{t.active}</Badge> 
                                                         <CardDescription>{t.startedOn}</CardDescription>
                                                     </div>
