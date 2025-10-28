@@ -1567,24 +1567,24 @@ function AppointmentsPageComponent() {
                                                                             </AlertDialogContent>
                                                                         </AlertDialog>
                                                                     </div>
-                                                                    <CollapsibleContent className="mt-4 pt-4 space-y-4">
-                                                                        <div className="py-4 border-b">
-                                                                            <h4 className="font-semibold text-base mb-2">Summary</h4>
+                                                                    <CollapsibleContent className="mt-4 pt-4 space-y-2">
+                                                                        <div className="py-4 space-y-2">
+                                                                            <h4 className="font-semibold text-base mb-2 underline underline-offset-4">Summary</h4>
                                                                             <p className="text-sm text-muted-foreground">{item.summary}</p>
                                                                         </div>
 
                                                                         {item.medicines.length > 0 && (
-                                                                            <div className="py-4 border-b">
-                                                                                <h4 className="font-semibold text-base mb-2">Medicines</h4>
+                                                                            <div className="py-4 space-y-2">
+                                                                                <h4 className="font-semibold text-base mb-2 underline underline-offset-4">Medicines</h4>
                                                                                 <div className="flex flex-wrap gap-2">
-                                                                                    {item.medicines.map((med: string, i: number) => <Badge key={i} variant="secondary" className="text-sm">{med}</Badge>)}
+                                                                                    {item.medicines.map((med: string, i: number) => <Badge key={i} variant="secondary" className="text-sm font-normal">{med}</Badge>)}
                                                                                 </div>
                                                                             </div>
                                                                         )}
 
                                                                         {item.prescriptionImages && item.prescriptionImages.length > 0 && (
-                                                                            <div className="py-4 border-b">
-                                                                                <h4 className="font-semibold text-base mb-2">Prescriptions</h4>
+                                                                            <div className="py-4 space-y-2">
+                                                                                <h4 className="font-semibold text-base mb-2 underline underline-offset-4">Prescriptions</h4>
                                                                                 <div className="flex flex-wrap gap-2">
                                                                                     {item.prescriptionImages.map((img: {url: string, dataAiHint: string}, i: number) => (
                                                                                         <Image key={i} src={img.url} alt={`Prescription ${i+1}`} width={80} height={110} data-ai-hint={img.dataAiHint} className="rounded-md border-2 cursor-pointer" onClick={() => setZoomedImage(img.url)} />
@@ -1594,8 +1594,8 @@ function AppointmentsPageComponent() {
                                                                         )}
                                                                         
                                                                         {item.details && item.details.length > 0 && (
-                                                                            <div className="py-4">
-                                                                                <h4 className="font-semibold text-base mb-2">Lab Reports</h4>
+                                                                            <div className="py-4 space-y-2">
+                                                                                <h4 className="font-semibold text-base mb-2 underline underline-offset-4">Lab Reports</h4>
                                                                                 <div className="space-y-2">
                                                                                     {item.details.map((detail: any, i: number) => (
                                                                                         <div key={i} className="flex items-center justify-between p-2 rounded-lg bg-background">
