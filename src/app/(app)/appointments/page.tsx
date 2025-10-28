@@ -1,5 +1,4 @@
 
-
 'use client';
 
 import React, { useState, useMemo, useEffect, useTransition, useRef } from 'react';
@@ -1506,7 +1505,7 @@ function AppointmentsPageComponent() {
                                             </div>
                                             {appt.prescriptions.length > 0 ? (
                                                 <div className="space-y-4">
-                                                    {appt.prescriptions.map((item, pIndex) => (
+                                                    {appt.prescriptions.map((item: any, pIndex: number) => (
                                                         <div key={pIndex}>
                                                             {item.title === 'Condition Status' && item.status === 'Resolved' ? (
                                                                  <div className='p-4 border bg-gradient-to-br from-blue-50 to-indigo-50 dark:from-blue-900/30 dark:to-indigo-900/30 border-blue-200 dark:border-blue-800 rounded-lg text-center relative overflow-hidden'>
@@ -1568,35 +1567,47 @@ function AppointmentsPageComponent() {
                                                                             </AlertDialogContent>
                                                                         </AlertDialog>
                                                                     </div>
-                                                                    <CollapsibleContent className="mt-4 space-y-4 pt-4 border-t">
-                                                                        <div>
-                                                                            <h4 className="font-semibold mb-2">Summary</h4>
+                                                                    <CollapsibleContent className="mt-4 space-y-6 pt-4">
+                                                                        
+                                                                        <div className="space-y-3">
+                                                                            <h4 className="font-semibold text-base">Summary</h4>
                                                                             <p className="text-sm text-muted-foreground">{item.summary}</p>
                                                                         </div>
+
+                                                                        <Separator />
+
                                                                         {item.medicines.length > 0 && (
-                                                                            <div>
-                                                                                <h4 className="font-semibold mb-2">Medicines</h4>
-                                                                                <div className="flex flex-wrap gap-2">
-                                                                                    {item.medicines.map((med: string, i: number) => <Badge key={i} variant="secondary">{med}</Badge>)}
+                                                                            <>
+                                                                                <div className="space-y-3">
+                                                                                    <h4 className="font-semibold text-base">Medicines</h4>
+                                                                                    <div className="flex flex-wrap gap-2">
+                                                                                        {item.medicines.map((med: string, i: number) => <Badge key={i} variant="secondary" className="text-sm">{med}</Badge>)}
+                                                                                    </div>
                                                                                 </div>
-                                                                            </div>
+                                                                                <Separator />
+                                                                            </>
                                                                         )}
+
                                                                         {item.prescriptionImages && item.prescriptionImages.length > 0 && (
-                                                                            <div>
-                                                                                <h4 className="font-semibold mb-2">Prescriptions</h4>
-                                                                                <div className="flex flex-wrap gap-2">
-                                                                                    {item.prescriptionImages.map((img: {url: string, dataAiHint: string}, i: number) => (
-                                                                                        <Image key={i} src={img.url} alt={`Prescription ${i+1}`} width={80} height={110} data-ai-hint={img.dataAiHint} className="rounded-md border-2 cursor-pointer" onClick={() => setZoomedImage(img.url)} />
-                                                                                    ))}
+                                                                            <>
+                                                                                <div className="space-y-3">
+                                                                                    <h4 className="font-semibold text-base">Prescriptions</h4>
+                                                                                    <div className="flex flex-wrap gap-2">
+                                                                                        {item.prescriptionImages.map((img: {url: string, dataAiHint: string}, i: number) => (
+                                                                                            <Image key={i} src={img.url} alt={`Prescription ${i+1}`} width={80} height={110} data-ai-hint={img.dataAiHint} className="rounded-md border-2 cursor-pointer" onClick={() => setZoomedImage(img.url)} />
+                                                                                        ))}
+                                                                                    </div>
                                                                                 </div>
-                                                                            </div>
+                                                                                <Separator />
+                                                                            </>
                                                                         )}
+                                                                        
                                                                         {item.details && item.details.length > 0 && (
-                                                                            <div>
-                                                                                <h4 className="font-semibold mb-2">Lab Reports</h4>
+                                                                            <div className="space-y-3">
+                                                                                <h4 className="font-semibold text-base">Lab Reports</h4>
                                                                                 <div className="space-y-2">
                                                                                     {item.details.map((detail: any, i: number) => (
-                                                                                        <div key={i} className="flex items-center justify-between p-2 rounded-lg bg-muted/30">
+                                                                                        <div key={i} className="flex items-center justify-between p-2 rounded-lg bg-background">
                                                                                             <p className="font-semibold text-sm">{detail.name}</p>
                                                                                             <div className="flex items-center gap-2">
                                                                                                 <Badge variant={getReportStatusBadge(detail.status)}>{detail.status}</Badge>
@@ -1761,6 +1772,3 @@ export default function AppointmentsPage() {
 }
 
     
-
-    
-
