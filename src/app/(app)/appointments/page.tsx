@@ -1201,53 +1201,55 @@ function AppointmentsPageComponent() {
                     <div className="space-y-4">
                         <Card className="shadow-sm border">
                             <CardContent className="p-4 pt-4 space-y-4">
-                                <div className="grid grid-cols-1 sm:grid-cols-[1fr_auto_auto] gap-2 items-center">
-                                    <Dialog open={showSearchDialog} onOpenChange={setShowSearchDialog}>
-                                        <DialogTrigger asChild>
-                                            <Button variant="outline" className="w-full h-11 justify-start text-muted-foreground text-base">
-                                                <Search className="mr-2 h-5 w-5 text-primary" style={{color: 'hsl(var(--nav-appointments))'}} />
-                                                {searchQuery || "Doctor, hospital..."}
-                                            </Button>
-                                        </DialogTrigger>
-                                        <DialogContent className="p-0">
-                                            <Command>
-                                                <CommandInput 
-                                                    placeholder="Search doctor, hospital..."
-                                                    value={searchQuery}
-                                                    onValueChange={(value) => {
-                                                        setSearchQuery(value);
-                                                        if (value.trim() === '') {
-                                                            handleFilter('');
+                                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 items-center">
+                                    <div className="sm:col-span-1">
+                                        <Dialog open={showSearchDialog} onOpenChange={setShowSearchDialog}>
+                                            <DialogTrigger asChild>
+                                                <Button variant="outline" className="w-full h-11 justify-start text-muted-foreground text-base">
+                                                    <Search className="mr-2 h-5 w-5 text-primary" style={{color: 'hsl(var(--nav-appointments))'}} />
+                                                    {searchQuery || "Doctor, hospital..."}
+                                                </Button>
+                                            </DialogTrigger>
+                                            <DialogContent className="p-0">
+                                                <Command>
+                                                    <CommandInput 
+                                                        placeholder="Search doctor, hospital..."
+                                                        value={searchQuery}
+                                                        onValueChange={(value) => {
+                                                            setSearchQuery(value);
+                                                            if (value.trim() === '') {
+                                                                handleFilter('');
+                                                            }
+                                                        }}
+                                                        onKeyDown={(e) => {
+                                                        if (e.key === 'Enter') {
+                                                            handleSearchSelect(searchQuery);
                                                         }
-                                                    }}
-                                                    onKeyDown={(e) => {
-                                                      if (e.key === 'Enter') {
-                                                        handleSearchSelect(searchQuery);
-                                                      }
-                                                    }}
-                                                />
-                                                <CommandList>
-                                                    <CommandEmpty>No results found.</CommandEmpty>
-                                                    <CommandGroup heading="Suggestions">
-                                                        {searchSuggestions
-                                                            .filter(s => s.value.toLowerCase().includes(searchQuery.toLowerCase()))
-                                                            .slice(0, 10)
-                                                            .map((suggestion) => (
-                                                                <CommandItem
-                                                                    key={suggestion.value}
-                                                                    onSelect={() => handleSearchSelect(suggestion.value)}
-                                                                    className="flex items-center gap-2 cursor-pointer"
-                                                                >
-                                                                    <suggestion.icon className="h-4 w-4 text-muted-foreground" />
-                                                                    <span className="font-semibold text-foreground">{suggestion.value}</span>
-                                                                    <Badge variant="outline" className="ml-auto text-xs">{suggestion.type}</Badge>
-                                                                </CommandItem>
-                                                        ))}
-                                                    </CommandGroup>
-                                                </CommandList>
-                                            </Command>
-                                        </DialogContent>
-                                    </Dialog>
+                                                        }}
+                                                    />
+                                                    <CommandList>
+                                                        <CommandEmpty>No results found.</CommandEmpty>
+                                                        <CommandGroup heading="Suggestions">
+                                                            {searchSuggestions
+                                                                .filter(s => s.value.toLowerCase().includes(searchQuery.toLowerCase()))
+                                                                .slice(0, 10)
+                                                                .map((suggestion) => (
+                                                                    <CommandItem
+                                                                        key={suggestion.value}
+                                                                        onSelect={() => handleSearchSelect(suggestion.value)}
+                                                                        className="flex items-center gap-2 cursor-pointer"
+                                                                    >
+                                                                        <suggestion.icon className="h-4 w-4 text-muted-foreground" />
+                                                                        <span className="font-semibold text-foreground">{suggestion.value}</span>
+                                                                        <Badge variant="outline" className="ml-auto text-xs">{suggestion.type}</Badge>
+                                                                    </CommandItem>
+                                                            ))}
+                                                        </CommandGroup>
+                                                    </CommandList>
+                                                </Command>
+                                            </DialogContent>
+                                        </Dialog>
+                                    </div>
                                     <Select value={selectedHospital} onValueChange={setSelectedHospital}>
                                         <SelectTrigger className="h-11 text-sm truncate">
                                             <div className="flex items-center gap-1 truncate">
@@ -1573,22 +1575,22 @@ function AppointmentsPageComponent() {
                                                                         </AlertDialog>
                                                                     </div>
                                                                     <CollapsibleContent className="space-y-1">
-                                                                        <div className="py-2 space-y-1 border-b">
+                                                                        <div className="space-y-1 py-2 border-b">
                                                                             <h4 className="font-bold text-base underline">Summary</h4>
                                                                             <p className="text-sm text-muted-foreground">{item.summary}</p>
                                                                         </div>
 
                                                                         {item.medicines.length > 0 && (
-                                                                            <div className="py-2 space-y-1 border-b">
+                                                                            <div className="space-y-1 py-2 border-b">
                                                                                 <h4 className="font-bold text-base underline">Medicines</h4>
                                                                                 <div className="flex flex-wrap gap-2">
-                                                                                    {item.medicines.map((med: string, i: number) => <Badge key={i} variant="secondary">{med}</Badge>)}
+                                                                                    {item.medicines.map((med: string, i: number) => <Badge key={i} variant="secondary" className="font-normal">{med}</Badge>)}
                                                                                 </div>
                                                                             </div>
                                                                         )}
 
                                                                         {item.prescriptionImages && item.prescriptionImages.length > 0 && (
-                                                                            <div className="py-2 space-y-1 border-b">
+                                                                            <div className="space-y-1 py-2 border-b">
                                                                                 <h4 className="font-bold text-base underline">Prescriptions</h4>
                                                                                 <div className="flex flex-wrap gap-2">
                                                                                     {item.prescriptionImages.map((img: {url: string, dataAiHint: string}, i: number) => (
@@ -1599,7 +1601,7 @@ function AppointmentsPageComponent() {
                                                                         )}
                                                                         
                                                                         {item.details && item.details.length > 0 && (
-                                                                            <div className="py-2 space-y-2">
+                                                                            <div className="space-y-2 py-2">
                                                                                 <h4 className="font-bold text-base underline">Lab Reports</h4>
                                                                                 <div className="space-y-2">
                                                                                     {item.details.map((detail: any, i: number) => (
