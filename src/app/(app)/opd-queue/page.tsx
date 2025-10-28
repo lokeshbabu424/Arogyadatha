@@ -101,10 +101,23 @@ const InPersonCard = ({ appointment }: { appointment: any }) => {
                 </CardContent>
             )}
              <CardContent>
-                <div className="p-4 rounded-lg bg-muted/40 mb-4 text-center space-y-1">
-                    <p className="text-sm font-semibold text-muted-foreground">Doctor's Status</p>
-                    <DoctorStatus status={appointment.doctorStatus} />
+                <div className="grid grid-cols-2 gap-4 mb-4">
+                    <div className="p-3 rounded-lg bg-muted/40 text-center">
+                        <p className="text-sm font-semibold text-muted-foreground flex items-center justify-center gap-1.5">
+                            <span className="relative flex h-3 w-3">
+                                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-500 opacity-75"></span>
+                                <span className="relative inline-flex rounded-full h-3 w-3 bg-green-600"></span>
+                            </span>
+                            Doctor's Status
+                        </p>
+                        <p className="font-bold text-lg mt-1" style={{color: 'hsl(var(--primary))'}}>{appointment.doctorStatus}</p>
+                    </div>
+                     <div className="p-3 rounded-lg bg-muted/40 text-center">
+                        <p className="text-sm font-semibold text-muted-foreground">Approx. Wait</p>
+                        <p className="font-bold text-lg mt-1" style={{color: 'hsl(var(--primary))'}}>{appointment.eta}</p>
+                    </div>
                 </div>
+
                 <div className="grid grid-cols-3 gap-2">
                     <Card className="text-center p-2 border">
                         <CardHeader className="p-0 mb-1">
@@ -343,3 +356,5 @@ function OpdQueueSkeleton() {
         </div>
     )
 }
+
+    
