@@ -1,4 +1,5 @@
 
+
 'use client';
 
 import React, { useState, useTransition, useMemo, useEffect } from 'react';
@@ -601,11 +602,13 @@ export function LabReportsClient({
             </div>
             
             <Tabs defaultValue="my-reports" className="w-full">
-                <div className="p-1 border bg-muted rounded-lg">
-                    <TabsList className="grid w-full grid-cols-2">
-                        <TabsTrigger value="find-lab" className="font-bold">Find a Lab</TabsTrigger>
-                        <TabsTrigger value="my-reports" className="font-bold">My Reports</TabsTrigger>
-                    </TabsList>
+                <div className="sticky top-16 z-10 bg-background pt-2">
+                    <div className="p-1 border bg-muted rounded-lg">
+                        <TabsList className="grid w-full grid-cols-2">
+                            <TabsTrigger value="find-lab" className="font-bold">Find a Lab</TabsTrigger>
+                            <TabsTrigger value="my-reports" className="font-bold">My Reports</TabsTrigger>
+                        </TabsList>
+                    </div>
                 </div>
 
                 <TabsContent value="find-lab" className="mt-6">

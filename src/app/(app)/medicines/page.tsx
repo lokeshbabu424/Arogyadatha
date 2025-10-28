@@ -492,11 +492,13 @@ export default function MyMedicinesPage() {
                 </div>
                 
                 <Tabs defaultValue="my-schedule" className="w-full">
-                    <div className="border rounded-lg p-1 bg-muted">
-                        <TabsList className="grid w-full grid-cols-2">
-                            <TabsTrigger value="my-schedule" className="font-bold">{t.mySchedule}</TabsTrigger>
-                            <TabsTrigger value="order-pharmacy" className="font-bold">{t.orderFromPharmacy}</TabsTrigger>
-                        </TabsList>
+                    <div className="sticky top-16 z-10 bg-background pt-2">
+                        <div className="border rounded-lg p-1 bg-muted">
+                            <TabsList className="grid w-full grid-cols-2">
+                                <TabsTrigger value="my-schedule" className="font-bold">{t.mySchedule}</TabsTrigger>
+                                <TabsTrigger value="order-pharmacy" className="font-bold">{t.orderFromPharmacy}</TabsTrigger>
+                            </TabsList>
+                        </div>
                     </div>
                     <TabsContent value="my-schedule" className="mt-6">
                         <div className="grid lg:grid-cols-3 gap-8 items-start">

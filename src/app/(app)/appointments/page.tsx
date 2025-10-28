@@ -1226,11 +1226,13 @@ function AppointmentsPageComponent() {
     return (
         <div className="space-y-6">
             <Tabs defaultValue="find-doctor" className="w-full">
-                 <div className="p-1 border bg-muted rounded-lg">
-                    <TabsList className="grid w-full grid-cols-2">
-                        <TabsTrigger value="find-doctor" className="font-bold">Find a Doctor</TabsTrigger>
-                        <TabsTrigger value="history" className="font-bold">Appointments History</TabsTrigger>
-                    </TabsList>
+                 <div className="sticky top-16 z-10 bg-background pt-2">
+                    <div className="p-1 border bg-muted rounded-lg">
+                        <TabsList className="grid w-full grid-cols-2">
+                            <TabsTrigger value="find-doctor" className="font-bold">Find a Doctor</TabsTrigger>
+                            <TabsTrigger value="history" className="font-bold">Appointments History</TabsTrigger>
+                        </TabsList>
+                    </div>
                 </div>
                 <TabsContent value="find-doctor" className="mt-6">
                     <div className="space-y-4">
@@ -1817,3 +1819,4 @@ export default function AppointmentsPage() {
     
 
     
+
