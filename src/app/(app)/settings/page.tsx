@@ -57,30 +57,30 @@ export default function SettingsPage() {
                 <h1 className="text-3xl font-bold" style={{color: 'hsl(var(--nav-profile))'}}>{t.title}</h1>
             </div>
 
-            <Card className="border">
+            <Card className="border-2">
                 <CardContent className="p-4 space-y-2">
-                     <Button variant="outline" className="w-full justify-start gap-3 border text-base py-6">
+                     <Button variant="outline" className="w-full justify-start gap-3 border-2 text-base py-6">
                         <Lock className="h-5 w-5" style={{color: 'hsl(var(--nav-profile))'}}/>
                         <span>{t.changePassword}</span>
                     </Button>
                     <Link href="/notifications">
-                        <Button variant="outline" className="w-full justify-start gap-3 border text-base py-6">
+                        <Button variant="outline" className="w-full justify-start gap-3 border-2 text-base py-6">
                             <Bell className="h-5 w-5" style={{color: 'hsl(var(--nav-profile))'}}/>
                             <span>{t.manageNotifications}</span>
                         </Button>
                     </Link>
-                    <div className="flex items-center justify-between p-3 rounded-lg border">
+                    <div className="flex items-center justify-between p-3 rounded-lg border-2">
                         <div className="flex items-center gap-3">
                            <Palette className="h-5 w-5" style={{color: 'hsl(var(--nav-profile))'}}/>
                            <span className="font-semibold text-base">{t.theme}</span>
                         </div>
                        <ThemeToggle />
                     </div>
-                    <Button variant="outline" onClick={handleDownloadData} disabled={isDownloading} className="w-full justify-start gap-3 border text-base py-6">
+                    <Button variant="outline" onClick={handleDownloadData} disabled={isDownloading} className="w-full justify-start gap-3 border-2 text-base py-6">
                        {isDownloading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <FileDown className="h-5 w-5" style={{color: 'hsl(var(--nav-profile))'}}/>}
                        <span>{isDownloading ? t.exportingData : t.exportData}</span>
                     </Button>
-                     <Button variant="destructive" onClick={handleDeleteAccount} disabled={isDeleting} className="w-full justify-start gap-3 text-base py-6">
+                     <Button variant="destructive" onClick={handleDeleteAccount} disabled={isDeleting} className="w-full justify-start gap-3 text-base py-6 border-2">
                        {isDeleting ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Trash2 className="h-5 w-5"/>}
                        <span>{isDeleting ? t.deletingAccount : t.deleteAccount}</span>
                    </Button>

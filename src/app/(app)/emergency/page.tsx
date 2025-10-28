@@ -82,15 +82,15 @@ export default function EmergencyPage() {
             </div>
 
             <div className="grid md:grid-cols-2 gap-6">
-                <Button className="h-24 text-2xl font-bold" variant="destructive">
+                <Button className="h-24 text-2xl font-bold border-2" variant="destructive">
                     <Phone className="mr-4 h-8 w-8" /> {t.callAmbulance}
                 </Button>
-                <Button className="h-24 text-2xl font-bold" variant="secondary">
+                <Button className="h-24 text-2xl font-bold border-2" variant="secondary">
                     <MapPin className="mr-4 h-8 w-8" /> {t.shareLocation}
                 </Button>
             </div>
             
-            <Card className="border-destructive/50 bg-destructive/5 border">
+            <Card className="border-destructive/50 bg-destructive/5 border-2">
                 <CardHeader>
                     <CardTitle className="text-destructive flex items-center gap-2"><ShieldAlert/> {t.criticalInfo}</CardTitle>
                     <CardDescription>{t.criticalInfoDesc}</CardDescription>
@@ -104,23 +104,23 @@ export default function EmergencyPage() {
             </Card>
 
             <div className="grid lg:grid-cols-2 gap-6">
-                 <Card className="border">
+                 <Card className="border-2">
                     <CardHeader>
                         <CardTitle>{t.emergencyContacts}</CardTitle>
                     </CardHeader>
                     <CardContent>
                         <ul className="space-y-3">
                             {emergencyContacts.map(contact => (
-                                <li key={contact.name} className="flex items-center justify-between p-3 bg-muted/50 rounded-lg border">
+                                <li key={contact.name} className="flex items-center justify-between p-3 bg-muted/50 rounded-lg border-2">
                                     <div>
                                         <p className="font-semibold">{language === 'en' ? contact.name : contact.telugu}</p>
                                         <p className="text-sm text-muted-foreground">{contact.distance}</p>
                                     </div>
                                     <div className="flex items-center gap-4">
-                                        <Badge variant={contact.available ? 'default' : 'destructive'} className={cn('font-bold', contact.available ? 'bg-green-500' : '')}>
+                                        <Badge variant={contact.available ? 'default' : 'destructive'} className={cn('font-bold border-2', contact.available ? 'bg-green-500' : '')}>
                                             {contact.available ? t.available : t.unavailable}
                                         </Badge>
-                                        <Button size="icon" variant="outline" className="border"><Phone className="h-4 w-4"/></Button>
+                                        <Button size="icon" variant="outline" className="border-2"><Phone className="h-4 w-4"/></Button>
                                     </div>
                                 </li>
                             ))}
@@ -129,7 +129,7 @@ export default function EmergencyPage() {
                 </Card>
 
                  <div className="space-y-6">
-                     <Card className="border">
+                     <Card className="border-2">
                         <CardHeader>
                             <CardTitle className="flex items-center gap-2"><AlertTriangle/> {t.medicalAlerts}</CardTitle>
                         </CardHeader>
@@ -145,7 +145,7 @@ export default function EmergencyPage() {
                         </CardContent>
                     </Card>
 
-                     <Card className="border">
+                     <Card className="border-2">
                         <CardHeader>
                             <CardTitle>{t.emergencyInstructions}</CardTitle>
                         </CardHeader>

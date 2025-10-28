@@ -55,7 +55,7 @@ export function NotificationsDropdown() {
             <span className='sr-only'>{t.alerts}</span>
         </Button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent className="w-80" align="end">
+      <DropdownMenuContent className="w-80 border-2" align="end">
         <DropdownMenuLabel className="flex justify-between items-center">
             <span className='font-bold text-base'>{t.notifications}</span>
             <Button variant="ghost" size="sm" className='h-auto px-2 py-1 text-xs'>{t.markAllAsRead}</Button>

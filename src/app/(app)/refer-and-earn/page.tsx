@@ -62,7 +62,7 @@ export default function ReferAndEarnPage() {
                 <p className="text-muted-foreground">Share the benefits of Arogyadhatha and earn rewards!</p>
             </div>
 
-            <Card className="border text-center">
+            <Card className="border-2 text-center">
                 <CardHeader>
                     <CardTitle>Your Referral Code</CardTitle>
                 </CardHeader>
@@ -76,7 +76,7 @@ export default function ReferAndEarnPage() {
                 </CardContent>
             </Card>
 
-             <Card className="border">
+             <Card className="border-2">
                 <CardHeader>
                     <CardTitle className="flex items-center gap-2"><Users className="h-5 w-5"/>How It Works</CardTitle>
                 </CardHeader>
@@ -104,13 +104,13 @@ export default function ReferAndEarnPage() {
                     </div>
                 </CardContent>
                 <CardContent>
-                     <Button className="w-full" variant="secondary" onClick={handleShare}>
+                     <Button className="w-full border-2" variant="secondary" onClick={handleShare}>
                         <Share2 className="mr-2 h-4 w-4" /> Share Your Code
                     </Button>
                 </CardContent>
             </Card>
 
-            <Card className="border">
+            <Card className="border-2">
                 <CardHeader>
                     <CardTitle className="flex items-center gap-2"><Wallet className="h-5 w-5"/>My Wallet</CardTitle>
                 </CardHeader>
@@ -121,7 +121,7 @@ export default function ReferAndEarnPage() {
                     </div>
                     <Dialog>
                         <DialogTrigger asChild>
-                             <Button disabled={walletBalance === 0} className="w-full h-12 text-base">
+                             <Button disabled={walletBalance === 0} className="w-full h-12 text-base border-2">
                                 <Banknote className="mr-2 h-5 w-5" />Withdraw to Bank Account
                             </Button>
                         </DialogTrigger>
@@ -135,17 +135,17 @@ export default function ReferAndEarnPage() {
                             <form className="space-y-4" onSubmit={handleWithdraw}>
                                 <div className="space-y-2">
                                     <Label htmlFor="account-name">Account Holder Name</Label>
-                                    <Input id="account-name" placeholder="Enter name as per bank records" required/>
+                                    <Input id="account-name" placeholder="Enter name as per bank records" required className="border-2"/>
                                 </div>
                                 <div className="space-y-2">
                                     <Label htmlFor="account-number">Bank Account Number</Label>
-                                    <Input id="account-number" placeholder="Enter your account number" required/>
+                                    <Input id="account-number" placeholder="Enter your account number" required className="border-2"/>
                                 </div>
                                 <div className="space-y-2">
                                     <Label htmlFor="ifsc-code">IFSC Code</Label>
-                                    <Input id="ifsc-code" placeholder="Enter your bank's IFSC code" required/>
+                                    <Input id="ifsc-code" placeholder="Enter your bank's IFSC code" required className="border-2"/>
                                 </div>
-                                <Button type="submit" disabled={isWithdrawing} className="w-full">
+                                <Button type="submit" disabled={isWithdrawing} className="w-full border-2">
                                     {isWithdrawing ? (
                                         <><Loader2 className="mr-2 h-4 w-4 animate-spin" />Processing...</>
                                     ) : `Submit Request`}

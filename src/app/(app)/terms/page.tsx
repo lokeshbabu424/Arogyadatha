@@ -81,7 +81,7 @@ export default function TermsPage() {
                 <p className="text-muted-foreground text-lg">{t.lastUpdated}</p>
             </div>
 
-            <Card className="border">
+            <Card className="border-2">
                 <CardContent className="p-6 space-y-6 text-muted-foreground">
                     {t.sections.map((section, index) => (
                         <section key={index} className="space-y-2">
