@@ -811,14 +811,15 @@ function AppointmentsPageComponent() {
     const [isFormOpen, setIsFormOpen] = useState(false);
     const [editingFollowUp, setEditingFollowUp] = useState<{apptIndex: number, pIndex?: number} | null>(null);
 
-    // Advanced Sort & Filter
-    const [sortOption, setSortOption] = useState('recommended');
+    // Advanced Sort & Filter state
     const [isFilterOpen, setFilterOpen] = useState(false);
-    const [advancedFilters, setAdvancedFilters] = useState({
+    const [tempSortOption, setTempSortOption] = useState('recommended');
+    const [tempAdvancedFilters, setTempAdvancedFilters] = useState({
         consultationType: [] as string[],
         gender: [] as string[],
         availableToday: false,
     });
+    const [activeFilterCategory, setActiveFilterCategory] = useState('sort');
     
     const [isClient, setIsClient] = useState(false);
     
@@ -835,14 +836,23 @@ function AppointmentsPageComponent() {
             }))
         }))
     );
+
+    // Actual filters applied to the doctor list
+    const [sortOption, setSortOption] = useState('recommended');
+    const [advancedFilters, setAdvancedFilters] = useState({
+        consultationType: [] as string[],
+        gender: [] as string[],
+        availableToday: false,
+    });
     
     const activeFilterCount = useMemo(() => {
         let count = 0;
+        if (sortOption !== 'recommended') count++;
         count += advancedFilters.consultationType.length;
         count += advancedFilters.gender.length;
         if (advancedFilters.availableToday) count++;
         return count;
-    }, [advancedFilters]);
+    }, [sortOption, advancedFilters]);
 
     useEffect(() => {
         if (!selectedHospital || selectedHospital === 'all') {
@@ -888,7 +898,7 @@ function AppointmentsPageComponent() {
         setIsFormOpen(true);
     };
 
-    const handleFilter = (query = searchQuery) => {
+    const handleFilter = (query = searchQuery, newSort = sortOption, newAdvanced = advancedFilters) => {
         setShowDoctorList(true);
         const lowercasedQuery = query.toLowerCase();
         
@@ -904,14 +914,14 @@ function AppointmentsPageComponent() {
             const hospitalDetails = hospitalsData[doctor.hospital];
             const locationMatch = !locationString || (hospitalDetails && hospitalDetails.location.toLowerCase() === locationString.toLowerCase());
     
-            const consultationTypeMatch = advancedFilters.consultationType.length === 0 || advancedFilters.consultationType.includes(doctor.consultationType);
-            const genderMatch = advancedFilters.gender.length === 0 || advancedFilters.gender.includes(doctor.gender);
-            const availabilityMatch = !advancedFilters.availableToday || doctor.availability.includes(format(new Date(), 'EEE'));
+            const consultationTypeMatch = newAdvanced.consultationType.length === 0 || newAdvanced.consultationType.includes(doctor.consultationType);
+            const genderMatch = newAdvanced.gender.length === 0 || newAdvanced.gender.includes(doctor.gender) || doctor.gender === 'Both';
+            const availabilityMatch = !newAdvanced.availableToday || doctor.availability.includes(format(new Date(), 'EEE'));
     
             return searchMatch && hospitalFilterMatch && locationMatch && consultationTypeMatch && genderMatch && availabilityMatch;
         });
     
-        switch (sortOption) {
+        switch (newSort) {
             case 'price_asc':
                 doctorsToSort.sort((a, b) => a.opFee - b.opFee);
                 break;
@@ -936,7 +946,7 @@ function AppointmentsPageComponent() {
     
     useEffect(() => {
         if(showDoctorList) {
-            handleFilter(searchQuery);
+            handleFilter(searchQuery, sortOption, advancedFilters);
         }
     }, [sortOption, advancedFilters, selectedHospital, location, doctors]);
 
@@ -1081,8 +1091,7 @@ function AppointmentsPageComponent() {
     const clearDoctorSearch = () => {
         setSearchQuery('');
         setSelectedHospital('all');
-        setSortOption('recommended');
-        setAdvancedFilters({ consultationType: [], gender: [], availableToday: false });
+        handleFilter('', 'recommended', { consultationType: [], gender: [], availableToday: false });
         setShowDoctorList(false);
     };
 
@@ -1121,19 +1130,45 @@ function AppointmentsPageComponent() {
     const handleSearchSelect = (value: string) => {
         setSearchQuery(value);
         setShowSearchDialog(false);
-        handleFilter(value);
+        handleFilter(value, sortOption, advancedFilters);
+    };
+    
+    const handleOpenFilter = () => {
+        setTempSortOption(sortOption);
+        setTempAdvancedFilters(advancedFilters);
+        setActiveFilterCategory('sort');
+        setFilterOpen(true);
     };
 
-    const handleAdvancedFilterChange = (filterType: keyof typeof advancedFilters, value: string | boolean) => {
-        setAdvancedFilters(prev => {
+    const handleApplyFilters = () => {
+        setSortOption(tempSortOption);
+        setAdvancedFilters(tempAdvancedFilters);
+        handleFilter(searchQuery, tempSortOption, tempAdvancedFilters);
+        setFilterOpen(false);
+    };
+    
+    const handleClearAllFilters = () => {
+        setTempSortOption('recommended');
+        setTempAdvancedFilters({
+            consultationType: [],
+            gender: [],
+            availableToday: false,
+        });
+    };
+    
+    const handleTempFilterChange = (filterType: keyof typeof tempAdvancedFilters, value: string | boolean) => {
+        setTempAdvancedFilters(prev => {
             if (typeof value === 'boolean') {
                 return { ...prev, [filterType]: value };
             }
-            const currentValues = prev[filterType as 'consultationType' | 'gender'];
-            const newValues = currentValues.includes(value)
-                ? currentValues.filter(v => v !== value)
-                : [...currentValues, value];
-            return { ...prev, [filterType]: newValues };
+            if (filterType === 'consultationType' || filterType === 'gender') {
+                const currentValues = prev[filterType];
+                const newValues = currentValues.includes(value as never)
+                    ? currentValues.filter(v => v !== value)
+                    : [...currentValues, value];
+                return { ...prev, [filterType]: newValues };
+            }
+            return prev;
         });
     };
     
@@ -1201,12 +1236,12 @@ function AppointmentsPageComponent() {
                     <div className="space-y-4">
                         <Card className="shadow-sm border">
                             <CardContent className="p-4 pt-4 space-y-4">
-                                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 items-center">
+                                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                                     <div className="sm:col-span-1">
                                         <Dialog open={showSearchDialog} onOpenChange={setShowSearchDialog}>
                                             <DialogTrigger asChild>
-                                                <Button variant="outline" className="w-full h-11 justify-start text-muted-foreground text-base">
-                                                    <Search className="mr-2 h-5 w-5 text-primary" style={{color: 'hsl(var(--nav-appointments))'}} />
+                                                <Button variant="outline" className="w-full h-11 justify-start text-muted-foreground text-sm">
+                                                    <Search className="mr-2 h-4 w-4 text-primary" style={{color: 'hsl(var(--nav-appointments))'}} />
                                                     {searchQuery || "Doctor, hospital..."}
                                                 </Button>
                                             </DialogTrigger>
@@ -1218,7 +1253,7 @@ function AppointmentsPageComponent() {
                                                         onValueChange={(value) => {
                                                             setSearchQuery(value);
                                                             if (value.trim() === '') {
-                                                                handleFilter('');
+                                                                handleFilter('', sortOption, advancedFilters);
                                                             }
                                                         }}
                                                         onKeyDown={(e) => {
@@ -1274,37 +1309,11 @@ function AppointmentsPageComponent() {
                                         Clear
                                     </Button>
                                     <div className='flex items-center gap-2'>
-                                        <Dialog>
-                                            <DialogTrigger asChild>
-                                                <Button variant="outline" className="h-9 relative">
-                                                    <ArrowUpDown className="h-4 w-4 mr-1 sm:mr-2"/>
-                                                    <span>Sort</span>
-                                                    {sortOption !== 'recommended' && (
-                                                        <span className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-primary text-primary-foreground text-xs">
-                                                            1
-                                                        </span>
-                                                    )}
-                                                </Button>
-                                            </DialogTrigger>
-                                            <DialogContent className="sm:max-w-xs">
-                                                <DialogHeader>
-                                                    <DialogTitle>Sort by</DialogTitle>
-                                                </DialogHeader>
-                                                <RadioGroup value={sortOption} onValueChange={setSortOption} className="py-4">
-                                                    <div className="flex items-center space-x-2 p-2 hover:bg-muted rounded-md"><RadioGroupItem value="recommended" id="r-rec" /><Label htmlFor="r-rec">Recommended</Label></div>
-                                                    <div className="flex items-center space-x-2 p-2 hover:bg-muted rounded-md"><RadioGroupItem value="price_asc" id="r-pasc" /><Label htmlFor="r-pasc">Price: Low to High</Label></div>
-                                                    <div className="flex items-center space-x-2 p-2 hover:bg-muted rounded-md"><RadioGroupItem value="price_desc" id="r-pdesc" /><Label htmlFor="r-pdesc">Price: High to Low</Label></div>
-                                                    <div className="flex items-center space-x-2 p-2 hover:bg-muted rounded-md"><RadioGroupItem value="exp_desc" id="r-exp" /><Label htmlFor="r-exp">Experience</Label></div>
-                                                    <div className="flex items-center space-x-2 p-2 hover:bg-muted rounded-md"><RadioGroupItem value="rating_desc" id="r-rate" /><Label htmlFor="r-rate">Rating</Label></div>
-                                                </RadioGroup>
-                                            </DialogContent>
-                                        </Dialog>
-
                                         <Dialog open={isFilterOpen} onOpenChange={setFilterOpen}>
                                             <DialogTrigger asChild>
-                                                <Button variant="outline" className="h-9 relative">
+                                                <Button variant="outline" className="h-9 relative" onClick={handleOpenFilter}>
                                                     <SlidersHorizontal className="h-4 w-4 mr-1 sm:mr-2"/>
-                                                    <span>Filter</span>
+                                                    <span>Filters</span>
                                                     {activeFilterCount > 0 && (
                                                         <span className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-primary text-primary-foreground text-xs">
                                                             {activeFilterCount}
@@ -1312,27 +1321,49 @@ function AppointmentsPageComponent() {
                                                     )}
                                                 </Button>
                                             </DialogTrigger>
-                                            <DialogContent>
-                                                <DialogHeader><DialogTitle>Advanced Filters</DialogTitle></DialogHeader>
-                                                <div className="space-y-6 py-4">
-                                                    <div>
-                                                        <h4 className="font-semibold mb-2">Consultation Type</h4>
-                                                        <div className="flex items-center space-x-2"><Checkbox id="f-online" checked={advancedFilters.consultationType.includes('Online')} onCheckedChange={() => handleAdvancedFilterChange('consultationType', 'Online')} /><Label htmlFor="f-online">Online</Label></div>
-                                                        <div className="flex items-center space-x-2"><Checkbox id="f-offline" checked={advancedFilters.consultationType.includes('Offline')} onCheckedChange={() => handleAdvancedFilterChange('consultationType', 'Offline')} /><Label htmlFor="f-offline">In-person</Label></div>
+                                            <DialogContent className="sm:max-w-md p-0 flex flex-col h-[70vh] sm:h-auto">
+                                                <DialogHeader className="p-4 border-b">
+                                                    <DialogTitle>Advanced Filters</DialogTitle>
+                                                </DialogHeader>
+                                                <div className="flex-1 flex">
+                                                    <div className="w-1/3 bg-muted/50 border-r overflow-y-auto">
+                                                        <button className={cn("w-full text-left p-3 font-semibold text-sm", activeFilterCategory === 'sort' && 'bg-background')} onClick={() => setActiveFilterCategory('sort')}>Sort</button>
+                                                        <button className={cn("w-full text-left p-3 font-semibold text-sm", activeFilterCategory === 'consultation' && 'bg-background')} onClick={() => setActiveFilterCategory('consultation')}>Consultation</button>
+                                                        <button className={cn("w-full text-left p-3 font-semibold text-sm", activeFilterCategory === 'gender' && 'bg-background')} onClick={() => setActiveFilterCategory('gender')}>Gender</button>
+                                                        <button className={cn("w-full text-left p-3 font-semibold text-sm", activeFilterCategory === 'availability' && 'bg-background')} onClick={() => setActiveFilterCategory('availability')}>Availability</button>
                                                     </div>
-                                                    <div>
-                                                        <h4 className="font-semibold mb-2">Gender</h4>
-                                                        <div className="flex items-center space-x-2"><Checkbox id="f-male" checked={advancedFilters.gender.includes('Male')} onCheckedChange={() => handleAdvancedFilterChange('gender', 'Male')} /><Label htmlFor="f-male">Male</Label></div>
-                                                        <div className="flex items-center space-x-2"><Checkbox id="f-female" checked={advancedFilters.gender.includes('Female')} onCheckedChange={() => handleAdvancedFilterChange('gender', 'Female')} /><Label htmlFor="f-female">Female</Label></div>
-                                                    </div>
-                                                    <div>
-                                                        <h4 className="font-semibold mb-2">Availability</h4>
-                                                        <div className="flex items-center space-x-2"><Checkbox id="f-today" checked={advancedFilters.availableToday} onCheckedChange={(checked) => handleAdvancedFilterChange('availableToday', !!checked)} /><Label htmlFor="f-today">Available Today</Label></div>
+                                                    <div className="w-2/3 p-4 overflow-y-auto">
+                                                        {activeFilterCategory === 'sort' && (
+                                                            <RadioGroup value={tempSortOption} onValueChange={setTempSortOption} className="space-y-3">
+                                                                <div className="flex items-center space-x-2"><RadioGroupItem value="recommended" id="r-rec" /><Label htmlFor="r-rec">Recommended</Label></div>
+                                                                <div className="flex items-center space-x-2"><RadioGroupItem value="price_asc" id="r-pasc" /><Label htmlFor="r-pasc">Price: Low to High</Label></div>
+                                                                <div className="flex items-center space-x-2"><RadioGroupItem value="price_desc" id="r-pdesc" /><Label htmlFor="r-pdesc">Price: High to Low</Label></div>
+                                                                <div className="flex items-center space-x-2"><RadioGroupItem value="exp_desc" id="r-exp" /><Label htmlFor="r-exp">Experience</Label></div>
+                                                                <div className="flex items-center space-x-2"><RadioGroupItem value="rating_desc" id="r-rate" /><Label htmlFor="r-rate">Rating</Label></div>
+                                                            </RadioGroup>
+                                                        )}
+                                                         {activeFilterCategory === 'consultation' && (
+                                                            <div className="space-y-3">
+                                                                <div className="flex items-center space-x-2"><Checkbox id="f-online" checked={tempAdvancedFilters.consultationType.includes('Online')} onCheckedChange={() => handleTempFilterChange('consultationType', 'Online')} /><Label htmlFor="f-online">Online</Label></div>
+                                                                <div className="flex items-center space-x-2"><Checkbox id="f-offline" checked={tempAdvancedFilters.consultationType.includes('Offline')} onCheckedChange={() => handleTempFilterChange('consultationType', 'Offline')} /><Label htmlFor="f-offline">In-person</Label></div>
+                                                            </div>
+                                                        )}
+                                                        {activeFilterCategory === 'gender' && (
+                                                            <div className="space-y-3">
+                                                                <div className="flex items-center space-x-2"><Checkbox id="f-male" checked={tempAdvancedFilters.gender.includes('Male')} onCheckedChange={() => handleTempFilterChange('gender', 'Male')} /><Label htmlFor="f-male">Male</Label></div>
+                                                                <div className="flex items-center space-x-2"><Checkbox id="f-female" checked={tempAdvancedFilters.gender.includes('Female')} onCheckedChange={() => handleTempFilterChange('gender', 'Female')} /><Label htmlFor="f-female">Female</Label></div>
+                                                            </div>
+                                                        )}
+                                                         {activeFilterCategory === 'availability' && (
+                                                            <div className="space-y-3">
+                                                                <div className="flex items-center space-x-2"><Checkbox id="f-today" checked={tempAdvancedFilters.availableToday} onCheckedChange={(checked) => handleTempFilterChange('availableToday', !!checked)} /><Label htmlFor="f-today">Available Today</Label></div>
+                                                            </div>
+                                                        )}
                                                     </div>
                                                 </div>
-                                                <DialogFooter>
-                                                    <Button variant="ghost" onClick={() => setAdvancedFilters({ consultationType: [], gender: [], availableToday: false })}>Clear</Button>
-                                                    <Button onClick={() => { setFilterOpen(false); handleFilter(); }} style={{backgroundColor: 'hsl(var(--nav-appointments))'}}>Apply Filters</Button>
+                                                <DialogFooter className="p-4 border-t flex justify-between w-full">
+                                                    <Button variant="ghost" onClick={handleClearAllFilters}>Clear</Button>
+                                                    <Button onClick={handleApplyFilters} style={{backgroundColor: 'hsl(var(--nav-appointments))'}}>Apply Filters</Button>
                                                 </DialogFooter>
                                             </DialogContent>
                                         </Dialog>
