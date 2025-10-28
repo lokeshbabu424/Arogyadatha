@@ -178,7 +178,7 @@ export default function DashboardPage() {
 
 
         <section className="-mt-4">
-            <Card className="border-2 border-foreground">
+            <Card className="shadow-md border">
                 <CardHeader>
                     <CardTitle className="text-lg font-semibold">{language === 'en' ? 'Quick Access' : 'త్వరిత యాక్సెస్'}</CardTitle>
                 </CardHeader>
@@ -202,7 +202,7 @@ export default function DashboardPage() {
         </section>
         
         <section>
-          <Card className="border-2 border-foreground">
+          <Card className="shadow-md border">
             <CardHeader className="pb-2">
                 <CardTitle>{language === 'en' ? 'Organ Health Overview' : 'అవయవాల ఆరోగ్య స్థూలదృష్టి'}</CardTitle>
                 <div className="bg-yellow-50 border-yellow-200 rounded-lg p-2 text-xs">
@@ -264,7 +264,7 @@ export default function DashboardPage() {
           <Carousel
               setApi={setApi}
               plugins={[plugin.current]}
-              className="w-full border-2 border-foreground rounded-lg overflow-hidden"
+              className="w-full shadow-md border rounded-lg overflow-hidden"
               onMouseEnter={plugin.current.stop}
               onMouseLeave={plugin.current.reset}
           >
