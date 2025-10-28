@@ -1,5 +1,4 @@
 
-
 'use client';
 
 import { useState, useEffect, Suspense } from 'react';
@@ -112,7 +111,7 @@ const InPersonCard = ({ appointment }: { appointment: any }) => {
                             </p>
                         </CardContent>
                     </Card>
-                    <Card className="text-center p-2 border-2 shadow-lg" style={{borderColor: 'hsl(var(--primary))'}}>
+                    <Card className="text-center p-2 border shadow-md" style={{borderColor: 'hsl(var(--primary))'}}>
                         <CardHeader className="p-0 mb-1">
                             <CardTitle className="text-xs font-semibold flex items-center justify-center gap-1.5" style={{color: 'hsl(var(--primary))'}}>
                                 {appointment.abhaToken ? "ABHA Token" : (appointment.hospital === "Aster Ramesh Multispeciality Hospital" ? "Your OP Number" : "Your Token")}
@@ -292,7 +291,7 @@ function OpdQueueContent() {
             </div>
             
             <Tabs defaultValue={defaultTab} className="w-full">
-                <div className="border rounded-lg p-1 bg-muted">
+                <div className="border-2 rounded-lg p-1 bg-muted">
                     <TabsList className="grid w-full grid-cols-2">
                         <TabsTrigger value="opd-status" className="font-bold flex items-center gap-2">
                             <HospitalIcon className="h-4 w-4"/> Hospital Visit
@@ -358,7 +357,3 @@ function OpdQueueSkeleton() {
         </div>
     )
 }
-
-    
-
-    
