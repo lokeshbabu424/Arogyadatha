@@ -1,5 +1,4 @@
 
-
 'use client';
 
 import { useState, useEffect, Suspense } from 'react';
@@ -119,6 +118,10 @@ const InPersonCard = ({ appointment }: { appointment: any }) => {
                         </CardHeader>
                         <CardContent className="p-0">
                             <p className="text-3xl font-bold" style={{color: 'hsl(var(--primary))'}}>19</p>
+                            <p className="text-xs text-muted-foreground mt-1 flex items-center justify-center gap-1">
+                                <Clock className="h-3 w-3" />
+                                Last updated: 2 min ago by Reception
+                            </p>
                         </CardContent>
                     </Card>
                     <Card className="text-center p-2 border-2 shadow-lg" style={{borderColor: 'hsl(var(--primary))'}}>
