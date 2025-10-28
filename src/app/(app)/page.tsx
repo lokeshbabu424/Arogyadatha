@@ -178,7 +178,7 @@ export default function DashboardPage() {
 
 
         <section className="-mt-4">
-            <Card className="shadow-md border">
+            <Card className="shadow-md border-2 border-foreground">
                 <CardHeader>
                     <CardTitle className="text-lg font-semibold">{language === 'en' ? 'Quick Access' : 'త్వరిత యాక్సెస్'}</CardTitle>
                 </CardHeader>
@@ -202,7 +202,7 @@ export default function DashboardPage() {
         </section>
         
         <section>
-          <Card className="shadow-md border">
+          <Card className="shadow-md border-2 border-foreground">
             <CardHeader className="pb-2">
                 <CardTitle>{language === 'en' ? 'Organ Health Overview' : 'అవయవాల ఆరోగ్య స్థూలదృష్టి'}</CardTitle>
                 <div className="bg-yellow-50 border-yellow-200 rounded-lg p-2 text-xs">
@@ -264,7 +264,7 @@ export default function DashboardPage() {
           <Carousel
               setApi={setApi}
               plugins={[plugin.current]}
-              className="w-full shadow-md border rounded-lg overflow-hidden"
+              className="w-full shadow-md border-2 border-foreground rounded-lg overflow-hidden"
               onMouseEnter={plugin.current.stop}
               onMouseLeave={plugin.current.reset}
           >
@@ -309,7 +309,7 @@ export default function DashboardPage() {
           <div className="space-y-4">
             {medicineAssistanceItems.map((item) => (
                <Link key={item.title} href={item.href} passHref>
-                  <Card className="hover:shadow-md transition-shadow cursor-pointer border">
+                  <Card className="hover:shadow-md transition-shadow cursor-pointer border-2 border-foreground shadow-md">
                       <CardContent className="p-4 flex items-center gap-4">
                           <div className="bg-primary/10 p-3 rounded-full">
                               <item.icon className="h-6 w-6 text-primary" />
