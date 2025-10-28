@@ -156,6 +156,13 @@ export default function DashboardPage() {
   }, [api])
 
 
+  const scoreGuide = [
+      { range: "90% - 95%", meaning: "Excellent" },
+      { range: "80% - 89%", meaning: "Good" },
+      { range: "70% - 79%", meaning: "Somewhat Good" },
+      { range: "50% - 69%", meaning: "Needs Consultation" },
+  ];
+
   return (
     <div className="space-y-6">
         
@@ -241,44 +248,18 @@ export default function DashboardPage() {
           </Card>
         </section>
 
-        <section>
-            <Card className='border'>
-                <CardHeader>
-                    <CardTitle className="text-base">Health Score Guide</CardTitle>
-                    <CardDescription className="text-xs">
-                        This guide helps you understand the scores. Do not worry about low scores; a human doctor can help solve these problems.
-                    </CardDescription>
-                </CardHeader>
-                <CardContent className="p-0">
-                    <Table>
-                        <TableHeader>
-                            <TableRow>
-                                <TableHead className="font-bold">Score Range</TableHead>
-                                <TableHead className="font-bold">Meaning</TableHead>
-                            </TableRow>
-                        </TableHeader>
-                        <TableBody>
-                            <TableRow>
-                                <TableCell className="font-medium">90% - 95%</TableCell>
-                                <TableCell>Excellent</TableCell>
-                            </TableRow>
-                             <TableRow>
-                                <TableCell className="font-medium">80% - 89%</TableCell>
-                                <TableCell>Good</TableCell>
-                            </TableRow>
-                             <TableRow>
-                                <TableCell className="font-medium">70% - 79%</TableCell>
-                                <TableCell>Somewhat Good</TableCell>
-                            </TableRow>
-                             <TableRow>
-                                <TableCell className="font-medium">50% - 69%</TableCell>
-                                <TableCell>Needs Consultation</TableCell>
-                            </TableRow>
-                        </TableBody>
-                    </Table>
-                </CardContent>
-            </Card>
-        </section>
+         <div className="border rounded-lg p-4">
+            <h3 className="text-base font-semibold mb-1">Health Score Guide</h3>
+            <p className="text-xs text-muted-foreground mb-3">This guide helps you understand the scores. Do not worry; a human doctor can solve these problems.</p>
+            <div className="space-y-2 text-sm">
+                {scoreGuide.map((item, index) => (
+                    <div key={index} className="flex justify-between border-b pb-2 last:border-b-0">
+                        <span className="font-medium text-muted-foreground">{item.range}</span>
+                        <span className="font-semibold">{item.meaning}</span>
+                    </div>
+                ))}
+            </div>
+        </div>
 
         <div className="space-y-2">
           <h2 className="text-lg font-semibold mb-2">{language === 'en' ? 'App Updates & Health Tips' : 'యాప్ అప్‌డేట్‌లు & ఆరోగ్య చిట్కాలు'}</h2>
