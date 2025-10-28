@@ -35,22 +35,58 @@ const hospitalsData: Record<string, { location: string; address: string; phone: 
     }
 };
 
+const DoctorStatus = ({ status }: { status: string }) => {
+    const getStatusStyles = () => {
+        switch (status) {
+            case "Available":
+                return "bg-green-100 text-green-800 border-green-300";
+            case "In Surgery":
+                return "bg-red-100 text-red-800 border-red-300";
+            case "Running 15 mins late":
+                return "bg-yellow-100 text-yellow-800 border-yellow-300";
+            default:
+                return "bg-gray-100 text-gray-800 border-gray-300";
+        }
+    };
+    return <Badge className={cn("text-base font-bold", getStatusStyles())}>{status}</Badge>;
+};
+
+const LiveClock = () => {
+    const [time, setTime] = useState(new Date());
+
+    useEffect(() => {
+        const timerId = setInterval(() => setTime(new Date()), 60000); // Update every minute
+        return () => clearInterval(timerId);
+    }, []);
+
+    return (
+        <div className="flex items-center gap-2 font-semibold text-muted-foreground">
+            <Clock className="h-4 w-4" />
+            <p>{time.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</p>
+        </div>
+    );
+};
+
+
 const InPersonCard = ({ appointment }: { appointment: any }) => {
     const hospitalInfo = hospitalsData[appointment.hospital];
     
     return (
         <Card className="border">
             <CardHeader>
-                <div className="flex items-center gap-4">
-                    <Avatar className="h-16 w-16 border-2" style={{borderColor: 'hsl(var(--primary))'}}>
-                        <AvatarImage src={appointment.avatar} data-ai-hint={appointment.dataAiHint} />
-                        <AvatarFallback>{appointment.doctorName.split(' ').map((n:string)=>n[0]).join('')}</AvatarFallback>
-                    </Avatar>
-                    <div>
-                        <h2 className="font-bold text-xl">{appointment.doctorName}</h2>
-                        <p className="font-semibold" style={{color: 'hsl(var(--primary))'}}>{appointment.specialty}</p>
-                        <p className="text-muted-foreground font-semibold">{appointment.hospital}</p>
+                <div className="flex justify-between items-start">
+                    <div className="flex items-center gap-4">
+                        <Avatar className="h-16 w-16 border-2" style={{borderColor: 'hsl(var(--primary))'}}>
+                            <AvatarImage src={appointment.avatar} data-ai-hint={appointment.dataAiHint} />
+                            <AvatarFallback>{appointment.doctorName.split(' ').map((n:string)=>n[0]).join('')}</AvatarFallback>
+                        </Avatar>
+                        <div>
+                            <h2 className="font-bold text-xl">{appointment.doctorName}</h2>
+                            <p className="font-semibold" style={{color: 'hsl(var(--primary))'}}>{appointment.specialty}</p>
+                            <p className="text-muted-foreground font-semibold">{appointment.hospital}</p>
+                        </div>
                     </div>
+                     <LiveClock />
                 </div>
             </CardHeader>
              {hospitalInfo && (
@@ -65,6 +101,10 @@ const InPersonCard = ({ appointment }: { appointment: any }) => {
                 </CardContent>
             )}
              <CardContent>
+                <div className="p-4 rounded-lg bg-muted/40 mb-4 text-center space-y-1">
+                    <p className="text-sm font-semibold text-muted-foreground">Doctor's Status</p>
+                    <DoctorStatus status={appointment.doctorStatus} />
+                </div>
                 <div className="grid grid-cols-3 gap-2">
                     <Card className="text-center p-2 border">
                         <CardHeader className="p-0 mb-1">
@@ -208,7 +248,8 @@ function OpdQueueContent() {
             reason: searchParams.get('reason') || "Knee Pain",
             consultationType: searchParams.get('consultationType') || "Offline",
             token: "23",
-            eta: "15 mins"
+            eta: "15 mins",
+            doctorStatus: "Available"
         },
         {
             id: 2,
@@ -302,5 +343,3 @@ function OpdQueueSkeleton() {
         </div>
     )
 }
-
-    
