@@ -1384,11 +1384,11 @@ function AppointmentsPageComponent() {
                                     <CardDescription>Select a department to find specialist doctors.</CardDescription>
                                 </CardHeader>
                                 <CardContent>
-                                    <div className="grid grid-cols-3 sm:grid-cols-4 gap-2">
+                                    <div className="grid grid-cols-4 sm:grid-cols-5 gap-4">
                                         {displayedDepartments.filter(dep => dep.value !== 'all').map(dep => (
                                             <div
                                                 key={dep.value}
-                                                className="flex flex-col items-center justify-center text-center gap-1 p-2 rounded-lg cursor-pointer hover:bg-primary/5 transition-colors"
+                                                className="flex flex-col items-center justify-center text-center gap-2 p-2 rounded-lg cursor-pointer hover:bg-primary/5 transition-colors"
                                                 onClick={() => handleDepartmentSelect(dep.value)}
                                             >
                                                 <div className="p-3 rounded-full bg-primary/10">
