@@ -486,9 +486,8 @@ export default function MyMedicinesPage() {
     return (
         <Dialog open={isFormOpen} onOpenChange={setIsFormOpen}>
             <div className="space-y-8">
-                <div className="text-left">
-                    <h1 className="text-3xl font-bold" style={{color: 'hsl(var(--nav-medicines))'}}>{t.title}</h1>
-                    <p className="text-muted-foreground">{t.description}</p>
+                <div className="text-center">
+                    <h1 className="text-2xl font-bold" style={{color: 'hsl(var(--nav-medicines))'}}>{t.title}</h1>
                 </div>
                 
                 <Tabs defaultValue="my-schedule" className="w-full">
@@ -771,3 +770,5 @@ export default function MyMedicinesPage() {
         </Dialog>
     );
 }
+
+    
