@@ -317,7 +317,7 @@ export default function SymptomCheckerPage() {
             basicSummary: "Basic Summary",
             nextSteps: "Next Steps",
             bookAppointment: "Book Appointment",
-            specialistRec: "Based on the analysis, consider an appointment with a:",
+            specialistRec: "Based on the analysis, consider booking an appointment with a:",
             disclaimerTitle: "Disclaimer",
             disclaimerText: "This AI tool helps suggest the right specialist. It is not a medical diagnosis. Always consult a human doctor.",
             symptoms: "Symptoms",
@@ -430,26 +430,28 @@ export default function SymptomCheckerPage() {
 
 
     return (
-        <div className="space-y-6">
+        <div className="space-y-4">
             {isPending && (
                 <div className="fixed inset-0 bg-background/80 backdrop-blur-sm flex flex-col items-center justify-center z-50">
                     <Loader2 className="h-16 w-16 animate-spin mb-4" style={{color: 'hsl(var(--nav-symptoms))'}} />
                     <h2 className="text-2xl font-bold">{t.analyzing}</h2>
                 </div>
             )}
-            <div className="space-y-2 text-center">
-                 <h1 className="text-2xl font-bold" style={{color: 'hsl(var(--nav-symptoms))'}}>{t.title}</h1>
-            </div>
-             <div className="bg-yellow-50 border-yellow-200 text-yellow-900 dark:bg-yellow-900/20 dark:border-yellow-800/50 dark:text-yellow-300 rounded-lg p-3">
-               <div className="flex items-start gap-3">
-                    <AlertTriangle className="h-5 w-5 mt-0.5 flex-shrink-0"/>
-                    <div>
-                        <h4 className="font-bold text-sm text-left">{t.disclaimerTitle}</h4>
-                        <p className="text-xs text-left">
-                           {t.disclaimerText}
-                        </p>
-                    </div>
-               </div>
+            <div className="space-y-2">
+                <div className="text-center">
+                    <h1 className="text-2xl font-bold" style={{color: 'hsl(var(--nav-symptoms))'}}>{t.title}</h1>
+                </div>
+                <div className="bg-yellow-50 border-yellow-200 text-yellow-900 dark:bg-yellow-900/20 dark:border-yellow-800/50 dark:text-yellow-300 rounded-lg p-3">
+                   <div className="flex items-start gap-3">
+                        <AlertTriangle className="h-5 w-5 mt-0.5 flex-shrink-0"/>
+                        <div>
+                            <h4 className="font-bold text-sm text-left">{t.disclaimerTitle}</h4>
+                            <p className="text-xs text-left">
+                               {t.disclaimerText}
+                            </p>
+                        </div>
+                   </div>
+                </div>
             </div>
 
 
@@ -483,7 +485,7 @@ export default function SymptomCheckerPage() {
                      <CardHeader>
                         <CardTitle>{t.commonTopics}</CardTitle>
                     </CardHeader>
-                    <CardContent className="pb-0">
+                    <CardContent className="pb-4">
                         <div className="grid grid-cols-9 gap-1 mb-4">
                             {combinedFilters.map(letter => (
                                 <Button
