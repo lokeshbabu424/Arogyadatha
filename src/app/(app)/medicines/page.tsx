@@ -124,7 +124,12 @@ function DietPlanDialog() {
     return (
         <Dialog>
             <DialogTrigger asChild>
-                <Button variant="link" className="p-0 h-auto mt-2 text-sm" style={{color: 'hsl(var(--nav-medicines))'}}>{language === 'en' ? 'Get AI Diet Plan' : 'AI డైట్ ప్లాన్ పొందండి'}</Button>
+                <div className="flex justify-center mt-2">
+                    <Button className="w-full h-12 text-base" style={{backgroundColor: 'hsl(var(--primary))'}}>
+                        <Sparkles className="mr-2 h-5 w-5" />
+                        {language === 'en' ? 'Get AI Diet Plan' : 'AI డైట్ ప్లాన్ పొందండి'}
+                    </Button>
+                </div>
             </DialogTrigger>
             <DialogContent className="sm:max-w-2xl">
                 <DialogHeader>
@@ -487,8 +492,8 @@ export default function MyMedicinesPage() {
     return (
         <Dialog open={isFormOpen} onOpenChange={setIsFormOpen}>
              <div className="space-y-2">
-                <div className="sticky top-16 z-10 bg-background text-center space-y-2">
-                     <h1 className="text-2xl font-bold" style={{color: 'hsl(var(--nav-medicines))'}}>{t.title}</h1>
+                 <div className="sticky top-16 z-10 bg-background text-center space-y-2">
+                    <h1 className="text-xl font-bold" style={{color: 'hsl(var(--nav-medicines))'}}>{t.title}</h1>
                     <div className="border rounded-lg p-1 bg-muted">
                         <Tabs defaultValue="my-schedule" className="w-full">
                             <TabsList className="grid w-full grid-cols-2">
