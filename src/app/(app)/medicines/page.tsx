@@ -553,16 +553,14 @@ export default function MyMedicinesPage() {
                         <div className="lg:col-span-2 space-y-8">
                             <Card>
                                 <CardHeader>
-                                    <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-                                        <div className="space-y-1">
-                                            <CardTitle className="text-xl">{t.currentPrescription}</CardTitle>
-                                            <div className="flex items-center gap-2">
-                                                <Badge className="bg-green-100 text-green-800">{t.active}</Badge> 
-                                                <CardDescription>{t.startedOn}</CardDescription>
-                                            </div>
+                                    <div className="space-y-1">
+                                        <CardTitle className="text-xl">{t.currentPrescription}</CardTitle>
+                                        <div className="flex items-center gap-2">
+                                            <Badge className="bg-green-100 text-green-800">{t.active}</Badge> 
+                                            <CardDescription>{t.startedOn}</CardDescription>
                                         </div>
                                     </div>
-                                     <div className="flex justify-end pt-2">
+                                    <div className="flex justify-end pt-2">
                                         <Button variant="outline" size="sm" onClick={openAddDialog}>
                                             <PlusCircle className="mr-2 h-4 w-4" /> {t.addMedicine}
                                         </Button>
@@ -586,6 +584,15 @@ export default function MyMedicinesPage() {
                                                             </div>
                                                         </div>
                                                         <p className="text-sm text-muted-foreground mt-2 font-semibold">{med.dosage} • {med.frequency}</p>
+                                                    </div>
+                                                    <div 
+                                                        className="relative group cursor-pointer"
+                                                        onClick={() => setZoomedImage({url: med.image, name: med.name})}
+                                                    >
+                                                        <Image src={med.image} alt={med.name} width={64} height={64} data-ai-hint={med.dataAiHint} className="rounded-md border-2 border-background group-hover:opacity-80 transition-opacity" />
+                                                        <div className="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity rounded-lg">
+                                                            <Search className="text-white h-6 w-6" />
+                                                        </div>
                                                     </div>
                                                 </div>
                                                 <div className="flex items-center gap-2 mt-4 flex-wrap">
@@ -626,15 +633,6 @@ export default function MyMedicinesPage() {
                                                     </Button>
                                                 </div>
                                                 <Separator className="my-4" />
-                                                <div 
-                                                    className="relative group cursor-pointer"
-                                                    onClick={() => setZoomedImage({url: med.image, name: med.name})}
-                                                >
-                                                    <Image src={med.image} alt={med.name} width={64} height={64} data-ai-hint={med.dataAiHint} className="rounded-md border-2 border-background group-hover:opacity-80 transition-opacity" />
-                                                    <div className="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity rounded-lg">
-                                                        <Search className="text-white h-6 w-6" />
-                                                    </div>
-                                                </div>
                                                 <div className="flex items-center gap-2 mt-3">
                                                     <AlarmClock className="h-5 w-5 text-muted-foreground"/>
                                                     <h4 className="font-semibold text-muted-foreground">Alerts</h4>
