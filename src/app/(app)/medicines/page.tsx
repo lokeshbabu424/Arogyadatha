@@ -485,7 +485,7 @@ export default function MyMedicinesPage() {
 
     return (
         <Dialog open={isFormOpen} onOpenChange={setIsFormOpen}>
-            <div className="space-y-8">
+            <div className="space-y-4">
                 <div className="text-center">
                     <h1 className="text-2xl font-bold" style={{color: 'hsl(var(--nav-medicines))'}}>{t.title}</h1>
                 </div>
@@ -770,5 +770,3 @@ export default function MyMedicinesPage() {
         </Dialog>
     );
 }
-
-    
