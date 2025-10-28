@@ -455,7 +455,7 @@ export default function SymptomCheckerPage() {
 
 
             <div ref={searchCardRef} className="mb-4">
-                <Card className="shadow-md border sticky top-16 z-10">
+                <Card className="shadow-md border-2 border-foreground sticky top-16 z-10">
                     <CardContent className="p-4 space-y-4">
                         <div className="relative">
                             <Textarea 
@@ -480,7 +480,7 @@ export default function SymptomCheckerPage() {
             </div>
             
             { !analysis && (
-                <Card className="shadow-md border">
+                <Card className="shadow-md border-2 border-foreground">
                      <CardHeader>
                         <CardTitle>{t.commonTopics}</CardTitle>
                     </CardHeader>
@@ -526,7 +526,7 @@ export default function SymptomCheckerPage() {
             <div ref={resultsRef} className="space-y-4">
                 {analysis && !isPending && (
                     <>
-                        <Card className="shadow-md border">
+                        <Card className="shadow-md border-2 border-foreground">
                             <CardHeader>
                                 <div className="flex justify-between items-start">
                                     <div>
@@ -589,3 +589,5 @@ export default function SymptomCheckerPage() {
         </div>
     );
 }
+
+    
