@@ -1,5 +1,4 @@
 
-
 'use client';
 
 import React, { useState, useTransition } from 'react';
@@ -446,7 +445,7 @@ export default function MyMedicinesPage() {
         en: {
             title: "My Medicines",
             description: "Your daily medication schedule and recovery plan.",
-            currentPrescription: "Current Prescription (Follow-up 2)",
+            currentPrescription: "Current Prescription",
             active: "Active",
             startedOn: "Started on Jul 15, 2024",
             addMedicine: "Add Medicine",
@@ -471,7 +470,7 @@ export default function MyMedicinesPage() {
         te: {
             title: "నా మందులు",
             description: "మీ రోజువారీ మందుల షెడ్యూల్ మరియు కోలుకునే ప్రణాళిక.",
-            currentPrescription: "ప్రస్తుత ప్రిస్క్రిప్షన్ (ఫాలో-అప్ 2)",
+            currentPrescription: "ప్రస్తుత ప్రిస్క్రిప్షన్",
             active: "క్రియాశీల",
             startedOn: "జూలై 15, 2024న ప్రారంభించబడింది",
             addMedicine: "మందును జోడించండి",
@@ -533,14 +532,14 @@ export default function MyMedicinesPage() {
 
     const openAddDialog = () => {
         setEditingMedicine(null);
-        setIsFormOpen(false);
+        setIsFormOpen(true);
     };
 
     return (
         <Dialog open={isFormOpen} onOpenChange={setIsFormOpen}>
              <div>
-                <div className="text-center space-y-2">
-                    <h1 className="text-xl font-bold" style={{color: 'hsl(var(--nav-medicines))'}}>{t.title}</h1>
+                <div className="space-y-2">
+                    <h1 className="text-xl font-bold text-center" style={{color: 'hsl(var(--nav-medicines))'}}>{t.title}</h1>
                     <div className="border rounded-lg p-1 bg-muted">
                         <Tabs defaultValue="my-schedule" className="w-full">
                             <TabsList className="grid w-full grid-cols-2">
@@ -556,22 +555,19 @@ export default function MyMedicinesPage() {
                             <div className="lg:col-span-2 space-y-8">
                                 <Card>
                                     <CardHeader>
-                                        <div className="space-y-4">
-                                            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-                                                <div className="space-y-1">
-                                                    <CardTitle className="text-xl">{t.currentPrescription}</CardTitle>
-                                                    <div className="flex items-center gap-2">
-                                                        <Badge className="bg-green-100 text-green-800">{t.active}</Badge> 
-                                                        <CardDescription>{t.startedOn}</CardDescription>
-                                                    </div>
+                                        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                                            <div className="space-y-1">
+                                                <CardTitle className="text-xl">{t.currentPrescription}</CardTitle>
+                                                <div className="flex items-center gap-2">
+                                                    <Badge className="bg-green-100 text-green-800">{t.active}</Badge> 
+                                                    <CardDescription>{t.startedOn}</CardDescription>
                                                 </div>
                                             </div>
-                                            <Separator />
-                                            <div className="flex justify-end">
-                                                <Button variant="outline" size="sm" onClick={openAddDialog}>
-                                                    <PlusCircle className="mr-2 h-4 w-4" /> {t.addMedicine}
-                                                </Button>
-                                            </div>
+                                        </div>
+                                         <div className="flex justify-end pt-2">
+                                            <Button variant="outline" size="sm" onClick={openAddDialog}>
+                                                <PlusCircle className="mr-2 h-4 w-4" /> {t.addMedicine}
+                                            </Button>
                                         </div>
                                     </CardHeader>
                                     <CardContent>
@@ -603,12 +599,51 @@ export default function MyMedicinesPage() {
                                                                     <Search className="text-white h-6 w-6" />
                                                                 </div>
                                                             </div>
-                                                            <Button variant="ghost" size="icon" className="h-8 w-8 -mr-2" onClick={() => openEditDialog(med)}>
-                                                                <Pencil className="h-4 w-4 text-muted-foreground"/>
-                                                            </Button>
                                                         </div>
                                                     </div>
-                                                    <div className="flex flex-wrap gap-2 mt-4">
+                                                    <div className="flex items-center gap-2 mt-4 flex-wrap">
+                                                        <Dialog>
+                                                            <DialogTrigger asChild>
+                                                                <Button variant="outline" size="sm" className="h-8 text-xs">
+                                                                    <History className="mr-1.5 h-3 w-3" /> History
+                                                                </Button>
+                                                            </DialogTrigger>
+                                                            <DialogContent>
+                                                                <DialogHeader>
+                                                                    <DialogTitle>History for {med.name}</DialogTitle>
+                                                                </DialogHeader>
+                                                                <div className="max-h-60 overflow-y-auto space-y-3 p-1">
+                                                                    {medicineHistoryData.map(day => {
+                                                                        const medHistory = day.medicines.find(m => m.name === med.name);
+                                                                        if (!medHistory) return null;
+                                                                        return (
+                                                                            <div key={day.date} className="p-3 border rounded-lg">
+                                                                                <p className="font-bold">{day.date}</p>
+                                                                                <div className="flex flex-wrap items-center gap-4 mt-2">
+                                                                                    {medHistory.alerts.map((alert, alertIndex) => (
+                                                                                        <div key={alertIndex} className="flex items-center gap-2">
+                                                                                            {getStatusIcon(alert.status)}
+                                                                                            <span className="font-semibold text-sm">{alert.time}</span>
+                                                                                            <span className="text-sm text-muted-foreground capitalize">({alert.status})</span>
+                                                                                        </div>
+                                                                                    ))}
+                                                                                </div>
+                                                                            </div>
+                                                                        )
+                                                                    })}
+                                                                </div>
+                                                            </DialogContent>
+                                                        </Dialog>
+                                                        <Button variant="outline" size="sm" className="h-8 text-xs" onClick={() => openEditDialog(med)}>
+                                                            <Pencil className="mr-1.5 h-3 w-3" /> Edit
+                                                        </Button>
+                                                    </div>
+                                                    <Separator className="my-4" />
+                                                    <div className="flex items-center gap-2 mt-3">
+                                                        <AlarmClock className="h-5 w-5 text-muted-foreground"/>
+                                                        <h4 className="font-semibold text-muted-foreground">Alerts</h4>
+                                                    </div>
+                                                    <div className="flex flex-wrap gap-2 mt-2">
                                                         {med.alerts.map(alert => (
                                                             <Badge 
                                                                 key={alert.time}
@@ -629,45 +664,6 @@ export default function MyMedicinesPage() {
                                     </CardContent>
                                 </Card>
 
-                                <Card>
-                                    <CardHeader>
-                                        <CardTitle className="flex items-center gap-2 text-2xl"><History /> {t.historyTitle}</CardTitle>
-                                        <CardDescription>{t.historyDescription}</CardDescription>
-                                    </CardHeader>
-                                    <CardContent className="space-y-3">
-                                        {medicineHistoryData.map((day, index) => (
-                                            <Collapsible key={index} className="border rounded-lg">
-                                                <CollapsibleTrigger className="w-full p-4 hover:bg-muted/50 transition-colors flex items-center justify-between">
-                                                    <div className="text-left">
-                                                        <p className="text-lg font-bold">{day.date}</p>
-                                                        <p className="text-sm font-semibold text-muted-foreground">{day.summary}</p>
-                                                    </div>
-                                                    <ChevronDown className="h-5 w-5 transition-transform duration-200 [&[data-state=open]]:rotate-180" />
-                                                </CollapsibleTrigger>
-                                                <CollapsibleContent className="p-4 border-t space-y-4">
-                                                    {day.medicines.map((med, medIndex) => (
-                                                        <div key={medIndex}>
-                                                            <p className="font-bold text-base">{med.name}</p>
-                                                            {med.alerts.length > 0 ? (
-                                                                <div className="flex flex-wrap items-center gap-4 mt-2">
-                                                                    {med.alerts.map((alert, alertIndex) => (
-                                                                        <div key={alertIndex} className="flex items-center gap-2">
-                                                                            {getStatusIcon(alert.status)}
-                                                                            <span className="font-semibold text-sm">{alert.time}</span>
-                                                                            <span className="text-sm text-muted-foreground capitalize">({alert.status})</span>
-                                                                        </div>
-                                                                    ))}
-                                                                </div>
-                                                            ) : (
-                                                                <p className="text-sm text-muted-foreground mt-1">No doses scheduled on this day.</p>
-                                                            )}
-                                                        </div>
-                                                    ))}
-                                                </CollapsibleContent>
-                                            </Collapsible>
-                                        ))}
-                                    </CardContent>
-                                </Card>
                             </div>
 
                             <div className="space-y-8">
