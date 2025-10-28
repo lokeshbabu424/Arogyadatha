@@ -95,7 +95,7 @@ const InPersonCard = ({ appointment }: { appointment: any }) => {
                     <div className="p-2 rounded-lg bg-muted/40 text-center">
                         <p className="text-xs font-semibold text-muted-foreground flex items-center justify-center gap-1.5">
                             <span className="relative flex h-3 w-3">
-                                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-500 opacity-75"></span>
+                                <span className="absolute inline-flex h-full w-full rounded-full bg-green-500 opacity-75"></span>
                                 <span className="relative inline-flex rounded-full h-3 w-3 bg-green-600"></span>
                             </span>
                             Doctor's Status
@@ -124,7 +124,7 @@ const InPersonCard = ({ appointment }: { appointment: any }) => {
                     <Card className="text-center p-2 border-2 shadow-lg" style={{borderColor: 'hsl(var(--primary))'}}>
                         <CardHeader className="p-0 mb-1">
                             <CardTitle className="text-xs font-semibold flex items-center justify-center gap-1.5" style={{color: 'hsl(var(--primary))'}}>
-                                {appointment.abhaToken ? "ABHA Token" : "Your Token"}
+                                {appointment.abhaToken ? "ABHA Token" : (appointment.hospital === "Aster Ramesh Multispeciality Hospital" ? "Your OP Number" : "Your Token")}
                             </CardTitle>
                         </CardHeader>
                         <CardContent className="p-0">
