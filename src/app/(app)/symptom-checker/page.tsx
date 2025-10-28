@@ -316,8 +316,7 @@ export default function SymptomCheckerPage() {
             analysisResult: "AI Analysis Result",
             basicSummary: "Basic Summary",
             nextSteps: "Next Steps",
-            bookAppointment: "Book Appointment",
-            specialistRec: "Based on the analysis, consider booking an appointment with a:",
+            specialistRec: "Specialist to consult:",
             disclaimerTitle: "Disclaimer",
             disclaimerText: "This AI tool helps suggest the right specialist. It is not a medical diagnosis. Always consult a human doctor.",
             symptoms: "Symptoms",
@@ -337,8 +336,7 @@ export default function SymptomCheckerPage() {
             analysisResult: "AI విశ్లేషణ ఫలితం",
             basicSummary: "ప్రాథమిక సారాంశం",
             nextSteps: "తదుపరి చర్యలు",
-            bookAppointment: "అపాయింట్‌మెంట్ బుక్ చేసుకోండి",
-            specialistRec: "విశ్లేషణ ఆధారంగా, వీరితో అపాయింట్‌మెంట్ పరిగణించండి:",
+            specialistRec: "సంప్రదించవలసిన నిపుణులు:",
             disclaimerTitle: "గమనిక",
             disclaimerText: "ఈ AI సాధనం సరైన నిపుణుడిని సూచించడంలో సహాయపడుతుంది. ఇది వైద్య నిర్ధారణ కాదు. ఎల్లప్పుడూ మానవ వైద్యుడిని సంప్రదించండి.",
             symptoms: "లక్షణాలు",
@@ -486,7 +484,7 @@ export default function SymptomCheckerPage() {
                         <CardTitle>{t.commonTopics}</CardTitle>
                     </CardHeader>
                     <CardContent className="pb-0">
-                        <div className="grid grid-cols-9 gap-1 mb-4">
+                        <div className="grid grid-cols-[repeat(auto-fit,minmax(32px,1fr))] gap-1 mb-4">
                             {combinedFilters.map(letter => (
                                 <Button
                                     key={letter}
@@ -546,7 +544,7 @@ export default function SymptomCheckerPage() {
                             </CardHeader>
                             <CardContent className="space-y-6">
                                 {Object.entries(analysis).map(([key, value]) => {
-                                    if (['isDisease', 'diseaseName'].includes(key) || !value || (Array.isArray(value) && value.length === 0)) return null;
+                                    if (['isDisease', 'diseaseName', 'recommendedSpecialist'].includes(key) || !value || (Array.isArray(value) && value.length === 0)) return null;
 
                                     const sectionTitle = getSectionTitle(key, analysis.isDisease);
                                     const icon = getSectionIcon(key);
@@ -573,13 +571,13 @@ export default function SymptomCheckerPage() {
                                 })}
                             </CardContent>
                             <CardFooter className="flex-col items-start gap-2 bg-muted/40 p-4">
-                                 <p className="text-sm text-muted-foreground">
+                                 <p className="text-sm font-semibold text-muted-foreground">
                                     {t.specialistRec}
                                 </p>
-                                <p className="font-bold text-lg" style={{color: 'hsl(var(--nav-symptoms))'}}>{analysis.recommendedSpecialist}.</p>
+                                <p className="font-bold text-xl" style={{color: 'hsl(var(--nav-symptoms))'}}>{analysis.recommendedSpecialist}.</p>
                                 <Link href="/appointments" className="w-full">
-                                    <Button className="w-full" style={{backgroundColor: 'hsl(var(--nav-symptoms))'}}>
-                                       {t.bookAppointment}
+                                    <Button className="w-full mt-2" style={{backgroundColor: 'hsl(var(--nav-symptoms))'}}>
+                                       Book Appointment
                                     </Button>
                                 </Link>
                             </CardFooter>
