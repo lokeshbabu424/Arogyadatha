@@ -11,6 +11,7 @@ import Link from 'next/link';
 import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
 import { useLanguage } from '@/context/language-context';
+import { ScrollArea } from '@/components/ui/scroll-area';
 
 const allTopics = [
     { english: "Abdominal Pain", telugu: "కడుపు నొప్పి" },
@@ -316,7 +317,7 @@ export default function SymptomCheckerPage() {
             basicSummary: "Basic Summary",
             nextSteps: "Next Steps",
             bookAppointment: "Book Appointment",
-            specialistRec: "For your symptoms, consider an appointment with a:",
+            specialistRec: "Based on the analysis, consider an appointment with a:",
             disclaimerTitle: "Disclaimer",
             disclaimerText: "This AI tool helps suggest the right specialist. It is not a medical diagnosis. Always consult a human doctor.",
             symptoms: "Symptoms",
@@ -326,7 +327,6 @@ export default function SymptomCheckerPage() {
             affectedOrgans: "Affected Organs",
             specialist: "Recommended Specialist",
             language: "Translate to తెలుగు",
-            backToSymptoms: "Back",
         },
         te: {
             title: "AI లక్షణాల తనిఖీ",
@@ -338,7 +338,7 @@ export default function SymptomCheckerPage() {
             basicSummary: "ప్రాథమిక సారాంశం",
             nextSteps: "తదుపరి చర్యలు",
             bookAppointment: "అపాయింట్‌మెంట్ బుక్ చేసుకోండి",
-            specialistRec: "మీ లక్షణాల కోసం, ఒకరితో అపాయింట్‌మెంట్ పరిగణించండి:",
+            specialistRec: "విశ్లేషణ ఆధారంగా, వీరితో అపాయింట్‌మెంట్ పరిగణించండి:",
             disclaimerTitle: "గమనిక",
             disclaimerText: "ఈ AI సాధనం సరైన నిపుణుడిని సూచించడంలో సహాయపడుతుంది. ఇది వైద్య నిర్ధారణ కాదు. ఎల్లప్పుడూ మానవ వైద్యుడిని సంప్రదించండి.",
             symptoms: "లక్షణాలు",
@@ -348,15 +348,13 @@ export default function SymptomCheckerPage() {
             affectedOrgans: "ప్రభావిత అవయవాలు",
             specialist: "సిఫార్సు చేయబడిన నిపుణులు",
             language: "Translate to English",
-            backToSymptoms: "వెనుకకు",
         }
     };
 
     const t = translations[language];
 
     const combinedFilters = useMemo(() => {
-        const filters = ['All', ...alphabet];
-        return filters;
+        return ['All', ...alphabet];
     }, []);
 
     const filteredTopics = useMemo(() => {
@@ -485,7 +483,7 @@ export default function SymptomCheckerPage() {
                      <CardHeader>
                         <CardTitle>{t.commonTopics}</CardTitle>
                     </CardHeader>
-                    <CardContent>
+                    <CardContent className="pb-0">
                         <div className="grid grid-cols-9 gap-1 mb-4">
                             {combinedFilters.map(letter => (
                                 <Button
@@ -499,8 +497,8 @@ export default function SymptomCheckerPage() {
                                 </Button>
                             ))}
                         </div>
-                        <div className="max-h-60 overflow-y-auto pr-2">
-                            <div className="flex flex-wrap gap-2">
+                        <ScrollArea className="h-60">
+                            <div className="flex flex-wrap gap-2 pr-4 pb-4">
                                 {filteredTopics.map(topic => {
                                     const currentTopic = language === 'en' ? topic.english : topic.telugu;
                                     const isSelected = selectedTopics.includes(currentTopic);
@@ -519,7 +517,7 @@ export default function SymptomCheckerPage() {
                                     )
                                 })}
                             </div>
-                        </div>
+                        </ScrollArea>
                     </CardContent>
                 </Card>
             )}
@@ -573,7 +571,7 @@ export default function SymptomCheckerPage() {
                                 })}
                             </CardContent>
                             <CardFooter className="flex-col items-start gap-2 bg-muted/40 p-4">
-                                <p className="text-sm text-muted-foreground">
+                                 <p className="text-sm text-muted-foreground">
                                     {t.specialistRec}
                                 </p>
                                 <p className="font-bold text-lg" style={{color: 'hsl(var(--nav-symptoms))'}}>{analysis.recommendedSpecialist}.</p>
