@@ -155,7 +155,7 @@ function DietPlanDialog() {
         <Dialog>
             <DialogTrigger asChild>
                 <div className="flex justify-center mt-2">
-                    <Button className="w-full h-12 text-base" style={{backgroundColor: 'hsl(var(--primary))'}}>
+                    <Button className="w-full h-12 text-base" style={{backgroundColor: 'hsl(var(--nav-medicines))'}}>
                         <Sparkles className="mr-2 h-5 w-5" />
                         {language === 'en' ? 'Get AI Diet Plan' : 'AI డైట్ ప్లాన్ పొందండి'}
                     </Button>
@@ -266,7 +266,7 @@ function DietPlanDialog() {
 function MedicineForm({ medicine, onSave }: { medicine?: any; onSave: (med: any) => void }) {
     const [name, setName] = useState(medicine?.name || '');
     const [teluguName, setTeluguName] = useState(medicine?.teluguName || '');
-    const [use, setUse] = useState(medicine?.use || '');
+    const [medicineUse, setMedicineUse] = useState(medicine?.use || '');
     const [teluguUse, setTeluguUse] = useState(medicine?.teluguUse || '');
     const [dosage, setDosage] = useState(medicine?.dosage || '');
     const [frequency, setFrequency] = useState(medicine?.frequency || '');
@@ -278,7 +278,7 @@ function MedicineForm({ medicine, onSave }: { medicine?: any; onSave: (med: any)
             ...medicine,
             name,
             teluguName,
-            use,
+            use: medicineUse,
             teluguUse,
             dosage,
             frequency,
@@ -303,7 +303,7 @@ function MedicineForm({ medicine, onSave }: { medicine?: any; onSave: (med: any)
             </div>
             <div className="space-y-2">
                 <Label htmlFor="med-use">Use (English)</Label>
-                <Input id="med-use" value={use} onChange={(e) => setUse(e.target.value)} placeholder="e.g., For fever and pain relief" />
+                <Input id="med-use" value={medicineUse} onChange={(e) => setMedicineUse(e.target.value)} placeholder="e.g., For fever and pain relief" />
             </div>
              <div className="space-y-2">
                 <Label htmlFor="med-telugu-use">Use (Telugu)</Label>
@@ -537,259 +537,254 @@ export default function MyMedicinesPage() {
 
     return (
         <Dialog open={isFormOpen} onOpenChange={setIsFormOpen}>
-             <div>
-                <div className="space-y-2">
+            <Tabs defaultValue="my-schedule" className="w-full">
+                <div className="sticky top-16 z-10 bg-background pt-2 pb-4 space-y-2">
                     <h1 className="text-xl font-bold text-center" style={{color: 'hsl(var(--nav-medicines))'}}>{t.title}</h1>
                     <div className="border rounded-lg p-1 bg-muted">
-                        <Tabs defaultValue="my-schedule" className="w-full">
-                            <TabsList className="grid w-full grid-cols-2">
-                                <TabsTrigger value="my-schedule" className="font-bold">{t.mySchedule}</TabsTrigger>
-                                <TabsTrigger value="order-pharmacy" className="font-bold">{t.orderFromPharmacy}</TabsTrigger>
-                            </TabsList>
-                        </Tabs>
+                        <TabsList className="grid w-full grid-cols-2">
+                            <TabsTrigger value="my-schedule" className="font-bold">{t.mySchedule}</TabsTrigger>
+                            <TabsTrigger value="order-pharmacy" className="font-bold">{t.orderFromPharmacy}</TabsTrigger>
+                        </TabsList>
                     </div>
                 </div>
-                <Tabs defaultValue="my-schedule" className="w-full">
-                    <TabsContent value="my-schedule" className="mt-6">
-                        <div className="grid lg:grid-cols-3 gap-8 items-start">
-                            <div className="lg:col-span-2 space-y-8">
-                                <Card>
-                                    <CardHeader>
-                                        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-                                            <div className="space-y-1">
-                                                <CardTitle className="text-xl">{t.currentPrescription}</CardTitle>
-                                                <div className="flex items-center gap-2">
-                                                    <Badge className="bg-green-100 text-green-800">{t.active}</Badge> 
-                                                    <CardDescription>{t.startedOn}</CardDescription>
-                                                </div>
+
+                <TabsContent value="my-schedule" className="mt-0">
+                    <div className="grid lg:grid-cols-3 gap-8 items-start">
+                        <div className="lg:col-span-2 space-y-8">
+                            <Card>
+                                <CardHeader>
+                                    <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                                        <div className="space-y-1">
+                                            <CardTitle className="text-xl">{t.currentPrescription}</CardTitle>
+                                            <div className="flex items-center gap-2">
+                                                <Badge className="bg-green-100 text-green-800">{t.active}</Badge> 
+                                                <CardDescription>{t.startedOn}</CardDescription>
                                             </div>
                                         </div>
-                                         <div className="flex justify-end pt-2">
-                                            <Button variant="outline" size="sm" onClick={openAddDialog}>
-                                                <PlusCircle className="mr-2 h-4 w-4" /> {t.addMedicine}
-                                            </Button>
-                                        </div>
-                                    </CardHeader>
-                                    <CardContent>
-                                        <div className="space-y-4">
-                                            {medicineSchedule.map((med, index) => (
-                                                <div key={index} className='p-4 rounded-lg bg-muted/30 border'>
-                                                    <div className="flex items-start justify-between gap-4">
-                                                        <div className='flex-1'>
-                                                            <div className="flex items-baseline gap-2">
-                                                                <p className="font-extrabold text-xl">{language === 'en' ? med.name : med.teluguName}</p>
-                                                                <p className="font-bold text-lg text-muted-foreground">{language === 'en' ? med.teluguName : med.name}</p>
-                                                            </div>
-                                                            <div className="font-semibold text-sm text-muted-foreground flex items-center gap-1.5 mt-1">
-                                                                <Info className="h-4 w-4" />
-                                                                <div>
-                                                                    <p>{language === 'en' ? med.use : med.teluguUse}</p>
-                                                                    <p className="text-sm">{language === 'en' ? med.teluguUse : med.use}</p>
-                                                                </div>
-                                                            </div>
-                                                            <p className="text-sm text-muted-foreground mt-2 font-semibold">{med.dosage} • {med.frequency}</p>
+                                    </div>
+                                     <div className="flex justify-end pt-2">
+                                        <Button variant="outline" size="sm" onClick={openAddDialog}>
+                                            <PlusCircle className="mr-2 h-4 w-4" /> {t.addMedicine}
+                                        </Button>
+                                    </div>
+                                </CardHeader>
+                                <CardContent>
+                                    <div className="space-y-4">
+                                        {medicineSchedule.map((med, index) => (
+                                            <div key={index} className='p-4 rounded-lg bg-muted/30 border'>
+                                                <div className="flex items-start justify-between gap-4">
+                                                    <div className='flex-1'>
+                                                        <div className="flex items-baseline gap-2">
+                                                            <p className="font-extrabold text-xl">{language === 'en' ? med.name : med.teluguName}</p>
+                                                            <p className="font-bold text-lg text-muted-foreground">{language === 'en' ? med.teluguName : med.name}</p>
                                                         </div>
-                                                        <div className="flex flex-col items-end gap-2">
-                                                            <div 
-                                                                className="relative group cursor-pointer"
-                                                                onClick={() => setZoomedImage({url: med.image, name: med.name})}
-                                                            >
-                                                                <Image src={med.image} alt={med.name} width={64} height={64} data-ai-hint={med.dataAiHint} className="rounded-md border-2 border-background group-hover:opacity-80 transition-opacity" />
-                                                                <div className="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity rounded-lg">
-                                                                    <Search className="text-white h-6 w-6" />
-                                                                </div>
+                                                        <div className="font-semibold text-sm text-muted-foreground flex items-center gap-1.5 mt-1">
+                                                            <Info className="h-4 w-4" />
+                                                            <div>
+                                                                <p>{language === 'en' ? med.use : med.teluguUse}</p>
+                                                                <p className="text-sm">{language === 'en' ? med.teluguUse : med.use}</p>
                                                             </div>
                                                         </div>
+                                                        <p className="text-sm text-muted-foreground mt-2 font-semibold">{med.dosage} • {med.frequency}</p>
                                                     </div>
-                                                    <div className="flex items-center gap-2 mt-4 flex-wrap">
-                                                        <Dialog>
-                                                            <DialogTrigger asChild>
-                                                                <Button variant="outline" size="sm" className="h-8 text-xs">
-                                                                    <History className="mr-1.5 h-3 w-3" /> History
-                                                                </Button>
-                                                            </DialogTrigger>
-                                                            <DialogContent>
-                                                                <DialogHeader>
-                                                                    <DialogTitle>History for {med.name}</DialogTitle>
-                                                                </DialogHeader>
-                                                                <div className="max-h-60 overflow-y-auto space-y-3 p-1">
-                                                                    {medicineHistoryData.map(day => {
-                                                                        const medHistory = day.medicines.find(m => m.name === med.name);
-                                                                        if (!medHistory) return null;
-                                                                        return (
-                                                                            <div key={day.date} className="p-3 border rounded-lg">
-                                                                                <p className="font-bold">{day.date}</p>
-                                                                                <div className="flex flex-wrap items-center gap-4 mt-2">
-                                                                                    {medHistory.alerts.map((alert, alertIndex) => (
-                                                                                        <div key={alertIndex} className="flex items-center gap-2">
-                                                                                            {getStatusIcon(alert.status)}
-                                                                                            <span className="font-semibold text-sm">{alert.time}</span>
-                                                                                            <span className="text-sm text-muted-foreground capitalize">({alert.status})</span>
-                                                                                        </div>
-                                                                                    ))}
-                                                                                </div>
+                                                </div>
+                                                <div className="flex items-center gap-2 mt-4 flex-wrap">
+                                                    <Dialog>
+                                                        <DialogTrigger asChild>
+                                                            <Button variant="outline" size="sm" className="h-8 text-xs">
+                                                                <History className="mr-1.5 h-3 w-3" /> History
+                                                            </Button>
+                                                        </DialogTrigger>
+                                                        <DialogContent>
+                                                            <DialogHeader>
+                                                                <DialogTitle>History for {med.name}</DialogTitle>
+                                                            </DialogHeader>
+                                                            <div className="max-h-60 overflow-y-auto space-y-3 p-1">
+                                                                {medicineHistoryData.map(day => {
+                                                                    const medHistory = day.medicines.find(m => m.name === med.name);
+                                                                    if (!medHistory) return null;
+                                                                    return (
+                                                                        <div key={day.date} className="p-3 border rounded-lg">
+                                                                            <p className="font-bold">{day.date}</p>
+                                                                            <div className="flex flex-wrap items-center gap-4 mt-2">
+                                                                                {medHistory.alerts.map((alert, alertIndex) => (
+                                                                                    <div key={alertIndex} className="flex items-center gap-2">
+                                                                                        {getStatusIcon(alert.status)}
+                                                                                        <span className="font-semibold text-sm">{alert.time}</span>
+                                                                                        <span className="text-sm text-muted-foreground capitalize">({alert.status})</span>
+                                                                                    </div>
+                                                                                ))}
                                                                             </div>
-                                                                        )
-                                                                    })}
-                                                                </div>
-                                                            </DialogContent>
-                                                        </Dialog>
-                                                        <Button variant="outline" size="sm" className="h-8 text-xs" onClick={() => openEditDialog(med)}>
-                                                            <Pencil className="mr-1.5 h-3 w-3" /> Edit
-                                                        </Button>
-                                                    </div>
-                                                    <Separator className="my-4" />
-                                                    <div className="flex items-center gap-2 mt-3">
-                                                        <AlarmClock className="h-5 w-5 text-muted-foreground"/>
-                                                        <h4 className="font-semibold text-muted-foreground">Alerts</h4>
-                                                    </div>
-                                                    <div className="flex flex-wrap gap-2 mt-2">
-                                                        {med.alerts.map(alert => (
-                                                            <Badge 
-                                                                key={alert.time}
-                                                                onClick={() => toggleAlertStatus(med.name, alert.time)}
-                                                                className={cn("text-base px-3 py-1 cursor-pointer transition-colors", {
-                                                                    "bg-green-100 text-green-800 hover:bg-green-200 border-green-200": alert.status === 'taken',
-                                                                    "bg-red-100 text-red-800 hover:bg-red-200 border-red-200": alert.status === 'missed',
-                                                                    "bg-muted text-muted-foreground hover:bg-muted/80 border": alert.status === 'pending'
+                                                                        </div>
+                                                                    )
                                                                 })}
-                                                            >
-                                                                {alert.time}
-                                                            </Badge>
-                                                        ))}
+                                                            </div>
+                                                        </DialogContent>
+                                                    </Dialog>
+                                                    <Button variant="outline" size="sm" className="h-8 text-xs" onClick={() => openEditDialog(med)}>
+                                                        <Pencil className="mr-1.5 h-3 w-3" /> Edit
+                                                    </Button>
+                                                </div>
+                                                <Separator className="my-4" />
+                                                <div 
+                                                    className="relative group cursor-pointer"
+                                                    onClick={() => setZoomedImage({url: med.image, name: med.name})}
+                                                >
+                                                    <Image src={med.image} alt={med.name} width={64} height={64} data-ai-hint={med.dataAiHint} className="rounded-md border-2 border-background group-hover:opacity-80 transition-opacity" />
+                                                    <div className="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity rounded-lg">
+                                                        <Search className="text-white h-6 w-6" />
                                                     </div>
                                                 </div>
-                                            ))}
-                                        </div>
-                                    </CardContent>
-                                </Card>
-
-                            </div>
-
-                            <div className="space-y-8">
-                                <Card>
-                                    <CardHeader>
-                                        <CardTitle>{t.dietTitle} ({t.dietTelugu})</CardTitle>
-                                    </CardHeader>
-                                    <CardContent className="space-y-6">
-                                        <div>
-                                            <Label>{t.recoveryProb} ({t.probTelugu})</Label>
-                                            <div className="flex items-center gap-2 mt-1">
-                                                <Progress value={90} className="w-full" />
-                                                <span className="font-bold" style={{color: 'hsl(var(--nav-medicines))'}}>90%</span>
+                                                <div className="flex items-center gap-2 mt-3">
+                                                    <AlarmClock className="h-5 w-5 text-muted-foreground"/>
+                                                    <h4 className="font-semibold text-muted-foreground">Alerts</h4>
+                                                </div>
+                                                <div className="flex flex-wrap gap-2 mt-2">
+                                                    {med.alerts.map(alert => (
+                                                        <Badge 
+                                                            key={alert.time}
+                                                            onClick={() => toggleAlertStatus(med.name, alert.time)}
+                                                            className={cn("text-base px-3 py-1 cursor-pointer transition-colors", {
+                                                                "bg-green-100 text-green-800 hover:bg-green-200 border-green-200": alert.status === 'taken',
+                                                                "bg-red-100 text-red-800 hover:bg-red-200 border-red-200": alert.status === 'missed',
+                                                                "bg-muted text-muted-foreground hover:bg-muted/80 border": alert.status === 'pending'
+                                                            })}
+                                                        >
+                                                            {alert.time}
+                                                        </Badge>
+                                                    ))}
+                                                </div>
                                             </div>
-                                        </div>
-                                        <div>
-                                            <h3 className="font-semibold flex items-center gap-2 mb-2"><Utensils style={{color: 'hsl(var(--nav-medicines))'}}/> {t.dietRec} ({t.dietRecTelugu})</h3>
-                                            <div className="text-sm text-muted-foreground p-3 bg-muted/40 rounded-lg space-y-1">
-                                                <p>• {t.dietInfo}</p>
-                                                <p>• {t.dietAI}</p>
-                                            </div>
-                                            <DietPlanDialog />
-                                        </div>
-                                    </CardContent>
-                                </Card>
-                                
-                                <Card>
-                                    <CardHeader><CardTitle>{t.assistanceTitle}</CardTitle></CardHeader>
-                                    <CardContent className="space-y-3">
-                                    {medicineAssistanceItems.map((item) => (
-                                        <Link key={item.label} href={item.href} passHref>
-                                            <Button variant="outline" className="w-full justify-start gap-3">
-                                                <item.icon className="h-5 w-5" style={{color: 'hsl(var(--nav-medicines))'}} />
-                                                <span>{item.label}</span>
-                                            </Button>
-                                        </Link>
-                                    ))}
-                                    </CardContent>
-                                </Card>
-                            </div>
+                                        ))}
+                                    </div>
+                                </CardContent>
+                            </Card>
+
                         </div>
-                    </TabsContent>
-                    <TabsContent value="order-pharmacy" className="mt-6">
-                        <Card>
-                            <CardHeader>
-                                <CardTitle>Order From Local Pharmacies</CardTitle>
-                                <CardDescription>Get your medicines delivered from trusted pharmacies in Guntur.</CardDescription>
-                            </CardHeader>
-                            <CardContent className="space-y-4">
-                                {pharmacies.map((pharmacy) => (
-                                    <Card key={pharmacy.name} className="p-4">
-                                        <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
-                                            <Image src={pharmacy.logo} alt={pharmacy.name} width={80} height={80} data-ai-hint={pharmacy.dataAiHint} className="rounded-lg border-2 border-background flex-shrink-0" />
-                                            <div className="flex-1">
-                                                <h3 className="text-lg font-bold">{pharmacy.name}</h3>
-                                                <p className="text-sm text-muted-foreground flex items-center gap-1.5"><MapPin className="h-4 w-4" />{pharmacy.location}</p>
-                                                <Badge className="mt-2 bg-green-100 text-green-800 border-green-200">
-                                                    <Tag className="h-4 w-4 mr-1.5"/>{pharmacy.discount}
-                                                </Badge>
-                                            </div>
+
+                        <div className="space-y-8">
+                            <Card>
+                                <CardHeader>
+                                    <CardTitle>{t.dietTitle} ({t.dietTelugu})</CardTitle>
+                                </CardHeader>
+                                <CardContent className="space-y-6">
+                                    <div>
+                                        <Label>{t.recoveryProb} ({t.probTelugu})</Label>
+                                        <div className="flex items-center gap-2 mt-1">
+                                            <Progress value={90} className="w-full h-3" />
+                                            <span className="font-bold" style={{color: 'hsl(var(--nav-medicines))'}}>90%</span>
                                         </div>
-                                        <CardFooter className="p-0 pt-4 mt-4 border-t flex-col sm:flex-row gap-2">
-                                            <Dialog>
-                                                <DialogTrigger asChild>
-                                                    <Button variant="outline" className="w-full sm:w-auto"><Package className="mr-2 h-4 w-4"/>Track Order</Button>
-                                                </DialogTrigger>
-                                                <DialogContent>
-                                                    <DialogHeader>
-                                                        <DialogTitle>Track Delivery</DialogTitle>
-                                                        <DialogDescription>Status for Order ID: {activeOrder.orderId}</DialogDescription>
-                                                    </DialogHeader>
-                                                    <div className="py-4">
-                                                        <ul className="space-y-6">
-                                                            {activeOrder.steps.map((step, index) => (
-                                                                <li key={index} className="flex items-start gap-4">
-                                                                    <div className="flex flex-col items-center">
-                                                                        <div className={cn("h-8 w-8 rounded-full flex items-center justify-center", step.completed ? "bg-primary" : "bg-muted border-2")} style={{backgroundColor: step.completed ? 'hsl(var(--nav-medicines))' : ''}}>
-                                                                            {step.completed ? <CheckCircle className="h-5 w-5 text-primary-foreground" /> : <Package className="h-5 w-5 text-muted-foreground"/>}
-                                                                        </div>
-                                                                        {index < activeOrder.steps.length - 1 && <div className="w-0.5 h-12 mt-1 bg-border"/>}
-                                                                    </div>
-                                                                    <div>
-                                                                        <p className={cn("font-bold", step.completed && "text-primary")} style={{color: step.completed ? 'hsl(var(--nav-medicines))' : ''}}>{step.name}</p>
-                                                                        <p className="text-sm text-muted-foreground">{step.date}</p>
-                                                                    </div>
-                                                                </li>
-                                                            ))}
-                                                        </ul>
-                                                    </div>
-                                                </DialogContent>
-                                            </Dialog>
-                                            <Dialog>
-                                                <DialogTrigger asChild>
-                                                    <Button variant="outline" className="w-full sm:w-auto"><History className="mr-2 h-4 w-4"/>Order History</Button>
-                                                </DialogTrigger>
-                                                <DialogContent>
-                                                    <DialogHeader>
-                                                        <DialogTitle>Order History with {pharmacy.name}</DialogTitle>
-                                                    </DialogHeader>
-                                                    <div className="py-4 space-y-3 max-h-96 overflow-y-auto">
-                                                        {orderHistory.map(order => (
-                                                            <div key={order.orderId} className="p-3 border rounded-lg flex justify-between items-center">
-                                                                <div>
-                                                                    <p className="font-bold">{order.orderId}</p>
-                                                                    <p className="text-sm text-muted-foreground">{order.date} • {order.items} items • ₹{order.total}</p>
-                                                                </div>
-                                                                <Button size="sm" style={{backgroundColor: 'hsl(var(--nav-medicines))'}}>Reorder</Button>
-                                                            </div>
-                                                        ))}
-                                                    </div>
-                                                </DialogContent>
-                                            </Dialog>
-                                            <OrderDialog 
-                                                pharmacy={pharmacy} 
-                                                trigger={
-                                                    <Button className="w-full sm:w-auto flex-1" style={{backgroundColor: 'hsl(var(--nav-medicines))'}}><MessageSquare className="mr-2 h-4 w-4"/>Order Now</Button>
-                                                }
-                                            />
-                                        </CardFooter>
-                                    </Card>
+                                    </div>
+                                    <div>
+                                        <h3 className="font-semibold flex items-center gap-2 mb-2"><Utensils style={{color: 'hsl(var(--nav-medicines))'}}/> {t.dietRec} ({t.dietRecTelugu})</h3>
+                                        <div className="text-sm text-muted-foreground p-3 bg-muted/40 rounded-lg space-y-1">
+                                            <p>• {t.dietInfo}</p>
+                                            <p>• {t.dietAI}</p>
+                                        </div>
+                                        <DietPlanDialog />
+                                    </div>
+                                </CardContent>
+                            </Card>
+                            
+                            <Card>
+                                <CardHeader><CardTitle>{t.assistanceTitle}</CardTitle></CardHeader>
+                                <CardContent className="space-y-3">
+                                {medicineAssistanceItems.map((item) => (
+                                    <Link key={item.label} href={item.href} passHref>
+                                        <Button variant="outline" className="w-full justify-start gap-3">
+                                            <item.icon className="h-5 w-5" style={{color: 'hsl(var(--nav-medicines))'}} />
+                                            <span>{item.label}</span>
+                                        </Button>
+                                    </Link>
                                 ))}
-                            </CardContent>
-                        </Card>
-                    </TabsContent>
-                </Tabs>
-            </div>
+                                </CardContent>
+                            </Card>
+                        </div>
+                    </div>
+                </TabsContent>
+                <TabsContent value="order-pharmacy" className="mt-6">
+                    <Card>
+                        <CardHeader>
+                            <CardTitle>Order From Local Pharmacies</CardTitle>
+                            <CardDescription>Get your medicines delivered from trusted pharmacies in Guntur.</CardDescription>
+                        </CardHeader>
+                        <CardContent className="space-y-4">
+                            {pharmacies.map((pharmacy) => (
+                                <Card key={pharmacy.name} className="p-4">
+                                    <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
+                                        <Image src={pharmacy.logo} alt={pharmacy.name} width={80} height={80} data-ai-hint={pharmacy.dataAiHint} className="rounded-lg border-2 border-background flex-shrink-0" />
+                                        <div className="flex-1">
+                                            <h3 className="text-lg font-bold">{pharmacy.name}</h3>
+                                            <p className="text-sm text-muted-foreground flex items-center gap-1.5"><MapPin className="h-4 w-4" />{pharmacy.location}</p>
+                                            <Badge className="mt-2 bg-green-100 text-green-800 border-green-200">
+                                                <Tag className="h-4 w-4 mr-1.5"/>{pharmacy.discount}
+                                            </Badge>
+                                        </div>
+                                    </div>
+                                    <CardFooter className="p-0 pt-4 mt-4 border-t flex-col sm:flex-row gap-2">
+                                        <Dialog>
+                                            <DialogTrigger asChild>
+                                                <Button variant="outline" className="w-full sm:w-auto"><Package className="mr-2 h-4 w-4"/>Track Order</Button>
+                                            </DialogTrigger>
+                                            <DialogContent>
+                                                <DialogHeader>
+                                                    <DialogTitle>Track Delivery</DialogTitle>
+                                                    <DialogDescription>Status for Order ID: {activeOrder.orderId}</DialogDescription>
+                                                </DialogHeader>
+                                                <div className="py-4">
+                                                    <ul className="space-y-6">
+                                                        {activeOrder.steps.map((step, index) => (
+                                                            <li key={index} className="flex items-start gap-4">
+                                                                <div className="flex flex-col items-center">
+                                                                    <div className={cn("h-8 w-8 rounded-full flex items-center justify-center", step.completed ? "bg-primary" : "bg-muted border-2")} style={{backgroundColor: step.completed ? 'hsl(var(--nav-medicines))' : ''}}>
+                                                                        {step.completed ? <CheckCircle className="h-5 w-5 text-primary-foreground" /> : <Package className="h-5 w-5 text-muted-foreground"/>}
+                                                                    </div>
+                                                                    {index < activeOrder.steps.length - 1 && <div className="w-0.5 h-12 mt-1 bg-border"/>}
+                                                                </div>
+                                                                <div>
+                                                                    <p className={cn("font-bold", step.completed && "text-primary")} style={{color: step.completed ? 'hsl(var(--nav-medicines))' : ''}}>{step.name}</p>
+                                                                    <p className="text-sm text-muted-foreground">{step.date}</p>
+                                                                </div>
+                                                            </li>
+                                                        ))}
+                                                    </ul>
+                                                </div>
+                                            </DialogContent>
+                                        </Dialog>
+                                        <Dialog>
+                                            <DialogTrigger asChild>
+                                                <Button variant="outline" className="w-full sm:w-auto"><History className="mr-2 h-4 w-4"/>Order History</Button>
+                                            </DialogTrigger>
+                                            <DialogContent>
+                                                <DialogHeader>
+                                                    <DialogTitle>Order History with {pharmacy.name}</DialogTitle>
+                                                </DialogHeader>
+                                                <div className="py-4 space-y-3 max-h-96 overflow-y-auto">
+                                                    {orderHistory.map(order => (
+                                                        <div key={order.orderId} className="p-3 border rounded-lg flex justify-between items-center">
+                                                            <div>
+                                                                <p className="font-bold">{order.orderId}</p>
+                                                                <p className="text-sm text-muted-foreground">{order.date} • {order.items} items • ₹{order.total}</p>
+                                                            </div>
+                                                            <Button size="sm" style={{backgroundColor: 'hsl(var(--nav-medicines))'}}>Reorder</Button>
+                                                        </div>
+                                                    ))}
+                                                </div>
+                                            </DialogContent>
+                                        </Dialog>
+                                        <OrderDialog 
+                                            pharmacy={pharmacy} 
+                                            trigger={
+                                                <Button className="w-full sm:w-auto flex-1" style={{backgroundColor: 'hsl(var(--nav-medicines))'}}><MessageSquare className="mr-2 h-4 w-4"/>Order Now</Button>
+                                            }
+                                        />
+                                    </CardFooter>
+                                </Card>
+                            ))}
+                        </CardContent>
+                    </Card>
+                </TabsContent>
+            </Tabs>
 
             <DialogContent>
                 <DialogHeader>
