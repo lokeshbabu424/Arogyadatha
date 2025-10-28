@@ -1148,10 +1148,12 @@ function AppointmentsPageComponent() {
     return (
         <div className="space-y-6">
             <Tabs defaultValue="find-doctor" className="w-full">
-                <TabsList className="grid w-full grid-cols-2">
-                    <TabsTrigger value="find-doctor">Find a Doctor</TabsTrigger>
-                    <TabsTrigger value="history">Appointments History</TabsTrigger>
-                </TabsList>
+                <div className="border-2 border-black rounded-lg p-1 bg-muted">
+                    <TabsList className="grid w-full grid-cols-2">
+                        <TabsTrigger value="find-doctor" className="font-bold">Find a Doctor</TabsTrigger>
+                        <TabsTrigger value="history" className="font-bold">Appointments History</TabsTrigger>
+                    </TabsList>
+                </div>
                 <TabsContent value="find-doctor" className="mt-6">
                     <div className="space-y-4">
                         <Card className="shadow-sm border">
