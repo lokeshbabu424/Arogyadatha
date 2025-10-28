@@ -94,7 +94,6 @@ const InPersonCard = ({ appointment }: { appointment: any }) => {
                     <div className="p-2 rounded-lg bg-muted/40 text-center">
                         <p className="text-xs font-semibold text-muted-foreground flex items-center justify-center gap-1.5">
                             <span className="relative flex h-3 w-3">
-                                <span className="absolute inline-flex h-full w-full rounded-full bg-green-500 opacity-75"></span>
                                 <span className="relative inline-flex rounded-full h-3 w-3 bg-green-600"></span>
                             </span>
                             Doctor's Status
@@ -103,7 +102,7 @@ const InPersonCard = ({ appointment }: { appointment: any }) => {
                     </div>
                      <div className="p-2 rounded-lg bg-muted/40 text-center">
                         <p className="text-xs font-semibold text-muted-foreground">Approx. Wait</p>
-                        <p className="font-bold text-base mt-1" style={{color: 'hsl(var(--primary))'}}>25 min</p>
+                        <p className="font-bold text-base mt-1" style={{color: 'hsl(var(--primary))'}}>{appointment.approxWait}</p>
                     </div>
                      <div className="p-2 rounded-lg bg-muted/40 text-center">
                         <p className="text-xs font-semibold text-muted-foreground">Appointment Time</p>
@@ -251,7 +250,8 @@ function OpdQueueContent() {
             token: "N/A",
             abhaToken: "AIIMS-54",
             appointmentTime: "11:30 AM",
-            doctorStatus: "Available"
+            doctorStatus: "Available",
+            approxWait: "25 min",
         },
         {
             id: 3,
@@ -264,7 +264,8 @@ function OpdQueueContent() {
             consultationType: "Offline",
             token: "24",
             appointmentTime: "12:00 PM",
-            doctorStatus: "Available"
+            doctorStatus: "Available",
+            approxWait: "50 min"
         },
         {
             id: 2,
@@ -276,7 +277,9 @@ function OpdQueueContent() {
             reason: "Follow-up for Viral Fever",
             consultationType: "Online",
             token: "N/A",
-            appointmentTime: "Starts in 5 mins"
+            appointmentTime: "Starts in 5 mins",
+            doctorStatus: "Online",
+            approxWait: "5 min"
         }
     ];
     
