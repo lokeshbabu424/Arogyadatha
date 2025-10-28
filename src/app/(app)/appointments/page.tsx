@@ -1250,7 +1250,7 @@ function AppointmentsPageComponent() {
 
                 <TabsContent value="find-doctor" className="mt-6">
                     <div className="space-y-4">
-                        <Card className="shadow-md">
+                        <Card className="shadow-md border-2 border-foreground">
                             <CardContent className="p-4 pt-4 space-y-4">
                                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                                     <div className="sm:col-span-1 md:col-span-1">
@@ -1389,7 +1389,7 @@ function AppointmentsPageComponent() {
                         </Card>
                         
                         {!showDoctorList ? (
-                            <Card>
+                            <Card className="shadow-md border-2 border-foreground">
                                 <CardHeader>
                                     <CardTitle>Departments</CardTitle>
                                     <CardDescription>Select a department to find specialist doctors.</CardDescription>
@@ -1468,7 +1468,7 @@ function AppointmentsPageComponent() {
                     </div>
                 </TabsContent>
                 <TabsContent value="history" className="mt-6">
-                     <Card>
+                     <Card className="shadow-md border-2 border-foreground">
                         <CardHeader>
                              <div className="flex items-center gap-2">
                                 <History className="h-6 w-6"/>
@@ -1527,30 +1527,32 @@ function AppointmentsPageComponent() {
                              <div className="grid grid-cols-1 gap-6">
                                 {filteredAppointments.length > 0 ? filteredAppointments.map((appt: any, index) => (
                                     <Collapsible key={index} className="rounded-lg bg-background border">
-                                        <CollapsibleTrigger className="w-full p-4 hover:bg-muted/50 transition-colors flex items-start justify-between text-left">
-                                            <div className="flex-1 flex items-start gap-3">
-                                                <span className="text-2xl font-bold text-blue-900 dark:text-blue-400">{filteredAppointments.indexOf(appt) + 1})</span>
-                                                <div>
-                                                    <div className="flex items-center gap-2">
-                                                        <p className="text-xl font-bold">{appt.problem}</p>
-                                                        <AiDeepDiveDialog
-                                                            diseaseName={appt.problem}
-                                                            trigger={
-                                                                <Button variant="ghost" size="icon" className="h-6 w-6">
-                                                                    <Sparkles className="h-4 w-4 text-blue-600" />
-                                                                </Button>
-                                                            }
-                                                        />
+                                        <div className="p-4">
+                                            <CollapsibleTrigger className="w-full flex items-start justify-between text-left">
+                                                <div className="flex-1 flex items-start gap-3">
+                                                    <span className="text-2xl font-bold text-blue-900 dark:text-blue-400">{filteredAppointments.indexOf(appt) + 1})</span>
+                                                    <div>
+                                                        <div className="flex items-center gap-2">
+                                                            <p className="text-xl font-bold">{appt.problem}</p>
+                                                            <AiDeepDiveDialog
+                                                                diseaseName={appt.problem}
+                                                                trigger={
+                                                                    <Button variant="ghost" size="icon" className="h-6 w-6">
+                                                                        <Sparkles className="h-4 w-4 text-blue-600" />
+                                                                    </Button>
+                                                                }
+                                                            />
+                                                        </div>
+                                                        {appt.technicalName && (
+                                                            <p className="font-normal text-blue-600 dark:text-blue-400">({appt.technicalName})</p>
+                                                        )}
+                                                        <div className="text-base font-semibold text-muted-foreground mt-1">{appt.specialty}</div>
+                                                        <div className="text-sm text-muted-foreground mt-1 flex items-center gap-2"><Calendar className="h-4 w-4"/> First seen: {appt.date} by {appt.initialDoctor}</div>
                                                     </div>
-                                                    {appt.technicalName && (
-                                                        <p className="font-normal text-blue-600 dark:text-blue-400">({appt.technicalName})</p>
-                                                    )}
-                                                    <div className="text-base font-semibold text-muted-foreground mt-1">{appt.specialty}</div>
-                                                    <div className="text-sm text-muted-foreground mt-1 flex items-center gap-2"><Calendar className="h-4 w-4"/> First seen: {appt.date} by {appt.initialDoctor}</div>
                                                 </div>
-                                            </div>
-                                            <ChevronDown className="h-6 w-6 transition-transform duration-200 [&[data-state=open]]:rotate-180 flex-shrink-0 mt-1" />
-                                        </CollapsibleTrigger>
+                                                <ChevronDown className="h-6 w-6 transition-transform duration-200 [&[data-state=open]]:rotate-180 flex-shrink-0 mt-1" />
+                                            </CollapsibleTrigger>
+                                        </div>
                                         <CollapsibleContent className="p-4 border-t space-y-4 bg-muted/20">
                                             <div className="flex justify-end items-center">
                                                 <Button size="sm" onClick={() => handleOpenForm(index)}>
