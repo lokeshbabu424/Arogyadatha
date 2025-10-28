@@ -1520,7 +1520,7 @@ function AppointmentsPageComponent() {
                                                                 <Collapsible className="p-4 border bg-background rounded-lg">
                                                                     <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 mb-4">
                                                                         <div>
-                                                                            <p className="text-lg font-bold">
+                                                                             <p className="text-lg font-bold">
                                                                                 <span className="font-bold text-blue-600 dark:text-blue-400">{filteredAppointments.indexOf(appt) + 1}.{pIndex + 1})</span> {item.title}
                                                                             </p>
                                                                             <p className="text-sm text-black dark:text-gray-300 mt-1 ml-8">{item.doctor} • {item.date}</p>
@@ -1567,9 +1567,8 @@ function AppointmentsPageComponent() {
                                                                             </AlertDialogContent>
                                                                         </AlertDialog>
                                                                     </div>
-                                                                    <CollapsibleContent className="mt-4 space-y-6 pt-4">
-                                                                        
-                                                                        <div className="space-y-3">
+                                                                    <CollapsibleContent className="mt-4 pt-4 space-y-4">
+                                                                        <div className="space-y-2">
                                                                             <h4 className="font-semibold text-base">Summary</h4>
                                                                             <p className="text-sm text-muted-foreground">{item.summary}</p>
                                                                         </div>
@@ -1578,7 +1577,7 @@ function AppointmentsPageComponent() {
 
                                                                         {item.medicines.length > 0 && (
                                                                             <>
-                                                                                <div className="space-y-3">
+                                                                                <div className="space-y-2">
                                                                                     <h4 className="font-semibold text-base">Medicines</h4>
                                                                                     <div className="flex flex-wrap gap-2">
                                                                                         {item.medicines.map((med: string, i: number) => <Badge key={i} variant="secondary" className="text-sm">{med}</Badge>)}
@@ -1590,7 +1589,7 @@ function AppointmentsPageComponent() {
 
                                                                         {item.prescriptionImages && item.prescriptionImages.length > 0 && (
                                                                             <>
-                                                                                <div className="space-y-3">
+                                                                                <div className="space-y-2">
                                                                                     <h4 className="font-semibold text-base">Prescriptions</h4>
                                                                                     <div className="flex flex-wrap gap-2">
                                                                                         {item.prescriptionImages.map((img: {url: string, dataAiHint: string}, i: number) => (
@@ -1603,7 +1602,7 @@ function AppointmentsPageComponent() {
                                                                         )}
                                                                         
                                                                         {item.details && item.details.length > 0 && (
-                                                                            <div className="space-y-3">
+                                                                            <div className="space-y-2">
                                                                                 <h4 className="font-semibold text-base">Lab Reports</h4>
                                                                                 <div className="space-y-2">
                                                                                     {item.details.map((detail: any, i: number) => (
@@ -1770,5 +1769,7 @@ export default function AppointmentsPage() {
         </Suspense>
     )
 }
+
+    
 
     
