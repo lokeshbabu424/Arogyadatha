@@ -203,18 +203,15 @@ export default function DashboardPage() {
         <section>
           <Card className="border">
             <CardHeader className="pb-2">
-                 <div className="space-y-1.5">
-                    <h2 className="text-lg font-semibold">{language === 'en' ? 'Organ Health Overview' : 'అవయవాల ఆరోగ్య స్థూలదృష్టి'}</h2>
-                    <div className="bg-yellow-50 border-yellow-200 rounded-lg p-2 text-xs">
-                        <div className="flex items-start gap-2">
-                            <AlertTriangle className="h-4 w-4 text-yellow-700 mt-0.5 flex-shrink-0"/>
-                            <p className="text-yellow-800">
-                                {language === 'en' 
-                                    ? "I am an AI, and my analysis is based on your uploaded health data—it is not a medical diagnosis. You must always consult a qualified human doctor."
-                                    : "నేను AIని, మరియు నా విశ్లేషణ మీ అప్‌లోడ్ చేసిన ఆరోగ్య డేటాపై ఆధారపడి ఉంటుంది—ఇది వైద్య నిర్ధారణ కాదు. మీరు ఎల్లప్పుడూ అర్హతగల మానవ వైద్యుడిని సంప్రదించాలి."
-                                }
-                            </p>
-                        </div>
+                <CardTitle>{language === 'en' ? 'Organ Health Overview' : 'అవయవాల ఆరోగ్య స్థూలదృష్టి'}</CardTitle>
+                <div className="bg-yellow-50 border-yellow-200 rounded-lg p-2 text-xs">
+                    <div className="flex items-start gap-2">
+                        <AlertTriangle className="h-4 w-4 text-yellow-700 mt-0.5 flex-shrink-0"/>
+                        <p className="text-yellow-800">
+                           {language === 'en' 
+                                ? "I am an AI, and my analysis is based on your uploaded health data—it is not a medical diagnosis. You must always consult a qualified human doctor."
+                                : "నేను AIని, మరియు నా విశ్లేషణ మీ అప్‌లోడ్ చేసిన ఆరోగ్య డేటాపై ఆధారపడి ఉంటుంది—ఇది వైద్య నిర్ధారణ కాదు. మీరు ఎల్లప్పుడూ అర్హతగల మానవ వైద్యుడిని సంప్రదించాలి."}
+                        </p>
                     </div>
                 </div>
             </CardHeader>
@@ -223,7 +220,7 @@ export default function DashboardPage() {
                     {organHealthData.map((organ) => (
                          <OrganHealthDialog key={organ.name} organ={organ}>
                             <Card className="p-2 flex flex-col items-center text-center cursor-pointer hover:bg-background border">
-                                <CircularProgress percentage={organ.healthScore} size={60} strokeWidth={5} color={organ.color}>
+                                <CircularProgress percentage={organ.healthScore} size={60} strokeWidth={5} color={'hsl(var(--primary))'}>
                                     <Image
                                         src={organ.image}
                                         alt={organ.name}
@@ -235,31 +232,31 @@ export default function DashboardPage() {
                                 </CircularProgress>
                                 <p className="mt-2 text-xs font-bold">{organ.name}</p>
                                 {(organ.healthScore === null || organ.healthScore >= 85) && (
-                                     <p className="font-semibold text-sm" style={{color: organ.color}}>
+                                     <p className="font-semibold text-sm text-green-600">
                                         {organ.healthScore !== null ? `${organ.healthScore}%` : '--%'}
                                      </p>
                                 )}
-                                <p className="text-xs font-semibold" style={{color: organ.color}}>{organ.status}</p>
+                                <p className="text-xs font-semibold text-green-600">{organ.status}</p>
                             </Card>
                         </OrganHealthDialog>
                     ))}
                 </div>
+                <Separator className="my-4" />
+                <div className="p-4 rounded-lg">
+                  <h3 className="text-base font-semibold mb-1">Health Score Guide</h3>
+                  <p className="text-xs text-muted-foreground mb-3">This guide helps you understand the scores. Do not worry; a human doctor can solve these problems.</p>
+                  <div className="space-y-2 text-sm">
+                      {scoreGuide.map((item, index) => (
+                          <div key={index} className="flex justify-between border-b pb-2 last:border-b-0">
+                              <span className="font-medium text-muted-foreground">{item.range}</span>
+                              <span className="font-semibold">{item.meaning}</span>
+                          </div>
+                      ))}
+                  </div>
+              </div>
             </CardContent>
           </Card>
         </section>
-
-         <div className="border rounded-lg p-4">
-            <h3 className="text-base font-semibold mb-1">Health Score Guide</h3>
-            <p className="text-xs text-muted-foreground mb-3">This guide helps you understand the scores. Do not worry; a human doctor can solve these problems.</p>
-            <div className="space-y-2 text-sm">
-                {scoreGuide.map((item, index) => (
-                    <div key={index} className="flex justify-between border-b pb-2 last:border-b-0">
-                        <span className="font-medium text-muted-foreground">{item.range}</span>
-                        <span className="font-semibold">{item.meaning}</span>
-                    </div>
-                ))}
-            </div>
-        </div>
 
         <div className="space-y-2">
           <h2 className="text-lg font-semibold mb-2">{language === 'en' ? 'App Updates & Health Tips' : 'యాప్ అప్‌డేట్‌లు & ఆరోగ్య చిట్కాలు'}</h2>
