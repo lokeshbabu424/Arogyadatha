@@ -316,7 +316,7 @@ export default function SymptomCheckerPage() {
             basicSummary: "Basic Summary",
             nextSteps: "Next Steps",
             bookAppointment: "Book Appointment",
-            specialistRec: "Based on the analysis, consider booking an appointment with a",
+            specialistRec: "For your symptoms, consider an appointment with a:",
             disclaimerTitle: "Disclaimer",
             disclaimerText: "This AI tool helps suggest the right specialist. It is not a medical diagnosis. Always consult a human doctor.",
             symptoms: "Symptoms",
@@ -338,7 +338,7 @@ export default function SymptomCheckerPage() {
             basicSummary: "ప్రాథమిక సారాంశం",
             nextSteps: "తదుపరి చర్యలు",
             bookAppointment: "అపాయింట్‌మెంట్ బుక్ చేసుకోండి",
-            specialistRec: "విశ్లేషణ ఆధారంగా, ఒకరితో అపాయింట్‌మెంట్ బుక్ చేసుకోవడాన్ని పరిగణించండి",
+            specialistRec: "మీ లక్షణాల కోసం, ఒకరితో అపాయింట్‌మెంట్ పరిగణించండి:",
             disclaimerTitle: "గమనిక",
             disclaimerText: "ఈ AI సాధనం సరైన నిపుణుడిని సూచించడంలో సహాయపడుతుంది. ఇది వైద్య నిర్ధారణ కాదు. ఎల్లప్పుడూ మానవ వైద్యుడిని సంప్రదించండి.",
             symptoms: "లక్షణాలు",
@@ -594,9 +594,10 @@ export default function SymptomCheckerPage() {
                             <CardFooter className="flex-col items-start gap-4 bg-muted/40 p-4">
                                 <div>
                                     <h4 className="font-semibold">{t.nextSteps}</h4>
-                                    <p className="text-sm text-muted-foreground">
-                                        {t.specialistRec} <span className="font-bold" style={{color: 'hsl(var(--nav-symptoms))'}}>{analysis.recommendedSpecialist}</span>.
+                                     <p className="text-sm text-muted-foreground">
+                                        {t.specialistRec}
                                     </p>
+                                    <p className="font-bold text-lg" style={{color: 'hsl(var(--nav-symptoms))'}}>{analysis.recommendedSpecialist}.</p>
                                 </div>
                                 <Link href="/appointments" className="w-full">
                                     <Button className="w-full" style={{backgroundColor: 'hsl(var(--nav-symptoms))'}}>
