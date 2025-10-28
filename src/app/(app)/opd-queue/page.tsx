@@ -32,7 +32,13 @@ const hospitalsData: Record<string, { location: string; address: string; phone: 
         address: "Medical College Rd, Kanna Vari Thota, Guntur, Andhra Pradesh 522004",
         phone: "0863 223 4594",
         website: "https://gmc.ap.gov.in/ggh-guntur.html"
-    }
+    },
+    "Aster Ramesh Multispeciality Hospital": {
+        location: "Guntur",
+        address: "Ring Road, Guntur, Andhra Pradesh 522007",
+        phone: "0863 222 3333",
+        website: "https://www.asterramesh.com"
+    },
 };
 
 const DoctorStatus = ({ status }: { status: string }) => {
@@ -266,6 +272,19 @@ function OpdQueueContent() {
             consultationType: searchParams.get('consultationType') || "Offline",
             token: "23",
             appointmentTime: "11:30 AM",
+            doctorStatus: "Available"
+        },
+        {
+            id: 3,
+            doctorName: "Dr. Ramana",
+            hospital: "Aster Ramesh Multispeciality Hospital",
+            specialty: "Cardiologist",
+            avatar: "https://picsum.photos/seed/doc_ramana/100/100",
+            dataAiHint: "male doctor serious",
+            reason: "Heart Pain",
+            consultationType: "Offline",
+            token: "24",
+            appointmentTime: "12:00 PM",
             doctorStatus: "Available"
         },
         {
