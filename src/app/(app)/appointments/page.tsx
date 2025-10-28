@@ -1226,450 +1226,453 @@ function AppointmentsPageComponent() {
     return (
         <div className="space-y-6">
             <div className="sticky top-16 z-10 bg-background pt-2">
-                <div className="p-1 border bg-muted rounded-lg">
+                <div className="border bg-muted rounded-lg p-1">
                     <Tabs defaultValue="find-doctor" className="w-full">
                         <TabsList className="grid w-full grid-cols-2">
                             <TabsTrigger value="find-doctor" className="font-bold">Find a Doctor</TabsTrigger>
                             <TabsTrigger value="history" className="font-bold">Appointments History</TabsTrigger>
                         </TabsList>
-                        <TabsContent value="find-doctor" className="mt-6">
-                            <div className="space-y-4">
-                                <Card className="shadow-sm">
-                                    <CardContent className="p-4 pt-4 space-y-4">
-                                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                                            <div className="sm:col-span-1 md:col-span-1">
-                                                <Dialog open={showSearchDialog} onOpenChange={setShowSearchDialog}>
-                                                    <DialogTrigger asChild>
-                                                        <Button variant="outline" className="w-full h-11 justify-start text-muted-foreground text-sm">
-                                                            <Search className="mr-2 h-4 w-4 text-primary" style={{color: 'hsl(var(--nav-appointments))'}} />
-                                                            {searchQuery || "Doctor, hospital..."}
-                                                        </Button>
-                                                    </DialogTrigger>
-                                                    <DialogContent className="p-0">
-                                                        <Command>
-                                                            <CommandInput 
-                                                                placeholder="Search doctor, hospital..."
-                                                                value={searchQuery}
-                                                                onValueChange={(value) => {
-                                                                    setSearchQuery(value);
-                                                                    if (value.trim() === '') {
-                                                                        handleFilter('', sortOption, advancedFilters);
-                                                                    }
-                                                                }}
-                                                                onKeyDown={(e) => {
-                                                                if (e.key === 'Enter') {
-                                                                    handleSearchSelect(searchQuery);
-                                                                }
-                                                                }}
-                                                            />
-                                                            <CommandList>
-                                                                <CommandEmpty>No results found.</CommandEmpty>
-                                                                <CommandGroup heading="Suggestions">
-                                                                    {searchSuggestions
-                                                                        .filter(s => s.value.toLowerCase().includes(searchQuery.toLowerCase()))
-                                                                        .slice(0, 10)
-                                                                        .map((suggestion) => (
-                                                                            <CommandItem
-                                                                                key={suggestion.value}
-                                                                                onSelect={() => handleSearchSelect(suggestion.value)}
-                                                                                className="flex items-center gap-2 cursor-pointer"
-                                                                            >
-                                                                                <suggestion.icon className="h-4 w-4 text-muted-foreground" />
-                                                                                <span className="font-semibold text-foreground">{suggestion.value}</span>
-                                                                                <Badge variant="outline" className="ml-auto text-xs">{suggestion.type}</Badge>
-                                                                            </CommandItem>
-                                                                    ))}
-                                                                </CommandGroup>
-                                                            </CommandList>
-                                                        </Command>
-                                                    </DialogContent>
-                                                </Dialog>
-                                            </div>
-                                            <Select value={selectedHospital} onValueChange={setSelectedHospital}>
-                                                <SelectTrigger className="h-11 text-sm truncate">
-                                                    <div className="flex items-center gap-1 truncate">
-                                                       <Hospital className="h-4 w-4 text-muted-foreground flex-shrink-0" />
-                                                       <span className="truncate">
-                                                            <SelectValue placeholder="All Hospitals" />
-                                                       </span>
-                                                    </div>
-                                                </SelectTrigger>
-                                                <SelectContent>
-                                                    <SelectItem value="all">All Hospitals</SelectItem>
-                                                    {hospitals.filter(h => h !== "all").map(hospital => (
-                                                        <SelectItem key={hospital} value={hospital}>{hospital}</SelectItem>
-                                                    ))}
-                                                </SelectContent>
-                                            </Select>
-                                            <LocationSelector />
-                                        </div>
-                                        <div className="flex items-center justify-between gap-2 mt-2">
-                                            <Button variant="ghost" onClick={clearDoctorSearch} className="text-sm h-9 px-2 justify-start w-fit">
-                                                <X className='mr-2 h-4 w-4' />
-                                                Clear
-                                            </Button>
-                                            <div className='flex items-center gap-2'>
-                                                <Dialog open={isFilterOpen} onOpenChange={setFilterOpen}>
-                                                    <DialogTrigger asChild>
-                                                        <Button variant="outline" className="h-9 relative" onClick={handleOpenFilter}>
-                                                            <SlidersHorizontal className="h-4 w-4 mr-1 sm:mr-2"/>
-                                                            <span>Filters</span>
-                                                            {activeFilterCount > 0 && (
-                                                                <span className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-primary text-primary-foreground text-xs">
-                                                                    {activeFilterCount}
-                                                                </span>
-                                                            )}
-                                                        </Button>
-                                                    </DialogTrigger>
-                                                    <DialogContent className="sm:max-w-md p-0 flex flex-col h-[80vh] sm:h-[60vh]">
-                                                        <DialogHeader className="p-4 border-b">
-                                                            <DialogTitle>Advanced Filters</DialogTitle>
-                                                        </DialogHeader>
-                                                        <div className="flex-1 flex overflow-hidden">
-                                                            <div className="w-1/3 bg-muted/50 border-r overflow-y-auto">
-                                                                <button className={cn("w-full text-left p-3 font-semibold text-sm", activeFilterCategory === 'sort' && 'bg-background')} onClick={() => setActiveFilterCategory('sort')}>Sort</button>
-                                                                <button className={cn("w-full text-left p-3 font-semibold text-sm", activeFilterCategory === 'consultation' && 'bg-background')} onClick={() => setActiveFilterCategory('consultation')}>Consultation</button>
-                                                                <button className={cn("w-full text-left p-3 font-semibold text-sm", activeFilterCategory === 'gender' && 'bg-background')} onClick={() => setActiveFilterCategory('gender')}>Gender</button>
-                                                                <button className={cn("w-full text-left p-3 font-semibold text-sm", activeFilterCategory === 'availability' && 'bg-background')} onClick={() => setActiveFilterCategory('availability')}>Availability</button>
-                                                            </div>
-                                                            <div className="w-2/3 p-4 overflow-y-auto">
-                                                                {activeFilterCategory === 'sort' && (
-                                                                    <RadioGroup value={tempSortOption} onValueChange={setTempSortOption} className="space-y-3">
-                                                                        <div className="flex items-center space-x-2"><RadioGroupItem value="recommended" id="r-rec" /><Label htmlFor="r-rec">Recommended</Label></div>
-                                                                        <div className="flex items-center space-x-2"><RadioGroupItem value="price_asc" id="r-pasc" /><Label htmlFor="r-pasc">Price: Low to High</Label></div>
-                                                                        <div className="flex items-center space-x-2"><RadioGroupItem value="price_desc" id="r-pdesc" /><Label htmlFor="r-pdesc">Price: High to Low</Label></div>
-                                                                        <div className="flex items-center space-x-2"><RadioGroupItem value="exp_desc" id="r-exp" /><Label htmlFor="r-exp">Experience</Label></div>
-                                                                        <div className="flex items-center space-x-2"><RadioGroupItem value="rating_desc" id="r-rate" /><Label htmlFor="r-rate">Rating</Label></div>
-                                                                    </RadioGroup>
-                                                                )}
-                                                                 {activeFilterCategory === 'consultation' && (
-                                                                    <div className="space-y-3">
-                                                                        <div className="flex items-center space-x-2"><Checkbox id="f-online" checked={tempAdvancedFilters.consultationType.includes('Online')} onCheckedChange={() => handleTempFilterChange('consultationType', 'Online')} /><Label htmlFor="f-online">Online</Label></div>
-                                                                        <div className="flex items-center space-x-2"><Checkbox id="f-offline" checked={tempAdvancedFilters.consultationType.includes('Offline')} onCheckedChange={() => handleTempFilterChange('consultationType', 'Offline')} /><Label htmlFor="f-offline">In-person</Label></div>
-                                                                    </div>
-                                                                )}
-                                                                {activeFilterCategory === 'gender' && (
-                                                                    <div className="space-y-3">
-                                                                        <div className="flex items-center space-x-2"><Checkbox id="f-male" checked={tempAdvancedFilters.gender.includes('Male')} onCheckedChange={() => handleTempFilterChange('gender', 'Male')} /><Label htmlFor="f-male">Male</Label></div>
-                                                                        <div className="flex items-center space-x-2"><Checkbox id="f-female" checked={tempAdvancedFilters.gender.includes('Female')} onCheckedChange={() => handleTempFilterChange('gender', 'Female')} /><Label htmlFor="f-female">Female</Label></div>
-                                                                    </div>
-                                                                )}
-                                                                 {activeFilterCategory === 'availability' && (
-                                                                    <div className="space-y-3">
-                                                                        <div className="flex items-center space-x-2"><Checkbox id="f-today" checked={tempAdvancedFilters.availableToday} onCheckedChange={(checked) => handleTempFilterChange('availableToday', !!checked)} /><Label htmlFor="f-today">Available Today</Label></div>
-                                                                    </div>
-                                                                )}
-                                                            </div>
-                                                        </div>
-                                                        <DialogFooter className="p-4 border-t flex justify-between w-full">
-                                                            <Button variant="ghost" onClick={handleClearAllFilters}>Clear</Button>
-                                                            <Button onClick={handleApplyFilters} style={{backgroundColor: 'hsl(var(--nav-appointments))'}}>Apply Filters</Button>
-                                                        </DialogFooter>
-                                                    </DialogContent>
-                                                </Dialog>
-                                            </div>
-                                        </div>
-                                    </CardContent>
-                                </Card>
-                                
-                                {!showDoctorList ? (
-                                    <Card>
-                                        <CardHeader>
-                                            <CardTitle>Departments</CardTitle>
-                                            <CardDescription>Select a department to find specialist doctors.</CardDescription>
-                                        </CardHeader>
-                                        <CardContent>
-                                            <div className="grid grid-cols-3 sm:grid-cols-4 gap-2">
-                                                {displayedDepartments.filter(dep => dep.value !== 'all').map(dep => (
-                                                    <div
-                                                        key={dep.value}
-                                                        className="flex flex-col items-center justify-center text-center gap-1 p-2 rounded-lg cursor-pointer hover:bg-primary/5 transition-colors"
-                                                        onClick={() => handleDepartmentSelect(dep.value)}
-                                                    >
-                                                        <div className="p-3 rounded-full bg-primary/10">
-                                                             <dep.Icon className="h-6 w-6 text-primary" style={{color: 'hsl(var(--nav-appointments))'}} />
-                                                        </div>
-                                                        <p className="font-bold text-xs leading-tight">{dep.label}</p>
-                                                    </div>
-                                                ))}
-                                            </div>
-                                        </CardContent>
-                                    </Card>
-                                ) : (
-                                     <div>
-                                        <div className="flex justify-between items-center mb-4">
-                                            <Button variant="outline" onClick={handleBackToDepartments}>
-                                                <ArrowLeft className="mr-2 h-4 w-4" /> Back to Departments
-                                            </Button>
-                                        </div>
-                                        <div className="grid grid-cols-1 gap-4">
-                                            {filteredDoctors.length > 0 ? filteredDoctors.map((doctor, index) => (
-                                                <Card key={index} className="transition-shadow hover:shadow-md relative overflow-hidden">
-                                                    {doctor.recommended && (
-                                                        <Badge className="absolute top-2 right-2 text-xs px-1.5 py-0.5 font-semibold z-10" variant="secondary">
-                                                            <Star className="h-3 w-3 mr-1 text-yellow-500 fill-yellow-400" />
-                                                            Recommended
-                                                        </Badge>
-                                                    )}
-                                                    <CardContent className="p-4 space-y-3">
-                                                        <div className="flex flex-row items-center gap-4">
-                                                            <Avatar className="h-20 w-20 border-2 flex-shrink-0" style={{borderColor: 'hsl(var(--nav-appointments))'}}>
-                                                                <AvatarImage src={doctor.avatar} data-ai-hint={doctor.dataAiHint} />
-                                                                <AvatarFallback className="text-lg">{doctor.name.split(' ').map(n => n[0]).join('')}</AvatarFallback>
-                                                            </Avatar>
-                                                            <div className="flex-1 space-y-0.5 min-w-0">
-                                                                <h3 className="font-bold text-lg leading-tight truncate">{doctor.name}</h3>
-                                                                <p style={{color: 'hsl(var(--nav-appointments))'}} className="font-semibold text-sm">{doctor.specialty}</p>
-                                                                <p className="text-xs text-muted-foreground">{doctor.experience} years exp.</p>
-                                                                <p className="text-xs text-muted-foreground font-medium truncate">{doctor.hospital}</p>
-                                                            </div>
-                                                        </div>
-                                                        <div className="space-y-1.5 text-sm font-medium">
-                                                            <p className="text-xs"><strong className="font-bold text-foreground">Focus:</strong> <span className="text-muted-foreground">{doctor.mainDealing}</span></p>
-                                                            <p className="text-xs"><strong className="font-bold text-foreground">Surgeries:</strong> <span className="text-muted-foreground">{doctor.surgeries}</span></p>
-                                                            <p className="text-xs"><strong className="font-bold text-foreground">Availability:</strong> <span className="text-muted-foreground">{doctor.availability}</span></p>
-                                                        </div>
-                                                        <Separator />
-                                                         <div className="flex justify-between items-center gap-2">
-                                                            <p className="text-xl font-bold" style={{color: 'hsl(var(--nav-appointments))'}}>₹{doctor.opFee}</p>
-                                                            <div className="flex shrink-0 gap-2">
-                                                                <Button variant="outline" size="sm" onClick={() => handleViewProfile(doctor)}>View Profile</Button>
-                                                                <Button size="sm" style={{backgroundColor: 'hsl(var(--nav-appointments))'}} onClick={() => handleBookAppointment(doctor)}>
-                                                                    Book
-                                                                </Button>
-                                                            </div>
-                                                        </div>
-                                                    </CardContent>
-                                                </Card>
-                                            )) : (
-                                                <div className="text-center p-8 text-muted-foreground">
-                                                    <p>No doctors found matching your criteria. Try broadening your search.</p>
-                                                </div>
-                                            )}
-                                        </div>
-                                    </div>
-                                )}
-                            </div>
-                        </TabsContent>
-                        <TabsContent value="history" className="mt-6">
-                             <Card>
-                                <CardHeader>
-                                     <div className="flex items-center gap-2">
-                                        <History className="h-6 w-6"/>
-                                        <h2 className="text-2xl font-bold">Appointments History</h2>
-                                    </div>
-                                    <Separator className="my-4"/>
-                                    <div className="grid grid-cols-1 md:grid-cols-3 gap-2 items-center">
-                                        <div className="relative md:col-span-1">
-                                            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-                                            <Input 
-                                                placeholder="Search by name, problem..." 
-                                                className="pl-10"
-                                                value={historySearchTerm}
-                                                onChange={(e) => setHistorySearchTerm(e.target.value)}
-                                            />
-                                        </div>
-                                        <Select value={filterDoctor} onValueChange={setFilterDoctor}>
-                                            <SelectTrigger>
-                                                <SelectValue placeholder="All Doctors" />
-                                            </SelectTrigger>
-                                            <SelectContent>
-                                                {allDoctors.map(doc => <SelectItem key={doc} value={doc}>{doc === 'all' ? 'All Doctors' : doc}</SelectItem>)}
-                                            </SelectContent>
-                                        </Select>
-                                        <Popover>
-                                            <PopoverTrigger asChild>
-                                            <Button
-                                                variant={"outline"}
-                                                className={cn(
-                                                "justify-start text-left font-normal",
-                                                !filterDate && "text-muted-foreground"
-                                                )}
-                                            >
-                                                <CalendarIcon className="mr-2 h-4 w-4" />
-                                                {filterDate ? filterDate.toLocaleDateString() : <span>Filter by date</span>}
-                                            </Button>
-                                            </PopoverTrigger>
-                                            <PopoverContent className="w-auto p-0">
-                                            <CalendarComponent
-                                                mode="single"
-                                                selected={filterDate}
-                                                onSelect={setFilterDate}
-                                                initialFocus
-                                            />
-                                            </PopoverContent>
-                                        </Popover>
-                                    </div>
-                                    {(historySearchTerm || filterDoctor !== 'all' || filterDate) && (
-                                        <Button variant="ghost" onClick={clearFilters} className="text-sm h-8 px-2 justify-start w-fit">
-                                            <X className='mr-2 h-4 w-4' />
-                                            Clear Filters
-                                        </Button>
-                                    )}
-                                </CardHeader>
-                                <CardContent>
-                                     <div className="grid grid-cols-1 gap-6">
-                                        {filteredAppointments.length > 0 ? filteredAppointments.map((appt: any, index) => (
-                                            <Collapsible key={index} className="rounded-lg bg-background">
-                                                <CollapsibleTrigger className="w-full p-4 hover:bg-muted/50 transition-colors flex items-start justify-between text-left">
-                                                    <div className="flex-1 flex items-start gap-3">
-                                                        <span className="text-2xl font-bold text-blue-900 dark:text-blue-400">{filteredAppointments.indexOf(appt) + 1})</span>
-                                                        <div>
-                                                            <div className="flex items-center gap-2">
-                                                                <p className="text-xl font-bold">{appt.problem}</p>
-                                                                <AiDeepDiveDialog
-                                                                    diseaseName={appt.problem}
-                                                                    trigger={
-                                                                        <Button variant="ghost" size="icon" className="h-6 w-6">
-                                                                            <Sparkles className="h-4 w-4 text-blue-600" />
-                                                                        </Button>
-                                                                    }
-                                                                />
-                                                            </div>
-                                                            {appt.technicalName && (
-                                                                <p className="font-normal text-blue-600 dark:text-blue-400">({appt.technicalName})</p>
-                                                            )}
-                                                            <div className="text-base font-semibold text-muted-foreground mt-1">{appt.specialty}</div>
-                                                            <div className="text-sm text-muted-foreground mt-1 flex items-center gap-2"><Calendar className="h-4 w-4"/> First seen: {appt.date} by {appt.initialDoctor}</div>
-                                                        </div>
-                                                    </div>
-                                                    <ChevronDown className="h-6 w-6 transition-transform duration-200 [&[data-state=open]]:rotate-180 flex-shrink-0 mt-1" />
-                                                </CollapsibleTrigger>
-                                                <CollapsibleContent className="p-4 border-t space-y-4 bg-muted/20">
-                                                    <div className="flex justify-end items-center">
-                                                        <Button size="sm" onClick={() => handleOpenForm(index)}>
-                                                            <PlusCircle className="mr-2 h-4 w-4" /> Add Follow-up
-                                                        </Button>
-                                                    </div>
-                                                    {appt.prescriptions.length > 0 ? (
-                                                        <div className="space-y-4">
-                                                            {appt.prescriptions.map((item: any, pIndex: number) => (
-                                                                <div key={pIndex}>
-                                                                    {item.title === 'Condition Status' && item.status === 'Resolved' ? (
-                                                                         <div className='p-4 border bg-gradient-to-br from-blue-50 to-indigo-50 dark:from-blue-900/30 dark:to-indigo-900/30 border-blue-200 dark:border-blue-800 rounded-lg text-center relative overflow-hidden'>
-                                                                            <FlowerFall />
-                                                                            <div className="relative z-10">
-                                                                                <PartyPopper className="h-12 w-12 text-blue-600 dark:text-blue-400 mx-auto mb-2"/>
-                                                                                <p className="font-bold text-lg text-blue-800 dark:text-blue-300">Congratulations on your recovery!</p>
-                                                                                <p className="text-sm text-blue-700 dark:text-blue-400/80">{item.summary}</p>
-                                                                            </div>
-                                                                         </div>
-                                                                    ) : (
-                                                                        <Collapsible className="p-4 border bg-background rounded-lg">
-                                                                            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 mb-2">
-                                                                                <div>
-                                                                                     <p className="text-lg font-bold">
-                                                                                        <span className="font-bold text-blue-600 dark:text-blue-400">{filteredAppointments.indexOf(appt) + 1}.{pIndex + 1})</span> {item.title}
-                                                                                    </p>
-                                                                                    <p className="text-sm text-black dark:text-gray-300 mt-1 ml-8">{item.doctor} • {item.date}</p>
-                                                                                </div>
-                                                                                <Badge variant={item.status === 'Completed' ? 'secondary' : 'default'} className={cn('w-fit mt-2 sm:mt-0', item.status === 'Active' ? 'bg-green-100 text-green-800' : '', item.status === 'Improved' || item.status === 'Resolved' ? 'bg-blue-100 text-blue-800' : '', item.status === 'Action Required' ? 'bg-yellow-100 text-yellow-800' : '')}>{item.status}</Badge>
-                                                                            </div>
-                                                                            
-                                                                            <div className="flex items-center gap-2 flex-wrap mb-4">
-                                                                                <CollapsibleTrigger asChild>
-                                                                                    <Button size="sm" style={{backgroundColor: 'hsl(var(--nav-appointments))'}}>
-                                                                                        <View className="mr-2 h-4 w-4" /> View Details
-                                                                                    </Button>
-                                                                                </CollapsibleTrigger>
-                                                                                <UploadDialog
-                                                                                    trigger={
-                                                                                        <Button variant="outline" size="sm">
-                                                                                            <Upload className="mr-2 h-4 w-4" /> Upload
-                                                                                        </Button>
-                                                                                    }
-                                                                                    appointmentId={index}
-                                                                                    prescriptionId={pIndex}
-                                                                                    onUpload={handleUpload}
-                                                                                />
-                                                                                <Button variant="outline" size="sm" onClick={() => handleOpenForm(index, pIndex)}>
-                                                                                    <Pencil className="mr-2 h-4 w-4" /> Edit
-                                                                                </Button>
-                                                                                <AlertDialog>
-                                                                                    <AlertDialogTrigger asChild>
-                                                                                        <Button variant="outline" size="sm" className="text-destructive border-destructive/50 hover:bg-destructive/10 hover:text-destructive">
-                                                                                            <Trash2 className="mr-2 h-4 w-4" /> Delete
-                                                                                        </Button>
-                                                                                    </AlertDialogTrigger>
-                                                                                    <AlertDialogContent>
-                                                                                        <AlertDialogHeader>
-                                                                                        <AlertDialogTitle>Are you sure?</AlertDialogTitle>
-                                                                                        <AlertDialogDescription>
-                                                                                            This action cannot be undone. This will permanently delete the follow-up entry for "{item.title}".
-                                                                                        </AlertDialogDescription>
-                                                                                        </AlertDialogHeader>
-                                                                                        <AlertDialogFooter>
-                                                                                        <AlertDialogCancel>Cancel</AlertDialogCancel>
-                                                                                        <AlertDialogAction onClick={() => handleDeleteFollowUp(index, pIndex)} className="bg-destructive hover:bg-destructive/90">Delete</AlertDialogAction>
-                                                                                        </AlertDialogFooter>
-                                                                                    </AlertDialogContent>
-                                                                                </AlertDialog>
-                                                                            </div>
-                                                                            <CollapsibleContent className="space-y-1">
-                                                                                <div className="space-y-1 py-2 border-b">
-                                                                                    <h4 className="font-bold text-base underline">Summary</h4>
-                                                                                    <p className="text-sm text-muted-foreground">{item.summary}</p>
-                                                                                </div>
-
-                                                                                {item.medicines.length > 0 && (
-                                                                                    <div className="space-y-1 py-2 border-b">
-                                                                                        <h4 className="font-bold text-base underline">Medicines</h4>
-                                                                                        <div className="flex flex-wrap gap-2">
-                                                                                            {item.medicines.map((med: string, i: number) => <Badge key={i} variant="secondary" className="font-normal">{med}</Badge>)}
-                                                                                        </div>
-                                                                                    </div>
-                                                                                )}
-
-                                                                                {item.prescriptionImages && item.prescriptionImages.length > 0 && (
-                                                                                    <div className="space-y-1 py-2 border-b">
-                                                                                        <h4 className="font-bold text-base underline">Prescriptions</h4>
-                                                                                        <div className="flex flex-wrap gap-2">
-                                                                                            {item.prescriptionImages.map((img: {url: string, dataAiHint: string}, i: number) => (
-                                                                                                <Image key={i} src={img.url} alt={`Prescription ${i+1}`} width={80} height={110} data-ai-hint={img.dataAiHint} className="rounded-md border-2 cursor-pointer" onClick={() => setZoomedImage(img.url)} />
-                                                                                            ))}
-                                                                                        </div>
-                                                                                    </div>
-                                                                                )}
-                                                                                
-                                                                                {item.details && item.details.length > 0 && (
-                                                                                    <div className="space-y-2 py-2">
-                                                                                        <h4 className="font-bold text-base underline">Lab Reports</h4>
-                                                                                        <div className="space-y-2">
-                                                                                            {item.details.map((detail: any, i: number) => (
-                                                                                                <div key={i} className="flex items-center justify-between p-2 rounded-lg bg-background">
-                                                                                                    <p className="font-semibold text-sm">{detail.name}</p>
-                                                                                                    <div className="flex items-center gap-2">
-                                                                                                        <Badge variant={getReportStatusBadge(detail.status)}>{detail.status}</Badge>
-                                                                                                        <ViewReportDialog report={detail}>
-                                                                                                            <Button variant="ghost" size="icon" className="h-8 w-8"><View className="h-4 w-4 text-primary" style={{color: 'hsl(var(--nav-appointments))'}} /></Button>
-                                                                                                        </ViewReportDialog>
-                                                                                                    </div>
-                                                                                                </div>
-                                                                                            ))}
-                                                                                        </div>
-                                                                                    </div>
-                                                                                )}
-                                                                            </CollapsibleContent>
-                                                                        </Collapsible>
-                                                                    )}
-                                                                </div>
-                                                            ))}
-                                                        </div>
-                                                    ) : (
-                                                        <p className="text-base text-muted-foreground text-center py-4">No follow-ups recorded for this issue yet. Click "Add Follow-up" to start.</p>
-                                                    )}
-                                                </CollapsibleContent>
-                                            </Collapsible>
-                                        )) : (
-                                            <div className="text-center p-8 text-muted-foreground">No appointments match your filters.</div>
-                                        )}
-                                    </div>
-                                </CardContent>
-                            </Card>
-                        </TabsContent>
                     </Tabs>
                 </div>
             </div>
+
+            <Tabs defaultValue="find-doctor" className="w-full">
+                <TabsContent value="find-doctor" className="mt-6">
+                    <div className="space-y-4">
+                        <Card className="shadow-sm">
+                            <CardContent className="p-4 pt-4 space-y-4">
+                                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                                    <div className="sm:col-span-1 md:col-span-1">
+                                        <Dialog open={showSearchDialog} onOpenChange={setShowSearchDialog}>
+                                            <DialogTrigger asChild>
+                                                <Button variant="outline" className="w-full h-11 justify-start text-muted-foreground text-sm">
+                                                    <Search className="mr-2 h-4 w-4 text-primary" style={{color: 'hsl(var(--nav-appointments))'}} />
+                                                    {searchQuery || "Doctor, hospital..."}
+                                                </Button>
+                                            </DialogTrigger>
+                                            <DialogContent className="p-0">
+                                                <Command>
+                                                    <CommandInput 
+                                                        placeholder="Search doctor, hospital..."
+                                                        value={searchQuery}
+                                                        onValueChange={(value) => {
+                                                            setSearchQuery(value);
+                                                            if (value.trim() === '') {
+                                                                handleFilter('', sortOption, advancedFilters);
+                                                            }
+                                                        }}
+                                                        onKeyDown={(e) => {
+                                                        if (e.key === 'Enter') {
+                                                            handleSearchSelect(searchQuery);
+                                                        }
+                                                        }}
+                                                    />
+                                                    <CommandList>
+                                                        <CommandEmpty>No results found.</CommandEmpty>
+                                                        <CommandGroup heading="Suggestions">
+                                                            {searchSuggestions
+                                                                .filter(s => s.value.toLowerCase().includes(searchQuery.toLowerCase()))
+                                                                .slice(0, 10)
+                                                                .map((suggestion) => (
+                                                                    <CommandItem
+                                                                        key={suggestion.value}
+                                                                        onSelect={() => handleSearchSelect(suggestion.value)}
+                                                                        className="flex items-center gap-2 cursor-pointer"
+                                                                    >
+                                                                        <suggestion.icon className="h-4 w-4 text-muted-foreground" />
+                                                                        <span className="font-semibold text-foreground">{suggestion.value}</span>
+                                                                        <Badge variant="outline" className="ml-auto text-xs">{suggestion.type}</Badge>
+                                                                    </CommandItem>
+                                                            ))}
+                                                        </CommandGroup>
+                                                    </CommandList>
+                                                </Command>
+                                            </DialogContent>
+                                        </Dialog>
+                                    </div>
+                                    <Select value={selectedHospital} onValueChange={setSelectedHospital}>
+                                        <SelectTrigger className="h-11 text-sm truncate">
+                                            <div className="flex items-center gap-1 truncate">
+                                               <Hospital className="h-4 w-4 text-muted-foreground flex-shrink-0" />
+                                               <span className="truncate">
+                                                    <SelectValue placeholder="All Hospitals" />
+                                               </span>
+                                            </div>
+                                        </SelectTrigger>
+                                        <SelectContent>
+                                            <SelectItem value="all">All Hospitals</SelectItem>
+                                            {hospitals.filter(h => h !== "all").map(hospital => (
+                                                <SelectItem key={hospital} value={hospital}>{hospital}</SelectItem>
+                                            ))}
+                                        </SelectContent>
+                                    </Select>
+                                    <LocationSelector />
+                                </div>
+                                <div className="flex items-center justify-between gap-2 mt-2">
+                                    <Button variant="ghost" onClick={clearDoctorSearch} className="text-sm h-9 px-2 justify-start w-fit">
+                                        <X className='mr-2 h-4 w-4' />
+                                        Clear
+                                    </Button>
+                                    <div className='flex items-center gap-2'>
+                                        <Dialog open={isFilterOpen} onOpenChange={setFilterOpen}>
+                                            <DialogTrigger asChild>
+                                                <Button variant="outline" className="h-9 relative" onClick={handleOpenFilter}>
+                                                    <SlidersHorizontal className="h-4 w-4 mr-1 sm:mr-2"/>
+                                                    <span>Filters</span>
+                                                    {activeFilterCount > 0 && (
+                                                        <span className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-primary text-primary-foreground text-xs">
+                                                            {activeFilterCount}
+                                                        </span>
+                                                    )}
+                                                </Button>
+                                            </DialogTrigger>
+                                            <DialogContent className="sm:max-w-md p-0 flex flex-col h-[80vh] sm:h-[60vh]">
+                                                <DialogHeader className="p-4 border-b">
+                                                    <DialogTitle>Advanced Filters</DialogTitle>
+                                                </DialogHeader>
+                                                <div className="flex-1 flex overflow-hidden">
+                                                    <div className="w-1/3 bg-muted/50 border-r overflow-y-auto">
+                                                        <button className={cn("w-full text-left p-3 font-semibold text-sm", activeFilterCategory === 'sort' && 'bg-background')} onClick={() => setActiveFilterCategory('sort')}>Sort</button>
+                                                        <button className={cn("w-full text-left p-3 font-semibold text-sm", activeFilterCategory === 'consultation' && 'bg-background')} onClick={() => setActiveFilterCategory('consultation')}>Consultation</button>
+                                                        <button className={cn("w-full text-left p-3 font-semibold text-sm", activeFilterCategory === 'gender' && 'bg-background')} onClick={() => setActiveFilterCategory('gender')}>Gender</button>
+                                                        <button className={cn("w-full text-left p-3 font-semibold text-sm", activeFilterCategory === 'availability' && 'bg-background')} onClick={() => setActiveFilterCategory('availability')}>Availability</button>
+                                                    </div>
+                                                    <div className="w-2/3 p-4 overflow-y-auto">
+                                                        {activeFilterCategory === 'sort' && (
+                                                            <RadioGroup value={tempSortOption} onValueChange={setTempSortOption} className="space-y-3">
+                                                                <div className="flex items-center space-x-2"><RadioGroupItem value="recommended" id="r-rec" /><Label htmlFor="r-rec">Recommended</Label></div>
+                                                                <div className="flex items-center space-x-2"><RadioGroupItem value="price_asc" id="r-pasc" /><Label htmlFor="r-pasc">Price: Low to High</Label></div>
+                                                                <div className="flex items-center space-x-2"><RadioGroupItem value="price_desc" id="r-pdesc" /><Label htmlFor="r-pdesc">Price: High to Low</Label></div>
+                                                                <div className="flex items-center space-x-2"><RadioGroupItem value="exp_desc" id="r-exp" /><Label htmlFor="r-exp">Experience</Label></div>
+                                                                <div className="flex items-center space-x-2"><RadioGroupItem value="rating_desc" id="r-rate" /><Label htmlFor="r-rate">Rating</Label></div>
+                                                            </RadioGroup>
+                                                        )}
+                                                         {activeFilterCategory === 'consultation' && (
+                                                            <div className="space-y-3">
+                                                                <div className="flex items-center space-x-2"><Checkbox id="f-online" checked={tempAdvancedFilters.consultationType.includes('Online')} onCheckedChange={() => handleTempFilterChange('consultationType', 'Online')} /><Label htmlFor="f-online">Online</Label></div>
+                                                                <div className="flex items-center space-x-2"><Checkbox id="f-offline" checked={tempAdvancedFilters.consultationType.includes('Offline')} onCheckedChange={() => handleTempFilterChange('consultationType', 'Offline')} /><Label htmlFor="f-offline">In-person</Label></div>
+                                                            </div>
+                                                        )}
+                                                        {activeFilterCategory === 'gender' && (
+                                                            <div className="space-y-3">
+                                                                <div className="flex items-center space-x-2"><Checkbox id="f-male" checked={tempAdvancedFilters.gender.includes('Male')} onCheckedChange={() => handleTempFilterChange('gender', 'Male')} /><Label htmlFor="f-male">Male</Label></div>
+                                                                <div className="flex items-center space-x-2"><Checkbox id="f-female" checked={tempAdvancedFilters.gender.includes('Female')} onCheckedChange={() => handleTempFilterChange('gender', 'Female')} /><Label htmlFor="f-female">Female</Label></div>
+                                                            </div>
+                                                        )}
+                                                         {activeFilterCategory === 'availability' && (
+                                                            <div className="space-y-3">
+                                                                <div className="flex items-center space-x-2"><Checkbox id="f-today" checked={tempAdvancedFilters.availableToday} onCheckedChange={(checked) => handleTempFilterChange('availableToday', !!checked)} /><Label htmlFor="f-today">Available Today</Label></div>
+                                                            </div>
+                                                        )}
+                                                    </div>
+                                                </div>
+                                                <DialogFooter className="p-4 border-t flex justify-between w-full">
+                                                    <Button variant="ghost" onClick={handleClearAllFilters}>Clear</Button>
+                                                    <Button onClick={handleApplyFilters} style={{backgroundColor: 'hsl(var(--nav-appointments))'}}>Apply Filters</Button>
+                                                </DialogFooter>
+                                            </DialogContent>
+                                        </Dialog>
+                                    </div>
+                                </div>
+                            </CardContent>
+                        </Card>
+                        
+                        {!showDoctorList ? (
+                            <Card>
+                                <CardHeader>
+                                    <CardTitle>Departments</CardTitle>
+                                    <CardDescription>Select a department to find specialist doctors.</CardDescription>
+                                </CardHeader>
+                                <CardContent>
+                                    <div className="grid grid-cols-3 sm:grid-cols-4 gap-2">
+                                        {displayedDepartments.filter(dep => dep.value !== 'all').map(dep => (
+                                            <div
+                                                key={dep.value}
+                                                className="flex flex-col items-center justify-center text-center gap-1 p-2 rounded-lg cursor-pointer hover:bg-primary/5 transition-colors"
+                                                onClick={() => handleDepartmentSelect(dep.value)}
+                                            >
+                                                <div className="p-3 rounded-full bg-primary/10">
+                                                     <dep.Icon className="h-6 w-6 text-primary" style={{color: 'hsl(var(--nav-appointments))'}} />
+                                                </div>
+                                                <p className="font-bold text-xs leading-tight">{dep.label}</p>
+                                            </div>
+                                        ))}
+                                    </div>
+                                </CardContent>
+                            </Card>
+                        ) : (
+                             <div>
+                                <div className="flex justify-between items-center mb-4">
+                                    <Button variant="outline" onClick={handleBackToDepartments}>
+                                        <ArrowLeft className="mr-2 h-4 w-4" /> Back to Departments
+                                    </Button>
+                                </div>
+                                <div className="grid grid-cols-1 gap-4">
+                                    {filteredDoctors.length > 0 ? filteredDoctors.map((doctor, index) => (
+                                        <Card key={index} className="transition-shadow hover:shadow-md relative overflow-hidden">
+                                            {doctor.recommended && (
+                                                <Badge className="absolute top-2 right-2 text-xs px-1.5 py-0.5 font-semibold z-10" variant="secondary">
+                                                    <Star className="h-3 w-3 mr-1 text-yellow-500 fill-yellow-400" />
+                                                    Recommended
+                                                </Badge>
+                                            )}
+                                            <CardContent className="p-4 space-y-3">
+                                                <div className="flex flex-row items-center gap-4">
+                                                    <Avatar className="h-20 w-20 border-2 flex-shrink-0" style={{borderColor: 'hsl(var(--nav-appointments))'}}>
+                                                        <AvatarImage src={doctor.avatar} data-ai-hint={doctor.dataAiHint} />
+                                                        <AvatarFallback className="text-lg">{doctor.name.split(' ').map(n => n[0]).join('')}</AvatarFallback>
+                                                    </Avatar>
+                                                    <div className="flex-1 space-y-0.5 min-w-0">
+                                                        <h3 className="font-bold text-lg leading-tight truncate">{doctor.name}</h3>
+                                                        <p style={{color: 'hsl(var(--nav-appointments))'}} className="font-semibold text-sm">{doctor.specialty}</p>
+                                                        <p className="text-xs text-muted-foreground">{doctor.experience} years exp.</p>
+                                                        <p className="text-xs text-muted-foreground font-medium truncate">{doctor.hospital}</p>
+                                                    </div>
+                                                </div>
+                                                <div className="space-y-1.5 text-sm font-medium">
+                                                    <p className="text-xs"><strong className="font-bold text-foreground">Focus:</strong> <span className="text-muted-foreground">{doctor.mainDealing}</span></p>
+                                                    <p className="text-xs"><strong className="font-bold text-foreground">Surgeries:</strong> <span className="text-muted-foreground">{doctor.surgeries}</span></p>
+                                                    <p className="text-xs"><strong className="font-bold text-foreground">Availability:</strong> <span className="text-muted-foreground">{doctor.availability}</span></p>
+                                                </div>
+                                                <Separator />
+                                                 <div className="flex justify-between items-center gap-2">
+                                                    <p className="text-xl font-bold" style={{color: 'hsl(var(--nav-appointments))'}}>₹{doctor.opFee}</p>
+                                                    <div className="flex shrink-0 gap-2">
+                                                        <Button variant="outline" size="sm" onClick={() => handleViewProfile(doctor)}>View Profile</Button>
+                                                        <Button size="sm" style={{backgroundColor: 'hsl(var(--nav-appointments))'}} onClick={() => handleBookAppointment(doctor)}>
+                                                            Book
+                                                        </Button>
+                                                    </div>
+                                                </div>
+                                            </CardContent>
+                                        </Card>
+                                    )) : (
+                                        <div className="text-center p-8 text-muted-foreground">
+                                            <p>No doctors found matching your criteria. Try broadening your search.</p>
+                                        </div>
+                                    )}
+                                </div>
+                            </div>
+                        )}
+                    </div>
+                </TabsContent>
+                <TabsContent value="history" className="mt-6">
+                     <Card>
+                        <CardHeader>
+                             <div className="flex items-center gap-2">
+                                <History className="h-6 w-6"/>
+                                <h2 className="text-2xl font-bold">Appointments History</h2>
+                            </div>
+                            <Separator className="my-4"/>
+                            <div className="grid grid-cols-1 md:grid-cols-3 gap-2 items-center">
+                                <div className="relative md:col-span-1">
+                                    <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+                                    <Input 
+                                        placeholder="Search by name, problem..." 
+                                        className="pl-10"
+                                        value={historySearchTerm}
+                                        onChange={(e) => setHistorySearchTerm(e.target.value)}
+                                    />
+                                </div>
+                                <Select value={filterDoctor} onValueChange={setFilterDoctor}>
+                                    <SelectTrigger>
+                                        <SelectValue placeholder="All Doctors" />
+                                    </SelectTrigger>
+                                    <SelectContent>
+                                        {allDoctors.map(doc => <SelectItem key={doc} value={doc}>{doc === 'all' ? 'All Doctors' : doc}</SelectItem>)}
+                                    </SelectContent>
+                                </Select>
+                                <Popover>
+                                    <PopoverTrigger asChild>
+                                    <Button
+                                        variant={"outline"}
+                                        className={cn(
+                                        "justify-start text-left font-normal",
+                                        !filterDate && "text-muted-foreground"
+                                        )}
+                                    >
+                                        <CalendarIcon className="mr-2 h-4 w-4" />
+                                        {filterDate ? filterDate.toLocaleDateString() : <span>Filter by date</span>}
+                                    </Button>
+                                    </PopoverTrigger>
+                                    <PopoverContent className="w-auto p-0">
+                                    <CalendarComponent
+                                        mode="single"
+                                        selected={filterDate}
+                                        onSelect={setFilterDate}
+                                        initialFocus
+                                    />
+                                    </PopoverContent>
+                                </Popover>
+                            </div>
+                            {(historySearchTerm || filterDoctor !== 'all' || filterDate) && (
+                                <Button variant="ghost" onClick={clearFilters} className="text-sm h-8 px-2 justify-start w-fit">
+                                    <X className='mr-2 h-4 w-4' />
+                                    Clear Filters
+                                </Button>
+                            )}
+                        </CardHeader>
+                        <CardContent>
+                             <div className="grid grid-cols-1 gap-6">
+                                {filteredAppointments.length > 0 ? filteredAppointments.map((appt: any, index) => (
+                                    <Collapsible key={index} className="rounded-lg bg-background">
+                                        <CollapsibleTrigger className="w-full p-4 hover:bg-muted/50 transition-colors flex items-start justify-between text-left">
+                                            <div className="flex-1 flex items-start gap-3">
+                                                <span className="text-2xl font-bold text-blue-900 dark:text-blue-400">{filteredAppointments.indexOf(appt) + 1})</span>
+                                                <div>
+                                                    <div className="flex items-center gap-2">
+                                                        <p className="text-xl font-bold">{appt.problem}</p>
+                                                        <AiDeepDiveDialog
+                                                            diseaseName={appt.problem}
+                                                            trigger={
+                                                                <Button variant="ghost" size="icon" className="h-6 w-6">
+                                                                    <Sparkles className="h-4 w-4 text-blue-600" />
+                                                                </Button>
+                                                            }
+                                                        />
+                                                    </div>
+                                                    {appt.technicalName && (
+                                                        <p className="font-normal text-blue-600 dark:text-blue-400">({appt.technicalName})</p>
+                                                    )}
+                                                    <div className="text-base font-semibold text-muted-foreground mt-1">{appt.specialty}</div>
+                                                    <div className="text-sm text-muted-foreground mt-1 flex items-center gap-2"><Calendar className="h-4 w-4"/> First seen: {appt.date} by {appt.initialDoctor}</div>
+                                                </div>
+                                            </div>
+                                            <ChevronDown className="h-6 w-6 transition-transform duration-200 [&[data-state=open]]:rotate-180 flex-shrink-0 mt-1" />
+                                        </CollapsibleTrigger>
+                                        <CollapsibleContent className="p-4 border-t space-y-4 bg-muted/20">
+                                            <div className="flex justify-end items-center">
+                                                <Button size="sm" onClick={() => handleOpenForm(index)}>
+                                                    <PlusCircle className="mr-2 h-4 w-4" /> Add Follow-up
+                                                </Button>
+                                            </div>
+                                            {appt.prescriptions.length > 0 ? (
+                                                <div className="space-y-4">
+                                                    {appt.prescriptions.map((item: any, pIndex: number) => (
+                                                        <div key={pIndex}>
+                                                            {item.title === 'Condition Status' && item.status === 'Resolved' ? (
+                                                                 <div className='p-4 border bg-gradient-to-br from-blue-50 to-indigo-50 dark:from-blue-900/30 dark:to-indigo-900/30 border-blue-200 dark:border-blue-800 rounded-lg text-center relative overflow-hidden'>
+                                                                    <FlowerFall />
+                                                                    <div className="relative z-10">
+                                                                        <PartyPopper className="h-12 w-12 text-blue-600 dark:text-blue-400 mx-auto mb-2"/>
+                                                                        <p className="font-bold text-lg text-blue-800 dark:text-blue-300">Congratulations on your recovery!</p>
+                                                                        <p className="text-sm text-blue-700 dark:text-blue-400/80">{item.summary}</p>
+                                                                    </div>
+                                                                 </div>
+                                                            ) : (
+                                                                <Collapsible className="p-4 border bg-background rounded-lg">
+                                                                    <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 mb-2">
+                                                                        <div>
+                                                                             <p className="text-lg font-bold">
+                                                                                <span className="font-bold text-blue-600 dark:text-blue-400">{filteredAppointments.indexOf(appt) + 1}.{pIndex + 1})</span> {item.title}
+                                                                            </p>
+                                                                            <p className="text-sm text-black dark:text-gray-300 mt-1 ml-8">{item.doctor} • {item.date}</p>
+                                                                        </div>
+                                                                        <Badge variant={item.status === 'Completed' ? 'secondary' : 'default'} className={cn('w-fit mt-2 sm:mt-0', item.status === 'Active' ? 'bg-green-100 text-green-800' : '', item.status === 'Improved' || item.status === 'Resolved' ? 'bg-blue-100 text-blue-800' : '', item.status === 'Action Required' ? 'bg-yellow-100 text-yellow-800' : '')}>{item.status}</Badge>
+                                                                    </div>
+                                                                    
+                                                                    <div className="flex items-center gap-2 flex-wrap mb-4">
+                                                                        <CollapsibleTrigger asChild>
+                                                                            <Button size="sm" style={{backgroundColor: 'hsl(var(--nav-appointments))'}}>
+                                                                                <View className="mr-2 h-4 w-4" /> View Details
+                                                                            </Button>
+                                                                        </CollapsibleTrigger>
+                                                                        <UploadDialog
+                                                                            trigger={
+                                                                                <Button variant="outline" size="sm">
+                                                                                    <Upload className="mr-2 h-4 w-4" /> Upload
+                                                                                </Button>
+                                                                            }
+                                                                            appointmentId={index}
+                                                                            prescriptionId={pIndex}
+                                                                            onUpload={handleUpload}
+                                                                        />
+                                                                        <Button variant="outline" size="sm" onClick={() => handleOpenForm(index, pIndex)}>
+                                                                            <Pencil className="mr-2 h-4 w-4" /> Edit
+                                                                        </Button>
+                                                                        <AlertDialog>
+                                                                            <AlertDialogTrigger asChild>
+                                                                                <Button variant="outline" size="sm" className="text-destructive border-destructive/50 hover:bg-destructive/10 hover:text-destructive">
+                                                                                    <Trash2 className="mr-2 h-4 w-4" /> Delete
+                                                                                </Button>
+                                                                            </AlertDialogTrigger>
+                                                                            <AlertDialogContent>
+                                                                                <AlertDialogHeader>
+                                                                                <AlertDialogTitle>Are you sure?</AlertDialogTitle>
+                                                                                <AlertDialogDescription>
+                                                                                    This action cannot be undone. This will permanently delete the follow-up entry for "{item.title}".
+                                                                                </AlertDialogDescription>
+                                                                                </AlertDialogHeader>
+                                                                                <AlertDialogFooter>
+                                                                                <AlertDialogCancel>Cancel</AlertDialogCancel>
+                                                                                <AlertDialogAction onClick={() => handleDeleteFollowUp(index, pIndex)} className="bg-destructive hover:bg-destructive/90">Delete</AlertDialogAction>
+                                                                                </AlertDialogFooter>
+                                                                            </AlertDialogContent>
+                                                                        </AlertDialog>
+                                                                    </div>
+                                                                    <CollapsibleContent className="space-y-1">
+                                                                        <div className="space-y-1 py-2 border-b">
+                                                                            <h4 className="font-bold text-base underline">Summary</h4>
+                                                                            <p className="text-sm text-muted-foreground">{item.summary}</p>
+                                                                        </div>
+
+                                                                        {item.medicines.length > 0 && (
+                                                                            <div className="space-y-1 py-2 border-b">
+                                                                                <h4 className="font-bold text-base underline">Medicines</h4>
+                                                                                <div className="flex flex-wrap gap-2">
+                                                                                    {item.medicines.map((med: string, i: number) => <Badge key={i} variant="secondary" className="font-normal">{med}</Badge>)}
+                                                                                </div>
+                                                                            </div>
+                                                                        )}
+
+                                                                        {item.prescriptionImages && item.prescriptionImages.length > 0 && (
+                                                                            <div className="space-y-1 py-2 border-b">
+                                                                                <h4 className="font-bold text-base underline">Prescriptions</h4>
+                                                                                <div className="flex flex-wrap gap-2">
+                                                                                    {item.prescriptionImages.map((img: {url: string, dataAiHint: string}, i: number) => (
+                                                                                        <Image key={i} src={img.url} alt={`Prescription ${i+1}`} width={80} height={110} data-ai-hint={img.dataAiHint} className="rounded-md border-2 cursor-pointer" onClick={() => setZoomedImage(img.url)} />
+                                                                                    ))}
+                                                                                </div>
+                                                                            </div>
+                                                                        )}
+                                                                        
+                                                                        {item.details && item.details.length > 0 && (
+                                                                            <div className="space-y-2 py-2">
+                                                                                <h4 className="font-bold text-base underline">Lab Reports</h4>
+                                                                                <div className="space-y-2">
+                                                                                    {item.details.map((detail: any, i: number) => (
+                                                                                        <div key={i} className="flex items-center justify-between p-2 rounded-lg bg-background">
+                                                                                            <p className="font-semibold text-sm">{detail.name}</p>
+                                                                                            <div className="flex items-center gap-2">
+                                                                                                <Badge variant={getReportStatusBadge(detail.status)}>{detail.status}</Badge>
+                                                                                                <ViewReportDialog report={detail}>
+                                                                                                    <Button variant="ghost" size="icon" className="h-8 w-8"><View className="h-4 w-4 text-primary" style={{color: 'hsl(var(--nav-appointments))'}} /></Button>
+                                                                                                </ViewReportDialog>
+                                                                                            </div>
+                                                                                        </div>
+                                                                                    ))}
+                                                                                </div>
+                                                                            </div>
+                                                                        )}
+                                                                    </CollapsibleContent>
+                                                                </Collapsible>
+                                                            )}
+                                                        </div>
+                                                    ))}
+                                                </div>
+                                            ) : (
+                                                <p className="text-base text-muted-foreground text-center py-4">No follow-ups recorded for this issue yet. Click "Add Follow-up" to start.</p>
+                                            )}
+                                        </CollapsibleContent>
+                                    </Collapsible>
+                                )) : (
+                                    <div className="text-center p-8 text-muted-foreground">No appointments match your filters.</div>
+                                )}
+                            </div>
+                        </CardContent>
+                    </Card>
+                </TabsContent>
+            </Tabs>
             
             <BookingDialog
                 open={isBookingOpen}
