@@ -457,13 +457,6 @@ export default function SymptomCheckerPage() {
             </div>
 
 
-            {analysis && (
-                <Button onClick={handleBack} className="font-bold" style={{backgroundColor: 'hsl(var(--nav-symptoms))'}}>
-                    <ArrowLeft className="mr-2 h-4 w-4"/>
-                    {t.backToSymptoms}
-                </Button>
-            )}
-
             <div ref={searchCardRef}>
                 <Card className="border sticky top-16 z-10">
                     <CardContent className="p-4 space-y-4">
@@ -495,7 +488,7 @@ export default function SymptomCheckerPage() {
                         <CardTitle>{t.commonTopics}</CardTitle>
                     </CardHeader>
                     <CardContent>
-                        <div className="grid grid-cols-[auto_1fr] gap-2 mb-4">
+                        <div className="grid grid-cols-[repeat(auto-fit,minmax(32px,1fr))] gap-2 mb-4">
                             <Button
                                 size="sm"
                                 variant={activeFilter === null ? 'default' : 'outline'}
@@ -504,19 +497,17 @@ export default function SymptomCheckerPage() {
                             >
                                All
                             </Button>
-                            <div className="grid grid-cols-[repeat(auto-fit,minmax(32px,1fr))] gap-1">
-                                {alphabet.map(letter => (
-                                    <Button
-                                        key={letter}
-                                        size="sm"
-                                        variant={activeFilter === letter ? 'default' : 'outline'}
-                                        onClick={() => setActiveFilter(letter)}
-                                        className="h-8 w-full p-0"
-                                    >
-                                        {letter}
-                                    </Button>
-                                ))}
-                            </div>
+                            {alphabet.map(letter => (
+                                <Button
+                                    key={letter}
+                                    size="sm"
+                                    variant={activeFilter === letter ? 'default' : 'outline'}
+                                    onClick={() => setActiveFilter(letter)}
+                                    className="h-8 w-full p-0"
+                                >
+                                    {letter}
+                                </Button>
+                            ))}
                         </div>
                         <div className="max-h-60 overflow-y-auto pr-2">
                             <div className="flex flex-wrap gap-2">
@@ -595,7 +586,7 @@ export default function SymptomCheckerPage() {
                                 <div>
                                     <h4 className="font-semibold">{t.nextSteps}</h4>
                                      <p className="text-sm text-muted-foreground">
-                                        {t.specialistRec}
+                                        Consider an appointment with a:
                                     </p>
                                     <p className="font-bold text-lg" style={{color: 'hsl(var(--nav-symptoms))'}}>{analysis.recommendedSpecialist}.</p>
                                 </div>
@@ -612,3 +603,5 @@ export default function SymptomCheckerPage() {
         </div>
     );
 }
+
+    
