@@ -57,23 +57,6 @@ const DoctorStatus = ({ status }: { status: string }) => {
     return <Badge className={cn("text-base font-bold", getStatusStyles())}>{status}</Badge>;
 };
 
-const LiveClock = () => {
-    const [time, setTime] = useState(new Date());
-
-    useEffect(() => {
-        const timerId = setInterval(() => setTime(new Date()), 60000); // Update every minute
-        return () => clearInterval(timerId);
-    }, []);
-
-    return (
-        <div className="flex items-center gap-2 font-semibold text-muted-foreground">
-            <Clock className="h-4 w-4" />
-            <p>{time.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</p>
-        </div>
-    );
-};
-
-
 const InPersonCard = ({ appointment }: { appointment: any }) => {
     const hospitalInfo = hospitalsData[appointment.hospital];
     
@@ -92,7 +75,6 @@ const InPersonCard = ({ appointment }: { appointment: any }) => {
                             <p className="text-muted-foreground font-semibold">{appointment.hospital}</p>
                         </div>
                     </div>
-                     <LiveClock />
                 </div>
             </CardHeader>
              {hospitalInfo && (
