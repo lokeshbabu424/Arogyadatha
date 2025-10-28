@@ -430,23 +430,23 @@ export default function SymptomCheckerPage() {
 
 
     return (
-        <div className="space-y-4">
+        <div>
             {isPending && (
                 <div className="fixed inset-0 bg-background/80 backdrop-blur-sm flex flex-col items-center justify-center z-50">
                     <Loader2 className="h-16 w-16 animate-spin mb-4" style={{color: 'hsl(var(--nav-symptoms))'}} />
                     <h2 className="text-2xl font-bold">{t.analyzing}</h2>
                 </div>
             )}
-            <div className="space-y-2">
+            <div className="mb-4">
                 <div className="text-center">
-                    <h1 className="text-2xl font-bold" style={{color: 'hsl(var(--nav-symptoms))'}}>{t.title}</h1>
+                    <h1 className="text-xl font-bold" style={{color: 'hsl(var(--nav-symptoms))'}}>{t.title}</h1>
                 </div>
-                <div className="bg-yellow-50 border-yellow-200 text-yellow-900 dark:bg-yellow-900/20 dark:border-yellow-800/50 dark:text-yellow-300 rounded-lg p-3">
-                   <div className="flex items-start gap-3">
-                        <AlertTriangle className="h-5 w-5 mt-0.5 flex-shrink-0"/>
+                <div className="mt-2 bg-yellow-50 border-yellow-200 text-yellow-900 dark:bg-yellow-900/20 dark:border-yellow-800/50 dark:text-yellow-300 rounded-lg p-2 text-xs">
+                   <div className="flex items-start gap-2">
+                        <AlertTriangle className="h-4 w-4 mt-0.5 flex-shrink-0"/>
                         <div>
-                            <h4 className="font-bold text-sm text-left">{t.disclaimerTitle}</h4>
-                            <p className="text-xs text-left">
+                            <h4 className="font-bold">{t.disclaimerTitle}</h4>
+                            <p>
                                {t.disclaimerText}
                             </p>
                         </div>
@@ -455,7 +455,7 @@ export default function SymptomCheckerPage() {
             </div>
 
 
-            <div ref={searchCardRef}>
+            <div ref={searchCardRef} className="mb-4">
                 <Card className="border sticky top-16 z-10">
                     <CardContent className="p-4 space-y-4">
                         <div className="relative">
@@ -485,7 +485,7 @@ export default function SymptomCheckerPage() {
                      <CardHeader>
                         <CardTitle>{t.commonTopics}</CardTitle>
                     </CardHeader>
-                    <CardContent className="pb-4">
+                    <CardContent className="pb-0">
                         <div className="grid grid-cols-9 gap-1 mb-4">
                             {combinedFilters.map(letter => (
                                 <Button
