@@ -443,17 +443,14 @@ export default function SymptomCheckerPage() {
                     <h2 className="text-2xl font-bold">{t.analyzing}</h2>
                 </div>
             )}
-            <div className="space-y-4 text-left">
-                <h1 className="text-3xl font-bold" style={{color: 'hsl(var(--nav-symptoms))'}}>{t.title}</h1>
-                <p className="text-muted-foreground text-sm">
-                    {t.description}
-                </p>
-                 <div className="bg-yellow-50 border-yellow-200 text-yellow-900 dark:bg-yellow-900/20 dark:border-yellow-800/50 dark:text-yellow-300 rounded-lg p-3">
+            <div className="space-y-2 text-center">
+                <h1 className="text-2xl font-bold" style={{color: 'hsl(var(--nav-symptoms))'}}>{t.title}</h1>
+                <div className="bg-yellow-50 border-yellow-200 text-yellow-900 dark:bg-yellow-900/20 dark:border-yellow-800/50 dark:text-yellow-300 rounded-lg p-3">
                    <div className="flex items-start gap-3">
                         <AlertTriangle className="h-5 w-5 mt-0.5 flex-shrink-0"/>
                         <div>
-                            <h4 className="font-bold text-sm">{t.disclaimerTitle}</h4>
-                            <p className="text-xs">
+                            <h4 className="font-bold text-sm text-left">{t.disclaimerTitle}</h4>
+                            <p className="text-xs text-left">
                                {t.disclaimerText}
                             </p>
                         </div>
