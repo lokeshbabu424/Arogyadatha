@@ -194,24 +194,21 @@ export default function DashboardPage() {
         
         <section>
           <Card className="border">
-            <CardHeader>
+            <CardHeader className="pb-2">
                 <h2 className="text-lg font-semibold">{language === 'en' ? 'Organ Health Overview' : 'అవయవాల ఆరోగ్య స్థూలదృష్టి'}</h2>
-            </CardHeader>
-            <CardContent className="space-y-4">
-                <div className="bg-yellow-50 border-yellow-200 rounded-lg p-3">
-                   <div className="flex items-start gap-3">
-                        <AlertTriangle className="h-5 w-5 text-yellow-700 mt-0.5 flex-shrink-0"/>
-                        <div>
-                            <h4 className="font-semibold text-yellow-800 text-sm">{language === 'en' ? 'Disclaimer: For Your Safety' : 'గమనిక: మీ భద్రత కోసం'}</h4>
-                            <p className="text-xs text-yellow-700">
-                                {language === 'en' 
-                                    ? "This 'Organ Health Overview' is for informational purposes only. I am an AI, and my analysis is based on your uploaded health data—it is **not** a medical diagnosis. For any health concerns or before taking any action, you must **always consult a qualified human doctor.**"
-                                    : "ఈ 'అవయవాల ఆరోగ్య స్థూలదృష్టి' కేవలం సమాచార ప్రయోజనాల కోసం మాత్రమే. నేను ఒక AI, మరియు నా విశ్లేషణ మీరు అప్‌లోడ్ చేసిన ఆరోగ్య డేటాపై ఆధారపడి ఉంటుంది—ఇది వైద్య నిర్ధారణ **కాదు**. ఏవైనా ఆరోగ్య సమస్యల కోసం లేదా ఏదైనా చర్య తీసుకునే ముందు, మీరు తప్పనిసరిగా **అర్హతగల మానవ వైద్యుడిని సంప్రదించాలి.**"
-                                }
-                            </p>
-                        </div>
+                 <div className="bg-yellow-50 border-yellow-200 rounded-lg p-2 text-xs">
+                   <div className="flex items-start gap-2">
+                        <AlertTriangle className="h-4 w-4 text-yellow-700 mt-0.5 flex-shrink-0"/>
+                        <p className="text-yellow-800">
+                            {language === 'en' 
+                                ? "I am an AI, and my analysis is based on your uploaded health data—it is not a medical diagnosis. You must always consult a qualified human doctor."
+                                : "నేను AIని, నా విశ్లేషణ మీ డేటాపై ఆధారపడి ఉంటుంది—ఇది వైద్య నిర్ధారణ కాదు. మీరు ఎల్లప్పుడూ అర్హతగల మానవ వైద్యుడిని సంప్రదించాలి."
+                            }
+                        </p>
                    </div>
                 </div>
+            </CardHeader>
+            <CardContent>
                <div className="grid grid-cols-3 sm:grid-cols-3 md:grid-cols-6 gap-2">
                     {organHealthData.map((organ) => (
                          <OrganHealthDialog key={organ.name} organ={organ}>
