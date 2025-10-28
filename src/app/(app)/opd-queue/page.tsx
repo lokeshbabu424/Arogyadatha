@@ -1,4 +1,5 @@
 
+
 'use client';
 
 import { useState, useEffect, Suspense } from 'react';
@@ -247,7 +248,7 @@ function OpdQueueContent() {
             abhaToken: "AIIMS-54",
             appointmentTime: "11:30 AM",
             doctorStatus: "Available",
-            approxWait: "25 min",
+            approxWait: "50 min",
         },
         {
             id: 3,
@@ -357,3 +358,5 @@ function OpdQueueSkeleton() {
         </div>
     )
 }
+
+    
