@@ -1149,7 +1149,7 @@ function AppointmentsPageComponent() {
     return (
         <div className="space-y-6">
             <Tabs defaultValue="find-doctor" className="w-full">
-                <div className="p-1 border bg-muted rounded-lg">
+                 <div className="p-1 border bg-muted rounded-lg">
                     <TabsList className="grid w-full grid-cols-2">
                         <TabsTrigger value="find-doctor" className="font-bold">Find a Doctor</TabsTrigger>
                         <TabsTrigger value="history" className="font-bold">Appointments History</TabsTrigger>
@@ -1159,7 +1159,7 @@ function AppointmentsPageComponent() {
                     <div className="space-y-4">
                         <Card className="shadow-sm border">
                              <CardContent className="p-4 pt-4 space-y-4">
-                                <div className="space-y-2">
+                               <div className="grid grid-cols-1 sm:grid-cols-[1fr_auto] gap-2">
                                      <Dialog open={showSearchDialog} onOpenChange={setShowSearchDialog}>
                                         <DialogTrigger asChild>
                                             <Button variant="outline" className="w-full h-11 justify-start text-muted-foreground text-base">
@@ -1196,11 +1196,11 @@ function AppointmentsPageComponent() {
                                             </Command>
                                         </DialogContent>
                                     </Dialog>
-                                     <Button className="w-full h-11" style={{backgroundColor: 'hsl(var(--nav-appointments))'}} onClick={() => handleFilter()}>
+                                    <Button className="w-full sm:w-auto h-11" style={{backgroundColor: 'hsl(var(--nav-appointments))'}} onClick={() => handleFilter()}>
                                         Search
                                     </Button>
                                 </div>
-                                <div className="grid grid-cols-2 gap-2">
+                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                                     <Select value={selectedHospital} onValueChange={setSelectedHospital}>
                                         <SelectTrigger className="h-10 text-sm truncate">
                                             <div className="flex items-center gap-1 truncate">
@@ -1466,100 +1466,20 @@ function AppointmentsPageComponent() {
                                                             ) : (
                                                                 <div className='p-4 border bg-background rounded-lg'>
                                                                     <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 mb-4">
-                                                                        <div className="font-semibold text-sm flex items-center gap-2 flex-wrap">
-                                                                            <span className="text-lg font-bold text-blue-900 dark:text-blue-400">{filteredAppointments.indexOf(appt) + 1}.{pIndex + 1})</span>
-                                                                            <span>{item.title}</span>
-                                                                            <span className="hidden sm:inline mx-1 text-muted-foreground">•</span>
-                                                                            <span className="font-bold" style={{color: 'hsl(var(--nav-appointments))'}}>{item.doctor}</span>
-                                                                            <span className="hidden sm:inline mx-1 text-muted-foreground">•</span>
-                                                                            <span>{item.date}</span>
+                                                                        <div>
+                                                                            <p className="text-lg font-bold">
+                                                                                <span className="font-bold text-blue-600 dark:text-blue-400">{filteredAppointments.indexOf(appt) + 1}.{pIndex + 1})</span> {item.title}
+                                                                            </p>
+                                                                            <p className="text-sm text-black dark:text-gray-300 mt-1 ml-8">{item.doctor} • {item.date}</p>
                                                                         </div>
                                                                         <Badge variant={item.status === 'Completed' ? 'secondary' : 'default'} className={cn('w-fit mt-2 sm:mt-0', item.status === 'Active' ? 'bg-green-100 text-green-800' : '', item.status === 'Improved' || item.status === 'Resolved' ? 'bg-blue-100 text-blue-800' : '', item.status === 'Action Required' ? 'bg-yellow-100 text-yellow-800' : '')}>{item.status}</Badge>
                                                                     </div>
                                                                     
-                                                                    <div className="flex items-center gap-2 flex-wrap overflow-x-auto pb-2">
-                                                                         <Dialog>
-                                                                            <DialogTrigger asChild>
-                                                                                <Button size="sm" style={{backgroundColor: 'hsl(var(--nav-appointments))'}}>
-                                                                                    <View className="mr-2 h-4 w-4" /> View Details
-                                                                                </Button>
-                                                                            </DialogTrigger>
-                                                                            <DialogContent className="sm:max-w-xl max-h-[90vh] flex flex-col p-0 border">
-                                                                                <DialogHeader className="p-6 pb-4">
-                                                                                    <DialogTitle>{item.title}</DialogTitle>
-                                                                                    <DialogDescription>
-                                                                                        Follow-up from {item.date} by <span className="font-bold" style={{color: 'hsl(var(--nav-appointments))'}}>{item.doctor}</span>.
-                                                                                    </DialogDescription>
-                                                                                </DialogHeader>
-                                                                                <div className="overflow-y-auto px-6 pb-6 space-y-6 flex-1">
-                                                                                    
-                                                                                    {item.prescriptionImages && item.prescriptionImages.length > 0 && (
-                                                                                        <div>
-                                                                                            <h4 className='font-semibold mb-2 text-base'>Prescription Images</h4>
-                                                                                            <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
-                                                                                                {item.prescriptionImages.map((img: any, imgIndex: number) => (
-                                                                                                    <div key={imgIndex} className="cursor-pointer group relative" onClick={() => setZoomedImage(img.url)}>
-                                                                                                        <Image 
-                                                                                                            src={img.url} 
-                                                                                                            alt={`Prescription for ${item.title} - Page ${imgIndex + 1}`}
-                                                                                                            width={150}
-                                                                                                            height={210}
-                                                                                                            data-ai-hint={img.dataAiHint}
-                                                                                                            className="rounded-lg border group-hover:opacity-80 transition-opacity w-full h-auto object-cover"
-                                                                                                        />
-                                                                                                        <div className="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity rounded-lg">
-                                                                                                            <Search className="text-white h-6 w-6" />
-                                                                                                        </div>
-                                                                                                    </div>
-                                                                                                ))}
-                                                                                            </div>
-                                                                                            <Separator className="my-4" />
-                                                                                        </div>
-                                                                                    )}
-                                                                                    
-                                                                                    {item.medicines && item.medicines.length > 0 && (
-                                                                                        <div>
-                                                                                            <h4 className='font-semibold mb-2 text-base'>Medications</h4>
-                                                                                            <div className="flex flex-wrap gap-2">
-                                                                                                {item.medicines.map((med: string) => <Badge key={med} variant='secondary' className="text-sm">{med}</Badge>)}
-                                                                                            </div>
-                                                                                             <Separator className="my-4" />
-                                                                                        </div>
-                                                                                    )}
-                                                                                    
-                                                                                    {item.summary && (
-                                                                                        <div>
-                                                                                            <h4 className='font-semibold mb-2 text-base'>Condition Summary</h4>
-                                                                                            <p className='text-sm text-muted-foreground'>{item.summary}</p>
-                                                                                             <Separator className="my-4" />
-                                                                                        </div>
-                                                                                    )}
-                                                                                    
-                                                                                    {item.details && item.details.length > 0 && (
-                                                                                         <div>
-                                                                                            <h4 className='font-semibold mb-2 text-base'>Test Results</h4>
-                                                                                            <div className="space-y-2">
-                                                                                                {item.details.map((detail, dIndex) => (
-                                                                                                    <div key={dIndex} className="p-3 border rounded-lg flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-                                                                                                        <div className='mb-2 sm:mb-0'>
-                                                                                                            <p className="font-bold">{detail.name}</p>
-                                                                                                            <Badge variant={getReportStatusBadge(detail.status)}>{detail.status}</Badge>
-                                                                                                        </div>
-                                                                                                        <ViewReportDialog report={detail}>
-                                                                                                            <Button variant="outline" size="sm">
-                                                                                                                <View className="mr-2 h-4 w-4" /> View Report
-                                                                                                            </Button>
-                                                                                                        </ViewReportDialog>
-                                                                                                    </div>
-                                                                                                ))}
-                                                                                            </div>
-                                                                                        </div>
-                                                                                    )}
-                                                                                </div>
-                                                                            </DialogContent>
-                                                                        </Dialog>
-
-                                                                       <UploadDialog
+                                                                    <div className="flex items-center gap-2 flex-wrap">
+                                                                        <Button size="sm" style={{backgroundColor: 'hsl(var(--nav-appointments))'}}>
+                                                                            <View className="mr-2 h-4 w-4" /> View Details
+                                                                        </Button>
+                                                                        <UploadDialog
                                                                             trigger={
                                                                                 <Button variant="outline" size="sm">
                                                                                     <Upload className="mr-2 h-4 w-4" /> Upload
@@ -1741,5 +1661,7 @@ export default function AppointmentsPage() {
         </Suspense>
     )
 }
+
+    
 
     
