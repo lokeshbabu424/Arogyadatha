@@ -23,7 +23,7 @@ const hospitalsData: Record<string, { location: string; address: string; phone: 
         phone: "8008334948",
         website: "https://gunturkidneyhospital.com"
     },
-    "AIMS, Mangalagiri": {
+    "AIIMS, Mangalagiri": {
         location: "Mangalagiri",
         address: "Mangalagiri, Guntur, Andhra Pradesh 522503",
         phone: "08645 295 000",
@@ -124,12 +124,11 @@ const InPersonCard = ({ appointment }: { appointment: any }) => {
                     <Card className="text-center p-2 border-2 shadow-lg" style={{borderColor: 'hsl(var(--primary))'}}>
                         <CardHeader className="p-0 mb-1">
                             <CardTitle className="text-xs font-semibold flex items-center justify-center gap-1.5" style={{color: 'hsl(var(--primary))'}}>
-                                {appointment.abhaToken && <Image src="https://abdm.gov.in/assets/img/abdm_logo.png" alt="ABHA Logo" width={20} height={20} data-ai-hint="ABHA logo" />}
                                 {appointment.abhaToken ? "ABHA Token" : "Your Token"}
                             </CardTitle>
                         </CardHeader>
                         <CardContent className="p-0">
-                            <p className="text-3xl font-bold animation-blink" style={{color: 'hsl(var(--primary))'}}>{appointment.abhaToken || appointment.token}</p>
+                            <p className="text-3xl font-bold" style={{color: 'hsl(var(--primary))'}}>{appointment.abhaToken || appointment.token}</p>
                         </CardContent>
                     </Card>
                 </div>
@@ -240,14 +239,14 @@ function OpdQueueContent() {
         {
             id: 1,
             doctorName: searchParams.get('doctorName') || "Orthopedics OP",
-            hospital: searchParams.get('hospital') || "AIMS, Mangalagiri",
+            hospital: searchParams.get('hospital') || "AIIMS, Mangalagiri",
             specialty: searchParams.get('specialty') || "Orthopedic Surgeon",
             avatar: searchParams.get('avatar') || "https://picsum.photos/seed/govdoc2/100/100",
             dataAiHint: searchParams.get('dataAiHint') || "hospital icon",
             reason: searchParams.get('reason') || "Knee Pain",
             consultationType: searchParams.get('consultationType') || "Offline",
             token: "N/A",
-            abhaToken: "AIMS-54",
+            abhaToken: "AIIMS-54",
             appointmentTime: "11:30 AM",
             doctorStatus: "Available"
         },
