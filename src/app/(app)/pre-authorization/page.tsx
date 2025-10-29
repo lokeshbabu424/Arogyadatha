@@ -8,10 +8,11 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
-import { Sparkles, Loader2, CheckCircle, XCircle, Info, FileText, Upload, Phone, ShieldAlert } from "lucide-react";
+import { Sparkles, Loader2, CheckCircle, XCircle, Info, FileText, Upload, Phone, ShieldAlert, BookOpen } from "lucide-react";
 import { preAuth, PreAuthOutput } from '@/ai/flows/ai-pre-auth';
 import { previousAppointments } from '@/lib/appointments-data';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import Link from 'next/link';
 
 export default function PreAuthorizationPage() {
     const [selectedProblem, setSelectedProblem] = useState('');
@@ -52,6 +53,14 @@ export default function PreAuthorizationPage() {
                 <h1 className="text-3xl font-bold" style={{color: 'hsl(var(--primary))'}}>AI Pre-Authorization</h1>
                 <p className="text-muted-foreground mt-2">Verify medical necessity for surgeries before approval.</p>
             </div>
+            
+            <Alert className="bg-blue-50 border-blue-200 text-blue-800 [&>svg]:text-blue-600">
+                <ShieldAlert className="h-4 w-4" />
+                <AlertTitle className="font-bold">How This Works</AlertTitle>
+                <AlertDescription>
+                    This AI tool is a **gatekeeper**, not a final judge. It analyzes data to fast-track clearly justified claims. If a claim is ambiguous or lacks evidence, it is **FLAGGED for a mandatory second opinion** from a human doctor. No claim is ever rejected by AI alone.
+                </AlertDescription>
+            </Alert>
 
             <Card className="border-2 border-foreground shadow-md">
                 <CardHeader>
@@ -141,6 +150,13 @@ export default function PreAuthorizationPage() {
                         </form>
                     </TabsContent>
                 </Tabs>
+                 <div className="p-4 pt-0">
+                    <Link href="/aarogyasri-diseases" passHref>
+                        <Button variant="link" className="p-0 h-auto">
+                            <BookOpen className="mr-2 h-4 w-4" /> View Aarogyasri Covered Diseases
+                        </Button>
+                    </Link>
+                 </div>
             </Card>
 
             {isPending && (

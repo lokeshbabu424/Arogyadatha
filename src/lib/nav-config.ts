@@ -19,7 +19,8 @@ import {
   Languages,
   HandHeart,
   HeartHandshake,
-  Video
+  Video,
+  FileText
 } from "lucide-react";
 import { PregnantLadyIcon } from "@/components/icons/pregnant-lady-icon";
 import { Users2 } from 'lucide-react';
@@ -47,6 +48,7 @@ export const allMenuItems: MenuItem[] = [
   { id: 'oldAgeAssistant', href: "/old-age-assistant", label: "Old Age Assistant", telugu: "వృద్ధాప్య సహాయం", icon: Users2, color: "hsl(var(--nav-old-age))", defaultVisible: false, customizable: true },
   { id: 'healthKnowledge', href: "/health-knowledge", label: "Health Knowledge", telugu: "ఆరోగ్య పరిజ్ఞానం", icon: BookOpenCheck, color: "hsl(var(--nav-profile))", defaultVisible: false, customizable: true },
   { id: 'surgery', href: '/surgery-care', label: 'Surgery Care', telugu: 'సర్జరీ కేర్', icon: Stethoscope, color: 'hsl(var(--nav-appointments))', defaultVisible: false, customizable: true },
+  { id: 'aarogyasriDiseases', href: '/aarogyasri-diseases', label: 'Aarogyasri Diseases', telugu: 'ఆరోగ్యశ్రీ వ్యాధులు', icon: FileText, color: 'hsl(var(--primary))', defaultVisible: false, customizable: true },
   { id: 'bloodBank', href: "/blood-bank", label: "Blood Bank", telugu: "రక్త నిధి", icon: HeartHandshake, color: "hsl(var(--nav-blood-bank))", defaultVisible: false, customizable: true },
   { id: 'healthTracker', href: "/health-tracker", label: "Health Tracker", telugu: "ఆరోగ్య ట్రాకర్", icon: Heart, color: "hsl(var(--nav-profile))", defaultVisible: false, customizable: true },
   { id: 'jrDoctors', href: "/junior-doctors", label: "Jr. Doctors", telugu: "డాక్టర్లు", icon: Headset, color: "hsl(var(--nav-junior-doctors))", defaultVisible: false, customizable: true },
