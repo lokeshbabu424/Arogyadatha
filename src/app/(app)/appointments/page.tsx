@@ -1528,9 +1528,9 @@ function AppointmentsPageComponent() {
                                 {filteredAppointments.length > 0 ? filteredAppointments.map((appt: any, index) => (
                                     <Collapsible key={index} className="rounded-lg bg-background border shadow-sm border-slate-200 dark:border-slate-800">
                                         <div className="p-4">
-                                            <div className="flex justify-between items-start w-full">
+                                            <div className="flex justify-between items-start w-full gap-2">
                                                 <CollapsibleTrigger asChild>
-                                                    <div className="flex-1 flex items-start gap-3 cursor-pointer min-w-0 text-left">
+                                                    <button className="flex-1 flex items-start gap-3 cursor-pointer min-w-0 text-left">
                                                         <span className="text-2xl font-bold text-blue-900 dark:text-blue-400">{filteredAppointments.indexOf(appt) + 1})</span>
                                                         <div>
                                                             <p className="text-xl font-bold">{appt.problem}</p>
@@ -1540,21 +1540,17 @@ function AppointmentsPageComponent() {
                                                             <div className="text-base font-semibold text-muted-foreground mt-1">{appt.specialty}</div>
                                                             <div className="text-sm text-muted-foreground mt-1 flex items-center gap-2"><Calendar className="h-4 w-4"/> First seen: {appt.date} by {appt.initialDoctor}</div>
                                                         </div>
-                                                    </div>
+                                                    </button>
                                                 </CollapsibleTrigger>
                                                 <div className="flex items-center flex-shrink-0">
-                                                    <CollapsibleTrigger asChild>
-                                                        <button>
-                                                            <AiDeepDiveDialog
-                                                                diseaseName={appt.problem}
-                                                                trigger={
-                                                                    <Button variant="ghost" size="icon" className="h-6 w-6">
-                                                                        <Sparkles className="h-4 w-4 text-blue-600" />
-                                                                    </Button>
-                                                                }
-                                                            />
-                                                        </button>
-                                                    </CollapsibleTrigger>
+                                                    <AiDeepDiveDialog
+                                                        diseaseName={appt.problem}
+                                                        trigger={
+                                                            <Button variant="ghost" size="icon" className="h-8 w-8">
+                                                                <Sparkles className="h-4 w-4 text-blue-600" />
+                                                            </Button>
+                                                        }
+                                                    />
                                                     <CollapsibleTrigger asChild>
                                                         <Button variant="ghost" size="icon" className="h-8 w-8">
                                                             <ChevronDown className="h-6 w-6 transition-transform duration-200 [&[data-state=open]]:rotate-180 flex-shrink-0 mt-1" />
