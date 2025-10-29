@@ -10,6 +10,7 @@ import '@/ai/flows/ai-organ-diet.ts';
 import '@/ai/flows/ai-assistant.ts';
 import '@/ai/flows/ai-disease-info.ts';
 import '@/ai/flows/ai-deep-dive.ts';
+import '@/ai/flows/ai-pre-auth.ts';
 
 
 

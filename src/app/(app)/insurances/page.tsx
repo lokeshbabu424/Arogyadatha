@@ -15,6 +15,7 @@ import { GovIdIcon } from "@/components/icons/gov-id-icon";
 import Image from 'next/image';
 import { Separator } from "@/components/ui/separator";
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
+import Link from 'next/link';
 
 const networkHospitals = [
   {
@@ -224,7 +225,7 @@ export default function InsurancesPage() {
                     </Dialog>
                 </CardContent>
                  <CardFooter className="flex-col sm:flex-row gap-2 border-t pt-4">
-                    <Button variant="outline" className="w-full sm:w-auto border"><Sparkles className="mr-2 h-4 w-4"/> AI Pre-Authorization</Button>
+                    <Button asChild variant="outline" className="w-full sm:w-auto border"><Link href="/pre-authorization"><Sparkles className="mr-2 h-4 w-4"/> AI Pre-Authorization</Link></Button>
                     <Button variant="outline" className="w-full sm:w-auto border"><Users className="mr-2 h-4 w-4"/> Get Second Opinion</Button>
                     <Button variant="outline" className="w-full sm:w-auto border"><FileText className="mr-2 h-4 w-4"/> View Audit Trail</Button>
                 </CardFooter>
@@ -337,7 +338,7 @@ export default function InsurancesPage() {
                         )}
                         <Separator />
                          <div className="flex flex-col sm:flex-row gap-2">
-                             <Button variant="outline" className="w-full sm:w-auto border"><Sparkles className="mr-2 h-4 w-4"/> AI Pre-Authorization</Button>
+                             <Button asChild variant="outline" className="w-full sm:w-auto border"><Link href="/pre-authorization"><Sparkles className="mr-2 h-4 w-4"/> AI Pre-Authorization</Link></Button>
                              <Button variant="outline" className="w-full sm:w-auto border"><Users className="mr-2 h-4 w-4"/> Get Second Opinion</Button>
                              <Button variant="outline" className="w-full sm:w-auto border"><FileText className="mr-2 h-4 w-4"/> View Audit Trail</Button>
                          </div>
