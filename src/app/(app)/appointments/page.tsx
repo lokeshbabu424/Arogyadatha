@@ -911,7 +911,7 @@ function AppointmentsPageComponent() {
     const [selectedHospital, setSelectedHospital] = useState(preselectedHospital || 'all');
     
     const [filteredDoctors, setFilteredDoctors] = useState<typeof doctors>([]);
-    const [selectedDepartment, setSelectedDepartment] = useState('all');
+    const [selectedDepartment, setSelectedDepartment] = useState<string | null>(null);
     const [showSearchDialog, setShowSearchDialog] = useState(false);
     
     // History filters and state
@@ -936,9 +936,10 @@ function AppointmentsPageComponent() {
     
     useEffect(() => {
         setIsClient(true);
-        // Initially show all doctors
-        handleFilter('', 'recommended', { consultationType: [], gender: [], availableToday: false });
-    }, []);
+        if (preselectedHospital) {
+            handleFilter('', 'recommended', { consultationType: [], gender: [], availableToday: false }, null, preselectedHospital);
+        }
+    }, [preselectedHospital]);
 
     const [appointments, setAppointments] = useState(() => 
         initialAppointmentsData.map(appt => ({
@@ -1019,7 +1020,7 @@ function AppointmentsPageComponent() {
             const genderMatch = newAdvanced.gender.length === 0 || newAdvanced.gender.includes(doctor.gender) || doctor.gender === 'Both';
             const availabilityMatch = !newAdvanced.availableToday || doctor.availability.includes(format(new Date(), 'EEE'));
             
-            const departmentMatch = department === 'all' || doctor.specialty === department;
+            const departmentMatch = !department || doctor.specialty === department;
 
             return searchMatch && hospitalFilterMatch && locationMatch && consultationTypeMatch && genderMatch && availabilityMatch && departmentMatch;
         });
@@ -1045,15 +1046,20 @@ function AppointmentsPageComponent() {
         }
     
         setFilteredDoctors(doctorsToSort);
+        if (department || query || hospital !== 'all') {
+            setSelectedDepartment(department);
+        }
     };
-    
-    useEffect(() => {
+
+     useEffect(() => {
         handleFilter(searchQuery, sortOption, advancedFilters, selectedDepartment, selectedHospital);
-    }, [sortOption, advancedFilters, selectedHospital, location, doctors, selectedDepartment]);
+    }, [sortOption, advancedFilters, selectedHospital, location, doctors]);
 
 
     const handleDepartmentSelect = (departmentValue: string) => {
-        setSelectedDepartment(departmentValue);
+        const newDepartment = departmentValue === 'all' ? null : departmentValue;
+        setSelectedDepartment(newDepartment);
+        handleFilter(searchQuery, sortOption, advancedFilters, newDepartment, selectedHospital);
     };
 
     const handleViewProfile = (doctor: any) => {
@@ -1185,8 +1191,8 @@ function AppointmentsPageComponent() {
     const clearDoctorSearch = () => {
         setSearchQuery('');
         setSelectedHospital('all');
-        setSelectedDepartment('all');
-        handleFilter('', 'recommended', { consultationType: [], gender: [], availableToday: false }, 'all', 'all');
+        setSelectedDepartment(null);
+        handleFilter('', 'recommended', { consultationType: [], gender: [], availableToday: false }, null, 'all');
     };
 
     const handleUpload = (appointmentId: number, prescriptionId: number, newImage: { url: string; dataAiHint: string }, labName: string, reportDate: Date) => {
@@ -1215,7 +1221,7 @@ function AppointmentsPageComponent() {
     
         const doctorSuggestions = hospitalDoctors.map(d => ({ type: 'Doctor', value: d.name, icon: StethoscopeIcon }));
         const hospitalSuggestions = (selectedHospital === 'all' ? Object.keys(hospitalsData) : [selectedHospital]).map(h => ({ type: 'Hospital', value: h, icon: Hospital }));
-        const departmentSuggestions = (selectedHospital === 'all' ? uniqueDepartments : uniqueDepartments.filter(dept => hospitalSpecialties.includes(dept.label))).map(d => ({ type: 'Department', value: d.label, icon: d.Icon }));
+        const departmentSuggestions = (selectedHospital === 'all' ? uniqueDepartments : uniqueDepartments.filter(dept => hospitalSpecialties.includes(dept.value))).map(d => ({ type: 'Department', value: d.label, icon: d.Icon }));
     
         return [...doctorSuggestions, ...hospitalSuggestions, ...departmentSuggestions];
     
@@ -1265,18 +1271,6 @@ function AppointmentsPageComponent() {
             return prev;
         });
     };
-
-    const groupedDoctors = useMemo(() => {
-        if (filteredDoctors.length === 0) return {};
-        return filteredDoctors.reduce((acc, doctor) => {
-            const specialty = doctor.specialty;
-            if (!acc[specialty]) {
-                acc[specialty] = [];
-            }
-            acc[specialty].push(doctor);
-            return acc;
-        }, {} as Record<string, typeof doctors>);
-    }, [filteredDoctors]);
     
     const AiDeepDiveDialog = ({ diseaseName, trigger }: { diseaseName: string; trigger: React.ReactNode }) => {
         const [isOpen, setIsOpen] = useState(false);
@@ -1329,6 +1323,8 @@ function AppointmentsPageComponent() {
             </div>
         );
     }
+
+    const showDoctorList = selectedDepartment || searchQuery || selectedHospital !== 'all';
 
     return (
         <div className="space-y-6">
@@ -1395,7 +1391,7 @@ function AppointmentsPageComponent() {
                                             </DialogContent>
                                         </Dialog>
                                     </div>
-                                    <Select value={selectedHospital} onValueChange={setSelectedHospital}>
+                                    <Select value={selectedHospital} onValueChange={(value) => { setSelectedHospital(value); handleFilter(searchQuery, sortOption, advancedFilters, selectedDepartment, value); }}>
                                         <SelectTrigger className="h-11 text-sm truncate border-2 border-black/20 dark:border-white/20">
                                             <div className="flex items-center gap-1 truncate">
                                                <Hospital className="h-4 w-4 text-muted-foreground flex-shrink-0" />
@@ -1482,73 +1478,72 @@ function AppointmentsPageComponent() {
                             </CardContent>
                         </Card>
                         
-                        <div>
-                             <div className="flex flex-wrap gap-2 mb-4">
-                                {uniqueDepartments.map(dep => (
-                                    <Button
-                                        key={dep.value}
-                                        variant={selectedDepartment === dep.value ? "default" : "outline"}
-                                        className="border-2 border-black/20 dark:border-white/20"
-                                        style={selectedDepartment === dep.value ? {backgroundColor: 'hsl(var(--nav-appointments))'} : {}}
-                                        onClick={() => handleDepartmentSelect(dep.value)}
-                                    >
-                                        <dep.Icon className={cn("mr-2 h-4 w-4", selectedDepartment !== dep.value && "text-muted-foreground")} />
-                                        {dep.label}
-                                    </Button>
-                                ))}
-                            </div>
-
-                            {Object.keys(groupedDoctors).length > 0 ? Object.entries(groupedDoctors).map(([specialty, doctorsInSpecialty]) => (
-                                <div key={specialty} className="mb-8">
-                                    <h2 className="text-xl font-bold mb-4">{specialty}</h2>
-                                    <div className="grid grid-cols-1 gap-4">
-                                        {doctorsInSpecialty.map((doctor, index) => (
-                                            <Card key={index} className="transition-shadow hover:shadow-md relative overflow-hidden border-2 border-black/20 dark:border-white/20">
-                                                {doctor.recommended && (
-                                                    <Badge className="absolute top-2 right-2 text-xs px-1.5 py-0.5 font-semibold z-10 border" variant="secondary">
-                                                        <Star className="h-3 w-3 mr-1 text-yellow-500 fill-yellow-400" />
-                                                        {t.recommended}
-                                                    </Badge>
-                                                )}
-                                                <CardContent className="p-4 space-y-3">
-                                                    <div className="flex flex-row items-center gap-4">
-                                                        <Avatar className="h-20 w-20 border flex-shrink-0" style={{borderColor: 'hsl(var(--nav-appointments))'}}>
-                                                            <AvatarImage src={doctor.avatar} data-ai-hint={doctor.dataAiHint} />
-                                                            <AvatarFallback className="text-lg">{doctor.name.split(' ').map(n => n[0]).join('')}</AvatarFallback>
-                                                        </Avatar>
-                                                        <div className="flex-1 space-y-0.5 min-w-0">
-                                                            <h3 className="font-bold text-lg leading-tight truncate">{doctor.name}</h3>
-                                                            <p style={{color: 'hsl(var(--nav-appointments))'}} className="font-semibold text-sm">{doctor.specialty}</p>
-                                                            <p className="text-xs text-muted-foreground">{doctor.experience} {t.yearsExp}</p>
-                                                            <p className="text-xs text-muted-foreground font-medium truncate">{doctor.hospital}</p>
-                                                        </div>
-                                                    </div>
-                                                    <div className="space-y-1.5 text-sm font-medium">
-                                                        <p className="text-xs"><strong className="font-bold text-foreground">{t.focus}</strong> <span className="text-muted-foreground">{doctor.mainDealing}</span></p>
-                                                        <p className="text-xs"><strong className="font-bold text-foreground">{t.surgeries}</strong> <span className="text-muted-foreground">{doctor.surgeries}</span></p>
-                                                        <p className="text-xs"><strong className="font-bold text-foreground">{t.availability}</strong> <span className="text-muted-foreground">{doctor.availability}</span></p>
-                                                    </div>
-                                                    <Separator />
-                                                     <div className="flex justify-between items-center gap-2">
-                                                        <p className="text-xl font-bold" style={{color: 'hsl(var(--nav-appointments))'}}>₹{doctor.opFee}</p>
-                                                        <div className="flex shrink-0 gap-2">
-                                                            <Button variant="outline" size="sm" onClick={() => handleViewProfile(doctor)} className="border-2 border-black/20 dark:border-white/20">{t.viewProfile}</Button>
-                                                            <Button size="sm" style={{backgroundColor: 'hsl(var(--nav-appointments))'}} onClick={() => handleBookAppointment(doctor)}>
-                                                                {t.book}
-                                                            </Button>
-                                                        </div>
-                                                    </div>
-                                                </CardContent>
-                                            </Card>
-                                        ))}
-                                    </div>
-                                </div>
-                            )) : (
-                                <div className="text-center p-8 text-muted-foreground">
-                                    <p>{t.noDoctorsFound}</p>
-                                </div>
-                            )}
+                        <div className="flex flex-wrap gap-2 mb-4">
+                            {uniqueDepartments.map(dep => (
+                                <Button
+                                    key={dep.value}
+                                    variant={selectedDepartment === dep.value ? "default" : "outline"}
+                                    className="border-2 border-black/20 dark:border-white/20"
+                                    style={selectedDepartment === dep.value ? {backgroundColor: 'hsl(var(--nav-appointments))'} : {}}
+                                    onClick={() => handleDepartmentSelect(dep.value)}
+                                >
+                                    <dep.Icon className={cn("mr-2 h-4 w-4", selectedDepartment !== dep.value && "text-muted-foreground")} />
+                                    {dep.label}
+                                </Button>
+                            ))}
                         </div>
+
+                        {showDoctorList ? (
+                             <div className="grid grid-cols-1 gap-4">
+                                {filteredDoctors.length > 0 ? filteredDoctors.map((doctor, index) => (
+                                    <Card key={index} className="transition-shadow hover:shadow-md relative overflow-hidden border-2 border-black/20 dark:border-white/20">
+                                        {doctor.recommended && (
+                                            <Badge className="absolute top-2 right-2 text-xs px-1.5 py-0.5 font-semibold z-10 border" variant="secondary">
+                                                <Star className="h-3 w-3 mr-1 text-yellow-500 fill-yellow-400" />
+                                                {t.recommended}
+                                            </Badge>
+                                        )}
+                                        <CardContent className="p-4 space-y-3">
+                                            <div className="flex flex-row items-center gap-4">
+                                                <Avatar className="h-20 w-20 border flex-shrink-0" style={{borderColor: 'hsl(var(--nav-appointments))'}}>
+                                                    <AvatarImage src={doctor.avatar} data-ai-hint={doctor.dataAiHint} />
+                                                    <AvatarFallback className="text-lg">{doctor.name.split(' ').map(n => n[0]).join('')}</AvatarFallback>
+                                                </Avatar>
+                                                <div className="flex-1 space-y-0.5 min-w-0">
+                                                    <h3 className="font-bold text-lg leading-tight truncate">{doctor.name}</h3>
+                                                    <p style={{color: 'hsl(var(--nav-appointments))'}} className="font-semibold text-sm">{doctor.specialty}</p>
+                                                    <p className="text-xs text-muted-foreground">{doctor.experience} {t.yearsExp}</p>
+                                                    <p className="text-xs text-muted-foreground font-medium truncate">{doctor.hospital}</p>
+                                                </div>
+                                            </div>
+                                            <div className="space-y-1.5 text-sm font-medium">
+                                                <p className="text-xs"><strong className="font-bold text-foreground">{t.focus}</strong> <span className="text-muted-foreground">{doctor.mainDealing}</span></p>
+                                                <p className="text-xs"><strong className="font-bold text-foreground">{t.surgeries}</strong> <span className="text-muted-foreground">{doctor.surgeries}</span></p>
+                                                <p className="text-xs"><strong className="font-bold text-foreground">{t.availability}</strong> <span className="text-muted-foreground">{doctor.availability}</span></p>
+                                            </div>
+                                            <Separator />
+                                             <div className="flex justify-between items-center gap-2">
+                                                <p className="text-xl font-bold" style={{color: 'hsl(var(--nav-appointments))'}}>₹{doctor.opFee}</p>
+                                                <div className="flex shrink-0 gap-2">
+                                                    <Button variant="outline" size="sm" onClick={() => handleViewProfile(doctor)} className="border-2 border-black/20 dark:border-white/20">{t.viewProfile}</Button>
+                                                    <Button size="sm" style={{backgroundColor: 'hsl(var(--nav-appointments))'}} onClick={() => handleBookAppointment(doctor)}>
+                                                        {t.book}
+                                                    </Button>
+                                                </div>
+                                            </div>
+                                        </CardContent>
+                                    </Card>
+                                )) : (
+                                    <div className="text-center p-8 text-muted-foreground">
+                                        <p>{t.noDoctorsFound}</p>
+                                    </div>
+                                )}
+                            </div>
+                        ) : (
+                            <div className="text-center p-8 text-muted-foreground border rounded-lg">
+                                <p>{t.selectDepartment}</p>
+                            </div>
+                        )}
                     </div>
                 </TabsContent>
                 <TabsContent value="history" className="mt-6">
@@ -1611,36 +1606,44 @@ function AppointmentsPageComponent() {
                              <div className="grid grid-cols-1 gap-6">
                                 {filteredAppointments.length > 0 ? filteredAppointments.map((appt: any, index) => (
                                     <Collapsible key={index} className="rounded-lg bg-background border-2 border-black/20 dark:border-white/20">
-                                        <CollapsibleTrigger asChild>
-                                             <div className="flex items-start p-4 cursor-pointer">
+                                        <div className="p-4 cursor-pointer" onClick={(e) => {
+                                            const target = e.target as HTMLElement;
+                                            if (!target.closest('button')) {
+                                                const trigger = e.currentTarget.querySelector('.collapsible-trigger-button') as HTMLElement;
+                                                trigger?.click();
+                                            }
+                                        }}>
+                                             <div className="flex items-start justify-between gap-2">
                                                 <div className="flex-1 min-w-0">
-                                                    <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-                                                        <h3 className="text-xl font-bold flex flex-wrap items-baseline">
-                                                          <span className="text-blue-600 dark:text-blue-400 mr-1">{index + 1}.</span> 
-                                                          {appt.problem}
-                                                          {appt.technicalName && <span className="text-sm text-muted-foreground font-semibold ml-2">({appt.technicalName})</span>}
-                                                        </h3>
-                                                        <div onClick={(e) => e.stopPropagation()}>
-                                                          <AiDeepDiveDialog
-                                                              diseaseName={appt.problem}
-                                                              trigger={
-                                                                  <Button variant="default" size="sm" className="h-7 text-xs bg-blue-600 hover:bg-blue-700 text-white w-full sm:w-auto">
-                                                                      <Sparkles className="mr-2 h-3 w-3" /> {t.allFollowUps}
-                                                                  </Button>
-                                                              }
-                                                          />
-                                                        </div>
-                                                    </div>
+                                                    <h3 className="text-xl font-bold flex flex-wrap items-baseline">
+                                                      <span className="text-blue-600 dark:text-blue-400 mr-1">{index + 1}.</span> 
+                                                      {appt.problem}
+                                                      {appt.technicalName && <span className="text-sm text-muted-foreground font-semibold ml-2">({appt.technicalName})</span>}
+                                                    </h3>
                                                     <div className="text-xs text-muted-foreground mt-2 space-y-1">
                                                         <p><strong>First visit:</strong> {format(new Date(appt.date), 'dd MMM, yyyy')}</p>
                                                         <p><strong>Doctor:</strong> {appt.initialDoctor} ({appt.specialty})</p>
                                                     </div>
                                                 </div>
-                                                <div className="ml-2 flex-shrink-0 pt-1">
-                                                    <ChevronDown className="h-6 w-6 transition-transform duration-200 [&[data-state=open]]:rotate-180" />
+                                                <div className="flex flex-col items-end gap-2 flex-shrink-0">
+                                                    <div onClick={(e) => e.stopPropagation()}>
+                                                      <AiDeepDiveDialog
+                                                          diseaseName={appt.problem}
+                                                          trigger={
+                                                              <Button variant="default" size="sm" className="h-7 text-xs bg-blue-600 hover:bg-blue-700 text-white w-full sm:w-auto">
+                                                                  <Sparkles className="mr-2 h-3 w-3" /> {t.allFollowUps}
+                                                              </Button>
+                                                          }
+                                                      />
+                                                    </div>
+                                                    <CollapsibleTrigger asChild>
+                                                        <Button variant="ghost" size="icon" className="h-8 w-8 collapsible-trigger-button">
+                                                            <ChevronDown className="h-6 w-6 transition-transform duration-200 [&[data-state=open]]:rotate-180" />
+                                                        </Button>
+                                                    </CollapsibleTrigger>
                                                 </div>
                                             </div>
-                                        </CollapsibleTrigger>
+                                        </div>
 
                                         <CollapsibleContent className="p-4 border-t space-y-4 bg-muted/20">
                                             <div className="flex justify-end items-center">
@@ -1906,3 +1909,5 @@ export default function AppointmentsPage() {
         </Suspense>
     )
 }
+
+    
