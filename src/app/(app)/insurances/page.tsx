@@ -4,7 +4,7 @@
 import React from "react";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Shield, Hospital, Search, Eye, EyeOff, Download, Printer, ShieldAlert, Upload, Loader2, FileUp, X, View, Sparkles, Users, FileText } from "lucide-react";
+import { Shield, Hospital, Search, Eye, EyeOff, Download, Printer, ShieldAlert, Upload, Loader2, FileUp, X, View, Sparkles, Users, FileText, Send } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogFooter, DialogDescription, DialogClose } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
@@ -280,6 +280,7 @@ export default function InsurancesPage() {
                             </div>
                         </DialogContent>
                     </Dialog>
+                    <Button variant="secondary" className="w-full sm:w-auto"><Send className="mr-2 h-4 w-4"/>Submit to Insurance</Button>
                 </CardFooter>
             </Card>
 
@@ -429,6 +430,7 @@ export default function InsurancesPage() {
                                     </div>
                                 </DialogContent>
                             </Dialog>
+                             <Button className="w-full sm:w-auto" style={{backgroundColor: 'hsl(var(--primary))'}}><Send className="mr-2 h-4 w-4"/>Submit to Aarogyamithra</Button>
                          </div>
                     </div>
                 </CardContent>
