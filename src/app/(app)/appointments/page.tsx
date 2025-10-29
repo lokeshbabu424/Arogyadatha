@@ -1,5 +1,4 @@
 
-
 'use client';
 
 import React, { useState, useMemo, useEffect, useTransition, useRef } from 'react';
@@ -88,21 +87,21 @@ const initialDoctors = [
 ];
 
 const departments = [
-    { value: "all", label: "All", Icon: StethoscopeIcon },
-    { value: "Cardiologist", label: "Cardiology", Icon: HeartPulse },
-    { value: "Orthopedic Surgeon", label: "Orthopedics", Icon: Bone },
-    { value: "Orthopaedics", label: "Orthopedics", Icon: Bone },
-    { value: "Neurologist", label: "Neurology", Icon: Brain },
-    { value: "Gynaecologist", label: "Gynaecology", Icon: HeartHandshake },
-    { value: "Pediatrician", label: "Pediatrics", Icon: Baby },
-    { value: "Dermatologist", label: "Dermatology", Icon: Bot },
-    { value: "Implantologist & Laser Specialist", label: "Dental", Icon: ToothIcon },
-    { value: "General Physician", label: "General", Icon: User },
-    { value: "Gastroenterologist", label: "Gastro", Icon: Leaf },
-    { value: "Nephrologist", label: "Nephrology", Icon: Shield },
-    { value: "Urologist", label: "Urology", Icon: Droplets },
-    { value: "Intensivist", label: "Intensive Care", Icon: StethoscopeIcon },
-    { value: "General Surgeon", label: "Surgery", Icon: Briefcase },
+    { value: "all", label: "All", telugu: "అన్నీ", Icon: StethoscopeIcon },
+    { value: "Cardiologist", label: "Cardiology", telugu: "కార్డియాలజీ", Icon: HeartPulse },
+    { value: "Orthopedic Surgeon", label: "Orthopedics", telugu: "ఆర్థోపెడిక్స్", Icon: Bone },
+    { value: "Orthopaedics", label: "Orthopedics", telugu: "ఆర్థోపెడిక్స్", Icon: Bone },
+    { value: "Neurologist", label: "Neurology", telugu: "న్యూరాలజీ", Icon: Brain },
+    { value: "Gynaecologist", label: "Gynaecology", telugu: "గైనకాలజీ", Icon: HeartHandshake },
+    { value: "Pediatrician", label: "Pediatrics", telugu: "పీడియాట్రిక్స్", Icon: Baby },
+    { value: "Dermatologist", label: "Dermatology", telugu: "డెర్మటాలజీ", Icon: Bot },
+    { value: "Implantologist & Laser Specialist", label: "Dental", telugu: "డెంటల్", Icon: ToothIcon },
+    { value: "General Physician", label: "General", telugu: "జనరల్", Icon: User },
+    { value: "Gastroenterologist", label: "Gastro", telugu: "గ్యాస్ట్రో", Icon: Leaf },
+    { value: "Nephrologist", label: "Nephrology", telugu: "నెఫ్రాలజీ", Icon: Shield },
+    { value: "Urologist", label: "Urology", telugu: "యూరాలజీ", Icon: Droplets },
+    { value: "Intensivist", label: "Intensive Care", telugu: "ఇంటెన్సివ్ కేర్", Icon: StethoscopeIcon },
+    { value: "General Surgeon", label: "Surgery", telugu: "సర్జరీ", Icon: Briefcase },
 ];
 
 const uniqueDepartments = Array.from(new Map(departments.map(item => [item.label, item])).values());
@@ -1525,19 +1524,27 @@ function AppointmentsPageComponent() {
                                 )}
                             </div>
                         ) : (
-                             <div className="flex flex-wrap gap-3 justify-center">
-                                {uniqueDepartments.map(dep => (
-                                    <Button
-                                        key={dep.value}
-                                        variant="outline"
-                                        className="flex items-center gap-2 px-3 py-2 h-auto border-2 border-black/20 dark:border-white/20"
-                                        onClick={() => handleDepartmentSelect(dep.value)}
-                                    >
-                                        <dep.Icon className="h-4 w-4 text-muted-foreground" />
-                                        <span className="font-semibold">{dep.label}</span>
-                                    </Button>
-                                ))}
-                            </div>
+                             <Card className="shadow-md border-2 border-foreground">
+                                <CardHeader>
+                                    <CardTitle className="text-lg font-semibold">{t.departments}</CardTitle>
+                                </CardHeader>
+                                <CardContent>
+                                    <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 gap-2">
+                                        {uniqueDepartments.map((dep) => (
+                                            <div
+                                                key={dep.value}
+                                                onClick={() => handleDepartmentSelect(dep.value)}
+                                                className="transition-colors hover:bg-background cursor-pointer h-full flex flex-col items-center justify-start text-center gap-1 p-2 rounded-lg"
+                                            >
+                                                <div className="p-3 rounded-full mb-1 bg-background">
+                                                    <dep.Icon className="h-6 w-6" style={{color: 'hsl(var(--nav-appointments))'}} />
+                                                </div>
+                                                <p className="font-bold text-xs leading-tight text-foreground">{language === 'en' ? dep.label : dep.telugu}</p>
+                                            </div>
+                                        ))}
+                                    </div>
+                                </CardContent>
+                            </Card>
                         )}
                     </div>
                 </TabsContent>
