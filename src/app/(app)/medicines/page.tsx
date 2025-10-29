@@ -541,7 +541,7 @@ export default function MyMedicinesPage() {
             <Tabs defaultValue="my-schedule" className="w-full">
                 <div className="sticky top-16 z-10 bg-background pt-2 pb-4 space-y-2">
                     <h1 className="text-xl font-bold text-center" style={{color: 'hsl(var(--nav-medicines))'}}>{t.title}</h1>
-                    <div className="border rounded-lg p-1 bg-muted">
+                    <div className="border-2 border-foreground shadow-md rounded-lg p-1 bg-muted">
                         <TabsList className="grid w-full grid-cols-2">
                             <TabsTrigger value="my-schedule" className="font-bold">{t.mySchedule}</TabsTrigger>
                             <TabsTrigger value="order-pharmacy" className="font-bold">{t.orderFromPharmacy}</TabsTrigger>

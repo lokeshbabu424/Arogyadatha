@@ -128,7 +128,7 @@ export default function BloodBankPage() {
             
             <Tabs defaultValue="donors" className="w-full">
                 <div className="sticky top-16 z-10 bg-background pt-2">
-                    <div className="border rounded-lg p-1 bg-muted">
+                    <div className="border-2 border-foreground shadow-md rounded-lg p-1 bg-muted">
                         <TabsList className="grid w-full grid-cols-2">
                             <TabsTrigger value="donors" className="font-bold">Blood Donors</TabsTrigger>
                             <TabsTrigger value="centers" className="font-bold">Blood Bank Centers</TabsTrigger>
