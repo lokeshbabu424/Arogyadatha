@@ -60,6 +60,7 @@ const prompt = ai.definePrompt({
           *   The diagnostic evidence is weak, missing, or contradictory.
           *   There is no record of failed conservative treatments before proposing a major surgery.
           *   The documentation seems generic or lacks specific patient details.
+          *   The 'Proposed Surgery' name is vague, misspelled, or not a standard medical term (e.g., 'stomach cut operation').
 
   3.  **Make a Decision:**
       *   If the evidence is overwhelming and justifies the surgery beyond any reasonable doubt, set 'decision' to 'APPROVED'.
@@ -67,7 +68,7 @@ const prompt = ai.definePrompt({
 
   4.  **Provide Clear, Evidence-Based Reasoning:**
       *   If APPROVED, cite the *specific* reports, dates, and doctor's notes that justify the procedure (e.g., "Approved because the patient history from Sep 2023 shows a FibroScan confirming severe cirrhosis, and the Jul 2024 follow-up explicitly states a transplant is the necessary next step due to encephalopathy.").
-      *   If FLAGGED, state exactly what is suspicious or missing (e.g., "Flagged because the uploaded document only mentions 'Knee Pain' but lacks a confirmatory MRI or an orthopedic surgeon's detailed report justifying a total knee replacement. The evidence is insufficient.").
+      *   If FLAGGED, state exactly what is suspicious or missing (e.g., "Flagged because the proposed surgery 'stomach cut opertaion' is not a recognized medical term. The uploaded document only mentions 'stomach pain' but lacks a confirmatory diagnosis like 'appendicitis' or a specific recommendation from a specialist. The evidence is insufficient to justify a surgical procedure.").
 
   Your primary goal is to prevent unnecessary procedures while allowing legitimate ones. Your analysis must be thorough and your reasoning defensible.
   `,

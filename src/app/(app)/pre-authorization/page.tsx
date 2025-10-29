@@ -14,6 +14,24 @@ import { previousAppointments } from '@/lib/appointments-data';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import Link from 'next/link';
 
+const surgeryOptions = [
+    "Appendectomy",
+    "CABG (Bypass Surgery)",
+    "Cataract Surgery",
+    "C-Section",
+    "Gallbladder Removal",
+    "Heart Valve Replacement",
+    "Hernia Repair",
+    "Hip Replacement",
+    "Hysterectomy",
+    "Kidney Stone Removal",
+    "Kidney Transplant",
+    "Knee Replacement",
+    "Liver Transplant",
+    "Stent (Angioplasty)",
+];
+
+
 export default function PreAuthorizationPage() {
     const [selectedProblem, setSelectedProblem] = useState('');
     const [proposedSurgery, setProposedSurgery] = useState('');
@@ -39,9 +57,18 @@ export default function PreAuthorizationPage() {
 
         setAnalysisResult(null);
         startTransition(async () => {
+            // Simulate document text content for the demo
+            const documentContent = type === 'new' ? `
+                Patient Name: Chinta Lokesh Babu
+                Age: 27
+                Doctor's Note: Patient reports severe stomach pain localized in the lower right quadrant. Physical examination shows rebound tenderness. Suspected acute appendicitis.
+                Recommendation: Immediate surgical consultation for appendectomy.
+            ` : undefined;
+
             const result = await preAuth({
                 healthProblem: healthProblem,
                 proposedSurgery: proposedSurgery,
+                documentContent: documentContent,
             });
             setAnalysisResult(result);
         });
@@ -90,13 +117,16 @@ export default function PreAuthorizationPage() {
                                 </div>
                                 <div className="space-y-2">
                                     <Label htmlFor="proposed-surgery-history">Proposed Surgery / Procedure</Label>
-                                    <Input
-                                        id="proposed-surgery-history"
-                                        placeholder="e.g., Liver Transplant, Knee Replacement"
-                                        value={proposedSurgery}
-                                        onChange={(e) => setProposedSurgery(e.target.value)}
-                                        className="border"
-                                    />
+                                     <Select onValueChange={setProposedSurgery} value={proposedSurgery}>
+                                        <SelectTrigger id="proposed-surgery-history" className="border">
+                                            <SelectValue placeholder="Select a standard procedure" />
+                                        </SelectTrigger>
+                                        <SelectContent>
+                                            {surgeryOptions.map(surgery => (
+                                                <SelectItem key={surgery} value={surgery}>{surgery}</SelectItem>
+                                            ))}
+                                        </SelectContent>
+                                    </Select>
                                 </div>
                             </CardContent>
                             <CardFooter>
@@ -122,13 +152,16 @@ export default function PreAuthorizationPage() {
                                 </div>
                                 <div className="space-y-2">
                                     <Label htmlFor="proposed-surgery-new">Proposed Surgery / Procedure</Label>
-                                    <Input
-                                        id="proposed-surgery-new"
-                                        placeholder="e.g., Appendectomy"
-                                        value={proposedSurgery}
-                                        onChange={(e) => setProposedSurgery(e.target.value)}
-                                        className="border"
-                                    />
+                                    <Select onValueChange={setProposedSurgery} value={proposedSurgery}>
+                                        <SelectTrigger id="proposed-surgery-new" className="border">
+                                            <SelectValue placeholder="Select a standard procedure" />
+                                        </SelectTrigger>
+                                        <SelectContent>
+                                            {surgeryOptions.map(surgery => (
+                                                <SelectItem key={surgery} value={surgery}>{surgery}</SelectItem>
+                                            ))}
+                                        </SelectContent>
+                                    </Select>
                                 </div>
                                 <div className="space-y-2">
                                     <Label htmlFor="documents">Supporting Documents *</Label>
@@ -162,7 +195,7 @@ export default function PreAuthorizationPage() {
             {isPending && (
                 <Card className="text-center p-8 border-2 border-foreground shadow-md">
                     <Loader2 className="h-12 w-12 text-muted-foreground animate-spin mx-auto"/>
-                    <h3 className="text-xl font-bold mt-4">Analyzing Patient History...</h3>
+                    <h3 className="text-xl font-bold mt-4">Analyzing Documents...</h3>
                     <p className="text-muted-foreground">The AI is cross-referencing all available reports, prescriptions, and doctor summaries for "{selectedProblem || newProblem}".</p>
                 </Card>
             )}
