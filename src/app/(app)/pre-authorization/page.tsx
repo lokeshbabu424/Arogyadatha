@@ -1,7 +1,8 @@
 
 'use client';
 
-import React, { useState, useTransition, useMemo } from 'react';
+import React, { useState, useTransition, useMemo, Suspense } from 'react';
+import { useSearchParams } from 'next/navigation';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -33,7 +34,11 @@ const surgeryOptions = [
 ];
 
 
-export default function PreAuthorizationPage() {
+function PreAuthPageComponent() {
+    const searchParams = useSearchParams();
+    const submissionType = searchParams.get('type');
+    const insuranceName = searchParams.get('name');
+
     const [selectedProblem, setSelectedProblem] = useState('');
     const [proposedSurgery, setProposedSurgery] = useState('');
     const [isPending, startTransition] = useTransition();
@@ -255,14 +260,18 @@ export default function PreAuthorizationPage() {
                     <CardDescription>Once the AI check is complete, submit the claim packet for final approval.</CardDescription>
                 </CardHeader>
                 <CardFooter className="flex-col sm:flex-row gap-2">
-                    <Button className="w-full sm:w-auto" disabled={isSubmissionDisabled} onClick={() => handleSubmission('aarogyamithra')}>
-                        {isSubmitting === 'aarogyamithra' ? <Loader2 className="mr-2 h-4 w-4 animate-spin"/> : <Send className="mr-2 h-4 w-4"/>}
-                        {isSubmitting === 'aarogyamithra' ? 'Submitting...' : 'Submit to Aarogyamithra'}
-                    </Button>
-                    <Button variant="secondary" className="w-full sm:w-auto" disabled={isSubmissionDisabled} onClick={() => handleSubmission('insurance')}>
-                        {isSubmitting === 'insurance' ? <Loader2 className="mr-2 h-4 w-4 animate-spin"/> : <Send className="mr-2 h-4 w-4"/>}
-                        {isSubmitting === 'insurance' ? 'Submitting...' : 'Submit to Insurance'}
-                    </Button>
+                    {submissionType === 'aarogyasri' && (
+                        <Button className="w-full sm:w-auto" disabled={isSubmissionDisabled} onClick={() => handleSubmission('aarogyamithra')}>
+                            {isSubmitting === 'aarogyamithra' ? <Loader2 className="mr-2 h-4 w-4 animate-spin"/> : <Send className="mr-2 h-4 w-4"/>}
+                            {isSubmitting === 'aarogyamithra' ? 'Submitting...' : 'Submit to Aarogyamithra'}
+                        </Button>
+                    )}
+                     {(submissionType === 'insurance' || !submissionType) && (
+                        <Button variant="secondary" className="w-full sm:w-auto" disabled={isSubmissionDisabled} onClick={() => handleSubmission('insurance')}>
+                            {isSubmitting === 'insurance' ? <Loader2 className="mr-2 h-4 w-4 animate-spin"/> : <Send className="mr-2 h-4 w-4"/>}
+                            {isSubmitting === 'insurance' ? 'Submitting...' : `Submit to ${insuranceName || 'Insurance'}`}
+                        </Button>
+                    )}
                 </CardFooter>
             </Card>
 
@@ -273,7 +282,7 @@ export default function PreAuthorizationPage() {
                     </CardHeader>
                     <CardContent className="space-y-2 text-sm">
                         <p><strong>Claim ID:</strong> {submissionStatus.id}</p>
-                        <p><strong>Submitted To:</strong> {submissionStatus.type === 'aarogyamithra' ? 'Aarogyasri (Aarogyamithra)' : 'Star Health Insurance'}</p>
+                        <p><strong>Submitted To:</strong> {submissionStatus.type === 'aarogyamithra' ? 'Aarogyasri (Aarogyamithra)' : (insuranceName || 'Insurance')}</p>
                         <p><strong>Claim Amount:</strong> {submissionStatus.amount}</p>
                         <p><strong>Status:</strong> <span className="font-bold text-yellow-600">{submissionStatus.status}</span></p>
                     </CardContent>
@@ -297,5 +306,14 @@ export default function PreAuthorizationPage() {
                 </CardContent>
             </Card>
         </div>
+    );
+}
+
+
+export default function PreAuthorizationPage() {
+    return (
+        <Suspense fallback={<div>Loading...</div>}>
+            <PreAuthPageComponent />
+        </Suspense>
     );
 }

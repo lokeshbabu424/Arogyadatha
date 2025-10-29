@@ -241,8 +241,8 @@ export default function InsurancesPage() {
                     </Dialog>
                 </CardContent>
                  <CardFooter className="flex-col sm:flex-row gap-2 border-t pt-4">
-                    <Button asChild style={{backgroundColor: 'hsl(var(--primary))'}} className="w-full sm:w-auto">
-                        <Link href="/pre-authorization">
+                    <Button asChild className="w-full sm:w-auto bg-green-600 hover:bg-green-700">
+                        <Link href="/pre-authorization?type=insurance&name=Star%20Health">
                             <Sparkles className="mr-2 h-4 w-4"/> AI Pre-Authorization
                         </Link>
                     </Button>
@@ -395,8 +395,8 @@ export default function InsurancesPage() {
                         )}
                         <Separator />
                          <div className="flex flex-col sm:flex-row gap-2">
-                             <Button asChild style={{backgroundColor: 'hsl(var(--primary))'}} className="w-full sm:w-auto">
-                                <Link href="/pre-authorization">
+                             <Button asChild className="w-full sm:w-auto bg-green-600 hover:bg-green-700">
+                                <Link href="/pre-authorization?type=aarogyasri">
                                     <Sparkles className="mr-2 h-4 w-4"/> AI Pre-Authorization
                                 </Link>
                              </Button>
