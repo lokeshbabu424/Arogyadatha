@@ -911,8 +911,7 @@ function AppointmentsPageComponent() {
     const [selectedHospital, setSelectedHospital] = useState(preselectedHospital || 'all');
     
     const [filteredDoctors, setFilteredDoctors] = useState<typeof doctors>([]);
-    const [showDoctorList, setShowDoctorList] = useState(false);
-    const [displayedDepartments, setDisplayedDepartments] = useState(uniqueDepartments);
+    const [selectedDepartment, setSelectedDepartment] = useState('all');
     const [showSearchDialog, setShowSearchDialog] = useState(false);
     
     // History filters and state
@@ -937,6 +936,8 @@ function AppointmentsPageComponent() {
     
     useEffect(() => {
         setIsClient(true);
+        // Initially show all doctors
+        handleFilter('', 'recommended', { consultationType: [], gender: [], availableToday: false });
     }, []);
 
     const [appointments, setAppointments] = useState(() => 
@@ -965,17 +966,6 @@ function AppointmentsPageComponent() {
         if (advancedFilters.availableToday) count++;
         return count;
     }, [sortOption, advancedFilters]);
-
-    useEffect(() => {
-        if (!selectedHospital || selectedHospital === 'all') {
-            setDisplayedDepartments(uniqueDepartments);
-        } else {
-            const hospitalDoctors = doctors.filter(d => d.hospital === selectedHospital);
-            const hospitalSpecialties = [...new Set(hospitalDoctors.map(d => d.specialty))];
-            const filteredDepts = uniqueDepartments.filter(dept => hospitalSpecialties.includes(dept.value) || hospitalSpecialties.includes(dept.label));
-            setDisplayedDepartments(filteredDepts);
-        }
-    }, [selectedHospital, doctors]);
 
     const handleSaveFollowUp = (apptIndex: number, followUp: any) => {
         setAppointments(prev => prev.map((appt, i) => {
@@ -1010,8 +1000,7 @@ function AppointmentsPageComponent() {
         setIsFormOpen(true);
     };
 
-    const handleFilter = (query = searchQuery, newSort = sortOption, newAdvanced = advancedFilters) => {
-        setShowDoctorList(true);
+    const handleFilter = (query = searchQuery, newSort = sortOption, newAdvanced = advancedFilters, department = selectedDepartment, hospital = selectedHospital) => {
         const lowercasedQuery = query.toLowerCase();
         
         let doctorsToSort = initialDoctors.filter(doctor => {
@@ -1020,7 +1009,7 @@ function AppointmentsPageComponent() {
             const hospitalMatch = doctor.hospital.toLowerCase().includes(lowercasedQuery);
             const searchMatch = nameMatch || hospitalMatch || specialtyMatch || lowercasedQuery === '';
             
-            const hospitalFilterMatch = !selectedHospital || selectedHospital === 'all' || doctor.hospital === selectedHospital;
+            const hospitalFilterMatch = hospital === 'all' || doctor.hospital === hospital;
     
             const locationString = location.village || location.mandal || location.district;
             const hospitalDetails = hospitalsData[doctor.hospital];
@@ -1029,8 +1018,10 @@ function AppointmentsPageComponent() {
             const consultationTypeMatch = newAdvanced.consultationType.length === 0 || newAdvanced.consultationType.includes(doctor.consultationType);
             const genderMatch = newAdvanced.gender.length === 0 || newAdvanced.gender.includes(doctor.gender) || doctor.gender === 'Both';
             const availabilityMatch = !newAdvanced.availableToday || doctor.availability.includes(format(new Date(), 'EEE'));
-    
-            return searchMatch && hospitalFilterMatch && locationMatch && consultationTypeMatch && genderMatch && availabilityMatch;
+            
+            const departmentMatch = department === 'all' || doctor.specialty === department;
+
+            return searchMatch && hospitalFilterMatch && locationMatch && consultationTypeMatch && genderMatch && availabilityMatch && departmentMatch;
         });
     
         switch (newSort) {
@@ -1057,22 +1048,13 @@ function AppointmentsPageComponent() {
     };
     
     useEffect(() => {
-        if(showDoctorList) {
-            handleFilter(searchQuery, sortOption, advancedFilters);
-        }
-    }, [sortOption, advancedFilters, selectedHospital, location, doctors]);
+        handleFilter(searchQuery, sortOption, advancedFilters, selectedDepartment, selectedHospital);
+    }, [sortOption, advancedFilters, selectedHospital, location, doctors, selectedDepartment]);
 
 
     const handleDepartmentSelect = (departmentValue: string) => {
-        setShowDoctorList(true);
-        const filtered = initialDoctors.filter(doctor => {
-            const hospitalFilterMatch = !selectedHospital || selectedHospital === 'all' || doctor.hospital === selectedHospital;
-            const departmentMatch = departmentValue === 'all' || doctor.specialty === departmentValue || (uniqueDepartments.find(d => d.value === departmentValue)?.label === doctor.specialty) || (uniqueDepartments.find(d => d.value === departmentValue)?.label === "Dental" && doctor.specialty.includes("Implantologist"));
-            return departmentMatch && hospitalFilterMatch;
-        });
-        setFilteredDoctors(filtered);
+        setSelectedDepartment(departmentValue);
     };
-
 
     const handleViewProfile = (doctor: any) => {
         setSelectedDoctor(doctor);
@@ -1200,16 +1182,11 @@ function AppointmentsPageComponent() {
         setFilterDate(undefined);
     };
 
-    const handleBackToDepartments = () => {
-        setShowDoctorList(false);
-        clearDoctorSearch();
-    };
-
     const clearDoctorSearch = () => {
         setSearchQuery('');
         setSelectedHospital('all');
-        handleFilter('', 'recommended', { consultationType: [], gender: [], availableToday: false });
-        setShowDoctorList(false);
+        setSelectedDepartment('all');
+        handleFilter('', 'recommended', { consultationType: [], gender: [], availableToday: false }, 'all', 'all');
     };
 
     const handleUpload = (appointmentId: number, prescriptionId: number, newImage: { url: string; dataAiHint: string }, labName: string, reportDate: Date) => {
@@ -1247,7 +1224,7 @@ function AppointmentsPageComponent() {
     const handleSearchSelect = (value: string) => {
         setSearchQuery(value);
         setShowSearchDialog(false);
-        handleFilter(value, sortOption, advancedFilters);
+        handleFilter(value, sortOption, advancedFilters, selectedDepartment, selectedHospital);
     };
     
     const handleOpenFilter = () => {
@@ -1260,7 +1237,7 @@ function AppointmentsPageComponent() {
     const handleApplyFilters = () => {
         setSortOption(tempSortOption);
         setAdvancedFilters(tempAdvancedFilters);
-        handleFilter(searchQuery, tempSortOption, tempAdvancedFilters);
+        handleFilter(searchQuery, tempSortOption, tempAdvancedFilters, selectedDepartment, selectedHospital);
         setFilterOpen(false);
     };
     
@@ -1288,6 +1265,18 @@ function AppointmentsPageComponent() {
             return prev;
         });
     };
+
+    const groupedDoctors = useMemo(() => {
+        if (filteredDoctors.length === 0) return {};
+        return filteredDoctors.reduce((acc, doctor) => {
+            const specialty = doctor.specialty;
+            if (!acc[specialty]) {
+                acc[specialty] = [];
+            }
+            acc[specialty].push(doctor);
+            return acc;
+        }, {} as Record<string, typeof doctors>);
+    }, [filteredDoctors]);
     
     const AiDeepDiveDialog = ({ diseaseName, trigger }: { diseaseName: string; trigger: React.ReactNode }) => {
         const [isOpen, setIsOpen] = useState(false);
@@ -1374,7 +1363,7 @@ function AppointmentsPageComponent() {
                                                         onValueChange={(value) => {
                                                             setSearchQuery(value);
                                                             if (value.trim() === '') {
-                                                                handleFilter('', sortOption, advancedFilters);
+                                                                handleFilter('', sortOption, advancedFilters, selectedDepartment, selectedHospital);
                                                             }
                                                         }}
                                                         onKeyDown={(e) => {
@@ -1493,83 +1482,73 @@ function AppointmentsPageComponent() {
                             </CardContent>
                         </Card>
                         
-                        {!showDoctorList ? (
-                            <Card className="border-2 border-black/20 dark:border-white/20">
-                                <CardHeader>
-                                    <CardTitle>{t.departments}</CardTitle>
-                                    <CardDescription>{t.selectDepartment}</CardDescription>
-                                </CardHeader>
-                                <CardContent>
-                                    <div className="grid grid-cols-4 sm:grid-cols-5 gap-4">
-                                        {displayedDepartments.filter(dep => dep.value !== 'all').map(dep => (
-                                            <div
-                                                key={dep.value}
-                                                className="flex flex-col items-center justify-center text-center gap-2 cursor-pointer hover:bg-primary/5 transition-colors p-2 rounded-lg"
-                                                onClick={() => handleDepartmentSelect(dep.value)}
-                                            >
-                                                <div className="p-3 rounded-full bg-primary/10">
-                                                     <dep.Icon className="h-6 w-6 text-primary" style={{color: 'hsl(var(--nav-appointments))'}} />
-                                                </div>
-                                                <p className="font-bold text-xs leading-tight">{dep.label}</p>
-                                            </div>
+                        <div>
+                             <div className="flex flex-wrap gap-2 mb-4">
+                                {uniqueDepartments.map(dep => (
+                                    <Button
+                                        key={dep.value}
+                                        variant={selectedDepartment === dep.value ? "default" : "outline"}
+                                        className="border-2 border-black/20 dark:border-white/20"
+                                        style={selectedDepartment === dep.value ? {backgroundColor: 'hsl(var(--nav-appointments))'} : {}}
+                                        onClick={() => handleDepartmentSelect(dep.value)}
+                                    >
+                                        <dep.Icon className={cn("mr-2 h-4 w-4", selectedDepartment !== dep.value && "text-muted-foreground")} />
+                                        {dep.label}
+                                    </Button>
+                                ))}
+                            </div>
+
+                            {Object.keys(groupedDoctors).length > 0 ? Object.entries(groupedDoctors).map(([specialty, doctorsInSpecialty]) => (
+                                <div key={specialty} className="mb-8">
+                                    <h2 className="text-xl font-bold mb-4">{specialty}</h2>
+                                    <div className="grid grid-cols-1 gap-4">
+                                        {doctorsInSpecialty.map((doctor, index) => (
+                                            <Card key={index} className="transition-shadow hover:shadow-md relative overflow-hidden border-2 border-black/20 dark:border-white/20">
+                                                {doctor.recommended && (
+                                                    <Badge className="absolute top-2 right-2 text-xs px-1.5 py-0.5 font-semibold z-10 border" variant="secondary">
+                                                        <Star className="h-3 w-3 mr-1 text-yellow-500 fill-yellow-400" />
+                                                        {t.recommended}
+                                                    </Badge>
+                                                )}
+                                                <CardContent className="p-4 space-y-3">
+                                                    <div className="flex flex-row items-center gap-4">
+                                                        <Avatar className="h-20 w-20 border flex-shrink-0" style={{borderColor: 'hsl(var(--nav-appointments))'}}>
+                                                            <AvatarImage src={doctor.avatar} data-ai-hint={doctor.dataAiHint} />
+                                                            <AvatarFallback className="text-lg">{doctor.name.split(' ').map(n => n[0]).join('')}</AvatarFallback>
+                                                        </Avatar>
+                                                        <div className="flex-1 space-y-0.5 min-w-0">
+                                                            <h3 className="font-bold text-lg leading-tight truncate">{doctor.name}</h3>
+                                                            <p style={{color: 'hsl(var(--nav-appointments))'}} className="font-semibold text-sm">{doctor.specialty}</p>
+                                                            <p className="text-xs text-muted-foreground">{doctor.experience} {t.yearsExp}</p>
+                                                            <p className="text-xs text-muted-foreground font-medium truncate">{doctor.hospital}</p>
+                                                        </div>
+                                                    </div>
+                                                    <div className="space-y-1.5 text-sm font-medium">
+                                                        <p className="text-xs"><strong className="font-bold text-foreground">{t.focus}</strong> <span className="text-muted-foreground">{doctor.mainDealing}</span></p>
+                                                        <p className="text-xs"><strong className="font-bold text-foreground">{t.surgeries}</strong> <span className="text-muted-foreground">{doctor.surgeries}</span></p>
+                                                        <p className="text-xs"><strong className="font-bold text-foreground">{t.availability}</strong> <span className="text-muted-foreground">{doctor.availability}</span></p>
+                                                    </div>
+                                                    <Separator />
+                                                     <div className="flex justify-between items-center gap-2">
+                                                        <p className="text-xl font-bold" style={{color: 'hsl(var(--nav-appointments))'}}>₹{doctor.opFee}</p>
+                                                        <div className="flex shrink-0 gap-2">
+                                                            <Button variant="outline" size="sm" onClick={() => handleViewProfile(doctor)} className="border-2 border-black/20 dark:border-white/20">{t.viewProfile}</Button>
+                                                            <Button size="sm" style={{backgroundColor: 'hsl(var(--nav-appointments))'}} onClick={() => handleBookAppointment(doctor)}>
+                                                                {t.book}
+                                                            </Button>
+                                                        </div>
+                                                    </div>
+                                                </CardContent>
+                                            </Card>
                                         ))}
                                     </div>
-                                </CardContent>
-                            </Card>
-                        ) : (
-                             <div>
-                                <div className="flex justify-between items-center mb-4">
-                                    <Button variant="outline" onClick={handleBackToDepartments} className="border-2 border-black/20 dark:border-white/20">
-                                        <ArrowLeft className="mr-2 h-4 w-4" /> {t.backToDepartments}
-                                    </Button>
                                 </div>
-                                <div className="grid grid-cols-1 gap-4">
-                                    {filteredDoctors.length > 0 ? filteredDoctors.map((doctor, index) => (
-                                        <Card key={index} className="transition-shadow hover:shadow-md relative overflow-hidden border-2 border-black/20 dark:border-white/20">
-                                            {doctor.recommended && (
-                                                <Badge className="absolute top-2 right-2 text-xs px-1.5 py-0.5 font-semibold z-10 border" variant="secondary">
-                                                    <Star className="h-3 w-3 mr-1 text-yellow-500 fill-yellow-400" />
-                                                    {t.recommended}
-                                                </Badge>
-                                            )}
-                                            <CardContent className="p-4 space-y-3">
-                                                <div className="flex flex-row items-center gap-4">
-                                                    <Avatar className="h-20 w-20 border flex-shrink-0" style={{borderColor: 'hsl(var(--nav-appointments))'}}>
-                                                        <AvatarImage src={doctor.avatar} data-ai-hint={doctor.dataAiHint} />
-                                                        <AvatarFallback className="text-lg">{doctor.name.split(' ').map(n => n[0]).join('')}</AvatarFallback>
-                                                    </Avatar>
-                                                    <div className="flex-1 space-y-0.5 min-w-0">
-                                                        <h3 className="font-bold text-lg leading-tight truncate">{doctor.name}</h3>
-                                                        <p style={{color: 'hsl(var(--nav-appointments))'}} className="font-semibold text-sm">{doctor.specialty}</p>
-                                                        <p className="text-xs text-muted-foreground">{doctor.experience} {t.yearsExp}</p>
-                                                        <p className="text-xs text-muted-foreground font-medium truncate">{doctor.hospital}</p>
-                                                    </div>
-                                                </div>
-                                                <div className="space-y-1.5 text-sm font-medium">
-                                                    <p className="text-xs"><strong className="font-bold text-foreground">{t.focus}</strong> <span className="text-muted-foreground">{doctor.mainDealing}</span></p>
-                                                    <p className="text-xs"><strong className="font-bold text-foreground">{t.surgeries}</strong> <span className="text-muted-foreground">{doctor.surgeries}</span></p>
-                                                    <p className="text-xs"><strong className="font-bold text-foreground">{t.availability}</strong> <span className="text-muted-foreground">{doctor.availability}</span></p>
-                                                </div>
-                                                <Separator />
-                                                 <div className="flex justify-between items-center gap-2">
-                                                    <p className="text-xl font-bold" style={{color: 'hsl(var(--nav-appointments))'}}>₹{doctor.opFee}</p>
-                                                    <div className="flex shrink-0 gap-2">
-                                                        <Button variant="outline" size="sm" onClick={() => handleViewProfile(doctor)} className="border-2 border-black/20 dark:border-white/20">{t.viewProfile}</Button>
-                                                        <Button size="sm" style={{backgroundColor: 'hsl(var(--nav-appointments))'}} onClick={() => handleBookAppointment(doctor)}>
-                                                            {t.book}
-                                                        </Button>
-                                                    </div>
-                                                </div>
-                                            </CardContent>
-                                        </Card>
-                                    )) : (
-                                        <div className="text-center p-8 text-muted-foreground">
-                                            <p>{t.noDoctorsFound}</p>
-                                        </div>
-                                    )}
+                            )) : (
+                                <div className="text-center p-8 text-muted-foreground">
+                                    <p>{t.noDoctorsFound}</p>
                                 </div>
-                            </div>
-                        )}
+                            )}
+                        </div>
                     </div>
                 </TabsContent>
                 <TabsContent value="history" className="mt-6">
