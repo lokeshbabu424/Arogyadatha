@@ -1,5 +1,4 @@
 
-
 'use client';
 
 import React, { useState, useMemo, useEffect, useTransition, useRef } from 'react';
@@ -1250,13 +1249,13 @@ function AppointmentsPageComponent() {
 
                 <TabsContent value="find-doctor" className="mt-6">
                     <div className="space-y-4">
-                        <Card className="border shadow-sm">
+                        <Card className="border shadow-sm border-slate-200 dark:border-slate-800">
                             <CardContent className="p-4 pt-4 space-y-4">
                                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                                     <div className="sm:col-span-1 md:col-span-1">
                                         <Dialog open={showSearchDialog} onOpenChange={setShowSearchDialog}>
                                             <DialogTrigger asChild>
-                                                <Button variant="outline" className="w-full h-11 justify-start text-muted-foreground text-sm border">
+                                                <Button variant="outline" className="w-full h-11 justify-start text-muted-foreground text-sm border-slate-200 dark:border-slate-800">
                                                     <Search className="mr-2 h-4 w-4 text-primary" style={{color: 'hsl(var(--nav-appointments))'}} />
                                                     {searchQuery || "Doctor, hospital..."}
                                                 </Button>
@@ -1302,7 +1301,7 @@ function AppointmentsPageComponent() {
                                         </Dialog>
                                     </div>
                                     <Select value={selectedHospital} onValueChange={setSelectedHospital}>
-                                        <SelectTrigger className="h-11 text-sm truncate border">
+                                        <SelectTrigger className="h-11 text-sm truncate border-slate-200 dark:border-slate-800">
                                             <div className="flex items-center gap-1 truncate">
                                                <Hospital className="h-4 w-4 text-muted-foreground flex-shrink-0" />
                                                <span className="truncate">
@@ -1327,7 +1326,7 @@ function AppointmentsPageComponent() {
                                     <div className='flex items-center gap-2'>
                                         <Dialog open={isFilterOpen} onOpenChange={setFilterOpen}>
                                             <DialogTrigger asChild>
-                                                <Button variant="outline" className="h-9 relative border" onClick={handleOpenFilter}>
+                                                <Button variant="outline" className="h-9 relative border-slate-200 dark:border-slate-800" onClick={handleOpenFilter}>
                                                     <SlidersHorizontal className="h-4 w-4 mr-1 sm:mr-2"/>
                                                     <span>Filters</span>
                                                     {activeFilterCount > 0 && (
@@ -1389,7 +1388,7 @@ function AppointmentsPageComponent() {
                         </Card>
                         
                         {!showDoctorList ? (
-                            <Card className="border shadow-sm">
+                            <Card className="border shadow-sm border-slate-200 dark:border-slate-800">
                                 <CardHeader>
                                     <CardTitle>Departments</CardTitle>
                                     <CardDescription>Select a department to find specialist doctors.</CardDescription>
@@ -1399,7 +1398,7 @@ function AppointmentsPageComponent() {
                                         {displayedDepartments.filter(dep => dep.value !== 'all').map(dep => (
                                             <div
                                                 key={dep.value}
-                                                className="flex flex-col items-center justify-center text-center gap-2 cursor-pointer hover:bg-primary/5 transition-colors"
+                                                className="flex flex-col items-center justify-center text-center gap-2 cursor-pointer hover:bg-primary/5 transition-colors p-2 rounded-lg"
                                                 onClick={() => handleDepartmentSelect(dep.value)}
                                             >
                                                 <div className="p-3 rounded-full bg-primary/10">
@@ -1414,13 +1413,13 @@ function AppointmentsPageComponent() {
                         ) : (
                              <div>
                                 <div className="flex justify-between items-center mb-4">
-                                    <Button variant="outline" onClick={handleBackToDepartments} className="border">
+                                    <Button variant="outline" onClick={handleBackToDepartments} className="border-slate-200 dark:border-slate-800">
                                         <ArrowLeft className="mr-2 h-4 w-4" /> Back to Departments
                                     </Button>
                                 </div>
                                 <div className="grid grid-cols-1 gap-4">
                                     {filteredDoctors.length > 0 ? filteredDoctors.map((doctor, index) => (
-                                        <Card key={index} className="transition-shadow hover:shadow-md relative overflow-hidden border">
+                                        <Card key={index} className="transition-shadow hover:shadow-md relative overflow-hidden border border-slate-200 dark:border-slate-800">
                                             {doctor.recommended && (
                                                 <Badge className="absolute top-2 right-2 text-xs px-1.5 py-0.5 font-semibold z-10 border" variant="secondary">
                                                     <Star className="h-3 w-3 mr-1 text-yellow-500 fill-yellow-400" />
@@ -1449,7 +1448,7 @@ function AppointmentsPageComponent() {
                                                  <div className="flex justify-between items-center gap-2">
                                                     <p className="text-xl font-bold" style={{color: 'hsl(var(--nav-appointments))'}}>₹{doctor.opFee}</p>
                                                     <div className="flex shrink-0 gap-2">
-                                                        <Button variant="outline" size="sm" onClick={() => handleViewProfile(doctor)} className="border">View Profile</Button>
+                                                        <Button variant="outline" size="sm" onClick={() => handleViewProfile(doctor)} className="border-slate-200 dark:border-slate-800">View Profile</Button>
                                                         <Button size="sm" style={{backgroundColor: 'hsl(var(--nav-appointments))'}} onClick={() => handleBookAppointment(doctor)}>
                                                             Book
                                                         </Button>
@@ -1468,7 +1467,7 @@ function AppointmentsPageComponent() {
                     </div>
                 </TabsContent>
                 <TabsContent value="history" className="mt-6">
-                     <Card className="border shadow-sm">
+                     <Card className="border shadow-sm border-slate-200 dark:border-slate-800">
                         <CardHeader>
                              <div className="flex items-center gap-2">
                                 <History className="h-6 w-6"/>
@@ -1480,13 +1479,13 @@ function AppointmentsPageComponent() {
                                     <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
                                     <Input 
                                         placeholder="Search by name, problem..." 
-                                        className="pl-10 border"
+                                        className="pl-10 border-slate-200 dark:border-slate-800"
                                         value={historySearchTerm}
                                         onChange={(e) => setHistorySearchTerm(e.target.value)}
                                     />
                                 </div>
                                 <Select value={filterDoctor} onValueChange={setFilterDoctor}>
-                                    <SelectTrigger className="border">
+                                    <SelectTrigger className="border-slate-200 dark:border-slate-800">
                                         <SelectValue placeholder="All Doctors" />
                                     </SelectTrigger>
                                     <SelectContent>
@@ -1498,7 +1497,7 @@ function AppointmentsPageComponent() {
                                     <Button
                                         variant={"outline"}
                                         className={cn(
-                                        "justify-start text-left font-normal border",
+                                        "justify-start text-left font-normal border-slate-200 dark:border-slate-800",
                                         !filterDate && "text-muted-foreground"
                                         )}
                                     >
@@ -1526,11 +1525,11 @@ function AppointmentsPageComponent() {
                         <CardContent>
                              <div className="grid grid-cols-1 gap-6">
                                 {filteredAppointments.length > 0 ? filteredAppointments.map((appt: any, index) => (
-                                    <Collapsible key={index} className="rounded-lg bg-background border shadow-sm">
+                                    <Collapsible key={index} className="rounded-lg bg-background border shadow-sm border-slate-200 dark:border-slate-800">
                                         <div className="p-4">
                                             <div className="flex justify-between items-start w-full">
                                                 <CollapsibleTrigger asChild>
-                                                    <button className="flex-1 flex items-start gap-3 cursor-pointer min-w-0 text-left">
+                                                    <div className="flex-1 flex items-start gap-3 cursor-pointer min-w-0 text-left">
                                                         <span className="text-2xl font-bold text-blue-900 dark:text-blue-400">{filteredAppointments.indexOf(appt) + 1})</span>
                                                         <div>
                                                             <p className="text-xl font-bold">{appt.problem}</p>
@@ -1540,17 +1539,21 @@ function AppointmentsPageComponent() {
                                                             <div className="text-base font-semibold text-muted-foreground mt-1">{appt.specialty}</div>
                                                             <div className="text-sm text-muted-foreground mt-1 flex items-center gap-2"><Calendar className="h-4 w-4"/> First seen: {appt.date} by {appt.initialDoctor}</div>
                                                         </div>
-                                                    </button>
+                                                    </div>
                                                 </CollapsibleTrigger>
                                                 <div className="flex items-center flex-shrink-0">
-                                                    <AiDeepDiveDialog
-                                                        diseaseName={appt.problem}
-                                                        trigger={
-                                                            <Button variant="ghost" size="icon" className="h-6 w-6">
-                                                                <Sparkles className="h-4 w-4 text-blue-600" />
-                                                            </Button>
-                                                        }
-                                                    />
+                                                    <CollapsibleTrigger asChild>
+                                                        <button>
+                                                            <AiDeepDiveDialog
+                                                                diseaseName={appt.problem}
+                                                                trigger={
+                                                                    <Button variant="ghost" size="icon" className="h-6 w-6">
+                                                                        <Sparkles className="h-4 w-4 text-blue-600" />
+                                                                    </Button>
+                                                                }
+                                                            />
+                                                        </button>
+                                                    </CollapsibleTrigger>
                                                     <CollapsibleTrigger asChild>
                                                         <Button variant="ghost" size="icon" className="h-8 w-8">
                                                             <ChevronDown className="h-6 w-6 transition-transform duration-200 [&[data-state=open]]:rotate-180 flex-shrink-0 mt-1" />
@@ -1561,7 +1564,7 @@ function AppointmentsPageComponent() {
                                         </div>
                                         <CollapsibleContent className="p-4 border-t space-y-4 bg-muted/20">
                                             <div className="flex justify-end items-center">
-                                                <Button size="sm" onClick={() => handleOpenForm(index)} className="border">
+                                                <Button size="sm" onClick={() => handleOpenForm(index)} className="border-slate-200 dark:border-slate-800">
                                                     <PlusCircle className="mr-2 h-4 w-4" /> Add Follow-up
                                                 </Button>
                                             </div>
@@ -1579,7 +1582,7 @@ function AppointmentsPageComponent() {
                                                                     </div>
                                                                  </div>
                                                             ) : (
-                                                                <Collapsible className="p-4 border bg-background rounded-lg">
+                                                                <Collapsible className="p-4 border bg-background rounded-lg border-slate-200 dark:border-slate-800">
                                                                     <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 mb-2">
                                                                         <div>
                                                                              <p className="text-lg font-bold">
@@ -1598,7 +1601,7 @@ function AppointmentsPageComponent() {
                                                                         </CollapsibleTrigger>
                                                                         <UploadDialog
                                                                             trigger={
-                                                                                <Button variant="outline" size="sm" className="border">
+                                                                                <Button variant="outline" size="sm" className="border-slate-200 dark:border-slate-800">
                                                                                     <Upload className="mr-2 h-4 w-4" /> Upload
                                                                                 </Button>
                                                                             }
@@ -1606,12 +1609,12 @@ function AppointmentsPageComponent() {
                                                                             prescriptionId={pIndex}
                                                                             onUpload={handleUpload}
                                                                         />
-                                                                        <Button variant="outline" size="sm" onClick={() => handleOpenForm(index, pIndex)} className="border">
+                                                                        <Button variant="outline" size="sm" onClick={() => handleOpenForm(index, pIndex)} className="border-slate-200 dark:border-slate-800">
                                                                             <Pencil className="mr-2 h-4 w-4" /> Edit
                                                                         </Button>
                                                                         <AlertDialog>
                                                                             <AlertDialogTrigger asChild>
-                                                                                <Button variant="outline" size="sm" className="text-destructive border-destructive/50 hover:bg-destructive/10 hover:text-destructive border">
+                                                                                <Button variant="outline" size="sm" className="text-destructive border-destructive/50 hover:bg-destructive/10 hover:text-destructive border-slate-200 dark:border-slate-800">
                                                                                     <Trash2 className="mr-2 h-4 w-4" /> Delete
                                                                                 </Button>
                                                                             </AlertDialogTrigger>
@@ -1660,7 +1663,7 @@ function AppointmentsPageComponent() {
                                                                                 <h4 className="font-bold text-base underline">Lab Reports</h4>
                                                                                 <div className="space-y-2">
                                                                                     {item.details.map((detail: any, i: number) => (
-                                                                                        <div key={i} className="flex items-center justify-between p-2 rounded-lg bg-background border">
+                                                                                        <div key={i} className="flex items-center justify-between p-2 rounded-lg bg-background border border-slate-200 dark:border-slate-800">
                                                                                             <p className="font-semibold text-sm">{detail.name}</p>
                                                                                             <div className="flex items-center gap-2">
                                                                                                 <Badge variant={getReportStatusBadge(detail.status)}>{detail.status}</Badge>
@@ -1685,7 +1688,7 @@ function AppointmentsPageComponent() {
                                         </CollapsibleContent>
                                     </Collapsible>
                                 )) : (
-                                    <div className="text-center p-8 text-muted-foreground border rounded-lg">No appointments match your filters.</div>
+                                    <div className="text-center p-8 text-muted-foreground border rounded-lg border-slate-200 dark:border-slate-800">No appointments match your filters.</div>
                                 )}
                             </div>
                         </CardContent>
@@ -1760,7 +1763,7 @@ function AppointmentsPageComponent() {
                                     </div>
                                 </div>
                                 <div className="flex justify-end gap-2">
-                                    <Button variant="outline" onClick={() => handleShare(selectedDoctor)} disabled={isSharing} className="border">
+                                    <Button variant="outline" onClick={() => handleShare(selectedDoctor)} disabled={isSharing} className="border-slate-200 dark:border-slate-800">
                                         {isSharing ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Copy className="mr-2 h-4 w-4" />}
                                         {isSharing ? 'Copying...' : 'Copy Details'}
                                     </Button>
@@ -1823,3 +1826,5 @@ export default function AppointmentsPage() {
         </Suspense>
     )
 }
+
+    
