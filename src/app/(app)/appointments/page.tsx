@@ -154,7 +154,7 @@ function UploadDialog({ onUpload, trigger, appointmentId, prescriptionId }: { on
 
     return (
         <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
-            <DialogTrigger asChild onClick={() => setIsDialogOpen(true)}>
+            <DialogTrigger asChild onClick={(e) => { e.stopPropagation(); setIsDialogOpen(true); }}>
                 {trigger}
             </DialogTrigger>
             <DialogContent>
@@ -246,7 +246,7 @@ function ReportAnalysisDialog({ report, trigger, children }: { report: any, trig
 
     return (
         <Dialog open={isOpen} onOpenChange={setIsOpen}>
-            <DialogTrigger asChild onClick={handleOpen}>
+            <DialogTrigger asChild onClick={(e) => { e.stopPropagation(); handleOpen(); }}>
                 {trigger || children}
             </DialogTrigger>
             <DialogContent className="sm:max-w-4xl">
@@ -324,7 +324,7 @@ function ViewReportDialog({ report, trigger, children }: { report: any; trigger?
     const [isOpen, setIsOpen] = useState(false);
     return (
         <Dialog open={isOpen} onOpenChange={setIsOpen}>
-            <DialogTrigger asChild onClick={() => setIsOpen(true)}>
+            <DialogTrigger asChild onClick={(e) => { e.stopPropagation(); setIsOpen(true); }}>
                 {trigger || children}
             </DialogTrigger>
             <DialogContent className="sm:max-w-2xl">
@@ -1294,7 +1294,8 @@ function AppointmentsPageComponent() {
         const [isPending, startTransition] = useTransition();
         const [result, setResult] = useState<DeepDiveOutput | null>(null);
 
-        const handleOpen = () => {
+        const handleOpen = (e: React.MouseEvent) => {
+            e.stopPropagation(); // Prevent the collapsible from toggling
             setIsOpen(true);
             if (!result) { // Only fetch if no result yet
                 startTransition(async () => {
@@ -1631,37 +1632,36 @@ function AppointmentsPageComponent() {
                              <div className="grid grid-cols-1 gap-6">
                                 {filteredAppointments.length > 0 ? filteredAppointments.map((appt: any, index) => (
                                     <Collapsible key={index} className="rounded-lg bg-background border-2 border-black/20 dark:border-white/20">
-                                        <div className="flex items-start p-4">
-                                            <div className="flex-1 min-w-0">
-                                                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-                                                    <h3 className="text-xl font-bold truncate">
-                                                        <span className="text-blue-600 dark:text-blue-400">{index + 1}.</span> {appt.problem}
-                                                    </h3>
-                                                    <AiDeepDiveDialog
-                                                        diseaseName={appt.problem}
-                                                        trigger={
-                                                            <Button variant="default" size="sm" className="h-7 text-xs bg-blue-600 hover:bg-blue-700 text-white w-full sm:w-fit">
-                                                                <Sparkles className="mr-2 h-3 w-3" /> {t.allFollowUps}
-                                                            </Button>
-                                                        }
-                                                    />
+                                        <CollapsibleTrigger asChild>
+                                             <div className="flex items-start p-4 cursor-pointer">
+                                                <div className="flex-1 min-w-0">
+                                                    <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                                                        <h3 className="text-xl font-bold flex flex-wrap items-baseline">
+                                                          <span className="text-blue-600 dark:text-blue-400 mr-1">{index + 1}.</span> 
+                                                          {appt.problem}
+                                                          {appt.technicalName && <span className="text-sm text-muted-foreground font-semibold ml-2">({appt.technicalName})</span>}
+                                                        </h3>
+                                                        <div onClick={(e) => e.stopPropagation()}>
+                                                          <AiDeepDiveDialog
+                                                              diseaseName={appt.problem}
+                                                              trigger={
+                                                                  <Button variant="default" size="sm" className="h-7 text-xs bg-blue-600 hover:bg-blue-700 text-white w-full sm:w-auto">
+                                                                      <Sparkles className="mr-2 h-3 w-3" /> {t.allFollowUps}
+                                                                  </Button>
+                                                              }
+                                                          />
+                                                        </div>
+                                                    </div>
+                                                    <div className="text-xs text-muted-foreground mt-2 space-y-1">
+                                                        <p><strong>First visit:</strong> {format(new Date(appt.date), 'dd MMM, yyyy')}</p>
+                                                        <p><strong>Doctor:</strong> {appt.initialDoctor} ({appt.specialty})</p>
+                                                    </div>
                                                 </div>
-                                                <p className="text-sm text-muted-foreground font-semibold mt-1">{appt.technicalName}</p>
-                                                <div className="text-xs text-muted-foreground mt-2 space-y-1">
-                                                    <p>
-                                                        <strong>First visit:</strong> {format(new Date(appt.date), 'dd MMM, yyyy')}
-                                                    </p>
-                                                    <p>
-                                                        <strong>Doctor:</strong> {appt.initialDoctor} ({appt.specialty})
-                                                    </p>
+                                                <div className="ml-2 flex-shrink-0 pt-1">
+                                                    <ChevronDown className="h-6 w-6 transition-transform duration-200 [&[data-state=open]]:rotate-180" />
                                                 </div>
                                             </div>
-                                            <CollapsibleTrigger asChild>
-                                                <Button variant="ghost" size="icon" className="h-8 w-8 ml-2 flex-shrink-0">
-                                                    <ChevronDown className="h-6 w-6 transition-transform duration-200 [&[data-state=open]]:rotate-180" />
-                                                </Button>
-                                            </CollapsibleTrigger>
-                                        </div>
+                                        </CollapsibleTrigger>
 
                                         <CollapsibleContent className="p-4 border-t space-y-4 bg-muted/20">
                                             <div className="flex justify-end items-center">
@@ -1710,12 +1710,12 @@ function AppointmentsPageComponent() {
                                                                             prescriptionId={pIndex}
                                                                             onUpload={handleUpload}
                                                                         />
-                                                                        <Button variant="outline" size="sm" onClick={() => handleOpenForm(index, pIndex)} className="border-2 border-black/20 dark:border-white/20">
+                                                                        <Button variant="outline" size="sm" onClick={(e) => { e.stopPropagation(); handleOpenForm(index, pIndex); }} className="border-2 border-black/20 dark:border-white/20">
                                                                             <Pencil className="mr-2 h-4 w-4" /> {t.edit}
                                                                         </Button>
                                                                         <AlertDialog>
                                                                             <AlertDialogTrigger asChild>
-                                                                                <Button variant="outline" size="sm" className="text-destructive border-destructive/50 hover:bg-destructive/10 hover:text-destructive">
+                                                                                <Button variant="outline" size="sm" className="text-destructive border-destructive/50 hover:bg-destructive/10 hover:text-destructive" onClick={(e) => e.stopPropagation()}>
                                                                                     <Trash2 className="mr-2 h-4 w-4" /> {t.delete}
                                                                                 </Button>
                                                                             </AlertDialogTrigger>
@@ -1753,7 +1753,7 @@ function AppointmentsPageComponent() {
                                                                                 <h4 className="font-bold text-base underline">Prescriptions</h4>
                                                                                 <div className="flex flex-wrap gap-2">
                                                                                     {item.prescriptionImages.map((img: {url: string, dataAiHint: string}, i: number) => (
-                                                                                        <Image key={i} src={img.url} alt={`Prescription ${i+1}`} width={80} height={110} data-ai-hint={img.dataAiHint} className="rounded-md border-2 border-black/20 dark:border-white/20 cursor-pointer" onClick={() => setZoomedImage(img.url)} />
+                                                                                        <Image key={i} src={img.url} alt={`Prescription ${i+1}`} width={80} height={110} data-ai-hint={img.dataAiHint} className="rounded-md border-2 border-black/20 dark:border-white/20 cursor-pointer" onClick={(e) => { e.stopPropagation(); setZoomedImage(img.url); }} />
                                                                                     ))}
                                                                                 </div>
                                                                             </div>
