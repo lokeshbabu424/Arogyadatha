@@ -8,11 +8,12 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
-import { Sparkles, Loader2, CheckCircle, XCircle, Info, FileText, Upload, Phone, ShieldAlert, BookOpen } from "lucide-react";
+import { Sparkles, Loader2, CheckCircle, XCircle, Info, FileText, Upload, Phone, ShieldAlert, BookOpen, User, Calendar, Briefcase, Bot, Paperclip, Send } from "lucide-react";
 import { preAuth, PreAuthOutput } from '@/ai/flows/ai-pre-auth';
 import { previousAppointments } from '@/lib/appointments-data';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import Link from 'next/link';
+import { Separator } from '@/components/ui/separator';
 
 const surgeryOptions = [
     "Appendectomy",
@@ -39,6 +40,9 @@ export default function PreAuthorizationPage() {
     const [analysisResult, setAnalysisResult] = useState<PreAuthOutput | null>(null);
     const [newProblem, setNewProblem] = useState('');
     const [fileName, setFileName] = useState('');
+    const [isSubmitting, setIsSubmitting] = useState<'aarogyamithra' | 'insurance' | null>(null);
+    const [submissionStatus, setSubmissionStatus] = useState<any>(null);
+
 
     const problems = useMemo(() => {
         return previousAppointments.map(appt => appt.problem);
@@ -50,17 +54,17 @@ export default function PreAuthorizationPage() {
 
         if (!healthProblem || !proposedSurgery) return;
         if (type === 'new' && !fileName) {
-            // In a real app, you'd show a toast here.
             alert("Please upload supporting documents for a new problem.");
             return;
         }
-
+        
         setAnalysisResult(null);
+        setSubmissionStatus(null);
+        setIsSubmitting(null);
+
         startTransition(async () => {
-            // Simulate document text content for the demo
             const documentContent = type === 'new' ? `
-                Patient Name: Chinta Lokesh Babu
-                Age: 27
+                Patient Name: Chinta Lokesh Babu, Age: 27
                 Doctor's Note: Patient reports severe stomach pain localized in the lower right quadrant. Physical examination shows rebound tenderness. Suspected acute appendicitis.
                 Recommendation: Immediate surgical consultation for appendectomy.
             ` : undefined;
@@ -72,6 +76,20 @@ export default function PreAuthorizationPage() {
             });
             setAnalysisResult(result);
         });
+    };
+    
+    const handleSubmission = (type: 'aarogyamithra' | 'insurance') => {
+        setIsSubmitting(type);
+        setTimeout(() => {
+            setSubmissionStatus({
+                type: type,
+                id: `CLAIM-${Date.now()}`,
+                amount: `₹${(Math.random() * 200000 + 50000).toFixed(0)}`,
+                status: 'Pending Approval',
+                date: new Date().toISOString()
+            });
+            setIsSubmitting(null);
+        }, 1500);
     };
 
     return (
@@ -203,43 +221,53 @@ export default function PreAuthorizationPage() {
             {analysisResult && (
                 <Card className="border-2 border-foreground shadow-md">
                     <CardHeader>
-                        <CardTitle>AI Analysis Result</CardTitle>
+                        <CardTitle>AI Analysis Result & Claim Packet</CardTitle>
                     </CardHeader>
                     <CardContent className="space-y-4">
-                        {analysisResult.decision === 'APPROVED' ? (
-                            <Alert className="bg-green-50 border-green-200 text-green-800 [&>svg]:text-green-600">
-                                <CheckCircle className="h-4 w-4" />
-                                <AlertTitle className="font-extrabold text-lg">APPROVED</AlertTitle>
-                                <AlertDescription>
-                                    The proposed surgery appears to be medically justified based on the available documents.
-                                </AlertDescription>
-                            </Alert>
-                        ) : (
-                             <Alert variant="destructive" className="bg-red-50 border-red-200 text-red-800 [&>svg]:text-red-600">
-                                <XCircle className="h-4 w-4" />
-                                <AlertTitle className="font-extrabold text-lg">FLAGGED FOR REVIEW</AlertTitle>
-                                <AlertDescription>
-                                    The proposed surgery may not be fully supported by the patient's documented history. Manual review is recommended.
-                                </AlertDescription>
-                            </Alert>
-                        )}
-                        <div className="space-y-2 pt-4">
-                            <h3 className="font-semibold flex items-center gap-2"><FileText /> AI Reasoning:</h3>
-                            <p className="text-muted-foreground text-sm p-3 bg-muted/40 border rounded-lg">{analysisResult.reasoning}</p>
+                        <div className="p-4 rounded-lg border bg-muted/30">
+                            <h3 className="font-bold text-lg mb-4">Pre-Authorization Summary</h3>
+                            <div className="space-y-3 text-sm">
+                                <div className="flex items-center gap-2"><User className="h-4 w-4 text-muted-foreground"/> Patient: <span className="font-semibold">Chinta Lokesh Babu (PAT001)</span></div>
+                                <div className="flex items-center gap-2"><Briefcase className="h-4 w-4 text-muted-foreground"/> Health Problem: <span className="font-semibold">{selectedProblem || newProblem}</span></div>
+                                <div className="flex items-center gap-2"><Bot className="h-4 w-4 text-muted-foreground"/> Proposed Surgery: <span className="font-semibold">{proposedSurgery}</span></div>
+                                <div className="flex items-center gap-2"><Paperclip className="h-4 w-4 text-muted-foreground"/> Supporting Evidence: <span className="font-semibold">{fileName ? `Uploaded Document (${fileName})` : 'From Patient History'}</span></div>
+                                <Separator className="my-3"/>
+                                <div className="flex items-start gap-2">
+                                    <div className="mt-1">
+                                        {analysisResult.decision === 'APPROVED' ? <CheckCircle className="h-4 w-4 text-green-500"/> : <XCircle className="h-4 w-4 text-red-500"/>}
+                                    </div>
+                                    <div>
+                                        <p className="font-bold">AI Necessity Check: <span className={analysisResult.decision === 'APPROVED' ? 'text-green-600' : 'text-red-600'}>{analysisResult.decision}</span></p>
+                                        <p className="text-xs text-muted-foreground">{analysisResult.reasoning}</p>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                     </CardContent>
-                    <CardFooter>
-                         <Alert>
-                            <Info className="h-4 w-4" />
-                            <AlertTitle>Next Steps</AlertTitle>
-                            <AlertDescription>
-                                {analysisResult.decision === 'APPROVED' 
-                                    ? "You can proceed with submitting this claim to Aarogyasri. This AI approval is attached to the audit trail."
-                                    : "This case will be automatically forwarded for a mandatory second opinion from two independent doctors on the Arogyadhatha network."
-                                }
-                            </AlertDescription>
-                        </Alert>
+                     <CardFooter className="flex-col sm:flex-row gap-2">
+                        <Button className="w-full sm:w-auto" disabled={!!isSubmitting} onClick={() => handleSubmission('aarogyamithra')}>
+                            {isSubmitting === 'aarogyamithra' ? <Loader2 className="mr-2 h-4 w-4 animate-spin"/> : <Send className="mr-2 h-4 w-4"/>}
+                            {isSubmitting === 'aarogyamithra' ? 'Submitting...' : 'Submit to Aarogyamithra'}
+                        </Button>
+                        <Button variant="secondary" className="w-full sm:w-auto" disabled={!!isSubmitting} onClick={() => handleSubmission('insurance')}>
+                            {isSubmitting === 'insurance' ? <Loader2 className="mr-2 h-4 w-4 animate-spin"/> : <Send className="mr-2 h-4 w-4"/>}
+                            {isSubmitting === 'insurance' ? 'Submitting...' : 'Submit to Insurance'}
+                        </Button>
                     </CardFooter>
+                </Card>
+            )}
+
+            {submissionStatus && (
+                <Card className="border-2 border-green-500 bg-green-50/50">
+                    <CardHeader>
+                        <CardTitle className="text-green-700 flex items-center gap-2"><CheckCircle /> Claim Submitted</CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-2 text-sm">
+                        <p><strong>Claim ID:</strong> {submissionStatus.id}</p>
+                        <p><strong>Submitted To:</strong> {submissionStatus.type === 'aarogyamithra' ? 'Aarogyasri (Aarogyamithra)' : 'Star Health Insurance'}</p>
+                        <p><strong>Claim Amount:</strong> {submissionStatus.amount}</p>
+                        <p><strong>Status:</strong> <span className="font-bold text-yellow-600">{submissionStatus.status}</span></p>
+                    </CardContent>
                 </Card>
             )}
 
