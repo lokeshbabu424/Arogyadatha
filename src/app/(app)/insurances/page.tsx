@@ -241,7 +241,11 @@ export default function InsurancesPage() {
                     </Dialog>
                 </CardContent>
                  <CardFooter className="flex-col sm:flex-row gap-2 border-t pt-4">
-                    <Button asChild variant="outline" className="w-full sm:w-auto border"><Link href="/pre-authorization"><Sparkles className="mr-2 h-4 w-4"/> AI Pre-Authorization</Link></Button>
+                    <Button asChild style={{backgroundColor: 'hsl(var(--primary))'}} className="w-full sm:w-auto">
+                        <Link href="/pre-authorization">
+                            <Sparkles className="mr-2 h-4 w-4"/> AI Pre-Authorization
+                        </Link>
+                    </Button>
                     <Button asChild variant="outline" className="w-full sm:w-auto border"><Link href="/appointments"><Users className="mr-2 h-4 w-4"/> Get Second Opinion</Link></Button>
                     <Dialog>
                         <DialogTrigger asChild>
@@ -391,7 +395,11 @@ export default function InsurancesPage() {
                         )}
                         <Separator />
                          <div className="flex flex-col sm:flex-row gap-2">
-                             <Button asChild variant="outline" className="w-full sm:w-auto border"><Link href="/pre-authorization"><Sparkles className="mr-2 h-4 w-4"/> AI Pre-Authorization</Link></Button>
+                             <Button asChild style={{backgroundColor: 'hsl(var(--primary))'}} className="w-full sm:w-auto">
+                                <Link href="/pre-authorization">
+                                    <Sparkles className="mr-2 h-4 w-4"/> AI Pre-Authorization
+                                </Link>
+                             </Button>
                              <Button asChild variant="outline" className="w-full sm:w-auto border"><Link href="/appointments"><Users className="mr-2 h-4 w-4"/> Get Second Opinion</Link></Button>
                             <Dialog>
                                 <DialogTrigger asChild>
