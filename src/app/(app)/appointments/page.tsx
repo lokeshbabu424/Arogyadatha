@@ -37,6 +37,7 @@ import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Suspense } from 'react';
 import { getDeepDive, DeepDiveOutput } from '@/ai/flows/ai-deep-dive';
+import { useLanguage } from '@/context/language-context';
 
 
 const ToothIcon = (props: React.SVGProps<SVGSVGElement>) => (
@@ -802,9 +803,98 @@ function BookingDialog({ open, onOpenChange, doctor, onBookingComplete, existing
 }
 
 function AppointmentsPageComponent() {
+    const { language } = useLanguage();
     const router = useRouter();
     const searchParams = useSearchParams();
     
+    const t = {
+        en: {
+            findDoctor: "Find a Doctor",
+            history: "Appointments History",
+            searchPlaceholder: "Doctor, hospital...",
+            allHospitals: "All Hospitals",
+            clear: "Clear",
+            filters: "Filters",
+            departments: "Departments",
+            selectDepartment: "Select a department to find specialist doctors.",
+            backToDepartments: "Back to Departments",
+            noDoctorsFound: "No doctors found matching your criteria. Try broadening your search.",
+            recommended: "Recommended",
+            yearsExp: "years exp.",
+            focus: "Focus:",
+            surgeries: "Surgeries:",
+            availability: "Availability:",
+            viewProfile: "View Profile",
+            book: "Book",
+            historyTitle: "Appointments History",
+            searchHistoryPlaceholder: "Search by name, problem...",
+            allDoctors: "All Doctors",
+            filterByDate: "Filter by date",
+            clearFilters: "Clear Filters",
+            allFollowUps: "All Follow-ups",
+            addFollowUp: "Add Follow-up",
+            viewDetails: "View Details",
+            upload: "Upload",
+            edit: "Edit",
+            delete: "Delete",
+            areYouSure: "Are you sure?",
+            deleteConfirmation: "This action cannot be undone. This will permanently delete the follow-up entry for \"{title}\".",
+            cancel: "Cancel",
+            noFollowUps: "No follow-ups recorded for this issue yet. Click \"Add Follow-up\" to start.",
+            noAppointments: "No appointments match your filters.",
+            copyDetails: "Copy Details",
+            copying: "Copying...",
+            bookAppointment: "Book Appointment",
+            copiedToClipboard: "Copied to Clipboard",
+            doctorDetailsCopied: "Doctor's details have been copied.",
+            appointmentBooked: "Appointment Booked!",
+            appointmentBookedDesc: "Your {consultationType} appointment for {reason} with {doctorName} on {date} at {time} is confirmed.",
+        },
+        te: {
+            findDoctor: "డాక్టర్‌ను కనుగొనండి",
+            history: "అపాయింట్‌మెంట్‌ల చరిత్ర",
+            searchPlaceholder: "డాక్టర్, హాస్పిటల్...",
+            allHospitals: "అన్ని ఆసుపత్రులు",
+            clear: "క్లియర్",
+            filters: "ఫిల్టర్లు",
+            departments: "విభాగాలు",
+            selectDepartment: "స్పెషలిస్ట్ డాక్టర్లను కనుగొనడానికి ఒక విభాగాన్ని ఎంచుకోండి.",
+            backToDepartments: "విభాగాలకు తిరిగి వెళ్ళు",
+            noDoctorsFound: "మీ ప్రమాణాలకు సరిపోయే డాక్టర్లు ఎవరూ కనుగొనబడలేదు. మీ శోధనను విస్తృతం చేయడానికి ప్రయత్నించండి.",
+            recommended: "సిఫార్సు చేయబడింది",
+            yearsExp: "సంవత్సరాల అనుభవం",
+            focus: "దృష్టి:",
+            surgeries: "శస్త్రచికిత్సలు:",
+            availability: "లభ్యత:",
+            viewProfile: "ప్రొఫైల్ చూడండి",
+            book: "బుక్ చేయండి",
+            historyTitle: "అపాయింట్‌మెంట్‌ల చరిత్ర",
+            searchHistoryPlaceholder: "పేరు, సమస్య ద్వారా శోధించండి...",
+            allDoctors: "అందరూ డాక్టర్లు",
+            filterByDate: "తేదీ వారీగా ఫిల్టర్ చేయండి",
+            clearFilters: "ఫిల్టర్లను క్లియర్ చేయండి",
+            allFollowUps: "అన్ని ఫాలో-అప్‌లు",
+            addFollowUp: "ఫాలో-అప్ జోడించండి",
+            viewDetails: "వివరాలు చూడండి",
+            upload: "అప్‌లోడ్ చేయండి",
+            edit: "సవరించండి",
+            delete: "తొలగించండి",
+            areYouSure: "మీరు ఖచ్చితంగా ఉన్నారా?",
+            deleteConfirmation: "ఈ చర్యను రద్దు చేయడం సాధ్యం కాదు. ఇది \"{title}\" కోసం ఫాలో-అప్ ఎంట్రీని శాశ్వతంగా తొలగిస్తుంది.",
+            cancel: "రద్దు చేయండి",
+            noFollowUps: "ఈ సమస్య కోసం ఇంకా ఫాలో-అప్‌లు నమోదు చేయబడలేదు. ప్రారంభించడానికి \"ఫాలో-అప్ జోడించండి\" క్లిక్ చేయండి.",
+            noAppointments: "మీ ఫిల్టర్లకు సరిపోయే అపాయింట్‌మెంట్‌లు లేవు.",
+            copyDetails: "వివరాలను కాపీ చేయండి",
+            copying: "కాపీ చేస్తోంది...",
+            bookAppointment: "అపాయింట్‌మెంట్ బుక్ చేయండి",
+            copiedToClipboard: "క్లిప్‌బోర్డ్‌కు కాపీ చేయబడింది",
+            doctorDetailsCopied: "డాక్టర్ వివరాలు కాపీ చేయబడ్డాయి.",
+            appointmentBooked: "అపాయింట్‌మెంట్ బుక్ చేయబడింది!",
+            appointmentBookedDesc: "{doctorName} తో మీ {consultationType} అపాయింట్‌మెంట్ {reason} కోసం {date} న {time} కి నిర్ధారించబడింది.",
+        }
+    }[language];
+
+
     const preselectedHospital = searchParams.get('hospital');
     
     const [doctors, setDoctors] = useState(initialDoctors);
@@ -995,8 +1085,8 @@ function AppointmentsPageComponent() {
         const shareText = `Check out Dr. ${doctor.name}, ${doctor.specialty} at ${doctor.hospital}.\nAddress: ${hospital.address}\nContact: ${hospital.phone}`;
         navigator.clipboard.writeText(shareText);
         toast({
-            title: "Copied to Clipboard",
-            description: "Doctor's details have been copied.",
+            title: t.copiedToClipboard,
+            description: t.doctorDetailsCopied,
         });
         setTimeout(() => setIsSharing(false), 1000);
     };
@@ -1009,8 +1099,13 @@ function AppointmentsPageComponent() {
 
      const handleBookingComplete = (details: any) => {
         toast({
-            title: "Appointment Booked!",
-            description: `Your ${details.consultationType} appointment for ${details.reason} with ${details.doctor.name} on ${details.date.toLocaleDateString()} at ${details.time} is confirmed.`,
+            title: t.appointmentBooked,
+            description: t.appointmentBookedDesc
+                .replace('{consultationType}', details.consultationType)
+                .replace('{reason}', details.reason)
+                .replace('{doctorName}', details.doctor.name)
+                .replace('{date}', details.date.toLocaleDateString())
+                .replace('{time}', details.time)
         });
 
         if (details.isFollowUp) {
@@ -1203,7 +1298,7 @@ function AppointmentsPageComponent() {
             setIsOpen(true);
             if (!result) { // Only fetch if no result yet
                 startTransition(async () => {
-                    const res = await getDeepDive({ diseaseName, language: 'en' });
+                    const res = await getDeepDive({ diseaseName, language });
                     setResult(res);
                 });
             }
@@ -1251,8 +1346,8 @@ function AppointmentsPageComponent() {
                 <div className="sticky top-16 z-10 bg-background pt-2">
                     <div className="border-2 border-foreground shadow-md rounded-lg p-1 bg-muted">
                         <TabsList className="grid w-full grid-cols-2">
-                            <TabsTrigger value="find-doctor" className="font-bold">Find a Doctor</TabsTrigger>
-                            <TabsTrigger value="history" className="font-bold">Appointments History</TabsTrigger>
+                            <TabsTrigger value="find-doctor" className="font-bold">{t.findDoctor}</TabsTrigger>
+                            <TabsTrigger value="history" className="font-bold">{t.history}</TabsTrigger>
                         </TabsList>
                     </div>
                 </div>
@@ -1267,13 +1362,13 @@ function AppointmentsPageComponent() {
                                             <DialogTrigger asChild>
                                                 <Button variant="outline" className="w-full h-11 justify-start text-muted-foreground text-sm border-2 border-black/20 dark:border-white/20">
                                                     <Search className="mr-2 h-4 w-4 text-primary" style={{color: 'hsl(var(--nav-appointments))'}} />
-                                                    {searchQuery || "Doctor, hospital..."}
+                                                    {searchQuery || t.searchPlaceholder}
                                                 </Button>
                                             </DialogTrigger>
                                             <DialogContent className="p-0">
                                                 <Command>
                                                     <CommandInput 
-                                                        placeholder="Search doctor, hospital..."
+                                                        placeholder={t.searchPlaceholder}
                                                         value={searchQuery}
                                                         onValueChange={(value) => {
                                                             setSearchQuery(value);
@@ -1315,12 +1410,12 @@ function AppointmentsPageComponent() {
                                             <div className="flex items-center gap-1 truncate">
                                                <Hospital className="h-4 w-4 text-muted-foreground flex-shrink-0" />
                                                <span className="truncate">
-                                                    <SelectValue placeholder="All Hospitals" />
+                                                    <SelectValue placeholder={t.allHospitals} />
                                                </span>
                                             </div>
                                         </SelectTrigger>
                                         <SelectContent>
-                                            <SelectItem value="all">All Hospitals</SelectItem>
+                                            <SelectItem value="all">{t.allHospitals}</SelectItem>
                                             {hospitals.filter(h => h !== "all").map(hospital => (
                                                 <SelectItem key={hospital} value={hospital}>{hospital}</SelectItem>
                                             ))}
@@ -1331,14 +1426,14 @@ function AppointmentsPageComponent() {
                                 <div className="flex items-center justify-between gap-2 mt-2">
                                     <Button variant="ghost" onClick={clearDoctorSearch} className="text-sm h-9 px-2 justify-start w-fit">
                                         <X className='mr-2 h-4 w-4' />
-                                        Clear
+                                        {t.clear}
                                     </Button>
                                     <div className='flex items-center gap-2'>
                                         <Dialog open={isFilterOpen} onOpenChange={setFilterOpen}>
                                             <DialogTrigger asChild>
                                                 <Button variant="outline" className="h-9 relative border-2 border-black/20 dark:border-white/20" onClick={handleOpenFilter}>
                                                     <SlidersHorizontal className="h-4 w-4 mr-1 sm:mr-2"/>
-                                                    <span>Filters</span>
+                                                    <span>{t.filters}</span>
                                                     {activeFilterCount > 0 && (
                                                         <span className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-primary text-primary-foreground text-xs">
                                                             {activeFilterCount}
@@ -1400,8 +1495,8 @@ function AppointmentsPageComponent() {
                         {!showDoctorList ? (
                             <Card className="border-2 border-black/20 dark:border-white/20">
                                 <CardHeader>
-                                    <CardTitle>Departments</CardTitle>
-                                    <CardDescription>Select a department to find specialist doctors.</CardDescription>
+                                    <CardTitle>{t.departments}</CardTitle>
+                                    <CardDescription>{t.selectDepartment}</CardDescription>
                                 </CardHeader>
                                 <CardContent>
                                     <div className="grid grid-cols-4 sm:grid-cols-5 gap-4">
@@ -1424,7 +1519,7 @@ function AppointmentsPageComponent() {
                              <div>
                                 <div className="flex justify-between items-center mb-4">
                                     <Button variant="outline" onClick={handleBackToDepartments} className="border-2 border-black/20 dark:border-white/20">
-                                        <ArrowLeft className="mr-2 h-4 w-4" /> Back to Departments
+                                        <ArrowLeft className="mr-2 h-4 w-4" /> {t.backToDepartments}
                                     </Button>
                                 </div>
                                 <div className="grid grid-cols-1 gap-4">
@@ -1433,7 +1528,7 @@ function AppointmentsPageComponent() {
                                             {doctor.recommended && (
                                                 <Badge className="absolute top-2 right-2 text-xs px-1.5 py-0.5 font-semibold z-10 border" variant="secondary">
                                                     <Star className="h-3 w-3 mr-1 text-yellow-500 fill-yellow-400" />
-                                                    Recommended
+                                                    {t.recommended}
                                                 </Badge>
                                             )}
                                             <CardContent className="p-4 space-y-3">
@@ -1445,22 +1540,22 @@ function AppointmentsPageComponent() {
                                                     <div className="flex-1 space-y-0.5 min-w-0">
                                                         <h3 className="font-bold text-lg leading-tight truncate">{doctor.name}</h3>
                                                         <p style={{color: 'hsl(var(--nav-appointments))'}} className="font-semibold text-sm">{doctor.specialty}</p>
-                                                        <p className="text-xs text-muted-foreground">{doctor.experience} years exp.</p>
+                                                        <p className="text-xs text-muted-foreground">{doctor.experience} {t.yearsExp}</p>
                                                         <p className="text-xs text-muted-foreground font-medium truncate">{doctor.hospital}</p>
                                                     </div>
                                                 </div>
                                                 <div className="space-y-1.5 text-sm font-medium">
-                                                    <p className="text-xs"><strong className="font-bold text-foreground">Focus:</strong> <span className="text-muted-foreground">{doctor.mainDealing}</span></p>
-                                                    <p className="text-xs"><strong className="font-bold text-foreground">Surgeries:</strong> <span className="text-muted-foreground">{doctor.surgeries}</span></p>
-                                                    <p className="text-xs"><strong className="font-bold text-foreground">Availability:</strong> <span className="text-muted-foreground">{doctor.availability}</span></p>
+                                                    <p className="text-xs"><strong className="font-bold text-foreground">{t.focus}</strong> <span className="text-muted-foreground">{doctor.mainDealing}</span></p>
+                                                    <p className="text-xs"><strong className="font-bold text-foreground">{t.surgeries}</strong> <span className="text-muted-foreground">{doctor.surgeries}</span></p>
+                                                    <p className="text-xs"><strong className="font-bold text-foreground">{t.availability}</strong> <span className="text-muted-foreground">{doctor.availability}</span></p>
                                                 </div>
                                                 <Separator />
                                                  <div className="flex justify-between items-center gap-2">
                                                     <p className="text-xl font-bold" style={{color: 'hsl(var(--nav-appointments))'}}>₹{doctor.opFee}</p>
                                                     <div className="flex shrink-0 gap-2">
-                                                        <Button variant="outline" size="sm" onClick={() => handleViewProfile(doctor)} className="border-2 border-black/20 dark:border-white/20">View Profile</Button>
+                                                        <Button variant="outline" size="sm" onClick={() => handleViewProfile(doctor)} className="border-2 border-black/20 dark:border-white/20">{t.viewProfile}</Button>
                                                         <Button size="sm" style={{backgroundColor: 'hsl(var(--nav-appointments))'}} onClick={() => handleBookAppointment(doctor)}>
-                                                            Book
+                                                            {t.book}
                                                         </Button>
                                                     </div>
                                                 </div>
@@ -1468,7 +1563,7 @@ function AppointmentsPageComponent() {
                                         </Card>
                                     )) : (
                                         <div className="text-center p-8 text-muted-foreground">
-                                            <p>No doctors found matching your criteria. Try broadening your search.</p>
+                                            <p>{t.noDoctorsFound}</p>
                                         </div>
                                     )}
                                 </div>
@@ -1481,14 +1576,14 @@ function AppointmentsPageComponent() {
                         <CardHeader>
                              <div className="flex items-center gap-2">
                                 <History className="h-6 w-6"/>
-                                <h2 className="text-2xl font-bold">Appointments History</h2>
+                                <h2 className="text-2xl font-bold">{t.historyTitle}</h2>
                             </div>
                             <Separator className="my-4"/>
                             <div className="grid grid-cols-1 md:grid-cols-3 gap-2 items-center">
                                 <div className="relative md:col-span-1">
                                     <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
                                     <Input 
-                                        placeholder="Search by name, problem..." 
+                                        placeholder={t.searchHistoryPlaceholder}
                                         className="pl-10 border-2 border-black/20 dark:border-white/20"
                                         value={historySearchTerm}
                                         onChange={(e) => setHistorySearchTerm(e.target.value)}
@@ -1496,10 +1591,10 @@ function AppointmentsPageComponent() {
                                 </div>
                                 <Select value={filterDoctor} onValueChange={setFilterDoctor}>
                                     <SelectTrigger className="border-2 border-black/20 dark:border-white/20">
-                                        <SelectValue placeholder="All Doctors" />
+                                        <SelectValue placeholder={t.allDoctors} />
                                     </SelectTrigger>
                                     <SelectContent>
-                                        {allDoctors.map(doc => <SelectItem key={doc} value={doc}>{doc === 'all' ? 'All Doctors' : doc}</SelectItem>)}
+                                        {allDoctors.map(doc => <SelectItem key={doc} value={doc}>{doc === 'all' ? t.allDoctors : doc}</SelectItem>)}
                                     </SelectContent>
                                 </Select>
                                 <Popover>
@@ -1512,7 +1607,7 @@ function AppointmentsPageComponent() {
                                         )}
                                     >
                                         <CalendarIcon className="mr-2 h-4 w-4" />
-                                        {filterDate ? filterDate.toLocaleDateString() : <span>Filter by date</span>}
+                                        {filterDate ? filterDate.toLocaleDateString() : <span>{t.filterByDate}</span>}
                                     </Button>
                                     </PopoverTrigger>
                                     <PopoverContent className="w-auto p-0">
@@ -1528,7 +1623,7 @@ function AppointmentsPageComponent() {
                             {(historySearchTerm || filterDoctor !== 'all' || filterDate) && (
                                 <Button variant="ghost" onClick={clearFilters} className="text-sm h-8 px-2 justify-start w-fit">
                                     <X className='mr-2 h-4 w-4' />
-                                    Clear Filters
+                                    {t.clearFilters}
                                 </Button>
                             )}
                         </CardHeader>
@@ -1536,41 +1631,29 @@ function AppointmentsPageComponent() {
                              <div className="grid grid-cols-1 gap-6">
                                 {filteredAppointments.length > 0 ? filteredAppointments.map((appt: any, index) => (
                                     <Collapsible key={index} className="rounded-lg bg-background border-2 border-black/20 dark:border-white/20">
-                                        <div className="flex items-center justify-between p-4">
-                                            <CollapsibleTrigger asChild className="flex-1">
-                                                <div className="flex items-start gap-3 min-w-0 cursor-pointer">
-                                                    <span className="text-2xl font-bold text-blue-900 dark:text-blue-400">{filteredAppointments.indexOf(appt) + 1})</span>
-                                                    <div className="flex-1">
-                                                        <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
-                                                            <p className="text-xl font-bold">{appt.problem}</p>
-                                                            <AiDeepDiveDialog
-                                                                diseaseName={appt.problem}
-                                                                trigger={
-                                                                    <Button variant="default" size="sm" className="h-7 text-xs bg-blue-600 hover:bg-blue-700 text-white">
-                                                                        <Sparkles className="mr-2 h-3 w-3" /> All Follow-ups
-                                                                    </Button>
-                                                                }
-                                                            />
-                                                        </div>
-
-                                                        {appt.technicalName && (
-                                                            <p className="font-normal text-blue-600 dark:text-blue-400">({appt.technicalName})</p>
-                                                        )}
-                                                        <div className="text-base font-semibold text-muted-foreground mt-1">{appt.specialty}</div>
-                                                        <div className="text-sm text-muted-foreground mt-1 flex items-center gap-2"><Calendar className="h-4 w-4"/> First seen: {appt.date} by {appt.initialDoctor}</div>
-                                                    </div>
-                                                </div>
-                                            </CollapsibleTrigger>
+                                        <div className="flex items-center p-4">
+                                            <div className="flex-1 flex flex-col sm:flex-row items-start sm:items-center gap-2 sm:gap-4 min-w-0">
+                                                <p className="text-xl font-bold">{appt.problem}</p>
+                                                <AiDeepDiveDialog
+                                                    diseaseName={appt.problem}
+                                                    trigger={
+                                                        <Button variant="default" size="sm" className="h-7 text-xs bg-blue-600 hover:bg-blue-700 text-white w-fit">
+                                                            <Sparkles className="mr-2 h-3 w-3" /> {t.allFollowUps}
+                                                        </Button>
+                                                    }
+                                                />
+                                            </div>
                                             <CollapsibleTrigger asChild>
                                                 <Button variant="ghost" size="icon" className="h-8 w-8 ml-2 flex-shrink-0">
                                                     <ChevronDown className="h-6 w-6 transition-transform duration-200 [&[data-state=open]]:rotate-180" />
                                                 </Button>
                                             </CollapsibleTrigger>
                                         </div>
+
                                         <CollapsibleContent className="p-4 border-t space-y-4 bg-muted/20">
                                             <div className="flex justify-end items-center">
                                                 <Button size="sm" onClick={() => handleOpenForm(index)} className="border-2 border-black/20 dark:border-white/20">
-                                                    <PlusCircle className="mr-2 h-4 w-4" /> Add Follow-up
+                                                    <PlusCircle className="mr-2 h-4 w-4" /> {t.addFollowUp}
                                                 </Button>
                                             </div>
                                             {appt.prescriptions.length > 0 ? (
@@ -1601,13 +1684,13 @@ function AppointmentsPageComponent() {
                                                                     <div className="flex items-center gap-2 flex-wrap mb-4">
                                                                         <CollapsibleTrigger asChild>
                                                                             <Button size="sm" style={{backgroundColor: 'hsl(var(--nav-appointments))'}}>
-                                                                                <View className="mr-2 h-4 w-4" /> View Details
+                                                                                <View className="mr-2 h-4 w-4" /> {t.viewDetails}
                                                                             </Button>
                                                                         </CollapsibleTrigger>
                                                                         <UploadDialog
                                                                             trigger={
                                                                                 <Button variant="outline" size="sm" className="border-2 border-black/20 dark:border-white/20">
-                                                                                    <Upload className="mr-2 h-4 w-4" /> Upload
+                                                                                    <Upload className="mr-2 h-4 w-4" /> {t.upload}
                                                                                 </Button>
                                                                             }
                                                                             appointmentId={index}
@@ -1615,24 +1698,24 @@ function AppointmentsPageComponent() {
                                                                             onUpload={handleUpload}
                                                                         />
                                                                         <Button variant="outline" size="sm" onClick={() => handleOpenForm(index, pIndex)} className="border-2 border-black/20 dark:border-white/20">
-                                                                            <Pencil className="mr-2 h-4 w-4" /> Edit
+                                                                            <Pencil className="mr-2 h-4 w-4" /> {t.edit}
                                                                         </Button>
                                                                         <AlertDialog>
                                                                             <AlertDialogTrigger asChild>
                                                                                 <Button variant="outline" size="sm" className="text-destructive border-destructive/50 hover:bg-destructive/10 hover:text-destructive">
-                                                                                    <Trash2 className="mr-2 h-4 w-4" /> Delete
+                                                                                    <Trash2 className="mr-2 h-4 w-4" /> {t.delete}
                                                                                 </Button>
                                                                             </AlertDialogTrigger>
                                                                             <AlertDialogContent>
                                                                                 <AlertDialogHeader>
-                                                                                <AlertDialogTitle>Are you sure?</AlertDialogTitle>
+                                                                                <AlertDialogTitle>{t.areYouSure}</AlertDialogTitle>
                                                                                 <AlertDialogDescription>
-                                                                                    This action cannot be undone. This will permanently delete the follow-up entry for "{item.title}".
+                                                                                    {t.deleteConfirmation.replace('{title}', item.title)}
                                                                                 </AlertDialogDescription>
                                                                                 </AlertDialogHeader>
                                                                                 <AlertDialogFooter>
-                                                                                <AlertDialogCancel>Cancel</AlertDialogCancel>
-                                                                                <AlertDialogAction onClick={() => handleDeleteFollowUp(index, pIndex)} className="bg-destructive hover:bg-destructive/90">Delete</AlertDialogAction>
+                                                                                <AlertDialogCancel>{t.cancel}</AlertDialogCancel>
+                                                                                <AlertDialogAction onClick={() => handleDeleteFollowUp(index, pIndex)} className="bg-destructive hover:bg-destructive/90">{t.delete}</AlertDialogAction>
                                                                                 </AlertDialogFooter>
                                                                             </AlertDialogContent>
                                                                         </AlertDialog>
@@ -1688,12 +1771,12 @@ function AppointmentsPageComponent() {
                                                     ))}
                                                 </div>
                                             ) : (
-                                                <p className="text-base text-muted-foreground text-center py-4">No follow-ups recorded for this issue yet. Click "Add Follow-up" to start.</p>
+                                                <p className="text-base text-muted-foreground text-center py-4">{t.noFollowUps}</p>
                                             )}
                                         </CollapsibleContent>
                                     </Collapsible>
                                 )) : (
-                                    <div className="text-center p-8 text-muted-foreground border-2 border-black/20 dark:border-white/20 rounded-lg">No appointments match your filters.</div>
+                                    <div className="text-center p-8 text-muted-foreground border-2 border-black/20 dark:border-white/20 rounded-lg">{t.noAppointments}</div>
                                 )}
                             </div>
                         </CardContent>
@@ -1730,7 +1813,7 @@ function AppointmentsPageComponent() {
                                 <div className="p-4 rounded-lg bg-muted/50">
                                     <h4 className="font-semibold text-lg mb-2 flex items-center gap-2">
                                         <Wifi style={{color: 'hsl(var(--nav-appointments))'}}/>
-                                        Availability
+                                        {t.availability}
                                     </h4>
                                     <div className="space-y-2 text-sm">
                                         <p className="flex items-center gap-2"><Clock className="h-4 w-4"/> {selectedDoctor.availability}</p>
@@ -1770,10 +1853,10 @@ function AppointmentsPageComponent() {
                                 <div className="flex justify-end gap-2">
                                     <Button variant="outline" onClick={() => handleShare(selectedDoctor)} disabled={isSharing} className="border-2 border-black/20 dark:border-white/20">
                                         {isSharing ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Copy className="mr-2 h-4 w-4" />}
-                                        {isSharing ? 'Copying...' : 'Copy Details'}
+                                        {isSharing ? t.copying : t.copyDetails}
                                     </Button>
                                      <Button style={{backgroundColor: 'hsl(var(--nav-appointments))'}} onClick={() => handleBookAppointment(selectedDoctor)}>
-                                        Book Appointment
+                                        {t.bookAppointment}
                                     </Button>
                                 </div>
                             </div>
@@ -1831,12 +1914,3 @@ export default function AppointmentsPage() {
         </Suspense>
     )
 }
-
-    
-
-    
-
-    
-
-    
-

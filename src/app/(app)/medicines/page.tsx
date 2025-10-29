@@ -40,10 +40,10 @@ const getStatusIcon = (status: string) => {
 
 
 const medicineAssistanceItems = [
-    { href: '/medicine-assistant', icon: FlaskConical, label: 'AI Medicine Assistant' },
-    { href: '#', icon: Stethoscope, label: 'Nearby Pharmacies' },
-    { href: '#', icon: Microscope, label: 'Drug Interaction Check' },
-    { href: '#', icon: LifeBuoy, label: 'Pharmacist Consultation' },
+    { href: '/medicine-assistant', icon: FlaskConical, label: 'AI Medicine Assistant', telugu: 'AI మందుల సహాయకుడు' },
+    { href: '#', icon: Stethoscope, label: 'Nearby Pharmacies', telugu: 'సమీపంలోని ఫార్మసీలు' },
+    { href: '#', icon: Microscope, label: 'Drug Interaction Check', telugu: 'డ్రగ్ ఇంటరాక్షన్ చెక్' },
+    { href: '#', icon: LifeBuoy, label: 'Pharmacist Consultation', telugu: 'ఫార్మసిస్ట్ సంప్రదింపులు' },
 ];
 
 const pharmacies = [
@@ -467,6 +467,9 @@ export default function MyMedicinesPage() {
             addDescription: "Manually add a new medicine to your schedule.",
             mySchedule: "My Schedule",
             orderFromPharmacy: "Order from Pharmacy",
+            trackOrder: "Track Order",
+            orderHistory: "Order History",
+            orderNow: "Order Now",
         },
         te: {
             title: "నా మందులు",
@@ -492,6 +495,9 @@ export default function MyMedicinesPage() {
             addDescription: "మీ షెడ్యూల్‌కు కొత్త మందును మాన్యువల్‌గా జోడించండి.",
             mySchedule: "నా షెడ్యూల్",
             orderFromPharmacy: "ఫార్మసీ నుండి ఆర్డర్ చేయండి",
+            trackOrder: "ఆర్డర్‌ను ట్రాక్ చేయండి",
+            orderHistory: "ఆర్డర్ చరిత్ర",
+            orderNow: "ఇప్పుడే ఆర్డర్ చేయండి",
         }
     }[language];
 
@@ -664,18 +670,18 @@ export default function MyMedicinesPage() {
                         <div className="space-y-8">
                             <Card className="border-2 border-foreground shadow-md">
                                 <CardHeader>
-                                    <CardTitle>{t.dietTitle} ({t.dietTelugu})</CardTitle>
+                                    <CardTitle>{t.dietTitle}</CardTitle>
                                 </CardHeader>
                                 <CardContent className="space-y-6">
                                     <div>
-                                        <Label>{t.recoveryProb} ({t.probTelugu})</Label>
+                                        <Label>{t.recoveryProb}</Label>
                                         <div className="flex items-center gap-2 mt-1">
                                             <Progress value={90} className="w-full h-3" />
                                             <span className="font-bold" style={{color: 'hsl(var(--nav-medicines))'}}>90%</span>
                                         </div>
                                     </div>
                                     <div>
-                                        <h3 className="font-semibold flex items-center gap-2 mb-2"><Utensils style={{color: 'hsl(var(--nav-medicines))'}}/> {t.dietRec} ({t.dietRecTelugu})</h3>
+                                        <h3 className="font-semibold flex items-center gap-2 mb-2"><Utensils style={{color: 'hsl(var(--nav-medicines))'}}/> {t.dietRec}</h3>
                                         <div className="text-sm text-muted-foreground p-3 bg-muted/40 rounded-lg space-y-1 border">
                                             <p>• {t.dietInfo}</p>
                                             <p>• {t.dietAI}</p>
@@ -692,7 +698,7 @@ export default function MyMedicinesPage() {
                                     <Link key={item.label} href={item.href} passHref>
                                         <Button variant="outline" className="w-full justify-start gap-3 border">
                                             <item.icon className="h-5 w-5" style={{color: 'hsl(var(--nav-medicines))'}} />
-                                            <span>{item.label}</span>
+                                            <span>{language === 'en' ? item.label : item.telugu}</span>
                                         </Button>
                                     </Link>
                                 ))}
@@ -723,7 +729,7 @@ export default function MyMedicinesPage() {
                                     <CardFooter className="p-0 pt-4 mt-4 border-t flex-col sm:flex-row gap-2">
                                         <Dialog>
                                             <DialogTrigger asChild>
-                                                <Button variant="outline" className="w-full sm:w-auto border"><Package className="mr-2 h-4 w-4"/>Track Order</Button>
+                                                <Button variant="outline" className="w-full sm:w-auto border"><Package className="mr-2 h-4 w-4"/>{t.trackOrder}</Button>
                                             </DialogTrigger>
                                             <DialogContent className="border">
                                                 <DialogHeader>
@@ -752,7 +758,7 @@ export default function MyMedicinesPage() {
                                         </Dialog>
                                         <Dialog>
                                             <DialogTrigger asChild>
-                                                <Button variant="outline" className="w-full sm:w-auto border"><History className="mr-2 h-4 w-4"/>Order History</Button>
+                                                <Button variant="outline" className="w-full sm:w-auto border"><History className="mr-2 h-4 w-4"/>{t.orderHistory}</Button>
                                             </DialogTrigger>
                                             <DialogContent className="border">
                                                 <DialogHeader>
@@ -774,7 +780,7 @@ export default function MyMedicinesPage() {
                                         <OrderDialog 
                                             pharmacy={pharmacy} 
                                             trigger={
-                                                <Button className="w-full sm:w-auto flex-1" style={{backgroundColor: 'hsl(var(--nav-medicines))'}}><MessageSquare className="mr-2 h-4 w-4"/>Order Now</Button>
+                                                <Button className="w-full sm:w-auto flex-1" style={{backgroundColor: 'hsl(var(--nav-medicines))'}}><MessageSquare className="mr-2 h-4 w-4"/>{t.orderNow}</Button>
                                             }
                                         />
                                     </CardFooter>
