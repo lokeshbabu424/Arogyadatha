@@ -46,19 +46,17 @@ const InPersonCard = ({ appointment }: { appointment: any }) => {
     const hospitalInfo = hospitalsData[appointment.hospital];
     
     return (
-        <Card className="border border-black/20 dark:border-white/20 shadow-md">
+        <Card className="border-2 border-foreground shadow-md">
             <CardHeader>
-                <div className="flex justify-between items-start">
-                    <div className="flex items-center gap-4">
-                        <Avatar className="h-16 w-16 border-2" style={{borderColor: 'hsl(var(--primary))'}}>
-                            <AvatarImage src={appointment.avatar} data-ai-hint={appointment.dataAiHint} />
-                            <AvatarFallback>{appointment.doctorName.split(' ').map((n:string)=>n[0]).join('')}</AvatarFallback>
-                        </Avatar>
-                        <div>
-                            <h2 className="font-bold text-xl">{appointment.doctorName}</h2>
-                            <p className="font-semibold" style={{color: 'hsl(var(--primary))'}}>{appointment.specialty}</p>
-                            <p className="text-muted-foreground font-semibold">{appointment.hospital}</p>
-                        </div>
+                 <div className="flex items-center gap-4">
+                    <Avatar className="h-16 w-16 border-2" style={{borderColor: 'hsl(var(--primary))'}}>
+                        <AvatarImage src={appointment.avatar} data-ai-hint={appointment.dataAiHint} />
+                        <AvatarFallback>{appointment.doctorName.split(' ').map((n:string)=>n[0]).join('')}</AvatarFallback>
+                    </Avatar>
+                    <div>
+                        <h2 className="font-bold text-xl">{appointment.doctorName}</h2>
+                        <p className="font-semibold" style={{color: 'hsl(var(--primary))'}}>{appointment.specialty}</p>
+                        <p className="text-muted-foreground font-semibold">{appointment.hospital}</p>
                     </div>
                 </div>
                  {hospitalInfo && (
@@ -75,7 +73,7 @@ const InPersonCard = ({ appointment }: { appointment: any }) => {
             </CardHeader>
              <CardContent>
                 <div className="grid grid-cols-3 gap-2 mb-4">
-                    <div className="p-2 rounded-lg text-center border border-black/20 dark:border-white/20">
+                    <div className="p-2 rounded-lg text-center border-2 border-foreground">
                         <p className="text-xs font-semibold text-muted-foreground flex items-center justify-center gap-1.5">
                             <span className={cn("relative flex h-3 w-3", appointment.doctorStatus !== 'Available' && 'text-red-500')}>
                                 {appointment.doctorStatus === 'Available' ? (
@@ -88,18 +86,18 @@ const InPersonCard = ({ appointment }: { appointment: any }) => {
                         </p>
                         <p className={cn("font-bold text-base mt-1", appointment.doctorStatus !== 'Available' ? "text-red-500" : "text-primary")}>{appointment.doctorStatus}</p>
                     </div>
-                     <div className="p-2 rounded-lg text-center border border-black/20 dark:border-white/20">
+                     <div className="p-2 rounded-lg text-center border-2 border-foreground">
                         <p className="text-xs font-semibold text-muted-foreground">Approx. Wait</p>
                         <p className="font-bold text-base mt-1" style={{color: 'hsl(var(--primary))'}}>{appointment.approxWait}</p>
                     </div>
-                     <div className="p-2 rounded-lg text-center border border-black/20 dark:border-white/20">
+                     <div className="p-2 rounded-lg text-center border-2 border-foreground">
                         <p className="text-xs font-semibold text-muted-foreground">Appointment Time</p>
                         <p className="font-bold text-base mt-1" style={{color: 'hsl(var(--primary))'}}>{appointment.appointmentTime}</p>
                     </div>
                 </div>
 
                 <div className="grid grid-cols-2 gap-2">
-                    <Card className="text-center p-2 border border-black/20 dark:border-white/20">
+                    <Card className="text-center p-2 border-2 border-foreground">
                         <CardHeader className="p-0 mb-1">
                             <CardTitle className="text-xs font-semibold text-muted-foreground">Currently Serving</CardTitle>
                         </CardHeader>
@@ -111,7 +109,7 @@ const InPersonCard = ({ appointment }: { appointment: any }) => {
                             </p>
                         </CardContent>
                     </Card>
-                    <Card className="text-center p-2 border-2" style={{borderColor: 'hsl(var(--primary))'}}>
+                    <Card className="text-center p-2 border-2 border-primary">
                         <CardHeader className="p-0 mb-1">
                             <CardTitle className="text-xs font-semibold flex items-center justify-center gap-1.5" style={{color: 'hsl(var(--primary))'}}>
                                 {appointment.abhaToken ? "ABHA Token" : (appointment.hospital === "Aster Ramesh Multispeciality Hospital" ? "Your OP Number" : "Your Token")}
@@ -357,5 +355,3 @@ function OpdQueueSkeleton() {
         </div>
     )
 }
-
-    
