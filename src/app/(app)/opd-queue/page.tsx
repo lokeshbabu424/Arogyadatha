@@ -1,5 +1,4 @@
 
-
 'use client';
 
 import { useState, useEffect, Suspense } from 'react';
@@ -62,18 +61,18 @@ const InPersonCard = ({ appointment }: { appointment: any }) => {
                         </div>
                     </div>
                 </div>
+                 {hospitalInfo && (
+                    <div className="space-y-2 text-sm pt-4">
+                        <p className="flex items-start gap-2"><MapPin className="h-4 w-4 mt-1 flex-shrink-0"/> {hospitalInfo.address}</p>
+                        <p className="flex items-center gap-2"><Phone className="h-4 w-4"/> {hospitalInfo.phone}</p>
+                        <Link href={hospitalInfo.website} target="_blank" rel="noopener noreferrer">
+                            <Button variant="link" className="p-0 h-auto text-sm flex items-center gap-2">
+                               <Globe className="h-4 w-4"/> Visit Website
+                            </Button>
+                        </Link>
+                    </div>
+                )}
             </CardHeader>
-             {hospitalInfo && (
-                <CardContent className="space-y-2 text-sm pt-0">
-                    <p className="flex items-start gap-2"><MapPin className="h-4 w-4 mt-1 flex-shrink-0"/> {hospitalInfo.address}</p>
-                    <p className="flex items-center gap-2"><Phone className="h-4 w-4"/> {hospitalInfo.phone}</p>
-                    <Link href={hospitalInfo.website} target="_blank" rel="noopener noreferrer">
-                        <Button variant="link" className="p-0 h-auto text-sm flex items-center gap-2">
-                           <Globe className="h-4 w-4"/> Visit Website
-                        </Button>
-                    </Link>
-                </CardContent>
-            )}
              <CardContent>
                 <div className="grid grid-cols-3 gap-2 mb-4">
                     <div className="p-2 rounded-lg text-center border border-black/20 dark:border-white/20">
@@ -112,7 +111,7 @@ const InPersonCard = ({ appointment }: { appointment: any }) => {
                             </p>
                         </CardContent>
                     </Card>
-                    <Card className="text-center p-2 border-2 border-green-500">
+                    <Card className="text-center p-2 border-2" style={{borderColor: 'hsl(var(--primary))'}}>
                         <CardHeader className="p-0 mb-1">
                             <CardTitle className="text-xs font-semibold flex items-center justify-center gap-1.5" style={{color: 'hsl(var(--primary))'}}>
                                 {appointment.abhaToken ? "ABHA Token" : (appointment.hospital === "Aster Ramesh Multispeciality Hospital" ? "Your OP Number" : "Your Token")}
@@ -358,3 +357,5 @@ function OpdQueueSkeleton() {
         </div>
     )
 }
+
+    
