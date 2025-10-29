@@ -1478,21 +1478,6 @@ function AppointmentsPageComponent() {
                             </CardContent>
                         </Card>
                         
-                        <div className="flex flex-wrap gap-2 mb-4">
-                            {uniqueDepartments.map(dep => (
-                                <Button
-                                    key={dep.value}
-                                    variant={selectedDepartment === dep.value ? "default" : "outline"}
-                                    className="border-2 border-black/20 dark:border-white/20"
-                                    style={selectedDepartment === dep.value ? {backgroundColor: 'hsl(var(--nav-appointments))'} : {}}
-                                    onClick={() => handleDepartmentSelect(dep.value)}
-                                >
-                                    <dep.Icon className={cn("mr-2 h-4 w-4", selectedDepartment !== dep.value && "text-muted-foreground")} />
-                                    {dep.label}
-                                </Button>
-                            ))}
-                        </div>
-
                         {showDoctorList ? (
                              <div className="grid grid-cols-1 gap-4">
                                 {filteredDoctors.length > 0 ? filteredDoctors.map((doctor, index) => (
@@ -1540,8 +1525,18 @@ function AppointmentsPageComponent() {
                                 )}
                             </div>
                         ) : (
-                            <div className="text-center p-8 text-muted-foreground border rounded-lg">
-                                <p>{t.selectDepartment}</p>
+                             <div className="flex flex-wrap gap-3 justify-center">
+                                {uniqueDepartments.map(dep => (
+                                    <Button
+                                        key={dep.value}
+                                        variant="outline"
+                                        className="flex items-center gap-2 px-3 py-2 h-auto border-2 border-black/20 dark:border-white/20"
+                                        onClick={() => handleDepartmentSelect(dep.value)}
+                                    >
+                                        <dep.Icon className="h-4 w-4 text-muted-foreground" />
+                                        <span className="font-semibold">{dep.label}</span>
+                                    </Button>
+                                ))}
                             </div>
                         )}
                     </div>
