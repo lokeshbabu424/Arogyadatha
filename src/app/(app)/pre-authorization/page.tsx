@@ -92,6 +92,8 @@ export default function PreAuthorizationPage() {
         }, 1500);
     };
 
+    const isSubmissionDisabled = !analysisResult || !!isSubmitting;
+
     return (
         <div className="max-w-2xl mx-auto space-y-6">
             <div className="text-center">
@@ -244,18 +246,25 @@ export default function PreAuthorizationPage() {
                             </div>
                         </div>
                     </CardContent>
-                     <CardFooter className="flex-col sm:flex-row gap-2">
-                        <Button className="w-full sm:w-auto" disabled={!!isSubmitting} onClick={() => handleSubmission('aarogyamithra')}>
-                            {isSubmitting === 'aarogyamithra' ? <Loader2 className="mr-2 h-4 w-4 animate-spin"/> : <Send className="mr-2 h-4 w-4"/>}
-                            {isSubmitting === 'aarogyamithra' ? 'Submitting...' : 'Submit to Aarogyamithra'}
-                        </Button>
-                        <Button variant="secondary" className="w-full sm:w-auto" disabled={!!isSubmitting} onClick={() => handleSubmission('insurance')}>
-                            {isSubmitting === 'insurance' ? <Loader2 className="mr-2 h-4 w-4 animate-spin"/> : <Send className="mr-2 h-4 w-4"/>}
-                            {isSubmitting === 'insurance' ? 'Submitting...' : 'Submit to Insurance'}
-                        </Button>
-                    </CardFooter>
                 </Card>
             )}
+
+             <Card className="border-2 border-foreground shadow-md">
+                <CardHeader>
+                    <CardTitle>Submit for Approval</CardTitle>
+                    <CardDescription>Once the AI check is complete, submit the claim packet for final approval.</CardDescription>
+                </CardHeader>
+                <CardFooter className="flex-col sm:flex-row gap-2">
+                    <Button className="w-full sm:w-auto" disabled={isSubmissionDisabled} onClick={() => handleSubmission('aarogyamithra')}>
+                        {isSubmitting === 'aarogyamithra' ? <Loader2 className="mr-2 h-4 w-4 animate-spin"/> : <Send className="mr-2 h-4 w-4"/>}
+                        {isSubmitting === 'aarogyamithra' ? 'Submitting...' : 'Submit to Aarogyamithra'}
+                    </Button>
+                    <Button variant="secondary" className="w-full sm:w-auto" disabled={isSubmissionDisabled} onClick={() => handleSubmission('insurance')}>
+                        {isSubmitting === 'insurance' ? <Loader2 className="mr-2 h-4 w-4 animate-spin"/> : <Send className="mr-2 h-4 w-4"/>}
+                        {isSubmitting === 'insurance' ? 'Submitting...' : 'Submit to Insurance'}
+                    </Button>
+                </CardFooter>
+            </Card>
 
             {submissionStatus && (
                 <Card className="border-2 border-green-500 bg-green-50/50">

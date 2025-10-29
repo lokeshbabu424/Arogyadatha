@@ -1,5 +1,4 @@
 
-
 'use client';
 
 import React from "react";
@@ -16,6 +15,8 @@ import Image from 'next/image';
 import { Separator } from "@/components/ui/separator";
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
 import Link from 'next/link';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { format } from "date-fns";
 
 const networkHospitals = [
   {
@@ -42,6 +43,12 @@ const networkHospitals = [
     name: "American Oncology Institute - A Unit Of Cancer Treatment Services Hyderabad Pvt. Ltd",
     address: "Mangalagiri Road, Nri Hospital Campus, Chinakakani, Guntur, Andhra Pradesh",
   },
+];
+
+const auditTrailData = [
+  { claimId: 'CL-AAR-210923', surgery: 'Liver Cirrhosis Consultation', hospital: 'Vijaya Diagnostics', amount: '₹1,500', status: 'Approved', date: '2021-09-23' },
+  { claimId: 'CL-AAR-100724', surgery: 'Liver Transplant Readiness', hospital: 'Yoda Diagnostics', amount: '₹25,000', status: 'Pending', date: '2024-07-10' },
+  { claimId: 'CL-AAR-050824', surgery: 'Myocarditis Consultation', hospital: 'Apollo Diagnostics', amount: '₹3,000', status: 'Approved', date: '2024-08-05' },
 ];
 
 function ViewCardDialog({ frontImage, backImage, cardType, trigger }: { frontImage: string; backImage: string; cardType: string; trigger: React.ReactNode }) {
@@ -165,6 +172,15 @@ function UploadIdDialog({ idType }: { idType: 'ABHA' | 'Aarogyasri' }) {
     )
 }
 
+const getStatusBadgeVariant = (status: string) => {
+    switch (status) {
+        case 'Approved': return 'bg-green-100 text-green-800 border-green-200';
+        case 'Pending': return 'bg-yellow-100 text-yellow-800 border-yellow-200';
+        case 'Rejected': return 'bg-red-100 text-red-800 border-red-200';
+        default: return 'bg-gray-100 text-gray-800 border-gray-200';
+    }
+};
+
 export default function InsurancesPage() {
     const [searchTerm, setSearchTerm] = React.useState('');
     const [showUhid, setShowUhid] = React.useState(false);
@@ -226,8 +242,44 @@ export default function InsurancesPage() {
                 </CardContent>
                  <CardFooter className="flex-col sm:flex-row gap-2 border-t pt-4">
                     <Button asChild variant="outline" className="w-full sm:w-auto border"><Link href="/pre-authorization"><Sparkles className="mr-2 h-4 w-4"/> AI Pre-Authorization</Link></Button>
-                    <Button variant="outline" className="w-full sm:w-auto border"><Users className="mr-2 h-4 w-4"/> Get Second Opinion</Button>
-                    <Button variant="outline" className="w-full sm:w-auto border"><FileText className="mr-2 h-4 w-4"/> View Audit Trail</Button>
+                    <Button asChild variant="outline" className="w-full sm:w-auto border"><Link href="/appointments"><Users className="mr-2 h-4 w-4"/> Get Second Opinion</Link></Button>
+                    <Dialog>
+                        <DialogTrigger asChild>
+                            <Button variant="outline" className="w-full sm:w-auto border"><FileText className="mr-2 h-4 w-4"/> View Audit Trail</Button>
+                        </DialogTrigger>
+                        <DialogContent className="sm:max-w-3xl border">
+                            <DialogHeader>
+                                <DialogTitle>Claim Audit Trail</DialogTitle>
+                                <DialogDescription>History of your insurance claims.</DialogDescription>
+                            </DialogHeader>
+                            <div className="max-h-[60vh] overflow-y-auto">
+                                <Table>
+                                    <TableHeader>
+                                        <TableRow>
+                                            <TableHead>Claim ID</TableHead>
+                                            <TableHead>Surgery/Procedure</TableHead>
+                                            <TableHead>Amount</TableHead>
+                                            <TableHead>Status</TableHead>
+                                            <TableHead>Date</TableHead>
+                                        </TableRow>
+                                    </TableHeader>
+                                    <TableBody>
+                                        {auditTrailData.map((claim) => (
+                                            <TableRow key={claim.claimId}>
+                                                <TableCell className="font-medium">{claim.claimId}</TableCell>
+                                                <TableCell>{claim.surgery}</TableCell>
+                                                <TableCell>{claim.amount}</TableCell>
+                                                <TableCell>
+                                                    <Badge variant="outline" className={getStatusBadgeVariant(claim.status)}>{claim.status}</Badge>
+                                                </TableCell>
+                                                <TableCell>{format(new Date(claim.date), 'dd-MMM-yyyy')}</TableCell>
+                                            </TableRow>
+                                        ))}
+                                    </TableBody>
+                                </Table>
+                            </div>
+                        </DialogContent>
+                    </Dialog>
                 </CardFooter>
             </Card>
 
@@ -339,8 +391,44 @@ export default function InsurancesPage() {
                         <Separator />
                          <div className="flex flex-col sm:flex-row gap-2">
                              <Button asChild variant="outline" className="w-full sm:w-auto border"><Link href="/pre-authorization"><Sparkles className="mr-2 h-4 w-4"/> AI Pre-Authorization</Link></Button>
-                             <Button variant="outline" className="w-full sm:w-auto border"><Users className="mr-2 h-4 w-4"/> Get Second Opinion</Button>
-                             <Button variant="outline" className="w-full sm:w-auto border"><FileText className="mr-2 h-4 w-4"/> View Audit Trail</Button>
+                             <Button asChild variant="outline" className="w-full sm:w-auto border"><Link href="/appointments"><Users className="mr-2 h-4 w-4"/> Get Second Opinion</Link></Button>
+                            <Dialog>
+                                <DialogTrigger asChild>
+                                    <Button variant="outline" className="w-full sm:w-auto border"><FileText className="mr-2 h-4 w-4"/> View Audit Trail</Button>
+                                </DialogTrigger>
+                                <DialogContent className="sm:max-w-3xl border">
+                                    <DialogHeader>
+                                        <DialogTitle>Claim Audit Trail (Aarogyasri)</DialogTitle>
+                                        <DialogDescription>History of your claims under the Aarogyasri scheme.</DialogDescription>
+                                    </DialogHeader>
+                                    <div className="max-h-[60vh] overflow-y-auto">
+                                        <Table>
+                                            <TableHeader>
+                                                <TableRow>
+                                                    <TableHead>Claim ID</TableHead>
+                                                    <TableHead>Procedure</TableHead>
+                                                    <TableHead>Amount</TableHead>
+                                                    <TableHead>Status</TableHead>
+                                                    <TableHead>Date</TableHead>
+                                                </TableRow>
+                                            </TableHeader>
+                                            <TableBody>
+                                                {auditTrailData.map((claim) => (
+                                                    <TableRow key={claim.claimId}>
+                                                        <TableCell className="font-medium">{claim.claimId}</TableCell>
+                                                        <TableCell>{claim.surgery}</TableCell>
+                                                        <TableCell>{claim.amount}</TableCell>
+                                                        <TableCell>
+                                                            <Badge variant="outline" className={getStatusBadgeVariant(claim.status)}>{claim.status}</Badge>
+                                                        </TableCell>
+                                                        <TableCell>{format(new Date(claim.date), 'dd-MMM-yyyy')}</TableCell>
+                                                    </TableRow>
+                                                ))}
+                                            </TableBody>
+                                        </Table>
+                                    </div>
+                                </DialogContent>
+                            </Dialog>
                          </div>
                     </div>
                 </CardContent>
