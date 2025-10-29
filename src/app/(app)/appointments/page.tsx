@@ -1547,7 +1547,7 @@ function AppointmentsPageComponent() {
                                                                 diseaseName={appt.problem}
                                                                 trigger={
                                                                     <Button variant="default" size="sm" className="h-7 text-xs bg-blue-600 hover:bg-blue-700 text-white">
-                                                                        <Sparkles className="mr-2 h-3 w-3" /> All Follow-up Summary
+                                                                        <Sparkles className="mr-2 h-3 w-3" /> All Follow-ups
                                                                     </Button>
                                                                 }
                                                             />
@@ -1839,3 +1839,4 @@ export default function AppointmentsPage() {
     
 
     
+
