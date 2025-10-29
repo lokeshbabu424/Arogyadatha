@@ -2,7 +2,7 @@
 'use server';
 
 /**
- * @fileOverview An AI flow to pre-authorize surgeries based on patient history.
+ * @fileOverview An AI flow to pre-authorize surgeries based on patient history or uploaded documents.
  *
  * - preAuth - A function that analyzes if a proposed surgery is justified.
  * - PreAuthInput - The input type for the preAuth function.
@@ -14,14 +14,15 @@ import { z } from 'zod';
 import { previousAppointments } from '@/lib/appointments-data';
 
 const PreAuthInputSchema = z.object({
-  healthProblem: z.string().describe("The patient's primary health problem from their history."),
+  healthProblem: z.string().describe("The patient's primary health problem. This could be from history or a new diagnosis."),
   proposedSurgery: z.string().describe("The surgery or procedure being proposed by the hospital."),
+  documentContent: z.string().describe("The text content of any uploaded supporting documents. This will be empty if pulling from patient history.").optional(),
 });
 export type PreAuthInput = z.infer<typeof PreAuthInputSchema>;
 
 const PreAuthOutputSchema = z.object({
   decision: z.enum(['APPROVED', 'FLAGGED FOR REVIEW']).describe("The AI's decision on whether the surgery is justified."),
-  reasoning: z.string().describe("A clear, step-by-step explanation for the decision, referencing specific data points from the patient's history."),
+  reasoning: z.string().describe("A clear, step-by-step explanation for the decision, referencing specific data points from the patient's history or uploaded documents."),
 });
 export type PreAuthOutput = z.infer<typeof PreAuthOutputSchema>;
 
@@ -29,34 +30,46 @@ export async function preAuth(input: PreAuthInput): Promise<PreAuthOutput> {
   return preAuthFlow(input);
 }
 
-// Find the specific appointment history for the selected problem
-const relevantAppointment = previousAppointments.find(appt => appt.problem === "Liver Cirrhosis");
-
 const prompt = ai.definePrompt({
   name: 'preAuthPrompt',
   input: { schema: PreAuthInputSchema },
   output: { schema: PreAuthOutputSchema },
-  prompt: `You are an expert AI medical auditor for the Aarogyasri Health Insurance scheme. Your task is to detect potential fraud by determining if a proposed surgery is medically necessary based on the patient's available medical history.
+  prompt: `You are an expert AI medical auditor for a government health insurance scheme. Your task is to detect potential fraud by determining if a proposed surgery is medically necessary based on the provided data. You must be extremely diligent and skeptical.
 
   **Patient's Health Problem:** {{healthProblem}}
   **Hospital's Proposed Surgery:** {{proposedSurgery}}
 
+  **DATA FOR ANALYSIS:**
+  {{#if documentContent}}
+  **Uploaded Document Content:**
+  {{{documentContent}}}
+  {{else}}
   **Patient's Detailed Medical History for this problem:**
   {{{json relevantAppointment}}}
+  {{/if}}
 
   **Your Task:**
-  1.  **Analyze the History:** Carefully review the entire medical history provided. Pay attention to diagnoses, doctor's summaries, test results (especially 'Abnormal' ones), and the timeline of events.
-  2.  **Check for Justification:** Determine if the "Proposed Surgery" is a logical and necessary next step based on the provided history.
-      *   For example, if the history shows a long-standing, severe condition like 'Liver Cirrhosis' with multiple 'Abnormal' reports and doctor's notes recommending a transplant, then a 'Liver Transplant' surgery is likely justified.
-      *   Conversely, if the history shows a minor issue like 'Knee Pain' with 'Normal' X-rays, and the proposed surgery is a 'Total Knee Replacement', this is a major red flag and should be flagged.
-  3.  **Make a Decision:**
-      *   If the surgery is clearly justified by the data, set the 'decision' to 'APPROVED'.
-      *   If the surgery seems excessive, unnecessary, or not supported by the documented evidence, set the 'decision' to 'FLAGGED FOR REVIEW'.
-  4.  **Provide Clear Reasoning:** In the 'reasoning' field, explain your decision in simple terms.
-      *   If APPROVED, state which specific reports or doctor's notes justify the procedure (e.g., "Approved because patient has a confirmed diagnosis of Liver Cirrhosis, multiple abnormal LFTs, and recent doctor's notes explicitly state a transplant is the necessary next step.").
-      *   If FLAGGED, state exactly why it is suspicious (e.g., "Flagged because the proposed knee replacement is for a case with only minor pain and a 'Normal' X-ray result. The patient's history does not contain sufficient evidence to justify such a major surgery at this time.").
+  1.  **Deeply Analyze the Data:** Scrutinize the provided data. This is a high-stakes decision. Look for consistency, clear diagnostic evidence, and a logical progression of treatment.
+      *   If analyzing patient history, review the entire timeline: diagnoses, doctor's summaries, all lab results (especially 'Abnormal' ones), and prescribed treatments.
+      *   If analyzing uploaded documents, extract key findings, diagnoses, and doctor recommendations from the text. Be wary of incomplete or vague information.
 
-  You must be strict and base your decision *only* on the data provided. Your goal is to prevent unnecessary procedures while allowing legitimate ones.
+  2.  **Justification Check (High Scrutiny):** Is the 'Proposed Surgery' a logical and unavoidable next step?
+      *   **Approval Criteria:** Is there definitive proof (e.g., 'Abnormal' scan results, diagnostic tests confirming the condition, expert consultation notes) that conservative treatments have failed or are inappropriate, making the surgery essential? For example, a liver transplant for end-stage liver cirrhosis with multiple abnormal LFTs and encephalopathy is likely justified.
+      *   **Red Flags for Flagging:** Flag the case if you see any of the following:
+          *   The proposed surgery seems excessive for the diagnosis (e.g., 'Total Knee Replacement' for 'Mild Knee Pain' with a 'Normal' X-ray).
+          *   The diagnostic evidence is weak, missing, or contradictory.
+          *   There is no record of failed conservative treatments before proposing a major surgery.
+          *   The documentation seems generic or lacks specific patient details.
+
+  3.  **Make a Decision:**
+      *   If the evidence is overwhelming and justifies the surgery beyond any reasonable doubt, set 'decision' to 'APPROVED'.
+      *   If there is *any* doubt, ambiguity, missing information, or if it seems like a less invasive procedure could be an option, set 'decision' to 'FLAGGED FOR REVIEW'. Err on the side of caution to prevent fraud.
+
+  4.  **Provide Clear, Evidence-Based Reasoning:**
+      *   If APPROVED, cite the *specific* reports, dates, and doctor's notes that justify the procedure (e.g., "Approved because the patient history from Sep 2023 shows a FibroScan confirming severe cirrhosis, and the Jul 2024 follow-up explicitly states a transplant is the necessary next step due to encephalopathy.").
+      *   If FLAGGED, state exactly what is suspicious or missing (e.g., "Flagged because the uploaded document only mentions 'Knee Pain' but lacks a confirmatory MRI or an orthopedic surgeon's detailed report justifying a total knee replacement. The evidence is insufficient.").
+
+  Your primary goal is to prevent unnecessary procedures while allowing legitimate ones. Your analysis must be thorough and your reasoning defensible.
   `,
 });
 
@@ -67,20 +80,22 @@ const preAuthFlow = ai.defineFlow(
     outputSchema: PreAuthOutputSchema,
   },
   async (input) => {
-    // In a real app, you'd fetch this from a database based on input.healthProblem
-    const relevantAppointment = previousAppointments.find(appt => appt.problem === input.healthProblem);
+    // If the check is for a new problem, we'll rely on the documentContent.
+    // If it's from history, we find the relevant appointment data.
+    const relevantAppointment = input.documentContent ? null : previousAppointments.find(appt => appt.problem === input.healthProblem);
     
-    if (!relevantAppointment) {
+    // If checking from history and no record is found, it must be flagged.
+    if (!input.documentContent && !relevantAppointment) {
         return {
             decision: "FLAGGED FOR REVIEW",
-            reasoning: `Could not find any medical history for the problem: "${input.healthProblem}". Cannot verify the necessity of the proposed surgery.`,
+            reasoning: `Could not find any medical history for the problem: "${input.healthProblem}". A complete medical history is required for pre-authorization. Please use the 'New Health Problem' tab and upload all supporting documents.`,
         };
     }
 
     const { output } = await prompt({
       ...input,
       // @ts-ignore
-      relevantAppointment,
+      relevantAppointment, // This will be null if documentContent is present, which is handled in the prompt
     });
     return output!;
   }

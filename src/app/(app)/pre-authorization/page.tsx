@@ -8,28 +8,38 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
-import { Sparkles, Loader2, CheckCircle, XCircle, Info, FileText } from "lucide-react";
+import { Sparkles, Loader2, CheckCircle, XCircle, Info, FileText, Upload, Phone, ShieldAlert } from "lucide-react";
 import { preAuth, PreAuthOutput } from '@/ai/flows/ai-pre-auth';
 import { previousAppointments } from '@/lib/appointments-data';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 
 export default function PreAuthorizationPage() {
     const [selectedProblem, setSelectedProblem] = useState('');
     const [proposedSurgery, setProposedSurgery] = useState('');
     const [isPending, startTransition] = useTransition();
     const [analysisResult, setAnalysisResult] = useState<PreAuthOutput | null>(null);
+    const [newProblem, setNewProblem] = useState('');
+    const [fileName, setFileName] = useState('');
 
     const problems = useMemo(() => {
         return previousAppointments.map(appt => appt.problem);
     }, []);
 
-    const handleSubmit = (e: React.FormEvent) => {
+    const handleSubmit = (e: React.FormEvent, type: 'history' | 'new') => {
         e.preventDefault();
-        if (!selectedProblem || !proposedSurgery) return;
+        const healthProblem = type === 'history' ? selectedProblem : newProblem;
+
+        if (!healthProblem || !proposedSurgery) return;
+        if (type === 'new' && !fileName) {
+            // In a real app, you'd show a toast here.
+            alert("Please upload supporting documents for a new problem.");
+            return;
+        }
 
         setAnalysisResult(null);
         startTransition(async () => {
             const result = await preAuth({
-                healthProblem: selectedProblem,
+                healthProblem: healthProblem,
                 proposedSurgery: proposedSurgery,
             });
             setAnalysisResult(result);
@@ -44,50 +54,100 @@ export default function PreAuthorizationPage() {
             </div>
 
             <Card className="border-2 border-foreground shadow-md">
-                <form onSubmit={handleSubmit}>
-                    <CardHeader>
-                        <CardTitle>Create New Pre-Authorization Request</CardTitle>
-                        <CardDescription>Select the patient's condition and enter the proposed surgery.</CardDescription>
-                    </CardHeader>
-                    <CardContent className="space-y-4">
-                        <div className="space-y-2">
-                            <Label htmlFor="health-problem">Patient's Health Problem</Label>
-                            <Select onValueChange={setSelectedProblem} value={selectedProblem}>
-                                <SelectTrigger id="health-problem" className="border">
-                                    <SelectValue placeholder="Select a health problem from history" />
-                                </SelectTrigger>
-                                <SelectContent>
-                                    {problems.map(problem => (
-                                        <SelectItem key={problem} value={problem}>{problem}</SelectItem>
-                                    ))}
-                                </SelectContent>
-                            </Select>
-                        </div>
-                        <div className="space-y-2">
-                            <Label htmlFor="proposed-surgery">Proposed Surgery / Procedure</Label>
-                            <Input
-                                id="proposed-surgery"
-                                placeholder="e.g., Liver Transplant, Knee Replacement"
-                                value={proposedSurgery}
-                                onChange={(e) => setProposedSurgery(e.target.value)}
-                                className="border"
-                            />
-                        </div>
-                    </CardContent>
-                    <CardFooter>
-                        <Button type="submit" className="w-full" style={{backgroundColor: 'hsl(var(--primary))'}} disabled={isPending || !selectedProblem || !proposedSurgery}>
-                            {isPending ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Sparkles className="mr-2 h-4 w-4" />}
-                            {isPending ? 'Analyzing...' : 'Run AI Necessity Check'}
-                        </Button>
-                    </CardFooter>
-                </form>
+                <CardHeader>
+                    <CardTitle>Create New Pre-Authorization Request</CardTitle>
+                    <CardDescription>Select the patient's condition and enter the proposed surgery.</CardDescription>
+                </CardHeader>
+                <Tabs defaultValue="history" className="w-full">
+                    <TabsList className="grid w-full grid-cols-2">
+                        <TabsTrigger value="history">From Patient History</TabsTrigger>
+                        <TabsTrigger value="new">New Health Problem</TabsTrigger>
+                    </TabsList>
+                    <TabsContent value="history">
+                        <form onSubmit={(e) => handleSubmit(e, 'history')}>
+                            <CardContent className="space-y-4 pt-6">
+                                <div className="space-y-2">
+                                    <Label htmlFor="health-problem">Patient's Health Problem</Label>
+                                    <Select onValueChange={setSelectedProblem} value={selectedProblem}>
+                                        <SelectTrigger id="health-problem" className="border">
+                                            <SelectValue placeholder="Select a health problem from history" />
+                                        </SelectTrigger>
+                                        <SelectContent>
+                                            {problems.map(problem => (
+                                                <SelectItem key={problem} value={problem}>{problem}</SelectItem>
+                                            ))}
+                                        </SelectContent>
+                                    </Select>
+                                </div>
+                                <div className="space-y-2">
+                                    <Label htmlFor="proposed-surgery-history">Proposed Surgery / Procedure</Label>
+                                    <Input
+                                        id="proposed-surgery-history"
+                                        placeholder="e.g., Liver Transplant, Knee Replacement"
+                                        value={proposedSurgery}
+                                        onChange={(e) => setProposedSurgery(e.target.value)}
+                                        className="border"
+                                    />
+                                </div>
+                            </CardContent>
+                            <CardFooter>
+                                <Button type="submit" className="w-full" style={{backgroundColor: 'hsl(var(--primary))'}} disabled={isPending || !selectedProblem || !proposedSurgery}>
+                                    {isPending ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Sparkles className="mr-2 h-4 w-4" />}
+                                    {isPending ? 'Analyzing...' : 'Run AI Necessity Check'}
+                                </Button>
+                            </CardFooter>
+                        </form>
+                    </TabsContent>
+                    <TabsContent value="new">
+                        <form onSubmit={(e) => handleSubmit(e, 'new')}>
+                             <CardContent className="space-y-4 pt-6">
+                                 <div className="space-y-2">
+                                    <Label htmlFor="new-health-problem">New Health Problem</Label>
+                                    <Input
+                                        id="new-health-problem"
+                                        placeholder="e.g., Acute Appendicitis"
+                                        value={newProblem}
+                                        onChange={(e) => setNewProblem(e.target.value)}
+                                        className="border"
+                                    />
+                                </div>
+                                <div className="space-y-2">
+                                    <Label htmlFor="proposed-surgery-new">Proposed Surgery / Procedure</Label>
+                                    <Input
+                                        id="proposed-surgery-new"
+                                        placeholder="e.g., Appendectomy"
+                                        value={proposedSurgery}
+                                        onChange={(e) => setProposedSurgery(e.target.value)}
+                                        className="border"
+                                    />
+                                </div>
+                                <div className="space-y-2">
+                                    <Label htmlFor="documents">Supporting Documents *</Label>
+                                     <Button asChild variant="outline" className="w-full justify-start text-left border-dashed border-2">
+                                        <label className="cursor-pointer flex items-center">
+                                            <Upload className="mr-2 h-4 w-4"/>
+                                            <span className="text-muted-foreground flex-1">{fileName || 'Upload Scans, Reports, or Doctor\'s Note (PDF/Image)'}</span>
+                                            <input id="doc-upload" type="file" className="hidden" onChange={(e) => setFileName(e.target.files?.[0].name || '')} />
+                                        </label>
+                                    </Button>
+                                </div>
+                            </CardContent>
+                            <CardFooter>
+                                <Button type="submit" className="w-full" style={{backgroundColor: 'hsl(var(--primary))'}} disabled={isPending || !newProblem || !proposedSurgery || !fileName}>
+                                    {isPending ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Sparkles className="mr-2 h-4 w-4" />}
+                                    {isPending ? 'Analyzing...' : 'Run AI Necessity Check'}
+                                </Button>
+                            </CardFooter>
+                        </form>
+                    </TabsContent>
+                </Tabs>
             </Card>
 
             {isPending && (
                 <Card className="text-center p-8 border-2 border-foreground shadow-md">
                     <Loader2 className="h-12 w-12 text-muted-foreground animate-spin mx-auto"/>
                     <h3 className="text-xl font-bold mt-4">Analyzing Patient History...</h3>
-                    <p className="text-muted-foreground">The AI is cross-referencing all available reports, prescriptions, and doctor summaries for "{selectedProblem}".</p>
+                    <p className="text-muted-foreground">The AI is cross-referencing all available reports, prescriptions, and doctor summaries for "{selectedProblem || newProblem}".</p>
                 </Card>
             )}
 
@@ -133,6 +193,23 @@ export default function PreAuthorizationPage() {
                     </CardFooter>
                 </Card>
             )}
+
+             <Card className="border-2 border-foreground shadow-md">
+                <CardHeader>
+                    <CardTitle>Emergency Support</CardTitle>
+                    <CardDescription>For urgent inquiries or assistance with emergency fund sanctions.</CardDescription>
+                </CardHeader>
+                <CardContent className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <a href="tel:104" className="w-full">
+                        <Button variant="outline" className="w-full h-16 text-lg border">
+                           <Phone className="mr-3 h-5 w-5"/> Call 104
+                        </Button>
+                    </a>
+                    <Button variant="destructive" className="w-full h-16 text-lg border">
+                        <ShieldAlert className="mr-3 h-5 w-5"/> Report for Emergency Funds
+                    </Button>
+                </CardContent>
+            </Card>
         </div>
     );
 }
