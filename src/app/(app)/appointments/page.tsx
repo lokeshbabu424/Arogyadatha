@@ -1,4 +1,5 @@
 
+
 'use client';
 
 import React, { useState, useMemo, useEffect, useTransition, useRef } from 'react';
@@ -1249,7 +1250,7 @@ function AppointmentsPageComponent() {
 
                 <TabsContent value="find-doctor" className="mt-6">
                     <div className="space-y-4">
-                        <Card className="border shadow-sm border-slate-200 dark:border-slate-800">
+                        <Card className="shadow-md border-slate-200 dark:border-slate-800">
                             <CardContent className="p-4 pt-4 space-y-4">
                                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                                     <div className="sm:col-span-1 md:col-span-1">
@@ -1668,7 +1669,7 @@ function AppointmentsPageComponent() {
                                                                                             <div className="flex items-center gap-2">
                                                                                                 <Badge variant={getReportStatusBadge(detail.status)}>{detail.status}</Badge>
                                                                                                 <ViewReportDialog report={detail}>
-                                                                                                    <Button variant="ghost" size="icon" className="h-8 w-8"><View className="h-4 w-4 text-primary" style={{color: 'hsl(var(--nav-appointments))'}} /></Button>
+                                                                                                     <Button variant="ghost" size="icon" className="h-8 w-8"><View className="h-4 w-4 text-primary" style={{color: 'hsl(var(--nav-appointments))'}} /></Button>
                                                                                                 </ViewReportDialog>
                                                                                             </div>
                                                                                         </div>
