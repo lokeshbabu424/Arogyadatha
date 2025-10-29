@@ -5,7 +5,7 @@
 import React from "react";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Shield, Hospital, Search, Eye, EyeOff, Download, Printer, ShieldAlert, Upload, Loader2, FileUp, X, View } from "lucide-react";
+import { Shield, Hospital, Search, Eye, EyeOff, Download, Printer, ShieldAlert, Upload, Loader2, FileUp, X, View, Sparkles, Users, FileText } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogFooter, DialogDescription, DialogClose } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
@@ -223,6 +223,11 @@ export default function InsurancesPage() {
                         </DialogContent>
                     </Dialog>
                 </CardContent>
+                 <CardFooter className="flex-col sm:flex-row gap-2 border-t pt-4">
+                    <Button variant="outline" className="w-full sm:w-auto border"><Sparkles className="mr-2 h-4 w-4"/> AI Pre-Authorization</Button>
+                    <Button variant="outline" className="w-full sm:w-auto border"><Users className="mr-2 h-4 w-4"/> Get Second Opinion</Button>
+                    <Button variant="outline" className="w-full sm:w-auto border"><FileText className="mr-2 h-4 w-4"/> View Audit Trail</Button>
+                </CardFooter>
             </Card>
 
             <Card id="gov-health-ids" className="border-2 border-foreground shadow-md">
@@ -236,7 +241,7 @@ export default function InsurancesPage() {
                     </div>
                 </CardHeader>
                 <CardContent className="space-y-6">
-                    <div className="space-y-4">
+                    <div className="space-y-4 p-4 border rounded-lg">
                         <div className="flex flex-col sm:flex-row justify-between sm:items-center gap-2">
                              <h4 className="font-bold text-lg">Ayushman Bharat Health Account (ABHA)</h4>
                              <div className="flex gap-2 shrink-0">
@@ -284,9 +289,7 @@ export default function InsurancesPage() {
                         )}
                     </div>
 
-                    <Separator />
-
-                    <div className="space-y-4">
+                    <div className="space-y-4 p-4 border rounded-lg">
                         <div className="flex flex-col sm:flex-row justify-between sm:items-center gap-2">
                            <h4 className="font-bold text-lg">Aarogyasri Health Card (UHID)</h4>
                             <div className="flex gap-2 shrink-0">
@@ -332,11 +335,15 @@ export default function InsurancesPage() {
                                 <p className="text-sm text-muted-foreground">Click "Show" to view your Aarogyasri details.</p>
                             </div>
                         )}
+                        <Separator />
+                         <div className="flex flex-col sm:flex-row gap-2">
+                             <Button variant="outline" className="w-full sm:w-auto border"><Sparkles className="mr-2 h-4 w-4"/> AI Pre-Authorization</Button>
+                             <Button variant="outline" className="w-full sm:w-auto border"><Users className="mr-2 h-4 w-4"/> Get Second Opinion</Button>
+                             <Button variant="outline" className="w-full sm:w-auto border"><FileText className="mr-2 h-4 w-4"/> View Audit Trail</Button>
+                         </div>
                     </div>
                 </CardContent>
             </Card>
         </div>
     );
 }
-
-    
