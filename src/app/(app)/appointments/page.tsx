@@ -87,7 +87,6 @@ const initialDoctors = [
 ];
 
 const departments = [
-    { value: "all", label: "All", telugu: "అన్నీ", Icon: StethoscopeIcon },
     { value: "Cardiologist", label: "Cardiology", telugu: "కార్డియాలజీ", Icon: HeartPulse },
     { value: "Orthopedic Surgeon", label: "Orthopedics", telugu: "ఆర్థోపెడిక్స్", Icon: Bone },
     { value: "Orthopaedics", label: "Orthopedics", telugu: "ఆర్థోపెడిక్స్", Icon: Bone },
@@ -1529,7 +1528,7 @@ function AppointmentsPageComponent() {
                                     <CardTitle className="text-lg font-semibold">{t.departments}</CardTitle>
                                 </CardHeader>
                                 <CardContent>
-                                    <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 gap-2">
+                                    <div className="grid grid-cols-4 sm:grid-cols-5 gap-2">
                                         {uniqueDepartments.map((dep) => (
                                             <div
                                                 key={dep.value}
