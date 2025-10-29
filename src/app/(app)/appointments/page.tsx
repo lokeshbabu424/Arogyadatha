@@ -1631,17 +1631,30 @@ function AppointmentsPageComponent() {
                              <div className="grid grid-cols-1 gap-6">
                                 {filteredAppointments.length > 0 ? filteredAppointments.map((appt: any, index) => (
                                     <Collapsible key={index} className="rounded-lg bg-background border-2 border-black/20 dark:border-white/20">
-                                        <div className="flex items-center p-4">
-                                            <div className="flex-1 flex flex-col sm:flex-row items-start sm:items-center gap-2 sm:gap-4 min-w-0">
-                                                <p className="text-xl font-bold">{appt.problem}</p>
-                                                <AiDeepDiveDialog
-                                                    diseaseName={appt.problem}
-                                                    trigger={
-                                                        <Button variant="default" size="sm" className="h-7 text-xs bg-blue-600 hover:bg-blue-700 text-white w-fit">
-                                                            <Sparkles className="mr-2 h-3 w-3" /> {t.allFollowUps}
-                                                        </Button>
-                                                    }
-                                                />
+                                        <div className="flex items-start p-4">
+                                            <div className="flex-1 min-w-0">
+                                                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                                                    <h3 className="text-xl font-bold truncate">
+                                                        <span className="text-blue-600 dark:text-blue-400">{index + 1}.</span> {appt.problem}
+                                                    </h3>
+                                                    <AiDeepDiveDialog
+                                                        diseaseName={appt.problem}
+                                                        trigger={
+                                                            <Button variant="default" size="sm" className="h-7 text-xs bg-blue-600 hover:bg-blue-700 text-white w-full sm:w-fit">
+                                                                <Sparkles className="mr-2 h-3 w-3" /> {t.allFollowUps}
+                                                            </Button>
+                                                        }
+                                                    />
+                                                </div>
+                                                <p className="text-sm text-muted-foreground font-semibold mt-1">{appt.technicalName}</p>
+                                                <div className="text-xs text-muted-foreground mt-2 space-y-1">
+                                                    <p>
+                                                        <strong>First visit:</strong> {format(new Date(appt.date), 'dd MMM, yyyy')}
+                                                    </p>
+                                                    <p>
+                                                        <strong>Doctor:</strong> {appt.initialDoctor} ({appt.specialty})
+                                                    </p>
+                                                </div>
                                             </div>
                                             <CollapsibleTrigger asChild>
                                                 <Button variant="ghost" size="icon" className="h-8 w-8 ml-2 flex-shrink-0">
