@@ -5,7 +5,7 @@ import { useState, useEffect, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { User, Clock, Stethoscope, Video, Hospital as HospitalIcon, Send, Phone, MapPin, Globe, AlertTriangle, CheckCircle } from "lucide-react";
+import { User, Clock, Stethoscope, Video, Hospital as HospitalIcon, Send, Phone, MapPin, Globe, AlertTriangle, CheckCircle, Languages } from "lucide-react";
 import { cn } from '@/lib/utils';
 import Image from 'next/image';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
@@ -14,6 +14,7 @@ import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
 import { Textarea } from '@/components/ui/textarea';
+import { useLanguage } from '@/context/language-context';
 
 const hospitalsData: Record<string, { location: string; address: string; phone: string; website: string; }> = {
     "Guntur Kidney & Multispeciality Hospital": {
@@ -43,7 +44,37 @@ const hospitalsData: Record<string, { location: string; address: string; phone: 
 };
 
 const InPersonCard = ({ appointment }: { appointment: any }) => {
+    const { language } = useLanguage();
     const hospitalInfo = hospitalsData[appointment.hospital];
+
+    const t = {
+        en: {
+            doctorStatus: "Doctor's Status",
+            approxWait: "Approx. Wait",
+            appointmentTime: "Appointment Time",
+            currentlyServing: "Currently Serving",
+            lastUpdated: "Last updated: 2 min ago by Reception",
+            yourToken: "Your Token",
+            yourOPNumber: "Your OP Number",
+            abhaToken: "ABHA Token",
+            completed: "Completed",
+            pending: "Pending",
+            visitWebsite: "Visit Website"
+        },
+        te: {
+            doctorStatus: "డాక్టర్ స్థితి",
+            approxWait: "సుమారు నిరీక్షణ",
+            appointmentTime: "అపాయింట్‌మెంట్ సమయం",
+            currentlyServing: "ప్రస్తుతం సేవలందిస్తున్నారు",
+            lastUpdated: "చివరిగా నవీకరించబడింది: 2 నిమిషాల క్రితం రిసెప్షన్ ద్వారా",
+            yourToken: "మీ టోకెన్",
+            yourOPNumber: "మీ OP నంబర్",
+            abhaToken: "ABHA టోకెన్",
+            completed: "పూర్తయింది",
+            pending: "పెండింగ్‌లో ఉంది",
+            visitWebsite: "వెబ్‌సైట్‌ను సందర్శించండి"
+        }
+    };
     
     return (
         <Card className="border-2 border-foreground shadow-md">
@@ -65,7 +96,7 @@ const InPersonCard = ({ appointment }: { appointment: any }) => {
                         <p className="flex items-center gap-2"><Phone className="h-4 w-4"/> {hospitalInfo.phone}</p>
                         <Link href={hospitalInfo.website} target="_blank" rel="noopener noreferrer">
                             <Button variant="link" className="p-0 h-auto text-sm flex items-center gap-2">
-                               <Globe className="h-4 w-4"/> Visit Website
+                               <Globe className="h-4 w-4"/> {t[language].visitWebsite}
                             </Button>
                         </Link>
                     </div>
@@ -82,16 +113,16 @@ const InPersonCard = ({ appointment }: { appointment: any }) => {
                                     <span className="relative inline-flex rounded-full h-3 w-3 bg-red-500"></span>
                                 )}
                             </span>
-                            Doctor's Status
+                            {t[language].doctorStatus}
                         </p>
                         <p className={cn("font-bold text-base mt-1", appointment.doctorStatus !== 'Available' ? "text-red-500" : "text-primary")}>{appointment.doctorStatus}</p>
                     </div>
                      <div className="p-2 rounded-lg text-center border-2 border-foreground">
-                        <p className="text-xs font-semibold text-muted-foreground">Approx. Wait</p>
+                        <p className="text-xs font-semibold text-muted-foreground">{t[language].approxWait}</p>
                         <p className="font-bold text-base mt-1" style={{color: 'hsl(var(--primary))'}}>{appointment.approxWait}</p>
                     </div>
                      <div className="p-2 rounded-lg text-center border-2 border-foreground">
-                        <p className="text-xs font-semibold text-muted-foreground">Appointment Time</p>
+                        <p className="text-xs font-semibold text-muted-foreground">{t[language].appointmentTime}</p>
                         <p className="font-bold text-base mt-1" style={{color: 'hsl(var(--primary))'}}>{appointment.appointmentTime}</p>
                     </div>
                 </div>
@@ -99,20 +130,20 @@ const InPersonCard = ({ appointment }: { appointment: any }) => {
                 <div className="grid grid-cols-2 gap-2">
                     <Card className="text-center p-2 border-2 border-foreground">
                         <CardHeader className="p-0 mb-1">
-                            <CardTitle className="text-xs font-semibold text-muted-foreground">Currently Serving</CardTitle>
+                            <CardTitle className="text-xs font-semibold text-muted-foreground">{t[language].currentlyServing}</CardTitle>
                         </CardHeader>
                         <CardContent className="p-0">
                             <p className="text-3xl font-bold" style={{color: 'hsl(var(--primary))'}}>19</p>
                             <p className="text-xs text-muted-foreground mt-1 flex items-center justify-center gap-1">
                                 <Clock className="h-3 w-3" />
-                                Last updated: 2 min ago by Reception
+                                {t[language].lastUpdated}
                             </p>
                         </CardContent>
                     </Card>
                     <Card className="text-center p-2 border-2 border-primary">
                         <CardHeader className="p-0 mb-1">
                             <CardTitle className="text-xs font-semibold flex items-center justify-center gap-1.5" style={{color: 'hsl(var(--primary))'}}>
-                                {appointment.abhaToken ? "ABHA Token" : (appointment.hospital === "Aster Ramesh Multispeciality Hospital" ? "Your OP Number" : "Your Token")}
+                                {appointment.abhaToken ? t[language].abhaToken : (appointment.hospital === "Aster Ramesh Multispeciality Hospital" ? t[language].yourOPNumber : t[language].yourToken)}
                             </CardTitle>
                         </CardHeader>
                         <CardContent className="p-0">
@@ -123,10 +154,10 @@ const InPersonCard = ({ appointment }: { appointment: any }) => {
             </CardContent>
              <CardFooter className="grid grid-cols-2 gap-2 p-4">
                 <Button variant="outline" className="border-green-500 text-green-600 hover:bg-green-50 hover:text-green-700 border">
-                    <CheckCircle className="mr-2 h-4 w-4" /> Completed
+                    <CheckCircle className="mr-2 h-4 w-4" /> {t[language].completed}
                 </Button>
                 <Button variant="outline" className="border-yellow-500 text-yellow-600 hover:bg-yellow-50 hover:text-yellow-700 border">
-                    <Clock className="mr-2 h-4 w-4" /> Pending
+                    <Clock className="mr-2 h-4 w-4" /> {t[language].pending}
                 </Button>
             </CardFooter>
         </Card>
@@ -134,8 +165,36 @@ const InPersonCard = ({ appointment }: { appointment: any }) => {
 };
 
 const VideoCallCard = ({ appointment }: { appointment: any }) => {
+    const { language } = useLanguage();
     const [timeLeft, setTimeLeft] = useState({ minutes: 5, seconds: 0 });
     const isTimeUp = timeLeft.minutes === 0 && timeLeft.seconds === 0;
+
+    const t = {
+        en: {
+            doctorVideo: "Doctor's video will appear here",
+            yourVideo: "Your video",
+            beginsIn: "Consultation will begin in:",
+            joining: "The doctor will join shortly.",
+            endCall: "End Call",
+            chatTitle: "Chat",
+            chatPlaceholder: "Type your message...",
+            chatHint: "Chat with your doctor during the call.",
+            bePrepared: "Please be prepared!",
+            preparedHint: "Have your medical records and any questions ready. Find a quiet, well-lit place for the best experience."
+        },
+        te: {
+            doctorVideo: "డాక్టర్ వీడియో ఇక్కడ కనిపిస్తుంది",
+            yourVideo: "మీ వీడియో",
+            beginsIn: "సంప్రదింపులు దీనిలో ప్రారంభమవుతాయి:",
+            joining: "డాక్టర్ త్వరలో చేరతారు.",
+            endCall: "కాల్ ముగించు",
+            chatTitle: "చాట్",
+            chatPlaceholder: "మీ సందేశాన్ని టైప్ చేయండి...",
+            chatHint: "కాల్ సమయంలో మీ డాక్టర్‌తో చాట్ చేయండి.",
+            bePrepared: "దయచేసి సిద్ధంగా ఉండండి!",
+            preparedHint: "మీ వైద్య రికార్డులు మరియు ఏవైనా ప్రశ్నలను సిద్ధంగా ఉంచుకోండి. ఉత్తమ అనుభవం కోసం నిశ్శబ్దంగా, బాగా వెలుతురు ఉన్న ప్రదేశాన్ని కనుగొనండి."
+        }
+    };
 
     useEffect(() => {
         const timer = setInterval(() => {
@@ -167,9 +226,9 @@ const VideoCallCard = ({ appointment }: { appointment: any }) => {
 
             <Card className="border-2 border-foreground shadow-md overflow-hidden">
                 <div className="aspect-video bg-black relative flex items-center justify-center">
-                    <p className="text-white z-10">Doctor's video will appear here</p>
+                    <p className="text-white z-10">{t[language].doctorVideo}</p>
                     <div className="absolute bottom-4 right-4 h-24 w-20 bg-gray-700 rounded-lg border-2 border-white">
-                        <p className="text-white text-xs text-center p-1">Your video</p>
+                        <p className="text-white text-xs text-center p-1">{t[language].yourVideo}</p>
                     </div>
                 </div>
             </Card>
@@ -180,10 +239,10 @@ const VideoCallCard = ({ appointment }: { appointment: any }) => {
                         <Clock className="h-8 w-8 text-primary" style={{color: 'hsl(var(--primary))'}}/>
                         <div className="text-center">
                             {isTimeUp ? (
-                                <p className="text-lg font-bold text-green-600">The doctor will join shortly.</p>
+                                <p className="text-lg font-bold text-green-600">{t[language].joining}</p>
                             ) : (
                                 <>
-                                    <p className="text-muted-foreground text-sm">Consultation will begin in:</p>
+                                    <p className="text-muted-foreground text-sm">{t[language].beginsIn}</p>
                                     <p className="text-2xl font-bold">
                                         {String(timeLeft.minutes).padStart(2, '0')}:{String(timeLeft.seconds).padStart(2, '0')}
                                     </p>
@@ -191,19 +250,19 @@ const VideoCallCard = ({ appointment }: { appointment: any }) => {
                             )}
                         </div>
                     </div>
-                    <Button variant="destructive" size="lg"><Phone className="mr-2 h-5 w-5"/> End Call</Button>
+                    <Button variant="destructive" size="lg"><Phone className="mr-2 h-5 w-5"/> {t[language].endCall}</Button>
                 </CardContent>
             </Card>
 
              <Card className="border-2 border-foreground shadow-md">
-                <CardHeader><CardTitle>Chat</CardTitle></CardHeader>
+                <CardHeader><CardTitle>{t[language].chatTitle}</CardTitle></CardHeader>
                 <CardContent className="space-y-4">
                     <div className="h-40 overflow-y-auto p-2 border rounded-md bg-muted/40">
                          {/* Chat messages would go here */}
-                         <p className="text-sm text-muted-foreground text-center pt-12">Chat with your doctor during the call.</p>
+                         <p className="text-sm text-muted-foreground text-center pt-12">{t[language].chatHint}</p>
                     </div>
                     <div className="flex items-center gap-2">
-                        <Textarea placeholder="Type your message..." className="resize-none border" rows={1}/>
+                        <Textarea placeholder={t[language].chatPlaceholder} className="resize-none border" rows={1}/>
                         <Button size="icon"><Send className="h-4 w-4"/></Button>
                     </div>
                 </CardContent>
@@ -214,9 +273,9 @@ const VideoCallCard = ({ appointment }: { appointment: any }) => {
                     <div className="flex items-start gap-3">
                         <AlertTriangle className="h-5 w-5 text-yellow-700 mt-1 flex-shrink-0"/>
                         <div>
-                            <h4 className="font-semibold text-yellow-800">Please be prepared!</h4>
+                            <h4 className="font-semibold text-yellow-800">{t[language].bePrepared}</h4>
                             <p className="text-sm text-yellow-700">
-                                Have your medical records and any questions ready. Find a quiet, well-lit place for the best experience.
+                                {t[language].preparedHint}
                             </p>
                         </div>
                     </div>
@@ -228,9 +287,9 @@ const VideoCallCard = ({ appointment }: { appointment: any }) => {
 
 
 function OpdQueueContent() {
+    const { language } = useLanguage();
     const searchParams = useSearchParams();
     
-    // Mocking two appointments for demonstration
     const appointments = [
         {
             id: 1,
@@ -282,21 +341,46 @@ function OpdQueueContent() {
     const opdAppointments = appointments.filter(a => a.consultationType === 'Offline');
     const videoAppointments = appointments.filter(a => a.consultationType === 'Online');
 
+    const t = {
+        en: {
+            title: "Live Consultations",
+            appointmentFor: "Appointment for",
+            videoCallFor: "Video Call for",
+            hospitalVisit: "Hospital Visit",
+            videoCall: "Video Call",
+            noHospitalVisits: "No Hospital Visits",
+            noHospitalVisitsDesc: "You have no upcoming hospital appointments.",
+            noVideoCalls: "No Video Calls Scheduled",
+            noVideoCallsDesc: "You have no upcoming video consultations."
+        },
+        te: {
+            title: "ప్రత్యక్ష సంప్రదింపులు",
+            appointmentFor: "దీని కోసం అపాయింట్‌మెంట్",
+            videoCallFor: "దీని కోసం వీడియో కాల్",
+            hospitalVisit: "ఆసుపత్రి సందర్శన",
+            videoCall: "వీడియో కాల్",
+            noHospitalVisits: "ఆసుపత్రి సందర్శనలు లేవు",
+            noHospitalVisitsDesc: "మీకు రాబోయే ఆసుపత్రి అపాయింట్‌మెంట్‌లు లేవు.",
+            noVideoCalls: "వీడియో కాల్‌లు షెడ్యూల్ చేయబడలేదు",
+            noVideoCallsDesc: "మీకు రాబోయే వీడియో సంప్రదింపులు లేవు."
+        }
+    };
+
     return (
         <div className="max-w-4xl mx-auto space-y-6">
             <div className="text-center">
-                <h1 className="text-3xl font-bold" style={{color: 'hsl(var(--primary))'}}>Live Consultations</h1>
+                <h1 className="text-3xl font-bold" style={{color: 'hsl(var(--primary))'}}>{t[language].title}</h1>
             </div>
             
             <Tabs defaultValue={defaultTab} className="w-full">
                 <div className="border-2 border-foreground shadow-md rounded-lg p-1 bg-muted">
                     <TabsList className="grid w-full grid-cols-2">
                         <TabsTrigger value="opd-status" className="font-bold flex items-center gap-2">
-                            <HospitalIcon className="h-4 w-4"/> Hospital Visit
+                            <HospitalIcon className="h-4 w-4"/> {t[language].hospitalVisit}
                              {opdAppointments.length > 0 && <Badge className="ml-1 h-5 w-5 p-0 flex items-center justify-center rounded-full">{opdAppointments.length}</Badge>}
                         </TabsTrigger>
                         <TabsTrigger value="video-call" className="font-bold flex items-center gap-2">
-                            <Video className="h-4 w-4"/> Video Call
+                            <Video className="h-4 w-4"/> {t[language].videoCall}
                              {videoAppointments.length > 0 && <Badge className="ml-1 h-5 w-5 p-0 flex items-center justify-center rounded-full">{videoAppointments.length}</Badge>}
                         </TabsTrigger>
                     </TabsList>
@@ -305,13 +389,13 @@ function OpdQueueContent() {
                     <div className="space-y-6">
                         {opdAppointments.length > 0 ? opdAppointments.map((appt, index) => (
                            <div key={appt.id} className="space-y-4">
-                                <h2 className="font-bold text-lg text-center">{index + 1}. Appointment for "{appt.reason}"</h2>
+                                <h2 className="font-bold text-lg text-center">{index + 1}. {t[language].appointmentFor} "{appt.reason}"</h2>
                                 <InPersonCard appointment={appt} />
                            </div>
                         )) : (
                             <Card className="text-center p-8 border-2 border-foreground shadow-md">
-                                <CardTitle>No Hospital Visits</CardTitle>
-                                <CardDescription>You have no upcoming hospital appointments.</CardDescription>
+                                <CardTitle>{t[language].noHospitalVisits}</CardTitle>
+                                <CardDescription>{t[language].noHospitalVisitsDesc}</CardDescription>
                             </Card>
                         )}
                     </div>
@@ -320,13 +404,13 @@ function OpdQueueContent() {
                      <div className="space-y-6">
                         {videoAppointments.length > 0 ? videoAppointments.map((appt, index) => (
                             <div key={appt.id} className="space-y-4">
-                                <h2 className="font-bold text-lg text-center">{index + 1}. Video Call for "{appt.reason}"</h2>
+                                <h2 className="font-bold text-lg text-center">{index + 1}. {t[language].videoCallFor} "{appt.reason}"</h2>
                                 <VideoCallCard appointment={appt} />
                            </div>
                         )) : (
                             <Card className="text-center p-8 border-2 border-foreground shadow-md">
-                                <CardTitle>No Video Calls Scheduled</CardTitle>
-                                <CardDescription>You have no upcoming video consultations.</CardDescription>
+                                <CardTitle>{t[language].noVideoCalls}</CardTitle>
+                                <CardDescription>{t[language].noVideoCallsDesc}</CardDescription>
                             </Card>
                         )}
                     </div>
