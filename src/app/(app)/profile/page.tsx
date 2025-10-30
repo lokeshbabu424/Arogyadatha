@@ -62,7 +62,7 @@ export default function ProfilePage() {
 
     return (
         <div className="space-y-6">
-            <Card className="relative">
+            <Card className="relative border-2 border-foreground shadow-md">
                  <Dialog>
                     <DialogTrigger asChild>
                        <Button variant="ghost" size="icon" className="absolute top-2 right-2 h-8 w-8 rounded-full bg-muted/70 flex-shrink-0">
@@ -218,5 +218,3 @@ export default function ProfilePage() {
         </div>
     );
 }
-
-    
