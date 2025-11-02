@@ -6,17 +6,12 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter }
 import { Button } from '@/components/ui/button';
 import { getDiseaseInfo, DiseaseInfoOutput } from '@/ai/flows/ai-disease-info';
 import { analyzeReport, ReportAnalysisOutput } from '@/ai/flows/ai-report-analysis';
-import { Loader2, Mic, Sparkles, Search, AlertTriangle, CheckCircle2, Utensils, FileText, Stethoscope, User, ArrowLeft, Languages, Upload, Info, Microscope } from 'lucide-react';
+import { Loader2, Mic, Sparkles, Search, AlertTriangle, CheckCircle2, Utensils, FileText, Stethoscope, User, ArrowLeft, Languages, Upload, Info, Microscope, PlusCircle, Paperclip } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import Link from 'next/link';
 import { Textarea } from '@/components/ui/textarea';
 import { useLanguage } from '@/context/language-context';
 import { ScrollArea } from '@/components/ui/scroll-area';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import Image from 'next/image';
-import { Dialog, DialogTrigger, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
-import { Avatar, AvatarFallback } from '@/components/ui/avatar';
-
 
 const allTopics = [
     { english: "Abdominal Pain", telugu: "కడుపు నొప్పి" },
@@ -306,7 +301,7 @@ export default function SymptomCheckerPage() {
     
     const [reportAnalysisResult, setReportAnalysisResult] = useState<ReportAnalysisOutput | null>(null);
     const [isReportPending, startReportTransition] = useTransition();
-    const [reportFileName, setReportFileName] = useState('');
+    const [reportFiles, setReportFiles] = useState<File[]>([]);
     const reportFileRef = useRef<HTMLInputElement>(null);
 
     const [isListening, setIsListening] = useState(false);
@@ -342,7 +337,7 @@ export default function SymptomCheckerPage() {
             language: "Translate to తెలుగు",
             back: "Back",
             uploadReport: "Upload Report",
-            uploadHint: "Upload an image or PDF of your medical report.",
+            uploadHint: "Upload one or more images or PDFs of your medical reports.",
             abnormalFindings: "Abnormal Findings",
             diseaseName: "Identified Condition",
             dietSuggestions: "Diet & Lifestyle Suggestions",
@@ -370,7 +365,7 @@ export default function SymptomCheckerPage() {
             language: "Translate to English",
             back: "వెనుకకు",
             uploadReport: "నివేదికను అప్‌లోడ్ చేయండి",
-            uploadHint: "మీ వైద్య నివేదిక యొక్క చిత్రం లేదా PDFని అప్‌లోడ్ చేయండి.",
+            uploadHint: "మీ వైద్య నివేదికల యొక్క ఒకటి లేదా అంతకంటే ఎక్కువ చిత్రాలు లేదా PDFలను అప్‌లోడ్ చేయండి.",
             abnormalFindings: "అసాధారణ పరిశీలనలు",
             diseaseName: "గుర్తించబడిన పరిస్థితి",
             dietSuggestions: "ఆహారం & జీవనశైలి సూచనలు",
@@ -397,7 +392,6 @@ export default function SymptomCheckerPage() {
         setSymptomSearchTerm(term);
         setOriginalSearchTerm(term);
         setAnalysisLanguage(lang);
-        setReportAnalysisResult(null); // Clear other tab's result
 
         startSymptomTransition(async () => {
             const result = await getDiseaseInfo({ diseaseName: term, language: lang });
@@ -407,12 +401,11 @@ export default function SymptomCheckerPage() {
     };
     
     const handleReportAnalysis = async () => {
-        if (!reportFileRef.current?.files?.[0]) return;
-        
-        const file = reportFileRef.current.files[0];
-        setSymptomAnalysisResult(null); // Clear other tab's result
+        if (reportFiles.length === 0) return;
         
         startReportTransition(async () => {
+            // For now, we'll just analyze the first file. The AI flow can be updated to handle multiple.
+            const file = reportFiles[0];
             const reader = new FileReader();
             reader.readAsDataURL(file);
             reader.onload = async () => {
@@ -425,24 +418,15 @@ export default function SymptomCheckerPage() {
     };
     
     const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-        const file = event.target.files?.[0];
-        if (file) {
-            setReportFileName(file.name);
-        } else {
-            setReportFileName('');
+        const files = event.target.files;
+        if (files) {
+            setReportFiles(prev => [...prev, ...Array.from(files)]);
         }
     };
     
     const scrollToResults = () => {
         setTimeout(() => {
-            const searchCardHeight = searchCardRef.current?.offsetHeight || 0;
-            const resultsTop = resultsRef.current?.offsetTop || 0;
-            const extraOffset = 80;
-            
-            window.scrollTo({
-                top: resultsTop - searchCardHeight - extraOffset,
-                behavior: 'smooth'
-            });
+            resultsRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }, 100);
     }
     
@@ -456,13 +440,28 @@ export default function SymptomCheckerPage() {
         });
     };
     
-    const handleLanguageToggle = () => {
+    const handleLanguageToggle = (type: 'symptom' | 'report') => {
         const newLang = analysisLanguage === 'en' ? 'te' : 'en';
         setAnalysisLanguage(newLang);
-        startSymptomTransition(async () => {
-            const result = await getDiseaseInfo({ diseaseName: originalSearchTerm, language: newLang });
-            setSymptomAnalysisResult(result);
-        });
+        if (type === 'symptom' && originalSearchTerm) {
+            startSymptomTransition(async () => {
+                const result = await getDiseaseInfo({ diseaseName: originalSearchTerm, language: newLang });
+                setSymptomAnalysisResult(result);
+            });
+        }
+        if (type === 'report' && reportFiles.length > 0) {
+             startReportTransition(async () => {
+                const file = reportFiles[0];
+                const reader = new FileReader();
+                reader.readAsDataURL(file);
+                reader.onload = async () => {
+                    const photoDataUri = reader.result as string;
+                    // The report analysis prompt doesn't currently support language, but we'd add it here if it did.
+                    const result = await analyzeReport({ photoDataUri });
+                    setReportAnalysisResult(result);
+                };
+            });
+        }
     };
     
     const handleBack = () => {
@@ -470,7 +469,7 @@ export default function SymptomCheckerPage() {
         setReportAnalysisResult(null);
         setSymptomSearchTerm('');
         setSelectedTopics([]);
-        setReportFileName('');
+        setReportFiles([]);
     };
 
     const getSectionTitle = (key: string, isDisease?: boolean) => {
@@ -524,41 +523,43 @@ export default function SymptomCheckerPage() {
             <div
                 ref={searchCardRef}
                 className={cn(
-                    "mb-4",
+                    "mb-4 space-y-4",
                     (symptomAnalysisResult || reportAnalysisResult) && "sticky top-16 z-20 bg-background py-2"
                 )}
             >
                 <div className="grid grid-cols-2 gap-2">
-                    <Card
+                     <Card
                         onClick={() => handleTabChange('symptoms')}
                         className={cn(
-                            "cursor-pointer shadow-md",
+                            "cursor-pointer shadow-md border-2",
                             activeTab === 'symptoms' 
-                                ? "border-2 border-primary bg-primary/5" 
-                                : "border-2 border-border bg-muted/50"
+                                ? "border-primary bg-primary/5" 
+                                : "border-border bg-muted/50"
                         )}
+                        style={{borderColor: activeTab === 'symptoms' ? 'hsl(var(--nav-symptoms))' : ''}}
                     >
                         <CardContent className="p-3 text-center">
                             <h3 className={cn(
                                 "font-bold text-base",
                                 activeTab === 'symptoms' ? 'text-primary' : 'text-foreground'
-                            )}>{t.symptomsTab}</h3>
+                            )} style={{color: activeTab === 'symptoms' ? 'hsl(var(--nav-symptoms))' : ''}}>{t.symptomsTab}</h3>
                         </CardContent>
                     </Card>
                     <Card
                         onClick={() => handleTabChange('report')}
-                         className={cn(
-                            "cursor-pointer shadow-md",
+                        className={cn(
+                            "cursor-pointer shadow-md border-2",
                             activeTab === 'report' 
-                                ? "border-2 border-primary bg-primary/5" 
-                                : "border-2 border-border bg-muted/50"
+                                ? "border-primary bg-primary/5" 
+                                : "border-border bg-muted/50"
                         )}
+                        style={{borderColor: activeTab === 'report' ? 'hsl(var(--nav-symptoms))' : ''}}
                     >
                         <CardContent className="p-3 text-center">
                             <h3 className={cn(
                                 "font-bold text-base",
                                 activeTab === 'report' ? 'text-primary' : 'text-foreground'
-                            )}>{t.reportTab}</h3>
+                            )} style={{color: activeTab === 'report' ? 'hsl(var(--nav-symptoms))' : ''}}>{t.reportTab}</h3>
                         </CardContent>
                     </Card>
                 </div>
@@ -638,16 +639,37 @@ export default function SymptomCheckerPage() {
                 {activeTab === 'report' && !reportAnalysisResult && (
                     <Card className="shadow-md border-2 border-foreground">
                         <CardContent className="p-4 space-y-4">
-                            <div className="flex items-center gap-2">
-                                <Button asChild variant="outline" className="flex-1 h-20 border-dashed border-2">
-                                    <label htmlFor="report-upload" className="cursor-pointer flex flex-col items-center justify-center gap-1">
-                                        <Upload className="h-5 w-5" />
-                                        <span className="text-sm font-semibold">{reportFileName || t.uploadReport}</span>
-                                    </label>
-                                </Button>
-                                <input ref={reportFileRef} id="report-upload" type="file" className="hidden" accept="image/*,.pdf" onChange={handleFileChange}/>
+                             <div className="space-y-2">
+                                <div className="flex items-center gap-2">
+                                    <Button asChild variant="outline" className="flex-1 h-20 border-dashed border-2">
+                                        <label htmlFor="report-upload" className="cursor-pointer flex flex-col items-center justify-center gap-1">
+                                            <Upload className="h-5 w-5" />
+                                            <span className="text-sm font-semibold">{t.uploadReport}</span>
+                                        </label>
+                                    </Button>
+                                    <input ref={reportFileRef} id="report-upload" type="file" className="hidden" accept="image/*,.pdf" multiple onChange={handleFileChange}/>
+                                    <Button size="icon" variant="outline" className="h-20 w-20 border-dashed border-2" onClick={() => reportFileRef.current?.click()}>
+                                        <PlusCircle className="h-6 w-6 text-muted-foreground" />
+                                    </Button>
+                                </div>
+                                 <p className="text-xs text-muted-foreground text-center">{t.uploadHint}</p>
                             </div>
-                            <Button onClick={handleReportAnalysis} disabled={isReportPending || !reportFileName} className="w-full h-11 text-base" style={{backgroundColor: 'hsl(var(--nav-symptoms))'}}>
+
+                             {reportFiles.length > 0 && (
+                                <div>
+                                    <p className="font-semibold text-sm mb-2">Selected Files:</p>
+                                    <div className="space-y-2">
+                                        {reportFiles.map((file, index) => (
+                                            <div key={index} className="flex items-center gap-2 text-sm p-2 bg-muted/50 rounded-md border">
+                                                <Paperclip className="h-4 w-4 text-muted-foreground" />
+                                                <span className="flex-1 truncate">{file.name}</span>
+                                            </div>
+                                        ))}
+                                    </div>
+                                </div>
+                             )}
+
+                            <Button onClick={handleReportAnalysis} disabled={isReportPending || reportFiles.length === 0} className="w-full h-11 text-base" style={{backgroundColor: 'hsl(var(--nav-symptoms))'}}>
                                 {isReportPending ? <Loader2 className="mr-2 h-5 w-5 animate-spin" /> : <Sparkles className="mr-2 h-5 w-5" />}
                                 {t.getAnalysis}
                             </Button>
@@ -656,7 +678,7 @@ export default function SymptomCheckerPage() {
                 )}
             </div>
 
-            <div ref={resultsRef} className="space-y-4">
+            <div ref={resultsRef} className="space-y-2">
                 {symptomAnalysisResult && activeTab === 'symptoms' && !isSymptomPending && (
                     <Card className="shadow-md border-2 border-foreground">
                         <CardHeader>
@@ -674,7 +696,7 @@ export default function SymptomCheckerPage() {
                                         <ArrowLeft className="mr-2 h-4 w-4" />
                                         {t.back}
                                     </Button>
-                                     <Button variant="outline" size="sm" onClick={handleLanguageToggle} className="border">
+                                     <Button variant="outline" size="sm" onClick={() => handleLanguageToggle('symptom')} className="border">
                                         <Languages className="mr-2 h-4 w-4" />
                                         {analysisLanguage === 'en' ? 'తెలుగులో' : 'English'}
                                     </Button>
@@ -728,31 +750,38 @@ export default function SymptomCheckerPage() {
                     </Card>
                 )}
                  {reportAnalysisResult && activeTab === 'report' && !isReportPending && (
-                    <div className="space-y-4">
+                    <div className="space-y-2">
                         <Card className="shadow-md border-2 border-foreground">
                              <CardHeader>
                                 <div className="flex justify-between items-center">
-                                    <CardTitle className="flex items-center gap-2" style={{color: 'hsl(var(--nav-symptoms))'}}>
-                                        <Sparkles /> {t.analysisResult}
-                                    </CardTitle>
-                                    <Button variant="outline" size="sm" onClick={handleBack} className="border">
-                                        <ArrowLeft className="mr-2 h-4 w-4" />
-                                        {t.back}
-                                    </Button>
+                                    <div className="flex items-center gap-2">
+                                        <Sparkles style={{color: 'hsl(var(--nav-symptoms))'}} /> 
+                                        <CardTitle>{t.analysisResult}</CardTitle>
+                                    </div>
+                                    <div className="flex gap-2">
+                                        <Button variant="outline" size="sm" onClick={handleBack} className="border">
+                                            <ArrowLeft className="mr-2 h-4 w-4" />
+                                            {t.back}
+                                        </Button>
+                                         <Button variant="outline" size="sm" onClick={() => handleLanguageToggle('report')} className="border">
+                                            <Languages className="mr-2 h-4 w-4" />
+                                            {analysisLanguage === 'en' ? 'తెలుగులో' : 'English'}
+                                        </Button>
+                                    </div>
                                 </div>
                                 <CardDescription>
-                                    Analysis for: <span className="font-bold">{reportFileName || "Uploaded Report"}</span>
+                                    Analysis for: <span className="font-bold">{reportFiles.map(f => f.name).join(', ')}</span>
                                 </CardDescription>
                             </CardHeader>
-                            <CardContent className="space-y-6">
+                             <CardContent className="space-y-2">
                                 <div className="bg-yellow-50 border-yellow-200 text-yellow-900 dark:bg-yellow-900/20 dark:border-yellow-800/50 dark:text-yellow-300 rounded-lg p-3 text-sm border">
-                                <div className="flex items-start gap-2">
+                                    <div className="flex items-start gap-2">
                                         <AlertTriangle className="h-4 w-4 mt-0.5 flex-shrink-0"/>
                                         <div>
                                             <h4 className="font-bold">{t.disclaimerTitle}</h4>
                                             <p>{t.disclaimerText}</p>
                                         </div>
-                                </div>
+                                    </div>
                                 </div>
                             </CardContent>
                         </Card>
@@ -765,33 +794,33 @@ export default function SymptomCheckerPage() {
 
                             return (
                                 <Card key={key} className="shadow-md border-2 border-foreground">
-                                    <CardHeader>
-                                        <CardTitle className="font-bold text-lg flex items-center gap-2" style={{color: 'hsl(var(--nav-symptoms))'}}>
+                                    <CardHeader className="py-3 px-4">
+                                        <CardTitle className="text-base font-bold flex items-center gap-2" style={{color: 'hsl(var(--nav-symptoms))'}}>
                                             {icon} {sectionTitle}
                                         </CardTitle>
                                     </CardHeader>
-                                    <CardContent>
+                                    <CardContent className="p-4 pt-0">
                                         {key === 'abnormalities' ? (
-                                            <div className="space-y-3">
+                                            <div className="space-y-2">
                                                 {(value as any[]).map((item, index) => (
                                                     <div key={index} className="p-3 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800/50 rounded-lg">
-                                                        <div className="flex justify-between font-bold"><p>{item.item}</p><p>{item.result}</p></div>
+                                                        <div className="flex justify-between font-bold text-sm"><p>{item.item}</p><p>{item.result}</p></div>
                                                         <p className="text-xs text-muted-foreground">Normal Range: {item.normalRange}</p>
                                                         <p className="text-sm mt-2">{item.explanation}</p>
                                                     </div>
                                                 ))}
                                             </div>
                                         ) : Array.isArray(value) ? (
-                                            <ul className="space-y-2">
+                                            <ul className="space-y-1">
                                                 {(value as string[]).map((point, i) => (
-                                                    <li key={i} className="flex items-start gap-3">
-                                                        <CheckCircle2 className="h-5 w-5 mt-1 text-green-500 flex-shrink-0" />
-                                                        <span className="text-muted-foreground">{point}</span>
+                                                    <li key={i} className="flex items-start gap-2">
+                                                        <CheckCircle2 className="h-4 w-4 mt-1 text-green-500 flex-shrink-0" />
+                                                        <span className="text-sm text-muted-foreground">{point}</span>
                                                     </li>
                                                 ))}
                                             </ul>
                                         ) : (
-                                            <p className="text-muted-foreground">{value.toString()}</p>
+                                            <p className="text-sm text-muted-foreground">{value.toString()}</p>
                                         )}
                                     </CardContent>
                                 </Card>
@@ -803,3 +832,5 @@ export default function SymptomCheckerPage() {
         </div>
     );
 }
+
+    
