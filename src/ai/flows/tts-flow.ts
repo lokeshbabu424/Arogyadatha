@@ -6,7 +6,7 @@
  * - textToSpeech - A function that takes text and returns a WAV audio data URI.
  */
 
-import { ai } from '@/ai/genkit';
+import { ai, ttsModel } from '@/ai/genkit';
 import { z } from 'zod';
 import wav from 'wav';
 
@@ -56,7 +56,7 @@ const textToSpeechFlow = ai.defineFlow(
   },
   async ({ text }) => {
     const { media } = await ai.generate({
-      model: 'googleai/gemini-2.0-flash',
+      model: ttsModel,
       config: {
         responseModalities: ['AUDIO'],
         speechConfig: {
