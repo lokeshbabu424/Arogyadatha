@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/button';
 import { getDiseaseInfo, DiseaseInfoOutput } from '@/ai/flows/ai-disease-info';
 import { analyzeReport, ReportAnalysisOutput } from '@/ai/flows/ai-report-analysis';
 import { askAiAssistant } from '@/ai/flows/ai-assistant';
-import { Loader2, Mic, Sparkles, Search, AlertTriangle, CheckCircle2, Utensils, FileText, Stethoscope, User, ArrowLeft, Languages, Upload, Info, MessageSquare, Send } from 'lucide-react';
+import { Loader2, Mic, Sparkles, Search, AlertTriangle, CheckCircle2, Utensils, FileText, Stethoscope, User, ArrowLeft, Languages, Upload, Info, MessageSquare, Send, Microscope } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import Link from 'next/link';
 import { Textarea } from '@/components/ui/textarea';
@@ -516,68 +516,66 @@ export default function SymptomCheckerPage() {
                 <h1 className="text-3xl font-bold" style={{color: 'hsl(var(--nav-symptoms))'}}>{t.title}</h1>
             </div>
 
-            <div ref={searchCardRef} className={cn("mb-4", (symptomAnalysisResult || reportAnalysisResult) && activeTab === 'symptoms' && "sticky top-16 z-10")}>
-                <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-                    <div className={cn("p-1 bg-muted rounded-lg", (reportAnalysisResult && activeTab === 'report') && "sticky top-16 z-20 bg-background")}>
-                        <div className="grid w-full grid-cols-2 gap-1">
-                            <Button 
-                                onClick={() => setActiveTab('symptoms')} 
-                                variant={activeTab === 'symptoms' ? 'default' : 'ghost'}
-                                className="h-11 font-bold text-base"
-                            >
-                                {t.symptomsTab}
-                            </Button>
-                             <Button 
-                                onClick={() => setActiveTab('report')} 
-                                variant={activeTab === 'report' ? 'default' : 'ghost'}
-                                className="h-11 font-bold text-base"
-                            >
-                                {t.reportTab}
-                            </Button>
-                        </div>
+            <div ref={searchCardRef} className="mb-4">
+                <div className={cn("p-1 bg-muted rounded-lg", (reportAnalysisResult && activeTab === 'report') && "sticky top-16 z-20 bg-background")}>
+                    <div className="grid w-full grid-cols-2 gap-1">
+                        <Button
+                            onClick={() => setActiveTab('symptoms')}
+                            variant={activeTab === 'symptoms' ? 'default' : 'ghost'}
+                            className="h-11 font-bold text-base"
+                        >
+                            {t.symptomsTab}
+                        </Button>
+                        <Button
+                            onClick={() => setActiveTab('report')}
+                            variant={activeTab === 'report' ? 'default' : 'ghost'}
+                            className="h-11 font-bold text-base"
+                        >
+                            {t.reportTab}
+                        </Button>
                     </div>
-                    <Card className="shadow-md border-2 border-foreground mt-2">
-                        <TabsContent value="symptoms" className="mt-0">
-                             <CardContent className="p-4 space-y-4">
-                                <div className="relative">
-                                    <Textarea 
-                                        placeholder={t.searchPlaceholder}
-                                        className="min-h-[80px] pr-24 text-base border"
-                                        value={symptomSearchTerm}
-                                        onChange={(e) => setSymptomSearchTerm(e.target.value)}
-                                        onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); handleSymptomSearch(symptomSearchTerm); }}}
-                                    />
-                                    <div className='absolute top-2 right-2 flex flex-col gap-2'>
-                                        <Button variant="ghost" size="icon" onClick={() => {}}>
-                                             <Mic className={cn("h-5 w-5", isListening ? "text-destructive animation-blink" : "")} style={{color: 'hsl(var(--nav-symptoms))'}}/>
-                                        </Button>
-                                    </div>
-                                </div>
-                                 <Button onClick={() => handleSymptomSearch(symptomSearchTerm)} disabled={isSymptomPending || !symptomSearchTerm.trim()} className="w-full h-11 text-base">
-                                    {isSymptomPending ? <Loader2 className="mr-2 h-5 w-5 animate-spin" /> : <Search className="mr-2 h-5 w-5" />}
-                                    {t.getAnalysis}
-                                </Button>
-                            </CardContent>
-                        </TabsContent>
-                        <TabsContent value="report" className="mt-0">
-                             <CardContent className="p-4 space-y-4">
-                                <div className="flex items-center gap-2">
-                                     <Button asChild variant="outline" className="flex-1 h-20 border-dashed border-2">
-                                        <label htmlFor="report-upload" className="cursor-pointer flex flex-col items-center justify-center gap-1">
-                                            <Upload className="h-5 w-5" />
-                                            <span>{reportFileName || t.uploadReport}</span>
-                                        </label>
+                </div>
+                <Card className="shadow-md border-2 border-foreground mt-2">
+                    {activeTab === 'symptoms' && (
+                        <CardContent className="p-4 space-y-4">
+                            <div className="relative">
+                                <Textarea
+                                    placeholder={t.searchPlaceholder}
+                                    className="min-h-[80px] pr-24 text-base border"
+                                    value={symptomSearchTerm}
+                                    onChange={(e) => setSymptomSearchTerm(e.target.value)}
+                                    onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); handleSymptomSearch(symptomSearchTerm); }}}
+                                />
+                                <div className='absolute top-2 right-2 flex flex-col gap-2'>
+                                    <Button variant="ghost" size="icon" onClick={() => {}}>
+                                        <Mic className={cn("h-5 w-5", isListening ? "text-destructive animation-blink" : "")} style={{color: 'hsl(var(--nav-symptoms))'}}/>
                                     </Button>
-                                    <input ref={reportFileRef} id="report-upload" type="file" className="hidden" accept="image/*,.pdf" onChange={handleFileChange}/>
                                 </div>
-                                <Button onClick={handleReportAnalysis} disabled={isReportPending || !reportFileName} className="w-full h-11 text-base">
-                                    {isReportPending ? <Loader2 className="mr-2 h-5 w-5 animate-spin" /> : <Sparkles className="mr-2 h-5 w-5" />}
-                                    {t.getAnalysis}
+                            </div>
+                            <Button onClick={() => handleSymptomSearch(symptomSearchTerm)} disabled={isSymptomPending || !symptomSearchTerm.trim()} className="w-full h-11 text-base">
+                                {isSymptomPending ? <Loader2 className="mr-2 h-5 w-5 animate-spin" /> : <Search className="mr-2 h-5 w-5" />}
+                                {t.getAnalysis}
+                            </Button>
+                        </CardContent>
+                    )}
+                    {activeTab === 'report' && (
+                        <CardContent className="p-4 space-y-4">
+                            <div className="flex items-center gap-2">
+                                <Button asChild variant="outline" className="flex-1 h-20 border-dashed border-2">
+                                    <label htmlFor="report-upload" className="cursor-pointer flex flex-col items-center justify-center gap-1">
+                                        <Upload className="h-5 w-5" />
+                                        <span>{reportFileName || t.uploadReport}</span>
+                                    </label>
                                 </Button>
-                            </CardContent>
-                        </TabsContent>
-                    </Card>
-                </Tabs>
+                                <input ref={reportFileRef} id="report-upload" type="file" className="hidden" accept="image/*,.pdf" onChange={handleFileChange}/>
+                            </div>
+                            <Button onClick={handleReportAnalysis} disabled={isReportPending || !reportFileName} className="w-full h-11 text-base">
+                                {isReportPending ? <Loader2 className="mr-2 h-5 w-5 animate-spin" /> : <Sparkles className="mr-2 h-5 w-5" />}
+                                {t.getAnalysis}
+                            </Button>
+                        </CardContent>
+                    )}
+                </Card>
             </div>
             
             { !symptomAnalysisResult && !reportAnalysisResult && activeTab === 'symptoms' && (
