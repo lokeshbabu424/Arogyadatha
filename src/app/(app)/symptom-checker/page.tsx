@@ -469,7 +469,7 @@ export default function SymptomCheckerPage() {
         if (key === 'recommendedDiet') return t.diet;
         if (key === 'recommendedTests') return t.tests;
         if (key === 'affectedOrgans') return t.affectedOrgans;
-        if (key === 'specialist') return t.specialist;
+        if (key === 'recommendedSpecialist') return t.specialist;
         if (key === 'abnormalities') return t.abnormalFindings;
         if (key === 'diseaseName') return t.diseaseName;
         if (key === 'dietSuggestions') return t.dietSuggestions;
@@ -491,16 +491,25 @@ export default function SymptomCheckerPage() {
             default: return <Sparkles className="h-5 w-5"/>;
         }
     };
+    
+    const reportSections = [
+        { key: 'summary', title: 'Basic Summary' },
+        { key: 'diseaseName', title: 'Identified Condition' },
+        { key: 'symptoms', title: 'Symptoms' },
+        { key: 'affectedOrgans', title: 'Affected Organs' },
+        { key: 'dietSuggestions', title: 'Diet & Lifestyle Suggestions' },
+        { key: 'abnormalities', title: 'Abnormal Findings' },
+    ];
+
 
     const hasResult = symptomAnalysisResult || reportAnalysisResult;
 
     return (
         <div className="flex flex-col h-[calc(100vh-8rem)]">
-             <div className="text-center">
-                <h1 className="text-xl md:text-2xl font-bold" style={{color: 'hsl(var(--nav-symptoms))'}}>{t.title}</h1>
-            </div>
-
             <div className="sticky top-16 z-20 bg-background py-4">
+                <div className="text-center mb-4">
+                    <h1 className="text-xl md:text-2xl font-bold" style={{color: 'hsl(var(--nav-symptoms))'}}>{t.title}</h1>
+                </div>
                 <div className="grid grid-cols-2 gap-2">
                     <Card 
                         className={cn(
@@ -527,7 +536,7 @@ export default function SymptomCheckerPage() {
                 </div>
             </div>
             
-            <div className="flex-1 overflow-y-auto space-y-4">
+            <div className="flex-1 overflow-y-auto space-y-4 pt-2">
                 {activeTab === 'symptoms' && (
                     <Card className="shadow-md border-2 border-foreground">
                         <CardContent className="p-4 space-y-4">
@@ -718,12 +727,13 @@ export default function SymptomCheckerPage() {
                                 </div>
                             </CardHeader>
                              <CardContent className="space-y-4">
-                                {Object.entries(reportAnalysisResult).map(([key, value]) => {
+                                {reportSections.map(({ key, title }) => {
+                                    const value = (reportAnalysisResult as any)[key];
                                     if (!value || (Array.isArray(value) && value.length === 0)) return null;
 
-                                    const sectionTitle = getSectionTitle(key, undefined);
+                                    const sectionTitle = getSectionTitle(key);
                                     const icon = getSectionIcon(key);
-
+                                    
                                     return (
                                         <div key={key}>
                                             <h3 className="font-bold text-lg mb-2 flex items-center gap-2" style={{color: 'hsl(var(--nav-symptoms))'}}>
@@ -764,6 +774,15 @@ export default function SymptomCheckerPage() {
                                     </div>
                                 </div>
                             </CardContent>
+                             <CardFooter className="flex-col items-start gap-2 bg-muted/40 p-4 border-t">
+                                 <p className="text-sm font-semibold text-muted-foreground">Specialist to consult:</p>
+                                <p className="font-bold text-xl" style={{color: 'hsl(var(--nav-symptoms))'}}>Cardiologist, Endocrinologist</p>
+                                <Link href="/appointments" className="w-full">
+                                    <Button className="w-full mt-2" style={{backgroundColor: 'hsl(var(--nav-symptoms))'}}>
+                                       Book Appointment
+                                    </Button>
+                                </Link>
+                            </CardFooter>
                         </Card>
                     </div>
                 )}
