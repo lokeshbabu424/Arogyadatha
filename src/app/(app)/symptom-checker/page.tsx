@@ -517,51 +517,43 @@ export default function SymptomCheckerPage() {
                 </div>
             )}
             <div className="text-center mb-4">
-                <h1 className="text-3xl font-bold" style={{color: 'hsl(var(--nav-symptoms))'}}>{t.title}</h1>
+                <h1 className="text-xl md:text-2xl font-bold" style={{color: 'hsl(var(--nav-symptoms))'}}>{t.title}</h1>
             </div>
 
             <div
                 ref={searchCardRef}
                 className={cn(
                     "mb-4 space-y-4",
-                    (symptomAnalysisResult || reportAnalysisResult) && "sticky top-16 z-20 bg-background py-2"
+                    (symptomAnalysisResult || reportAnalysisResult) && (activeTab === 'report' ? "sticky top-16 z-20 bg-background py-2" : "")
                 )}
             >
                 <div className="grid grid-cols-2 gap-2">
-                     <Card
+                    <Button
+                        variant={activeTab === 'symptoms' ? 'default' : 'outline'}
                         onClick={() => handleTabChange('symptoms')}
                         className={cn(
-                            "cursor-pointer shadow-md border-2",
-                            activeTab === 'symptoms' 
-                                ? "border-primary bg-primary/5" 
-                                : "border-border bg-muted/50"
+                            "h-auto p-3 font-bold text-base shadow-md border-2",
+                            activeTab === 'symptoms'
+                                ? "bg-primary/10 border-primary text-primary"
+                                : "bg-card border-border text-foreground"
                         )}
-                        style={{borderColor: activeTab === 'symptoms' ? 'hsl(var(--nav-symptoms))' : ''}}
+                        style={activeTab === 'symptoms' ? { backgroundColor: 'hsl(145 60% 30% / 0.1)', borderColor: 'hsl(var(--primary))', color: 'hsl(var(--primary))' } : {}}
                     >
-                        <CardContent className="p-3 text-center">
-                            <h3 className={cn(
-                                "font-bold text-base",
-                                activeTab === 'symptoms' ? 'text-primary' : 'text-foreground'
-                            )} style={{color: activeTab === 'symptoms' ? 'hsl(var(--nav-symptoms))' : ''}}>{t.symptomsTab}</h3>
-                        </CardContent>
-                    </Card>
-                    <Card
+                        {t.symptomsTab}
+                    </Button>
+                    <Button
+                        variant={activeTab === 'report' ? 'default' : 'outline'}
                         onClick={() => handleTabChange('report')}
                         className={cn(
-                            "cursor-pointer shadow-md border-2",
-                            activeTab === 'report' 
-                                ? "border-primary bg-primary/5" 
-                                : "border-border bg-muted/50"
+                            "h-auto p-3 font-bold text-base shadow-md border-2",
+                            activeTab === 'report'
+                                ? "bg-primary/10 border-primary text-primary"
+                                : "bg-card border-border text-foreground"
                         )}
-                        style={{borderColor: activeTab === 'report' ? 'hsl(var(--nav-symptoms))' : ''}}
+                        style={activeTab === 'report' ? { backgroundColor: 'hsl(145 60% 30% / 0.1)', borderColor: 'hsl(var(--primary))', color: 'hsl(var(--primary))' } : {}}
                     >
-                        <CardContent className="p-3 text-center">
-                            <h3 className={cn(
-                                "font-bold text-base",
-                                activeTab === 'report' ? 'text-primary' : 'text-foreground'
-                            )} style={{color: activeTab === 'report' ? 'hsl(var(--nav-symptoms))' : ''}}>{t.reportTab}</h3>
-                        </CardContent>
-                    </Card>
+                        {t.reportTab}
+                    </Button>
                 </div>
             </div>
             
@@ -652,7 +644,6 @@ export default function SymptomCheckerPage() {
                                         <PlusCircle className="h-6 w-6 text-muted-foreground" />
                                     </Button>
                                 </div>
-                                 <p className="text-xs text-muted-foreground text-center">{t.uploadHint}</p>
                             </div>
 
                              {reportFiles.length > 0 && (
@@ -832,5 +823,7 @@ export default function SymptomCheckerPage() {
         </div>
     );
 }
+
+    
 
     
