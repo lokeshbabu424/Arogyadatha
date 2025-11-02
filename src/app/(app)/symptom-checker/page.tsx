@@ -6,8 +6,8 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter }
 import { Button } from '@/components/ui/button';
 import { getDiseaseInfo, DiseaseInfoOutput } from '@/ai/flows/ai-disease-info';
 import { analyzeReport, ReportAnalysisOutput } from '@/ai/flows/ai-report-analysis';
-import { textToSpeech, TTSOutput } from '@/ai/flows/tts-flow';
-import { Loader2, Mic, Sparkles, Search, AlertTriangle, CheckCircle2, Utensils, FileText, Stethoscope, User, ArrowLeft, Languages, Upload, Info, Microscope, PlusCircle, Paperclip, Play, Pause } from 'lucide-react';
+import { textToSpeech } from '@/ai/flows/tts-flow';
+import { Loader2, Mic, Sparkles, Search, AlertTriangle, CheckCircle2, Utensils, FileText, Stethoscope, User, ArrowLeft, Languages, Upload, Info, TestTube2, PlusCircle, Paperclip, Play, Pause } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import Link from 'next/link';
 import { Textarea } from '@/components/ui/textarea';
@@ -392,7 +392,8 @@ export default function SymptomCheckerPage() {
         setSymptomSearchTerm(selectedTopics.join(', '));
     }, [selectedTopics]);
     
-    const getSymptomAnalysisAudioText = (result: DiseaseInfoOutput) => {
+    const getSymptomAnalysisAudioText = (result: DiseaseInfoOutput | null) => {
+        if (!result) return "";
         let text = `Analysis for: ${result.diseaseName}. Summary: ${result.summary}. `;
         if (result.isDisease) {
             text += `Common symptoms include: ${result.symptoms.join(', ')}. `;
@@ -408,7 +409,8 @@ export default function SymptomCheckerPage() {
         return text;
     };
 
-    const getReportAnalysisAudioText = (result: ReportAnalysisOutput) => {
+    const getReportAnalysisAudioText = (result: ReportAnalysisOutput | null) => {
+        if (!result) return "";
         let text = `Analysis of your report. Summary: ${result.summary}. `;
         if (result.abnormalities && result.abnormalities.length > 0) {
             text += `Abnormal findings include: ${result.abnormalities.map(a => `${a.item} was ${a.result}, which is outside the normal range of ${a.normalRange}`).join('. ')}. `;
@@ -425,11 +427,61 @@ export default function SymptomCheckerPage() {
         return text;
     };
 
+    const handleSymptomSearch = (term: string, lang: "en" | "te" = language) => {
+        if (!term) return;
+        setOriginalSearchTerm(term);
+        setAnalysisLanguage(lang);
+        setAudioUrl(null);
+        setIsPlaying(false);
 
-    const generateAudioForAnalysis = (textToSpeak: string) => {
-        startAudioGenerationTransition(async () => {
-            setAudioUrl(null);
+        startSymptomTransition(async () => {
+            const result = await getDiseaseInfo({ diseaseName: term, language: lang });
+            setSymptomAnalysisResult(result);
+            scrollToResults();
+        });
+    };
+    
+    const handleReportAnalysis = async () => {
+        if (reportFiles.length === 0) return;
+        
+        setAudioUrl(null);
+        setIsPlaying(false);
+
+        startReportTransition(async () => {
+            const file = reportFiles[0];
+            const reader = new FileReader();
+            reader.readAsDataURL(file);
+            reader.onload = async () => {
+                const photoDataUri = reader.result as string;
+                const result = await analyzeReport({ photoDataUri, language: analysisLanguage });
+                setReportAnalysisResult(result);
+                scrollToResults();
+            };
+        });
+    };
+
+    const generateAndPlayAudio = () => {
+        if (!symptomAnalysisResult && !reportAnalysisResult) return;
+
+        if (isPlaying) {
+            audioRef.current?.pause();
             setIsPlaying(false);
+            return;
+        }
+
+        if (audioUrl) {
+            audioRef.current?.play();
+            setIsPlaying(true);
+            return;
+        }
+
+        const textToSpeak = activeTab === 'symptoms' 
+            ? getSymptomAnalysisAudioText(symptomAnalysisResult)
+            : getReportAnalysisAudioText(reportAnalysisResult);
+
+        if (!textToSpeak) return;
+
+        startAudioGenerationTransition(async () => {
             try {
                 const result = await textToSpeech({ text: textToSpeak });
                 setAudioUrl(result.audio);
@@ -439,36 +491,16 @@ export default function SymptomCheckerPage() {
         });
     };
 
-    const handleSymptomSearch = (term: string, lang: "en" | "te" = language) => {
-        if (!term) return;
-        setOriginalSearchTerm(term);
-        setAnalysisLanguage(lang);
+    useEffect(() => {
+        if (audioUrl && !isPlaying) {
+            // timeout to allow state to update before playing
+            setTimeout(() => {
+                audioRef.current?.play();
+                setIsPlaying(true);
+            }, 100);
+        }
+    }, [audioUrl]);
 
-        startSymptomTransition(async () => {
-            const result = await getDiseaseInfo({ diseaseName: term, language: lang });
-            setSymptomAnalysisResult(result);
-            generateAudioForAnalysis(getSymptomAnalysisAudioText(result));
-            scrollToResults();
-        });
-    };
-    
-    const handleReportAnalysis = async () => {
-        if (reportFiles.length === 0) return;
-        
-        startReportTransition(async () => {
-            const file = reportFiles[0];
-            const reader = new FileReader();
-            reader.readAsDataURL(file);
-            reader.onload = async () => {
-                const photoDataUri = reader.result as string;
-                const result = await analyzeReport({ photoDataUri, language: analysisLanguage });
-                setReportAnalysisResult(result);
-                generateAudioForAnalysis(getReportAnalysisAudioText(result));
-                scrollToResults();
-            };
-        });
-    };
-    
     const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
         const files = event.target.files;
         if (files) {
@@ -484,10 +516,11 @@ export default function SymptomCheckerPage() {
     
     const handleTopicClick = (topic: string) => {
         setSelectedTopics(prev => {
-            if (prev.includes(topic)) {
-                return prev.filter(t => t !== topic);
+            const topicInCorrectLang = language === 'en' ? topic : allTopics.find(t => t.english === topic)?.telugu || topic;
+            if (prev.includes(topicInCorrectLang)) {
+                return prev.filter(t => t !== topicInCorrectLang);
             } else {
-                return [...prev, topic];
+                return [...prev, topicInCorrectLang];
             }
         });
     };
@@ -498,6 +531,8 @@ export default function SymptomCheckerPage() {
         if (type === 'symptom' && originalSearchTerm) {
             handleSymptomSearch(originalSearchTerm, newLang);
         } else if (type === 'report' && reportFiles.length > 0) {
+            setAudioUrl(null);
+            setIsPlaying(false);
             startReportTransition(async () => {
                 const file = reportFiles[0];
                 const reader = new FileReader();
@@ -506,9 +541,6 @@ export default function SymptomCheckerPage() {
                     const photoDataUri = reader.result as string;
                     const result = await analyzeReport({ photoDataUri, language: newLang });
                     setReportAnalysisResult(result);
-                    if(result) {
-                       generateAudioForAnalysis(getReportAnalysisAudioText(result));
-                    }
                 };
             });
         }
@@ -524,17 +556,6 @@ export default function SymptomCheckerPage() {
         setIsPlaying(false);
     };
 
-    const togglePlay = () => {
-        if (audioRef.current) {
-            if (isPlaying) {
-                audioRef.current.pause();
-            } else {
-                audioRef.current.play();
-            }
-            setIsPlaying(!isPlaying);
-        }
-    };
-    
     useEffect(() => {
         const audio = audioRef.current;
         const handleEnded = () => setIsPlaying(false);
@@ -567,7 +588,7 @@ export default function SymptomCheckerPage() {
             case 'symptoms': return <Stethoscope className="h-5 w-5"/>;
             case 'recommendedDiet': return <Utensils className="h-5 w-5"/>;
             case 'dietSuggestions': return <Utensils className="h-5 w-5"/>;
-            case 'recommendedTests': return <Microscope className="h-5 w-5"/>;
+            case 'recommendedTests': return <TestTube2 className="h-5 w-5"/>;
             case 'affectedOrgans': return <AlertTriangle className="h-5 w-5"/>;
             case 'abnormalities': return <AlertTriangle className="h-5 w-5"/>;
             case 'recommendedSpecialist': return <User className="h-5 w-5"/>;
@@ -604,7 +625,7 @@ export default function SymptomCheckerPage() {
                     <Card 
                         className={cn(
                             "cursor-pointer shadow-md border-2",
-                             activeTab === 'symptoms' ? "bg-green-50 border-green-500" : "bg-card border-border"
+                            activeTab === 'symptoms' ? "bg-green-50 border-green-500" : "bg-card border-border"
                         )}
                         onClick={() => handleTabClick('symptoms')}
                     >
@@ -698,43 +719,45 @@ export default function SymptomCheckerPage() {
                 )}
 
                 {activeTab === 'report' && !reportAnalysisResult && (
-                    <Card className="shadow-md border-2 border-foreground">
-                        <CardContent className="p-4 space-y-4">
-                             <div className="space-y-2">
-                                <div className="flex items-center gap-2">
-                                    <Button asChild variant="outline" className="flex-1 h-20 border-dashed border-2">
-                                        <label htmlFor="report-upload" className="cursor-pointer flex flex-col items-center justify-center gap-1">
-                                            <Upload className="h-5 w-5" />
-                                            <span className="text-sm font-semibold">{t.uploadReport}</span>
-                                        </label>
-                                    </Button>
-                                    <input ref={reportFileRef} id="report-upload" type="file" className="hidden" accept="image/*,.pdf" multiple onChange={handleFileChange}/>
-                                    <Button size="icon" variant="outline" className="h-20 w-20 border-dashed border-2" onClick={() => reportFileRef.current?.click()}>
-                                        <PlusCircle className="h-6 w-6 text-muted-foreground" />
-                                    </Button>
-                                </div>
-                            </div>
-
-                             {reportFiles.length > 0 && (
-                                <div>
-                                    <p className="font-semibold text-sm mb-2">Selected Files:</p>
-                                    <div className="space-y-2">
-                                        {reportFiles.map((file, index) => (
-                                            <div key={index} className="flex items-center gap-2 text-sm p-2 bg-muted/50 rounded-md border">
-                                                <Paperclip className="h-4 w-4 text-muted-foreground" />
-                                                <span className="flex-1 truncate">{file.name}</span>
-                                            </div>
-                                        ))}
+                    <div className="space-y-4">
+                        <Card className="shadow-md border-2 border-foreground">
+                            <CardContent className="p-4 space-y-4">
+                                <div className="space-y-2">
+                                    <div className="flex items-center gap-2">
+                                        <Button asChild variant="outline" className="flex-1 h-20 border-dashed border-2">
+                                            <label htmlFor="report-upload" className="cursor-pointer flex flex-col items-center justify-center gap-1">
+                                                <Upload className="h-5 w-5" />
+                                                <span className="text-sm font-semibold">{t.uploadReport}</span>
+                                            </label>
+                                        </Button>
+                                        <input ref={reportFileRef} id="report-upload" type="file" className="hidden" accept="image/*,.pdf" multiple onChange={handleFileChange}/>
+                                        <Button size="icon" variant="outline" className="h-20 w-20 border-dashed border-2" onClick={() => reportFileRef.current?.click()}>
+                                            <PlusCircle className="h-6 w-6 text-muted-foreground" />
+                                        </Button>
                                     </div>
                                 </div>
-                             )}
 
-                            <Button onClick={handleReportAnalysis} disabled={isReportPending || reportFiles.length === 0} className="w-full h-11 text-base" style={{backgroundColor: 'hsl(var(--nav-symptoms))'}}>
-                                {isReportPending ? <Loader2 className="mr-2 h-5 w-5 animate-spin" /> : <Sparkles className="mr-2 h-5 w-5" />}
-                                {t.getAnalysis}
-                            </Button>
-                        </CardContent>
-                    </Card>
+                                {reportFiles.length > 0 && (
+                                    <div>
+                                        <p className="font-semibold text-sm mb-2">Selected Files:</p>
+                                        <div className="space-y-2">
+                                            {reportFiles.map((file, index) => (
+                                                <div key={index} className="flex items-center gap-2 text-sm p-2 bg-muted/50 rounded-md border">
+                                                    <Paperclip className="h-4 w-4 text-muted-foreground" />
+                                                    <span className="flex-1 truncate">{file.name}</span>
+                                                </div>
+                                            ))}
+                                        </div>
+                                    </div>
+                                )}
+
+                                <Button onClick={handleReportAnalysis} disabled={isReportPending || reportFiles.length === 0} className="w-full h-11 text-base" style={{backgroundColor: 'hsl(var(--nav-symptoms))'}}>
+                                    {isReportPending ? <Loader2 className="mr-2 h-5 w-5 animate-spin" /> : <Sparkles className="mr-2 h-5 w-5" />}
+                                    {t.getAnalysis}
+                                </Button>
+                            </CardContent>
+                        </Card>
+                    </div>
                 )}
             </div>
 
@@ -752,11 +775,9 @@ export default function SymptomCheckerPage() {
                                     </CardDescription>
                                 </div>
                                 <div className='flex items-center gap-2'>
-                                    {audioUrl && (
-                                        <Button variant="outline" size="icon" onClick={togglePlay} className="h-9 w-9 border" disabled={isGeneratingAudio}>
-                                            {isGeneratingAudio ? <Loader2 className="h-4 w-4 animate-spin"/> : (isPlaying ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />)}
-                                        </Button>
-                                    )}
+                                    <Button variant="outline" size="icon" onClick={generateAndPlayAudio} className="h-9 w-9 border" disabled={isGeneratingAudio}>
+                                        {isGeneratingAudio ? <Loader2 className="h-4 w-4 animate-spin"/> : (isPlaying ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />)}
+                                    </Button>
                                      <Button variant="outline" size="sm" onClick={() => handleLanguageToggle('symptom')} className="h-9 border">
                                         <Languages className="mr-2 h-4 w-4" />
                                         {analysisLanguage === 'en' ? 'తెలుగులో' : 'English'}
@@ -812,66 +833,73 @@ export default function SymptomCheckerPage() {
                 )}
                  {reportAnalysisResult && activeTab === 'report' && !isReportPending && (
                     <div className="space-y-2">
-                         <div className="flex justify-end items-center gap-2">
-                            {audioUrl && (
-                                <Button variant="outline" size="icon" onClick={togglePlay} className="h-9 w-9 border" disabled={isGeneratingAudio}>
-                                    {isGeneratingAudio ? <Loader2 className="h-4 w-4 animate-spin"/> : (isPlaying ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />)}
-                                </Button>
-                            )}
-                            <Button variant="outline" size="sm" onClick={() => handleLanguageToggle('report')} className="border">
-                                <Languages className="mr-2 h-4 w-4" />
-                                {analysisLanguage === 'en' ? 'తెలుగులో' : 'English'}
-                            </Button>
-                        </div>
-                        {Object.entries(reportAnalysisResult).map(([key, value]) => {
-                            if (!value || (Array.isArray(value) && value.length === 0)) return null;
-
-                            const sectionTitle = getSectionTitle(key, undefined);
-                            const icon = getSectionIcon(key);
-
-                            return (
-                                <Card key={key} className="shadow-md border-2 border-foreground">
-                                    <CardHeader className="py-3 px-4">
-                                        <CardTitle className="text-base font-bold flex items-center gap-2" style={{color: 'hsl(var(--nav-symptoms))'}}>
-                                            {icon} {sectionTitle}
+                         <Card className="shadow-md border-2 border-foreground">
+                            <CardHeader>
+                                <div className="flex justify-between items-start">
+                                    <div>
+                                        <CardTitle className="flex items-center gap-2" style={{color: 'hsl(var(--nav-symptoms))'}}>
+                                            <Sparkles /> {t.analysisResult}
                                         </CardTitle>
-                                    </CardHeader>
-                                    <CardContent className="p-4 pt-0">
-                                        {key === 'abnormalities' ? (
-                                            <div className="space-y-2">
-                                                {(value as any[]).map((item, index) => (
-                                                    <div key={index} className="p-3 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800/50 rounded-lg">
-                                                        <div className="flex justify-between font-bold text-sm"><p>{item.item}</p><p>{item.result}</p></div>
-                                                        <p className="text-xs text-muted-foreground">Normal Range: {item.normalRange}</p>
-                                                        <p className="text-sm mt-2">{item.explanation}</p>
-                                                    </div>
-                                                ))}
-                                            </div>
-                                        ) : Array.isArray(value) ? (
-                                            <ul className="space-y-1">
-                                                {(value as string[]).map((point, i) => (
-                                                    <li key={i} className="flex items-start gap-2">
-                                                        <CheckCircle2 className="h-4 w-4 mt-1 text-green-500 flex-shrink-0" />
-                                                        <span className="text-sm text-muted-foreground">{point}</span>
-                                                    </li>
-                                                ))}
-                                            </ul>
-                                        ) : (
-                                            <p className="text-sm text-muted-foreground">{value.toString()}</p>
-                                        )}
-                                    </CardContent>
-                                </Card>
-                            )
-                        })}
-                         <div className="bg-yellow-50 border-yellow-200 text-yellow-900 dark:bg-yellow-900/20 dark:border-yellow-800/50 dark:text-yellow-300 rounded-lg p-3 text-sm border">
-                            <div className="flex items-start gap-2">
-                                <AlertTriangle className="h-4 w-4 mt-0.5 flex-shrink-0"/>
-                                <div>
-                                    <h4 className="font-bold">{t.disclaimerTitle}</h4>
-                                    <p>{t.disclaimerText}</p>
+                                    </div>
+                                    <div className='flex items-center gap-2'>
+                                        <Button variant="outline" size="icon" onClick={generateAndPlayAudio} className="h-9 w-9 border" disabled={isGeneratingAudio}>
+                                            {isGeneratingAudio ? <Loader2 className="h-4 w-4 animate-spin"/> : (isPlaying ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />)}
+                                        </Button>
+                                        <Button variant="outline" size="sm" onClick={() => handleLanguageToggle('report')} className="h-9 border">
+                                            <Languages className="mr-2 h-4 w-4" />
+                                            {analysisLanguage === 'en' ? 'తెలుగులో' : 'English'}
+                                        </Button>
+                                    </div>
                                 </div>
-                            </div>
-                        </div>
+                            </CardHeader>
+                             <CardContent className="space-y-6">
+                                {Object.entries(reportAnalysisResult).map(([key, value]) => {
+                                    if (!value || (Array.isArray(value) && value.length === 0)) return null;
+
+                                    const sectionTitle = getSectionTitle(key, undefined);
+                                    const icon = getSectionIcon(key);
+
+                                    return (
+                                        <div key={key}>
+                                            <h3 className="font-bold text-lg mb-2 flex items-center gap-2" style={{color: 'hsl(var(--nav-symptoms))'}}>
+                                                {icon} {sectionTitle}
+                                            </h3>
+                                            {key === 'abnormalities' ? (
+                                                <div className="space-y-2">
+                                                    {(value as any[]).map((item, index) => (
+                                                        <div key={index} className="p-3 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800/50 rounded-lg">
+                                                            <div className="flex justify-between font-bold text-sm"><p>{item.item}</p><p>{item.result}</p></div>
+                                                            <p className="text-xs text-muted-foreground">Normal Range: {item.normalRange}</p>
+                                                            <p className="text-sm mt-2">{item.explanation}</p>
+                                                        </div>
+                                                    ))}
+                                                </div>
+                                            ) : Array.isArray(value) ? (
+                                                <ul className="space-y-1">
+                                                    {(value as string[]).map((point, i) => (
+                                                        <li key={i} className="flex items-start gap-2">
+                                                            <CheckCircle2 className="h-4 w-4 mt-1 text-green-500 flex-shrink-0" />
+                                                            <span className="text-sm text-muted-foreground">{point}</span>
+                                                        </li>
+                                                    ))}
+                                                </ul>
+                                            ) : (
+                                                <p className="text-sm text-muted-foreground">{value.toString()}</p>
+                                            )}
+                                        </div>
+                                    )
+                                })}
+                                <div className="bg-yellow-50 border-yellow-200 text-yellow-900 dark:bg-yellow-900/20 dark:border-yellow-800/50 dark:text-yellow-300 rounded-lg p-3 text-sm border">
+                                    <div className="flex items-start gap-2">
+                                        <AlertTriangle className="h-4 w-4 mt-0.5 flex-shrink-0"/>
+                                        <div>
+                                            <h4 className="font-bold">{t.disclaimerTitle}</h4>
+                                            <p>{t.disclaimerText}</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </CardContent>
+                        </Card>
                     </div>
                 )}
             </div>
