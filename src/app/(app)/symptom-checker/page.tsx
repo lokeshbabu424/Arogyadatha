@@ -310,6 +310,7 @@ export default function SymptomCheckerPage() {
     const [analysisLanguage, setAnalysisLanguage] = useState<"en" | "te">(language);
     const [activeFilter, setActiveFilter] = useState<string | null>(null);
     
+    const [audioCache, setAudioCache] = useState<Record<string, string>>({});
     const [audioUrl, setAudioUrl] = useState<string | null>(null);
     const [isPlaying, setIsPlaying] = useState(false);
     const audioRef = useRef<HTMLAudioElement>(null);
@@ -446,6 +447,7 @@ export default function SymptomCheckerPage() {
         
         setAudioUrl(null);
         setIsPlaying(false);
+        setReportAnalysisResult(null);
 
         startReportTransition(async () => {
             const file = reportFiles[0];
@@ -461,17 +463,9 @@ export default function SymptomCheckerPage() {
     };
 
     const generateAndPlayAudio = () => {
-        if (!symptomAnalysisResult && !reportAnalysisResult) return;
-
         if (isPlaying) {
             audioRef.current?.pause();
             setIsPlaying(false);
-            return;
-        }
-
-        if (audioUrl) {
-            audioRef.current?.play();
-            setIsPlaying(true);
             return;
         }
 
@@ -481,9 +475,15 @@ export default function SymptomCheckerPage() {
 
         if (!textToSpeak) return;
 
+        if (audioCache[textToSpeak]) {
+            setAudioUrl(audioCache[textToSpeak]);
+            return;
+        }
+
         startAudioGenerationTransition(async () => {
             try {
                 const result = await textToSpeech({ text: textToSpeak });
+                setAudioCache(prev => ({ ...prev, [textToSpeak]: result.audio }));
                 setAudioUrl(result.audio);
             } catch (error) {
                 console.error("Error generating audio:", error);
@@ -491,11 +491,11 @@ export default function SymptomCheckerPage() {
         });
     };
 
+
     useEffect(() => {
         if (audioUrl && !isPlaying) {
-            // timeout to allow state to update before playing
             setTimeout(() => {
-                audioRef.current?.play();
+                audioRef.current?.play().catch(e => console.error("Audio play failed:", e));
                 setIsPlaying(true);
             }, 100);
         }
@@ -528,11 +528,12 @@ export default function SymptomCheckerPage() {
     const handleLanguageToggle = (type: 'symptom' | 'report') => {
         const newLang = analysisLanguage === 'en' ? 'te' : 'en';
         setAnalysisLanguage(newLang);
+        setAudioUrl(null);
+        setIsPlaying(false);
+
         if (type === 'symptom' && originalSearchTerm) {
             handleSymptomSearch(originalSearchTerm, newLang);
         } else if (type === 'report' && reportFiles.length > 0) {
-            setAudioUrl(null);
-            setIsPlaying(false);
             startReportTransition(async () => {
                 const file = reportFiles[0];
                 const reader = new FileReader();
@@ -565,7 +566,7 @@ export default function SymptomCheckerPage() {
                 audio.removeEventListener('ended', handleEnded);
             };
         }
-    }, [audioUrl]);
+    }, []);
 
     const getSectionTitle = (key: string, isDisease?: boolean) => {
         if (key === 'summary') return t.basicSummary;
@@ -647,7 +648,7 @@ export default function SymptomCheckerPage() {
                 </div>
             </div>
             
-            <div className="space-y-4">
+            <div className={cn("space-y-4", (symptomAnalysisResult || reportAnalysisResult) && 'scroll-mt-36')}>
                 {activeTab === 'symptoms' && !symptomAnalysisResult && (
                     <>
                         <Card className="shadow-md border-2 border-foreground">
@@ -785,7 +786,7 @@ export default function SymptomCheckerPage() {
                                 </div>
                             </div>
                         </CardHeader>
-                        <CardContent className="space-y-6">
+                        <CardContent className="space-y-4">
                             <div className="bg-yellow-50 border-yellow-200 text-yellow-900 dark:bg-yellow-900/20 dark:border-yellow-800/50 dark:text-yellow-300 rounded-lg p-3 text-sm border">
                                <div className="flex items-start gap-2">
                                     <AlertTriangle className="h-4 w-4 mt-0.5 flex-shrink-0"/>
@@ -852,7 +853,7 @@ export default function SymptomCheckerPage() {
                                     </div>
                                 </div>
                             </CardHeader>
-                             <CardContent className="space-y-6">
+                             <CardContent className="space-y-4">
                                 {Object.entries(reportAnalysisResult).map(([key, value]) => {
                                     if (!value || (Array.isArray(value) && value.length === 0)) return null;
 
@@ -907,3 +908,4 @@ export default function SymptomCheckerPage() {
         </div>
     );
 }
+
