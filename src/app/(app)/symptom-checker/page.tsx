@@ -414,7 +414,6 @@ export default function SymptomCheckerPage() {
             const result = await getDiseaseInfo({ diseaseName: term, language: lang });
             setSymptomAnalysisResult(result);
             
-            // Generate audio
             const audioText = `Analysis for ${result.diseaseName}. Summary: ${result.summary}. Recommended Specialist: ${result.recommendedSpecialist}`;
             generateAudioForAnalysis(audioText);
 
@@ -431,10 +430,9 @@ export default function SymptomCheckerPage() {
             reader.readAsDataURL(file);
             reader.onload = async () => {
                 const photoDataUri = reader.result as string;
-                const result = await analyzeReport({ photoDataUri });
+                const result = await analyzeReport({ photoDataUri, language: analysisLanguage });
                 setReportAnalysisResult(result);
 
-                // Generate audio
                 let audioText = `Analysis of your report. Summary: ${result.summary}. `;
                 if (result.abnormalities.length > 0) {
                     audioText += `Abnormal findings include: ${result.abnormalities.map(a => a.item).join(', ')}. `;
@@ -479,19 +477,16 @@ export default function SymptomCheckerPage() {
         const newLang = analysisLanguage === 'en' ? 'te' : 'en';
         setAnalysisLanguage(newLang);
         if (type === 'symptom' && originalSearchTerm) {
-            startSymptomTransition(async () => {
-                const result = await getDiseaseInfo({ diseaseName: originalSearchTerm, language: newLang });
-                setSymptomAnalysisResult(result);
-            });
+            handleSymptomSearch(originalSearchTerm, newLang);
         }
         if (type === 'report' && reportFiles.length > 0) {
-             startReportTransition(async () => {
+            startReportTransition(async () => {
                 const file = reportFiles[0];
                 const reader = new FileReader();
                 reader.readAsDataURL(file);
                 reader.onload = async () => {
                     const photoDataUri = reader.result as string;
-                    const result = await analyzeReport({ photoDataUri });
+                    const result = await analyzeReport({ photoDataUri, language: newLang });
                     setReportAnalysisResult(result);
                 };
             });
@@ -581,10 +576,10 @@ export default function SymptomCheckerPage() {
             <div
                 className={cn(
                     "mb-4 space-y-4",
-                    (symptomAnalysisResult || reportAnalysisResult) && activeTab === 'report' && "sticky top-16 z-20 bg-background py-2"
+                    (reportAnalysisResult) && activeTab === 'report' && "sticky top-16 z-20 bg-background py-2"
                 )}
             >
-                 <div className="grid grid-cols-2 gap-2">
+                <div className="grid grid-cols-2 gap-2">
                     <Card 
                         className={cn(
                             "cursor-pointer shadow-md border-2",
@@ -799,7 +794,7 @@ export default function SymptomCheckerPage() {
                     </Card>
                 )}
                  {reportAnalysisResult && activeTab === 'report' && !isReportPending && (
-                    <div className="space-y-4">
+                    <div className="space-y-2">
                         <div className="flex justify-between items-center gap-2">
                             <Button variant="outline" size="sm" onClick={handleBack} className="border">
                                 <ArrowLeft className="mr-2 h-4 w-4" />
