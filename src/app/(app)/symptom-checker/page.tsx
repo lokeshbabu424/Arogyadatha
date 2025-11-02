@@ -310,7 +310,6 @@ export default function SymptomCheckerPage() {
     const [activeFilter, setActiveFilter] = useState<string | null>(null);
 
     const recognitionRef = useRef<any>(null);
-    const resultsRef = useRef<HTMLDivElement>(null);
 
     const translations = {
         en: {
@@ -396,7 +395,6 @@ export default function SymptomCheckerPage() {
         startSymptomTransition(async () => {
             const result = await getDiseaseInfo({ diseaseName: term, language: lang });
             setSymptomAnalysisResult(result);
-            scrollToResults();
         });
     };
     
@@ -413,7 +411,6 @@ export default function SymptomCheckerPage() {
                 const photoDataUri = reader.result as string;
                 const result = await analyzeReport({ photoDataUri, language: analysisLanguage });
                 setReportAnalysisResult(result);
-                scrollToResults();
             };
         });
     };
@@ -424,12 +421,6 @@ export default function SymptomCheckerPage() {
             setReportFiles(prev => [...prev, ...Array.from(files)]);
         }
     };
-    
-    const scrollToResults = () => {
-        setTimeout(() => {
-            resultsRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }, 100);
-    }
     
     const handleTopicClick = (topic: string) => {
         setSelectedTopics(prev => {
@@ -450,6 +441,7 @@ export default function SymptomCheckerPage() {
             handleSymptomSearch(originalSearchTerm, newLang);
         } else if (type === 'report' && reportFiles.length > 0) {
             startReportTransition(async () => {
+                // Re-analyze with the new language
                 const file = reportFiles[0];
                 const reader = new FileReader();
                 reader.readAsDataURL(file);
@@ -503,18 +495,12 @@ export default function SymptomCheckerPage() {
     const hasResult = symptomAnalysisResult || reportAnalysisResult;
 
     return (
-        <div className="space-y-4">
-            {(isSymptomPending || isReportPending) && (
-                <div className="fixed inset-0 bg-background/80 backdrop-blur-sm flex flex-col items-center justify-center z-50">
-                    <Loader2 className="h-16 w-16 animate-spin mb-4" style={{color: 'hsl(var(--nav-symptoms))'}} />
-                    <h2 className="text-2xl font-bold">{t.analyzing}</h2>
-                </div>
-            )}
+        <div className="flex flex-col h-[calc(100vh-8rem)]">
              <div className="text-center">
                 <h1 className="text-xl md:text-2xl font-bold" style={{color: 'hsl(var(--nav-symptoms))'}}>{t.title}</h1>
             </div>
 
-            <div className={cn("space-y-4", hasResult && "sticky top-16 z-20 bg-background py-4")}>
+            <div className="sticky top-16 z-20 bg-background py-4">
                 <div className="grid grid-cols-2 gap-2">
                     <Card 
                         className={cn(
@@ -541,119 +527,116 @@ export default function SymptomCheckerPage() {
                 </div>
             </div>
             
-            <div className="space-y-4">
-                {activeTab === 'symptoms' && !symptomAnalysisResult && (
-                    <div className="space-y-4">
-                        <Card className="shadow-md border-2 border-foreground">
-                            <CardContent className="p-4 space-y-4">
-                                <div className="relative">
-                                    <Textarea
-                                        placeholder={t.searchPlaceholder}
-                                        className="min-h-[80px] pr-24 text-base border"
-                                        value={symptomSearchTerm}
-                                        onChange={(e) => setSymptomSearchTerm(e.target.value)}
-                                        onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); handleSymptomSearch(symptomSearchTerm); }}}
-                                    />
-                                    <div className='absolute top-2 right-2 flex flex-col gap-2'>
-                                        <Button variant="ghost" size="icon" onClick={() => {}}>
-                                            <Mic className={cn("h-5 w-5", isListening ? "text-destructive animation-blink" : "")} style={{color: 'hsl(var(--nav-symptoms))'}}/>
-                                        </Button>
-                                    </div>
+            <div className="flex-1 overflow-y-auto space-y-4">
+                {activeTab === 'symptoms' && (
+                    <Card className="shadow-md border-2 border-foreground">
+                        <CardContent className="p-4 space-y-4">
+                            <div className="relative">
+                                <Textarea
+                                    placeholder={t.searchPlaceholder}
+                                    className="min-h-[80px] pr-24 text-base border"
+                                    value={symptomSearchTerm}
+                                    onChange={(e) => setSymptomSearchTerm(e.target.value)}
+                                    onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); handleSymptomSearch(symptomSearchTerm); }}}
+                                />
+                                <div className='absolute top-2 right-2 flex flex-col gap-2'>
+                                    <Button variant="ghost" size="icon" onClick={() => {}}>
+                                        <Mic className={cn("h-5 w-5", isListening ? "text-destructive animation-blink" : "")} style={{color: 'hsl(var(--nav-symptoms))'}}/>
+                                    </Button>
                                 </div>
-                                <Button onClick={() => handleSymptomSearch(symptomSearchTerm)} disabled={isSymptomPending || !symptomSearchTerm.trim()} className="w-full h-11 text-base" style={{backgroundColor: 'hsl(var(--nav-symptoms))'}}>
-                                    {isSymptomPending ? <Loader2 className="mr-2 h-5 w-5 animate-spin" /> : <Search className="mr-2 h-5 w-5" />}
-                                    {t.getAnalysis}
-                                </Button>
-                            </CardContent>
-                        </Card>
-                        <Card className="shadow-md border-2 border-foreground">
-                            <CardHeader>
-                                <CardTitle>{t.commonTopics}</CardTitle>
-                            </CardHeader>
-                            <CardContent className="pb-0">
-                                <div className="grid grid-cols-[repeat(auto-fit,minmax(32px,1fr))] gap-1 mb-4">
-                                    {combinedFilters.map(letter => (
-                                        <Button
-                                            key={letter}
-                                            size="sm"
-                                            variant={activeFilter === letter || (activeFilter === null && letter === 'All') ? 'default' : 'outline'}
-                                            onClick={() => setActiveFilter(letter === 'All' ? null : letter)}
-                                            className="h-8 w-full p-0 border"
-                                            style={activeFilter === letter || (activeFilter === null && letter === 'All') ? {backgroundColor: 'hsl(var(--nav-symptoms))'} : {}}
-                                        >
-                                            {letter}
-                                        </Button>
-                                    ))}
-                                </div>
-                                <ScrollArea className="h-60">
-                                    <div className="flex flex-wrap gap-2 pr-4 pb-4">
-                                        {filteredTopics.map(topic => {
-                                            const currentTopic = language === 'en' ? topic.english : topic.telugu;
-                                            const isSelected = selectedTopics.includes(currentTopic);
-                                            return (
-                                                <Button
-                                                    key={topic.english}
-                                                    variant={isSelected ? "default" : "outline"}
-                                                    size="sm"
-                                                    className="h-auto border"
-                                                    onClick={() => handleTopicClick(currentTopic)}
-                                                     style={isSelected ? {backgroundColor: 'hsl(var(--nav-symptoms))'} : {}}
-                                                >
-                                                    <div className="text-center p-1">
-                                                        <p className="font-semibold text-sm">{currentTopic}</p>
-                                                    </div>
-                                                </Button>
-                                            )
-                                        })}
-                                    </div>
-                                </ScrollArea>
-                            </CardContent>
-                        </Card>
-                    </div>
+                            </div>
+                            <Button onClick={() => handleSymptomSearch(symptomSearchTerm)} disabled={isSymptomPending || !symptomSearchTerm.trim()} className="w-full h-11 text-base" style={{backgroundColor: 'hsl(var(--nav-symptoms))'}}>
+                                {isSymptomPending ? <Loader2 className="mr-2 h-5 w-5 animate-spin" /> : <Search className="mr-2 h-5 w-5" />}
+                                {t.getAnalysis}
+                            </Button>
+                        </CardContent>
+                    </Card>
                 )}
-                {activeTab === 'report' && !reportAnalysisResult && (
-                    <div className="space-y-4">
-                        <Card className="shadow-md border-2 border-foreground">
-                            <CardContent className="p-4 space-y-4">
-                                <div className="space-y-2">
-                                    <div className="flex items-center gap-2">
-                                        <Button asChild variant="outline" className="flex-1 h-20 border-dashed border-2">
-                                            <label htmlFor="report-upload" className="cursor-pointer flex flex-col items-center justify-center gap-1">
-                                                <Upload className="h-5 w-5" />
-                                                <span className="text-sm font-semibold">{t.uploadReport}</span>
-                                            </label>
-                                        </Button>
-                                        <input ref={reportFileRef} id="report-upload" type="file" className="hidden" accept="image/*,.pdf" multiple onChange={handleFileChange}/>
-                                        <Button size="icon" variant="outline" className="h-20 w-20 border-dashed border-2" onClick={() => reportFileRef.current?.click()}>
-                                            <PlusCircle className="h-6 w-6 text-muted-foreground" />
-                                        </Button>
+                {activeTab === 'report' && (
+                    <Card className="shadow-md border-2 border-foreground">
+                        <CardContent className="p-4 space-y-4">
+                             <div className="space-y-2">
+                                <div className="flex items-center gap-2">
+                                    <Button asChild variant="outline" className="flex-1 h-20 border-dashed border-2">
+                                        <label htmlFor="report-upload" className="cursor-pointer flex flex-col items-center justify-center gap-1">
+                                            <Upload className="h-5 w-5" />
+                                            <span className="text-sm font-semibold">{t.uploadReport}</span>
+                                        </label>
+                                    </Button>
+                                    <input ref={reportFileRef} id="report-upload" type="file" className="hidden" accept="image/*,.pdf" multiple onChange={handleFileChange}/>
+                                    <Button size="icon" variant="outline" className="h-20 w-20 border-dashed border-2" onClick={() => reportFileRef.current?.click()}>
+                                        <PlusCircle className="h-6 w-6 text-muted-foreground" />
+                                    </Button>
+                                </div>
+                            </div>
+
+                            {reportFiles.length > 0 && (
+                                <div>
+                                    <p className="font-semibold text-sm mb-2">Selected Files:</p>
+                                    <div className="space-y-2">
+                                        {reportFiles.map((file, index) => (
+                                            <div key={index} className="flex items-center gap-2 text-sm p-2 bg-muted/50 rounded-md border">
+                                                <Paperclip className="h-4 w-4 text-muted-foreground" />
+                                                <span className="flex-1 truncate">{file.name}</span>
+                                            </div>
+                                        ))}
                                     </div>
                                 </div>
-
-                                {reportFiles.length > 0 && (
-                                    <div>
-                                        <p className="font-semibold text-sm mb-2">Selected Files:</p>
-                                        <div className="space-y-2">
-                                            {reportFiles.map((file, index) => (
-                                                <div key={index} className="flex items-center gap-2 text-sm p-2 bg-muted/50 rounded-md border">
-                                                    <Paperclip className="h-4 w-4 text-muted-foreground" />
-                                                    <span className="flex-1 truncate">{file.name}</span>
+                            )}
+                            <Button onClick={handleReportAnalysis} disabled={isReportPending || reportFiles.length === 0} className="w-full h-11 text-base" style={{backgroundColor: 'hsl(var(--nav-symptoms))'}}>
+                                {isReportPending ? <Loader2 className="mr-2 h-5 w-5 animate-spin" /> : <Sparkles className="mr-2 h-5 w-5" />}
+                                {t.getAnalysis}
+                            </Button>
+                        </CardContent>
+                    </Card>
+                )}
+                
+                {!symptomAnalysisResult && !reportAnalysisResult && activeTab === 'symptoms' && (
+                    <Card className="shadow-md border-2 border-foreground">
+                        <CardHeader>
+                            <CardTitle>{t.commonTopics}</CardTitle>
+                        </CardHeader>
+                        <CardContent className="pb-0">
+                            <div className="grid grid-cols-[repeat(auto-fit,minmax(32px,1fr))] gap-1 mb-4">
+                                {combinedFilters.map(letter => (
+                                    <Button
+                                        key={letter}
+                                        size="sm"
+                                        variant={activeFilter === letter || (activeFilter === null && letter === 'All') ? 'default' : 'outline'}
+                                        onClick={() => setActiveFilter(letter === 'All' ? null : letter)}
+                                        className="h-8 w-full p-0 border"
+                                        style={activeFilter === letter || (activeFilter === null && letter === 'All') ? {backgroundColor: 'hsl(var(--nav-symptoms))'} : {}}
+                                    >
+                                        {letter}
+                                    </Button>
+                                ))}
+                            </div>
+                            <ScrollArea className="h-60">
+                                <div className="flex flex-wrap gap-2 pr-4 pb-4">
+                                    {filteredTopics.map(topic => {
+                                        const currentTopic = language === 'en' ? topic.english : topic.telugu;
+                                        const isSelected = selectedTopics.includes(currentTopic);
+                                        return (
+                                            <Button
+                                                key={topic.english}
+                                                variant={isSelected ? "default" : "outline"}
+                                                size="sm"
+                                                className="h-auto border"
+                                                onClick={() => handleTopicClick(currentTopic)}
+                                                 style={isSelected ? {backgroundColor: 'hsl(var(--nav-symptoms))'} : {}}
+                                            >
+                                                <div className="text-center p-1">
+                                                    <p className="font-semibold text-sm">{currentTopic}</p>
                                                 </div>
-                                            ))}
-                                        </div>
-                                    </div>
-                                )}
-                                <Button onClick={handleReportAnalysis} disabled={isReportPending || reportFiles.length === 0} className="w-full h-11 text-base" style={{backgroundColor: 'hsl(var(--nav-symptoms))'}}>
-                                    {isReportPending ? <Loader2 className="mr-2 h-5 w-5 animate-spin" /> : <Sparkles className="mr-2 h-5 w-5" />}
-                                    {t.getAnalysis}
-                                </Button>
-                            </CardContent>
-                        </Card>
-                    </div>
+                                            </Button>
+                                        )
+                                    })}
+                                </div>
+                            </ScrollArea>
+                        </CardContent>
+                    </Card>
                 )}
-            </div>
 
-            <div ref={resultsRef} className="space-y-4 pt-4">
                 {symptomAnalysisResult && activeTab === 'symptoms' && (
                     <Card className="shadow-md border-2 border-foreground">
                         <CardHeader>
@@ -788,5 +771,3 @@ export default function SymptomCheckerPage() {
         </div>
     );
 }
-
-    
