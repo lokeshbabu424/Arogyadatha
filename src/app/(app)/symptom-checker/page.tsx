@@ -310,7 +310,6 @@ export default function SymptomCheckerPage() {
     const [analysisLanguage, setAnalysisLanguage] = useState<"en" | "te">(language);
     const [activeFilter, setActiveFilter] = useState<string | null>(null);
     
-    const [audioCache, setAudioCache] = useState<Record<string, string>>({});
     const [audioUrl, setAudioUrl] = useState<string | null>(null);
     const [isPlaying, setIsPlaying] = useState(false);
     const audioRef = useRef<HTMLAudioElement>(null);
@@ -475,15 +474,9 @@ export default function SymptomCheckerPage() {
 
         if (!textToSpeak) return;
 
-        if (audioCache[textToSpeak]) {
-            setAudioUrl(audioCache[textToSpeak]);
-            return;
-        }
-
         startAudioGenerationTransition(async () => {
             try {
                 const result = await textToSpeech({ text: textToSpeak });
-                setAudioCache(prev => ({ ...prev, [textToSpeak]: result.audio }));
                 setAudioUrl(result.audio);
             } catch (error) {
                 console.error("Error generating audio:", error);
@@ -598,37 +591,28 @@ export default function SymptomCheckerPage() {
         }
     };
 
-    const handleTabClick = (newTab: string) => {
-        if (activeTab === newTab) return;
-        setActiveTab(newTab);
-        handleBack();
-    };
+    const hasResult = symptomAnalysisResult || reportAnalysisResult;
 
     return (
-        <div>
+        <div className="space-y-4">
             {(isSymptomPending || isReportPending) && (
                 <div className="fixed inset-0 bg-background/80 backdrop-blur-sm flex flex-col items-center justify-center z-50">
                     <Loader2 className="h-16 w-16 animate-spin mb-4" style={{color: 'hsl(var(--nav-symptoms))'}} />
                     <h2 className="text-2xl font-bold">{t.analyzing}</h2>
                 </div>
             )}
-             <div className="text-center mb-4">
+             <div className="text-center">
                 <h1 className="text-xl md:text-2xl font-bold" style={{color: 'hsl(var(--nav-symptoms))'}}>{t.title}</h1>
             </div>
 
-            <div
-                className={cn(
-                    "mb-4 space-y-4",
-                    (reportAnalysisResult || symptomAnalysisResult) && "sticky top-16 z-20 bg-background py-2"
-                )}
-            >
+            <div className={cn("space-y-4", hasResult && "sticky top-16 z-20 bg-background py-4")}>
                 <div className="grid grid-cols-2 gap-2">
                     <Card 
                         className={cn(
                             "cursor-pointer shadow-md border-2",
                             activeTab === 'symptoms' ? "bg-green-50 border-green-500" : "bg-card border-border"
                         )}
-                        onClick={() => handleTabClick('symptoms')}
+                        onClick={() => activeTab !== 'symptoms' && handleBack() || setActiveTab('symptoms')}
                     >
                         <CardContent className="p-3 flex flex-col items-center justify-center gap-1">
                             <h2 className={cn("font-bold text-base text-center", activeTab === 'symptoms' ? "text-green-700" : "text-foreground")}>{t.symptomsTab}</h2>
@@ -639,7 +623,7 @@ export default function SymptomCheckerPage() {
                             "cursor-pointer shadow-md border-2",
                              activeTab === 'report' ? "bg-green-50 border-green-500" : "bg-card border-border"
                         )}
-                        onClick={() => handleTabClick('report')}
+                        onClick={() => activeTab !== 'report' && handleBack() || setActiveTab('report')}
                     >
                          <CardContent className="p-3 flex flex-col items-center justify-center gap-1">
                             <h2 className={cn("font-bold text-base text-center", activeTab === 'report' ? "text-green-700" : "text-foreground")}>{t.reportTab}</h2>
@@ -648,9 +632,9 @@ export default function SymptomCheckerPage() {
                 </div>
             </div>
             
-            <div className={cn("space-y-4", (symptomAnalysisResult || reportAnalysisResult) && 'scroll-mt-36')}>
-                {activeTab === 'symptoms' && !symptomAnalysisResult && (
-                    <>
+            <div className="space-y-4">
+                {activeTab === 'symptoms' && (
+                    <div className="space-y-4">
                         <Card className="shadow-md border-2 border-foreground">
                             <CardContent className="p-4 space-y-4">
                                 <div className="relative">
@@ -673,53 +657,54 @@ export default function SymptomCheckerPage() {
                                 </Button>
                             </CardContent>
                         </Card>
-                        <Card className="shadow-md border-2 border-foreground">
-                            <CardHeader>
-                                <CardTitle>{t.commonTopics}</CardTitle>
-                            </CardHeader>
-                            <CardContent className="pb-0">
-                                <div className="grid grid-cols-[repeat(auto-fit,minmax(32px,1fr))] gap-1 mb-4">
-                                    {combinedFilters.map(letter => (
-                                        <Button
-                                            key={letter}
-                                            size="sm"
-                                            variant={activeFilter === letter || (activeFilter === null && letter === 'All') ? 'default' : 'outline'}
-                                            onClick={() => setActiveFilter(letter === 'All' ? null : letter)}
-                                            className="h-8 w-full p-0 border"
-                                            style={activeFilter === letter || (activeFilter === null && letter === 'All') ? {backgroundColor: 'hsl(var(--nav-symptoms))'} : {}}
-                                        >
-                                            {letter}
-                                        </Button>
-                                    ))}
-                                </div>
-                                <ScrollArea className="h-60">
-                                    <div className="flex flex-wrap gap-2 pr-4 pb-4">
-                                        {filteredTopics.map(topic => {
-                                            const currentTopic = language === 'en' ? topic.english : topic.telugu;
-                                            const isSelected = selectedTopics.includes(currentTopic);
-                                            return (
-                                                <Button
-                                                    key={topic.english}
-                                                    variant={isSelected ? "default" : "outline"}
-                                                    size="sm"
-                                                    className="h-auto border"
-                                                    onClick={() => handleTopicClick(currentTopic)}
-                                                     style={isSelected ? {backgroundColor: 'hsl(var(--nav-symptoms))'} : {}}
-                                                >
-                                                    <div className="text-center p-1">
-                                                        <p className="font-semibold text-sm">{currentTopic}</p>
-                                                    </div>
-                                                </Button>
-                                            )
-                                        })}
+                        {!symptomAnalysisResult && (
+                             <Card className="shadow-md border-2 border-foreground">
+                                <CardHeader>
+                                    <CardTitle>{t.commonTopics}</CardTitle>
+                                </CardHeader>
+                                <CardContent className="pb-0">
+                                    <div className="grid grid-cols-[repeat(auto-fit,minmax(32px,1fr))] gap-1 mb-4">
+                                        {combinedFilters.map(letter => (
+                                            <Button
+                                                key={letter}
+                                                size="sm"
+                                                variant={activeFilter === letter || (activeFilter === null && letter === 'All') ? 'default' : 'outline'}
+                                                onClick={() => setActiveFilter(letter === 'All' ? null : letter)}
+                                                className="h-8 w-full p-0 border"
+                                                style={activeFilter === letter || (activeFilter === null && letter === 'All') ? {backgroundColor: 'hsl(var(--nav-symptoms))'} : {}}
+                                            >
+                                                {letter}
+                                            </Button>
+                                        ))}
                                     </div>
-                                </ScrollArea>
-                            </CardContent>
-                        </Card>
-                    </>
+                                    <ScrollArea className="h-60">
+                                        <div className="flex flex-wrap gap-2 pr-4 pb-4">
+                                            {filteredTopics.map(topic => {
+                                                const currentTopic = language === 'en' ? topic.english : topic.telugu;
+                                                const isSelected = selectedTopics.includes(currentTopic);
+                                                return (
+                                                    <Button
+                                                        key={topic.english}
+                                                        variant={isSelected ? "default" : "outline"}
+                                                        size="sm"
+                                                        className="h-auto border"
+                                                        onClick={() => handleTopicClick(currentTopic)}
+                                                         style={isSelected ? {backgroundColor: 'hsl(var(--nav-symptoms))'} : {}}
+                                                    >
+                                                        <div className="text-center p-1">
+                                                            <p className="font-semibold text-sm">{currentTopic}</p>
+                                                        </div>
+                                                    </Button>
+                                                )
+                                            })}
+                                        </div>
+                                    </ScrollArea>
+                                </CardContent>
+                            </Card>
+                        )}
+                    </div>
                 )}
-
-                {activeTab === 'report' && !reportAnalysisResult && (
+                {activeTab === 'report' && (
                     <div className="space-y-4">
                         <Card className="shadow-md border-2 border-foreground">
                             <CardContent className="p-4 space-y-4">
@@ -751,7 +736,6 @@ export default function SymptomCheckerPage() {
                                         </div>
                                     </div>
                                 )}
-
                                 <Button onClick={handleReportAnalysis} disabled={isReportPending || reportFiles.length === 0} className="w-full h-11 text-base" style={{backgroundColor: 'hsl(var(--nav-symptoms))'}}>
                                     {isReportPending ? <Loader2 className="mr-2 h-5 w-5 animate-spin" /> : <Sparkles className="mr-2 h-5 w-5" />}
                                     {t.getAnalysis}
@@ -762,7 +746,7 @@ export default function SymptomCheckerPage() {
                 )}
             </div>
 
-            <div ref={resultsRef} className="space-y-2">
+            <div ref={resultsRef} className="space-y-4 pt-4">
                 {symptomAnalysisResult && activeTab === 'symptoms' && !isSymptomPending && (
                     <Card className="shadow-md border-2 border-foreground">
                         <CardHeader>
@@ -908,4 +892,3 @@ export default function SymptomCheckerPage() {
         </div>
     );
 }
-
