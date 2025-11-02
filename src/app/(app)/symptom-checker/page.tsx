@@ -308,7 +308,6 @@ export default function SymptomCheckerPage() {
     const [reportAnalysisResult, setReportAnalysisResult] = useState<ReportAnalysisOutput | null>(null);
     const [isReportPending, startReportTransition] = useTransition();
     const [reportFileName, setReportFileName] = useState('');
-    const [reportImagePreview, setReportImagePreview] = useState<string | null>(null);
     const reportFileRef = useRef<HTMLInputElement>(null);
 
     const [isListening, setIsListening] = useState(false);
@@ -431,19 +430,13 @@ export default function SymptomCheckerPage() {
         const file = event.target.files?.[0];
         if (file) {
             setReportFileName(file.name);
-            const reader = new FileReader();
-            reader.onload = (e) => {
-                setReportImagePreview(e.target?.result as string);
-            };
-            reader.readAsDataURL(file);
         } else {
             setReportFileName('');
-            setReportImagePreview(null);
         }
     };
     
     const scrollToResults = () => {
-         setTimeout(() => {
+        setTimeout(() => {
             const searchCardHeight = searchCardRef.current?.offsetHeight || 0;
             const resultsTop = resultsRef.current?.offsetTop || 0;
             window.scrollTo({
@@ -478,7 +471,6 @@ export default function SymptomCheckerPage() {
         setSymptomSearchTerm('');
         setSelectedTopics([]);
         setReportFileName('');
-        setReportImagePreview(null);
     };
 
     const getSectionTitle = (key: string, isDisease?: boolean) => {
@@ -524,13 +516,15 @@ export default function SymptomCheckerPage() {
                 <h1 className="text-3xl font-bold" style={{color: 'hsl(var(--nav-symptoms))'}}>{t.title}</h1>
             </div>
 
-            <div ref={searchCardRef} className="sticky top-16 z-10 mb-4">
-                <Card className="shadow-md border-2 border-foreground">
+            <div ref={searchCardRef} className={cn("mb-4", (symptomAnalysisResult || reportAnalysisResult) && activeTab === 'symptoms' && "sticky top-16 z-10")}>
+                 <Card className="shadow-md border-2 border-foreground">
                     <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-                        <TabsList className="grid w-full grid-cols-2">
-                            <TabsTrigger value="symptoms">{t.symptomsTab}</TabsTrigger>
-                            <TabsTrigger value="report">{t.reportTab}</TabsTrigger>
-                        </TabsList>
+                         <div className={cn((reportAnalysisResult && activeTab === 'report') && "sticky top-16 z-20 bg-background")}>
+                            <TabsList className="grid w-full grid-cols-2">
+                                <TabsTrigger value="symptoms">{t.symptomsTab}</TabsTrigger>
+                                <TabsTrigger value="report">{t.reportTab}</TabsTrigger>
+                            </TabsList>
+                        </div>
                         <TabsContent value="symptoms">
                              <CardContent className="p-4 space-y-4">
                                 <div className="relative">
@@ -555,7 +549,6 @@ export default function SymptomCheckerPage() {
                         </TabsContent>
                         <TabsContent value="report">
                              <CardContent className="p-4 space-y-4">
-                                <p className="text-sm text-center text-muted-foreground">{t.reportPlaceholder}</p>
                                 <div className="flex items-center gap-2">
                                      <Button asChild variant="outline" className="flex-1 h-20 border-dashed border-2">
                                         <label htmlFor="report-upload" className="cursor-pointer flex flex-col items-center justify-center gap-1">
@@ -771,3 +764,5 @@ export default function SymptomCheckerPage() {
         </div>
     );
 }
+
+    
