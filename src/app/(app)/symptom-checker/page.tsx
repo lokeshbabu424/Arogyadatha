@@ -6,8 +6,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter }
 import { Button } from '@/components/ui/button';
 import { getDiseaseInfo, DiseaseInfoOutput } from '@/ai/flows/ai-disease-info';
 import { analyzeReport, ReportAnalysisOutput } from '@/ai/flows/ai-report-analysis';
-import { textToSpeech } from '@/ai/flows/tts-flow';
-import { Loader2, Mic, Sparkles, Search, AlertTriangle, CheckCircle2, Utensils, FileText, Stethoscope, User, ArrowLeft, Languages, Upload, Info, TestTube2, PlusCircle, Paperclip, Play, Pause } from 'lucide-react';
+import { Loader2, Mic, Sparkles, Search, AlertTriangle, CheckCircle2, Utensils, FileText, Stethoscope, User, ArrowLeft, Languages, Upload, Info, TestTube2, PlusCircle, Paperclip } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import Link from 'next/link';
 import { Textarea } from '@/components/ui/textarea';
@@ -309,11 +308,6 @@ export default function SymptomCheckerPage() {
     const { language } = useLanguage();
     const [analysisLanguage, setAnalysisLanguage] = useState<"en" | "te">(language);
     const [activeFilter, setActiveFilter] = useState<string | null>(null);
-    
-    const [audioUrl, setAudioUrl] = useState<string | null>(null);
-    const [isPlaying, setIsPlaying] = useState(false);
-    const audioRef = useRef<HTMLAudioElement>(null);
-    const [isGeneratingAudio, startAudioGenerationTransition] = useTransition();
 
     const recognitionRef = useRef<any>(null);
     const resultsRef = useRef<HTMLDivElement>(null);
@@ -328,6 +322,7 @@ export default function SymptomCheckerPage() {
             getAnalysis: "Get AI Analysis",
             analyzing: "Analyzing...",
             analysisResult: "AI Analysis Result",
+            aiAnalysedReport: "AI Analysed Report",
             basicSummary: "Basic Summary",
             nextSteps: "Next Steps",
             specialistRec: "Specialist to consult:",
@@ -356,6 +351,7 @@ export default function SymptomCheckerPage() {
             getAnalysis: "AI విశ్లేషణ పొందండి",
             analyzing: "విశ్లేషిస్తోంది...",
             analysisResult: "AI విశ్లేషణ ఫలితం",
+            aiAnalysedReport: "AI విశ్లేషించిన నివేదిక",
             basicSummary: "ప్రాథమిక సారాంశం",
             nextSteps: "తదుపరి చర్యలు",
             specialistRec: "సంప్రదించవలసిన నిపుణులు:",
@@ -391,48 +387,11 @@ export default function SymptomCheckerPage() {
     useEffect(() => {
         setSymptomSearchTerm(selectedTopics.join(', '));
     }, [selectedTopics]);
-    
-    const getSymptomAnalysisAudioText = (result: DiseaseInfoOutput | null) => {
-        if (!result) return "";
-        let text = `Analysis for: ${result.diseaseName}. Summary: ${result.summary}. `;
-        if (result.isDisease) {
-            text += `Common symptoms include: ${result.symptoms.join(', ')}. `;
-        } else {
-            text += `Suggested first aid: ${result.symptoms.join(', ')}. `;
-        }
-        text += `We recommend a diet of: ${result.recommendedDiet.join(', ')}. `;
-        text += `Recommended tests to discuss with your doctor are: ${result.recommendedTests.join(', ')}. `;
-        if(result.affectedOrgans){
-            text += `Neglecting this could affect: ${result.affectedOrgans}. `;
-        }
-        text += `The recommended specialist is a ${result.recommendedSpecialist}. Please consult a doctor for a diagnosis.`;
-        return text;
-    };
-
-    const getReportAnalysisAudioText = (result: ReportAnalysisOutput | null) => {
-        if (!result) return "";
-        let text = `Analysis of your report. Summary: ${result.summary}. `;
-        if (result.abnormalities && result.abnormalities.length > 0) {
-            text += `Abnormal findings include: ${result.abnormalities.map(a => `${a.item} was ${a.result}, which is outside the normal range of ${a.normalRange}`).join('. ')}. `;
-        } else {
-            text += "No major abnormalities were found. ";
-        }
-        if (result.diseaseName) {
-            text += `The identified condition is ${result.diseaseName}. `;
-        }
-        if (result.dietSuggestions && result.dietSuggestions.length > 0) {
-            text += `Diet and lifestyle suggestions are: ${result.dietSuggestions.join(', ')}. `;
-        }
-        text += "Please consult a doctor for a detailed diagnosis.";
-        return text;
-    };
 
     const handleSymptomSearch = (term: string, lang: "en" | "te" = language) => {
         if (!term) return;
         setOriginalSearchTerm(term);
         setAnalysisLanguage(lang);
-        setAudioUrl(null);
-        setIsPlaying(false);
 
         startSymptomTransition(async () => {
             const result = await getDiseaseInfo({ diseaseName: term, language: lang });
@@ -444,8 +403,6 @@ export default function SymptomCheckerPage() {
     const handleReportAnalysis = async () => {
         if (reportFiles.length === 0) return;
         
-        setAudioUrl(null);
-        setIsPlaying(false);
         setReportAnalysisResult(null);
 
         startReportTransition(async () => {
@@ -460,39 +417,6 @@ export default function SymptomCheckerPage() {
             };
         });
     };
-
-    const generateAndPlayAudio = () => {
-        if (isPlaying) {
-            audioRef.current?.pause();
-            setIsPlaying(false);
-            return;
-        }
-
-        const textToSpeak = activeTab === 'symptoms' 
-            ? getSymptomAnalysisAudioText(symptomAnalysisResult)
-            : getReportAnalysisAudioText(reportAnalysisResult);
-
-        if (!textToSpeak) return;
-
-        startAudioGenerationTransition(async () => {
-            try {
-                const result = await textToSpeech({ text: textToSpeak });
-                setAudioUrl(result.audio);
-            } catch (error) {
-                console.error("Error generating audio:", error);
-            }
-        });
-    };
-
-
-    useEffect(() => {
-        if (audioUrl && !isPlaying) {
-            setTimeout(() => {
-                audioRef.current?.play().catch(e => console.error("Audio play failed:", e));
-                setIsPlaying(true);
-            }, 100);
-        }
-    }, [audioUrl]);
 
     const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
         const files = event.target.files;
@@ -521,8 +445,6 @@ export default function SymptomCheckerPage() {
     const handleLanguageToggle = (type: 'symptom' | 'report') => {
         const newLang = analysisLanguage === 'en' ? 'te' : 'en';
         setAnalysisLanguage(newLang);
-        setAudioUrl(null);
-        setIsPlaying(false);
 
         if (type === 'symptom' && originalSearchTerm) {
             handleSymptomSearch(originalSearchTerm, newLang);
@@ -546,20 +468,7 @@ export default function SymptomCheckerPage() {
         setSymptomSearchTerm('');
         setSelectedTopics([]);
         setReportFiles([]);
-        setAudioUrl(null);
-        setIsPlaying(false);
     };
-
-    useEffect(() => {
-        const audio = audioRef.current;
-        const handleEnded = () => setIsPlaying(false);
-        if (audio) {
-            audio.addEventListener('ended', handleEnded);
-            return () => {
-                audio.removeEventListener('ended', handleEnded);
-            };
-        }
-    }, []);
 
     const getSectionTitle = (key: string, isDisease?: boolean) => {
         if (key === 'summary') return t.basicSummary;
@@ -633,7 +542,7 @@ export default function SymptomCheckerPage() {
             </div>
             
             <div className="space-y-4">
-                {activeTab === 'symptoms' && (
+                {activeTab === 'symptoms' && !symptomAnalysisResult && (
                     <div className="space-y-4">
                         <Card className="shadow-md border-2 border-foreground">
                             <CardContent className="p-4 space-y-4">
@@ -657,54 +566,52 @@ export default function SymptomCheckerPage() {
                                 </Button>
                             </CardContent>
                         </Card>
-                        {!symptomAnalysisResult && (
-                             <Card className="shadow-md border-2 border-foreground">
-                                <CardHeader>
-                                    <CardTitle>{t.commonTopics}</CardTitle>
-                                </CardHeader>
-                                <CardContent className="pb-0">
-                                    <div className="grid grid-cols-[repeat(auto-fit,minmax(32px,1fr))] gap-1 mb-4">
-                                        {combinedFilters.map(letter => (
-                                            <Button
-                                                key={letter}
-                                                size="sm"
-                                                variant={activeFilter === letter || (activeFilter === null && letter === 'All') ? 'default' : 'outline'}
-                                                onClick={() => setActiveFilter(letter === 'All' ? null : letter)}
-                                                className="h-8 w-full p-0 border"
-                                                style={activeFilter === letter || (activeFilter === null && letter === 'All') ? {backgroundColor: 'hsl(var(--nav-symptoms))'} : {}}
-                                            >
-                                                {letter}
-                                            </Button>
-                                        ))}
+                        <Card className="shadow-md border-2 border-foreground">
+                            <CardHeader>
+                                <CardTitle>{t.commonTopics}</CardTitle>
+                            </CardHeader>
+                            <CardContent className="pb-0">
+                                <div className="grid grid-cols-[repeat(auto-fit,minmax(32px,1fr))] gap-1 mb-4">
+                                    {combinedFilters.map(letter => (
+                                        <Button
+                                            key={letter}
+                                            size="sm"
+                                            variant={activeFilter === letter || (activeFilter === null && letter === 'All') ? 'default' : 'outline'}
+                                            onClick={() => setActiveFilter(letter === 'All' ? null : letter)}
+                                            className="h-8 w-full p-0 border"
+                                            style={activeFilter === letter || (activeFilter === null && letter === 'All') ? {backgroundColor: 'hsl(var(--nav-symptoms))'} : {}}
+                                        >
+                                            {letter}
+                                        </Button>
+                                    ))}
+                                </div>
+                                <ScrollArea className="h-60">
+                                    <div className="flex flex-wrap gap-2 pr-4 pb-4">
+                                        {filteredTopics.map(topic => {
+                                            const currentTopic = language === 'en' ? topic.english : topic.telugu;
+                                            const isSelected = selectedTopics.includes(currentTopic);
+                                            return (
+                                                <Button
+                                                    key={topic.english}
+                                                    variant={isSelected ? "default" : "outline"}
+                                                    size="sm"
+                                                    className="h-auto border"
+                                                    onClick={() => handleTopicClick(currentTopic)}
+                                                     style={isSelected ? {backgroundColor: 'hsl(var(--nav-symptoms))'} : {}}
+                                                >
+                                                    <div className="text-center p-1">
+                                                        <p className="font-semibold text-sm">{currentTopic}</p>
+                                                    </div>
+                                                </Button>
+                                            )
+                                        })}
                                     </div>
-                                    <ScrollArea className="h-60">
-                                        <div className="flex flex-wrap gap-2 pr-4 pb-4">
-                                            {filteredTopics.map(topic => {
-                                                const currentTopic = language === 'en' ? topic.english : topic.telugu;
-                                                const isSelected = selectedTopics.includes(currentTopic);
-                                                return (
-                                                    <Button
-                                                        key={topic.english}
-                                                        variant={isSelected ? "default" : "outline"}
-                                                        size="sm"
-                                                        className="h-auto border"
-                                                        onClick={() => handleTopicClick(currentTopic)}
-                                                         style={isSelected ? {backgroundColor: 'hsl(var(--nav-symptoms))'} : {}}
-                                                    >
-                                                        <div className="text-center p-1">
-                                                            <p className="font-semibold text-sm">{currentTopic}</p>
-                                                        </div>
-                                                    </Button>
-                                                )
-                                            })}
-                                        </div>
-                                    </ScrollArea>
-                                </CardContent>
-                            </Card>
-                        )}
+                                </ScrollArea>
+                            </CardContent>
+                        </Card>
                     </div>
                 )}
-                {activeTab === 'report' && (
+                {activeTab === 'report' && !reportAnalysisResult && (
                     <div className="space-y-4">
                         <Card className="shadow-md border-2 border-foreground">
                             <CardContent className="p-4 space-y-4">
@@ -747,7 +654,7 @@ export default function SymptomCheckerPage() {
             </div>
 
             <div ref={resultsRef} className="space-y-4 pt-4">
-                {symptomAnalysisResult && activeTab === 'symptoms' && !isSymptomPending && (
+                {symptomAnalysisResult && activeTab === 'symptoms' && (
                     <Card className="shadow-md border-2 border-foreground">
                         <CardHeader>
                             <div className="flex justify-between items-start">
@@ -759,15 +666,10 @@ export default function SymptomCheckerPage() {
                                         Analysis for: <span className="font-bold">{symptomAnalysisResult.diseaseName}</span>
                                     </CardDescription>
                                 </div>
-                                <div className='flex items-center gap-2'>
-                                    <Button variant="outline" size="icon" onClick={generateAndPlayAudio} className="h-9 w-9 border" disabled={isGeneratingAudio}>
-                                        {isGeneratingAudio ? <Loader2 className="h-4 w-4 animate-spin"/> : (isPlaying ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />)}
-                                    </Button>
-                                     <Button variant="outline" size="sm" onClick={() => handleLanguageToggle('symptom')} className="h-9 border">
-                                        <Languages className="mr-2 h-4 w-4" />
-                                        {analysisLanguage === 'en' ? 'తెలుగులో' : 'English'}
-                                    </Button>
-                                </div>
+                                <Button variant="outline" size="sm" onClick={() => handleLanguageToggle('symptom')} className="h-9 border">
+                                    <Languages className="mr-2 h-4 w-4" />
+                                    {analysisLanguage === 'en' ? 'తెలుగులో' : 'English'}
+                                </Button>
                             </div>
                         </CardHeader>
                         <CardContent className="space-y-4">
@@ -816,25 +718,20 @@ export default function SymptomCheckerPage() {
                         </CardFooter>
                     </Card>
                 )}
-                 {reportAnalysisResult && activeTab === 'report' && !isReportPending && (
+                 {reportAnalysisResult && activeTab === 'report' && (
                     <div className="space-y-2">
                          <Card className="shadow-md border-2 border-foreground">
                             <CardHeader>
                                 <div className="flex justify-between items-start">
                                     <div>
                                         <CardTitle className="flex items-center gap-2" style={{color: 'hsl(var(--nav-symptoms))'}}>
-                                            <Sparkles /> {t.analysisResult}
+                                            <Sparkles /> {t.aiAnalysedReport}
                                         </CardTitle>
                                     </div>
-                                    <div className='flex items-center gap-2'>
-                                        <Button variant="outline" size="icon" onClick={generateAndPlayAudio} className="h-9 w-9 border" disabled={isGeneratingAudio}>
-                                            {isGeneratingAudio ? <Loader2 className="h-4 w-4 animate-spin"/> : (isPlaying ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />)}
-                                        </Button>
-                                        <Button variant="outline" size="sm" onClick={() => handleLanguageToggle('report')} className="h-9 border">
-                                            <Languages className="mr-2 h-4 w-4" />
-                                            {analysisLanguage === 'en' ? 'తెలుగులో' : 'English'}
-                                        </Button>
-                                    </div>
+                                    <Button variant="outline" size="sm" onClick={() => handleLanguageToggle('report')} className="h-9 border">
+                                        <Languages className="mr-2 h-4 w-4" />
+                                        {analysisLanguage === 'en' ? 'తెలుగులో' : 'English'}
+                                    </Button>
                                 </div>
                             </CardHeader>
                              <CardContent className="space-y-4">
@@ -888,7 +785,8 @@ export default function SymptomCheckerPage() {
                     </div>
                 )}
             </div>
-            {audioUrl && <audio ref={audioRef} src={audioUrl} className="hidden" />}
         </div>
     );
 }
+
+    
