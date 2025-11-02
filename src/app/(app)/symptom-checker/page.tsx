@@ -1,21 +1,16 @@
 
-
 'use client';
 
 import React, { useState, useTransition, useEffect, useRef, useMemo } from 'react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { getDiseaseInfo, DiseaseInfoOutput } from '@/ai/flows/ai-disease-info';
-import { analyzeReport, ReportAnalysisOutput } from '@/ai/flows/ai-report-analysis';
-import { Loader2, Mic, Sparkles, Search, AlertTriangle, CheckCircle2, Globe, Heart, Utensils, FileText, Microscope, Stethoscope, User, ArrowLeft, Languages, Upload, Info } from 'lucide-react';
+import { Loader2, Mic, Sparkles, Search, AlertTriangle, CheckCircle2, Globe, Heart, Utensils, FileText, Microscope, Stethoscope, User, ArrowLeft, Languages } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import Link from 'next/link';
 import { Textarea } from '@/components/ui/textarea';
-import { Label } from '@/components/ui/label';
 import { useLanguage } from '@/context/language-context';
 import { ScrollArea } from '@/components/ui/scroll-area';
-import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
-import { Badge } from '@/components/ui/badge';
 
 const allTopics = [
     { english: "Abdominal Pain", telugu: "కడుపు నొప్పి" },
@@ -299,25 +294,20 @@ export default function SymptomCheckerPage() {
     const [searchTerm, setSearchTerm] = useState('');
     const [originalSearchTerm, setOriginalSearchTerm] = useState('');
     const [selectedTopics, setSelectedTopics] = useState<string[]>([]);
-    const [symptomAnalysis, setSymptomAnalysis] = useState<DiseaseInfoOutput | null>(null);
-    const [reportAnalysis, setReportAnalysis] = useState<ReportAnalysisOutput | null>(null);
+    const [analysisResult, setAnalysisResult] = useState<DiseaseInfoOutput | null>(null);
     const [isPending, startTransition] = useTransition();
     const [isListening, setIsListening] = useState(false);
     const { language } = useLanguage();
     const [analysisLanguage, setAnalysisLanguage] = useState<"en" | "te">(language);
     const [activeFilter, setActiveFilter] = useState<string | null>(null);
-    const [reportFileName, setReportFileName] = useState('');
     
     const recognitionRef = useRef<any>(null);
     const resultsRef = useRef<HTMLDivElement>(null);
     const searchCardRef = useRef<HTMLDivElement>(null);
-    const reportFileRef = useRef<HTMLInputElement>(null);
 
     const translations = {
         en: {
-            title: "AI Symptom Checker & Report Analyzer",
-            checkSymptoms: "Check Symptoms",
-            analyzeReport: "Analyze Report",
+            title: "AI Symptom Checker",
             searchPlaceholder: "e.g., 'fever and headache' or 'Diabetes'",
             commonTopics: "Common Symptoms and Diseases",
             getAnalysis: "Get AI Analysis",
@@ -335,17 +325,10 @@ export default function SymptomCheckerPage() {
             affectedOrgans: "Affected Organs",
             specialist: "Recommended Specialist",
             language: "Translate to తెలుగు",
-            uploadReport: "Upload Report",
-            uploadHint: "Upload an image or PDF of your medical report.",
-            reportAnalysisResult: "AI Report Analysis",
-            abnormalFindings: "Abnormal Findings",
-            diseaseName: "Identified Condition",
-            dietSuggestions: "Diet & Lifestyle Suggestions",
+            back: "Back",
         },
         te: {
-            title: "AI లక్షణాల తనిఖీ & నివేదిక విశ్లేషణ",
-            checkSymptoms: "లక్షణాలను తనిఖీ చేయండి",
-            analyzeReport: "నివేదికను విశ్లేషించండి",
+            title: "AI లక్షణాల తనిఖీ",
             searchPlaceholder: "ఉదా., 'జ్వరం మరియు తలనొప్పి' లేదా 'డయాబెటిస్'",
             commonTopics: "సాధారణ లక్షణాలు మరియు వ్యాధులు",
             getAnalysis: "AI విశ్లేషణ పొందండి",
@@ -363,12 +346,7 @@ export default function SymptomCheckerPage() {
             affectedOrgans: "ప్రభావిత అవయవాలు",
             specialist: "సిఫార్సు చేయబడిన నిపుణులు",
             language: "Translate to English",
-            uploadReport: "నివేదికను అప్‌లోడ్ చేయండి",
-            uploadHint: "మీ వైద్య నివేదిక యొక్క చిత్రం లేదా PDFని అప్‌లోడ్ చేయండి.",
-            reportAnalysisResult: "AI నివేదిక విశ్లేషణ",
-            abnormalFindings: "అసాధారణ పరిశీలనలు",
-            diseaseName: "గుర్తించబడిన పరిస్థితి",
-            dietSuggestions: "ఆహారం & జీవనశైలి సూచనలు",
+            back: "వెనుకకు",
         }
     };
 
@@ -387,35 +365,16 @@ export default function SymptomCheckerPage() {
         setSearchTerm(selectedTopics.join(', '));
     }, [selectedTopics]);
 
-    const handleSymptomSearch = (term: string, lang: "en" | "te" = language) => {
+    const handleSearch = (term: string, lang: "en" | "te" = language) => {
         if (!term) return;
         setSearchTerm(term);
         setOriginalSearchTerm(term);
         setAnalysisLanguage(lang);
-        setReportAnalysis(null);
 
         startTransition(async () => {
             const result = await getDiseaseInfo({ diseaseName: term, language: lang });
-            setSymptomAnalysis(result);
+            setAnalysisResult(result);
             scrollToResults();
-        });
-    };
-    
-    const handleReportAnalysis = async () => {
-        if (!reportFileRef.current?.files?.[0]) return;
-        
-        const file = reportFileRef.current.files[0];
-        setSymptomAnalysis(null);
-        
-        startTransition(async () => {
-            const reader = new FileReader();
-            reader.readAsDataURL(file);
-            reader.onload = async () => {
-                const photoDataUri = reader.result as string;
-                const result = await analyzeReport({ photoDataUri });
-                setReportAnalysis(result);
-                scrollToResults();
-            };
         });
     };
     
@@ -445,8 +404,14 @@ export default function SymptomCheckerPage() {
         setAnalysisLanguage(newLang);
         startTransition(async () => {
             const result = await getDiseaseInfo({ diseaseName: originalSearchTerm, language: newLang });
-            setSymptomAnalysis(result);
+            setAnalysisResult(result);
         });
+    };
+    
+    const handleBack = () => {
+        setAnalysisResult(null);
+        setSearchTerm('');
+        setSelectedTopics([]);
     };
 
     const getSectionTitle = (key: string, isDisease?: boolean) => {
@@ -457,23 +422,17 @@ export default function SymptomCheckerPage() {
         if (key === 'recommendedTests') return t.tests;
         if (key === 'affectedOrgans') return t.affectedOrgans;
         if (key === 'recommendedSpecialist') return t.specialist;
-        if (key === 'abnormalities') return t.abnormalFindings;
-        if (key === 'diseaseName') return t.diseaseName;
-        if (key === 'dietSuggestions') return t.dietSuggestions;
         return key;
     };
     
     const getSectionIcon = (key: string) => {
         switch(key) {
-            case 'summary': return <Info className="h-5 w-5"/>;
+            case 'summary': return <Globe className="h-5 w-5"/>;
             case 'symptoms': return <Stethoscope className="h-5 w-5"/>;
             case 'recommendedDiet': return <Utensils className="h-5 w-5"/>;
-            case 'dietSuggestions': return <Utensils className="h-5 w-5"/>;
             case 'recommendedTests': return <Microscope className="h-5 w-5"/>;
             case 'affectedOrgans': return <AlertTriangle className="h-5 w-5"/>;
             case 'recommendedSpecialist': return <User className="h-5 w-5"/>;
-            case 'abnormalities': return <AlertTriangle className="h-5 w-5"/>;
-            case 'diseaseName': return <FileText className="h-5 w-5"/>;
             default: return <Sparkles className="h-5 w-5"/>;
         }
     };
@@ -487,76 +446,36 @@ export default function SymptomCheckerPage() {
                     <h2 className="text-2xl font-bold">{t.analyzing}</h2>
                 </div>
             )}
-            <div className="mb-4">
-                <div className="text-center">
-                    <h1 className="text-xl font-bold" style={{color: 'hsl(var(--nav-symptoms))'}}>{t.title}</h1>
-                </div>
-                <div className="mt-2 bg-yellow-50 border-yellow-200 text-yellow-900 dark:bg-yellow-900/20 dark:border-yellow-800/50 dark:text-yellow-300 rounded-lg p-2 text-xs border">
-                   <div className="flex items-start gap-2">
-                        <AlertTriangle className="h-4 w-4 mt-0.5 flex-shrink-0"/>
-                        <div>
-                            <h4 className="font-bold">{t.disclaimerTitle}</h4>
-                            <p>
-                               {t.disclaimerText}
-                            </p>
-                        </div>
-                   </div>
-                </div>
+            <div className="text-center mb-4">
+                <h1 className="text-3xl font-bold" style={{color: 'hsl(var(--nav-symptoms))'}}>{t.title}</h1>
             </div>
-
 
             <div ref={searchCardRef} className="mb-4">
                 <Card className="shadow-md border-2 border-foreground sticky top-16 z-10">
-                    <Tabs defaultValue="symptoms" className="w-full">
-                        <TabsList className="grid w-full grid-cols-2">
-                            <TabsTrigger value="symptoms">{t.checkSymptoms}</TabsTrigger>
-                            <TabsTrigger value="reports">{t.analyzeReport}</TabsTrigger>
-                        </TabsList>
-                        <TabsContent value="symptoms">
-                             <CardContent className="p-4 space-y-4">
-                                <div className="relative">
-                                    <Textarea 
-                                        placeholder={t.searchPlaceholder}
-                                        className="min-h-[80px] pr-24 text-base border"
-                                        value={searchTerm}
-                                        onChange={(e) => setSearchTerm(e.target.value)}
-                                        onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); handleSymptomSearch(searchTerm); }}}
-                                    />
-                                    <div className='absolute top-2 right-2 flex flex-col gap-2'>
-                                        <Button variant="ghost" size="icon" onClick={() => {}}>
-                                             <Mic className={cn("h-5 w-5", isListening ? "text-destructive animation-blink" : "")} style={{color: 'hsl(var(--nav-symptoms))'}}/>
-                                        </Button>
-                                    </div>
-                                </div>
-                                 <Button onClick={() => handleSymptomSearch(searchTerm)} disabled={isPending || !searchTerm.trim()} className="w-full h-11 text-base">
-                                    {isPending ? <Loader2 className="mr-2 h-5 w-5 animate-spin" /> : <Search className="mr-2 h-5 w-5" />}
-                                    {t.getAnalysis}
+                     <CardContent className="p-4 space-y-4">
+                        <div className="relative">
+                            <Textarea 
+                                placeholder={t.searchPlaceholder}
+                                className="min-h-[80px] pr-24 text-base border"
+                                value={searchTerm}
+                                onChange={(e) => setSearchTerm(e.target.value)}
+                                onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); handleSearch(searchTerm); }}}
+                            />
+                            <div className='absolute top-2 right-2 flex flex-col gap-2'>
+                                <Button variant="ghost" size="icon" onClick={() => {}}>
+                                     <Mic className={cn("h-5 w-5", isListening ? "text-destructive animation-blink" : "")} style={{color: 'hsl(var(--nav-symptoms))'}}/>
                                 </Button>
-                            </CardContent>
-                        </TabsContent>
-                        <TabsContent value="reports">
-                             <CardContent className="p-4 space-y-4">
-                                 <p className="text-sm text-center text-muted-foreground">{t.uploadHint}</p>
-                                <div className="flex items-center gap-2">
-                                     <Button asChild variant="outline" className="flex-1 h-20 border-dashed border-2">
-                                        <label htmlFor="report-upload" className="cursor-pointer flex flex-col items-center justify-center gap-1">
-                                            <Upload className="h-5 w-5" />
-                                            <span>{reportFileName || t.uploadReport}</span>
-                                        </label>
-                                    </Button>
-                                    <input ref={reportFileRef} id="report-upload" type="file" className="hidden" accept="image/*,.pdf" onChange={(e) => setReportFileName(e.target.files?.[0].name || '')}/>
-                                </div>
-                                <Button onClick={handleReportAnalysis} disabled={isPending || !reportFileName} className="w-full h-11 text-base">
-                                    {isPending ? <Loader2 className="mr-2 h-5 w-5 animate-spin" /> : <Sparkles className="mr-2 h-5 w-5" />}
-                                    {t.getAnalysis}
-                                </Button>
-                            </CardContent>
-                        </TabsContent>
-                    </Tabs>
+                            </div>
+                        </div>
+                         <Button onClick={() => handleSearch(searchTerm)} disabled={isPending || !searchTerm.trim()} className="w-full h-11 text-base">
+                            {isPending ? <Loader2 className="mr-2 h-5 w-5 animate-spin" /> : <Search className="mr-2 h-5 w-5" />}
+                            {t.getAnalysis}
+                        </Button>
+                    </CardContent>
                 </Card>
             </div>
             
-            { !symptomAnalysis && !reportAnalysis && (
+            { !analysisResult && (
                 <Card className="shadow-md border-2 border-foreground">
                      <CardHeader>
                         <CardTitle>{t.commonTopics}</CardTitle>
@@ -601,7 +520,7 @@ export default function SymptomCheckerPage() {
             )}
 
             <div ref={resultsRef} className="space-y-4">
-                {symptomAnalysis && !isPending && (
+                {analysisResult && !isPending && (
                     <>
                         <Card className="shadow-md border-2 border-foreground">
                             <CardHeader>
@@ -611,20 +530,37 @@ export default function SymptomCheckerPage() {
                                             <Sparkles /> {t.analysisResult}
                                         </CardTitle>
                                         <CardDescription>
-                                            Analysis for: <span className="font-bold">{symptomAnalysis.diseaseName}</span>
+                                            Analysis for: <span className="font-bold">{analysisResult.diseaseName}</span>
                                         </CardDescription>
                                     </div>
-                                    <Button variant="outline" size="sm" onClick={handleLanguageToggle} className="border">
-                                        <Languages className="mr-2 h-4 w-4" />
-                                        {analysisLanguage === 'en' ? 'తెలుగులో' : 'English'}
-                                    </Button>
+                                    <div className='flex gap-2'>
+                                        <Button variant="outline" size="sm" onClick={handleBack} className="border">
+                                            <ArrowLeft className="mr-2 h-4 w-4" />
+                                            {t.back}
+                                        </Button>
+                                         <Button variant="outline" size="sm" onClick={handleLanguageToggle} className="border">
+                                            <Languages className="mr-2 h-4 w-4" />
+                                            {analysisLanguage === 'en' ? 'తెలుగులో' : 'English'}
+                                        </Button>
+                                    </div>
                                 </div>
                             </CardHeader>
                             <CardContent className="space-y-6">
-                                {Object.entries(symptomAnalysis).map(([key, value]) => {
+                                <div className="bg-yellow-50 border-yellow-200 text-yellow-900 dark:bg-yellow-900/20 dark:border-yellow-800/50 dark:text-yellow-300 rounded-lg p-3 text-sm border">
+                                   <div className="flex items-start gap-2">
+                                        <AlertTriangle className="h-4 w-4 mt-0.5 flex-shrink-0"/>
+                                        <div>
+                                            <h4 className="font-bold">{t.disclaimerTitle}</h4>
+                                            <p>
+                                               {t.disclaimerText}
+                                            </p>
+                                        </div>
+                                   </div>
+                                </div>
+                                {Object.entries(analysisResult).map(([key, value]) => {
                                     if (['isDisease', 'diseaseName', 'recommendedSpecialist'].includes(key) || !value || (Array.isArray(value) && value.length === 0)) return null;
 
-                                    const sectionTitle = getSectionTitle(key, symptomAnalysis.isDisease);
+                                    const sectionTitle = getSectionTitle(key, analysisResult.isDisease);
                                     const icon = getSectionIcon(key);
 
                                     return (
@@ -652,7 +588,7 @@ export default function SymptomCheckerPage() {
                                  <p className="text-sm font-semibold text-muted-foreground">
                                     {t.specialistRec}
                                 </p>
-                                <p className="font-bold text-xl" style={{color: 'hsl(var(--nav-symptoms))'}}>{symptomAnalysis.recommendedSpecialist}.</p>
+                                <p className="font-bold text-xl" style={{color: 'hsl(var(--nav-symptoms))'}}>{analysisResult.recommendedSpecialist}.</p>
                                 <Link href="/appointments" className="w-full">
                                     <Button className="w-full mt-2" style={{backgroundColor: 'hsl(var(--nav-symptoms))'}}>
                                        Book Appointment
@@ -662,65 +598,6 @@ export default function SymptomCheckerPage() {
                         </Card>
                     </>
                 )}
-                 {reportAnalysis && !isPending && (
-                    <Card className="shadow-md border-2 border-foreground">
-                        <CardHeader>
-                             <CardTitle className="flex items-center gap-2" style={{color: 'hsl(var(--nav-symptoms))'}}>
-                                <Sparkles /> {t.reportAnalysisResult}
-                            </CardTitle>
-                             <CardDescription>
-                                Analysis for: <span className="font-bold">{reportFileName || "Uploaded Report"}</span>
-                            </CardDescription>
-                        </CardHeader>
-                        <CardContent className="space-y-6">
-                             {Object.entries(reportAnalysis).map(([key, value]) => {
-                                if (!value || (Array.isArray(value) && value.length === 0)) return null;
-
-                                const sectionTitle = getSectionTitle(key);
-                                const icon = getSectionIcon(key);
-
-                                 if (key === 'abnormalities') {
-                                    return (
-                                        <div key={key}>
-                                            <h3 className="font-bold text-lg mb-2 flex items-center gap-2" style={{color: 'hsl(var(--nav-symptoms))'}}>
-                                                {icon} {sectionTitle}
-                                            </h3>
-                                             <div className="space-y-3">
-                                                {(value as any[]).map((item, index) => (
-                                                    <div key={index} className="p-3 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800/50 rounded-lg">
-                                                        <div className="flex justify-between font-bold"><p>{item.item}</p><p>{item.result}</p></div>
-                                                        <p className="text-xs text-muted-foreground">Normal Range: {item.normalRange}</p>
-                                                        <p className="text-sm mt-2">{item.explanation}</p>
-                                                    </div>
-                                                ))}
-                                            </div>
-                                        </div>
-                                    )
-                                }
-
-                                return (
-                                    <div key={key}>
-                                        <h3 className="font-bold text-lg mb-2 flex items-center gap-2" style={{color: 'hsl(var(--nav-symptoms))'}}>
-                                                {icon} {sectionTitle}
-                                        </h3>
-                                        {Array.isArray(value) ? (
-                                            <ul className="space-y-2">
-                                                {(value as string[]).map((point, i) => (
-                                                    <li key={i} className="flex items-start gap-3">
-                                                        <CheckCircle2 className="h-5 w-5 mt-1 text-green-500 flex-shrink-0" />
-                                                        <span className="text-muted-foreground">{point}</span>
-                                                    </li>
-                                                ))}
-                                            </ul>
-                                        ) : (
-                                            <p className="text-muted-foreground">{value.toString()}</p>
-                                        )}
-                                    </div>
-                                );
-                            })}
-                        </CardContent>
-                    </Card>
-                 )}
             </div>
         </div>
     );
