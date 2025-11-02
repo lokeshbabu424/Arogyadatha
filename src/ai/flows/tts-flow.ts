@@ -63,7 +63,7 @@ const textToSpeechFlow = ai.defineFlow(
           voiceConfig: {
             prebuiltVoiceConfig: { 
               // Using a voice that aligns with a South Indian English accent
-              voiceName: 'hi-IN-3',
+              voiceName: 'vindemiatrix',
             },
           },
         },
