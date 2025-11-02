@@ -40,7 +40,6 @@ export interface MenuItem {
 export const allMenuItems: MenuItem[] = [
   { id: 'home', href: "/", label: "Home", telugu: "హోమ్", icon: LayoutGrid, color: "hsl(var(--nav-home))", defaultVisible: true, customizable: false },
   { id: 'symptoms', href: "/symptom-checker", label: "AI Symptom Checker", telugu: "లక్షణాలు", icon: HeartPulse, color: "hsl(var(--nav-symptoms))", defaultVisible: true, customizable: false },
-  { id: 'reportAnalyzer', href: "/report-analyzer", label: "AI Report Analyzer", telugu: "AI నివేదిక విశ్లేషణ", icon: Sparkles, color: "hsl(var(--nav-diagnostics))", defaultVisible: true, customizable: true },
   { id: 'appointments', href: "/appointments", label: "Book appointment & History", telugu: "నమోదులు", icon: CalendarCheck, color: "hsl(var(--nav-appointments))", defaultVisible: true, customizable: false },
   { id: 'opd', href: "/opd-queue", label: "OP STATUS", telugu: "OP స్థితి", icon: MessageSquare, color: "hsl(var(--nav-chat))", defaultVisible: true, customizable: false },
   { id: 'videoCall', href: "/video-call", label: "Video Call", telugu: "వీడియో కాల్", icon: Video, color: "hsl(var(--nav-chat))", defaultVisible: false, customizable: true },
