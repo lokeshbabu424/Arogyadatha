@@ -400,6 +400,7 @@ export default function SymptomCheckerPage() {
         setSymptomSearchTerm(term);
         setOriginalSearchTerm(term);
         setAnalysisLanguage(lang);
+        setReportAnalysisResult(null); // Clear other tab's result
 
         startSymptomTransition(async () => {
             const result = await getDiseaseInfo({ diseaseName: term, language: lang });
@@ -412,7 +413,7 @@ export default function SymptomCheckerPage() {
         if (!reportFileRef.current?.files?.[0]) return;
         
         const file = reportFileRef.current.files[0];
-        setReportAnalysisResult(null);
+        setSymptomAnalysisResult(null); // Clear other tab's result
         
         startReportTransition(async () => {
             const reader = new FileReader();
@@ -521,12 +522,12 @@ export default function SymptomCheckerPage() {
 
             <div 
                 ref={searchCardRef}
-                className={cn("mb-4", (reportAnalysisResult && activeTab === 'report') && "sticky top-16 z-20 bg-background py-2")}
+                 className={cn("mb-4", (reportAnalysisResult && activeTab === 'report') && "sticky top-16 z-20 bg-background py-2")}
             >
                 <div className="grid grid-cols-2 gap-2">
                     <Card
                         onClick={() => setActiveTab('symptoms')}
-                        className={cn("cursor-pointer border-2 shadow-md", activeTab === 'symptoms' ? "border-primary" : "border-transparent")}
+                        className={cn("cursor-pointer border-2 shadow-md", activeTab === 'symptoms' ? "border-primary" : "bg-muted")}
                     >
                         <CardContent className="p-3 text-center">
                             <h3 className="font-bold text-base">{t.symptomsTab}</h3>
@@ -534,7 +535,7 @@ export default function SymptomCheckerPage() {
                     </Card>
                     <Card
                         onClick={() => setActiveTab('report')}
-                        className={cn("cursor-pointer border-2 shadow-md", activeTab === 'report' ? "border-primary" : "border-transparent")}
+                        className={cn("cursor-pointer border-2 shadow-md", activeTab === 'report' ? "border-primary" : "bg-muted")}
                     >
                         <CardContent className="p-3 text-center">
                             <h3 className="font-bold text-base">{t.reportTab}</h3>
@@ -542,8 +543,8 @@ export default function SymptomCheckerPage() {
                     </Card>
                 </div>
                 
-                <Card className="shadow-md border-2 border-foreground mt-2">
-                    {activeTab === 'symptoms' && (
+                {activeTab === 'symptoms' && (
+                    <Card className="shadow-md border-2 border-foreground mt-2">
                         <CardContent className="p-4 space-y-4">
                             <div className="relative">
                                 <Textarea
@@ -564,8 +565,10 @@ export default function SymptomCheckerPage() {
                                 {t.getAnalysis}
                             </Button>
                         </CardContent>
-                    )}
-                    {activeTab === 'report' && (
+                    </Card>
+                )}
+                {activeTab === 'report' && (
+                     <Card className="shadow-md border-2 border-foreground mt-2">
                         <CardContent className="p-4 space-y-4">
                             <div className="flex items-center gap-2">
                                 <Button asChild variant="outline" className="flex-1 h-20 border-dashed border-2">
@@ -581,8 +584,8 @@ export default function SymptomCheckerPage() {
                                 {t.getAnalysis}
                             </Button>
                         </CardContent>
-                    )}
-                </Card>
+                    </Card>
+                )}
             </div>
             
             { !symptomAnalysisResult && !reportAnalysisResult && activeTab === 'symptoms' && (
