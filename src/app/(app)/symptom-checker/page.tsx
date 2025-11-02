@@ -313,7 +313,7 @@ export default function SymptomCheckerPage() {
     const [audioUrl, setAudioUrl] = useState<string | null>(null);
     const [isPlaying, setIsPlaying] = useState(false);
     const audioRef = useRef<HTMLAudioElement>(null);
-    const [isGeneratingAudio, setIsGeneratingAudio] = useTransition();
+    const [isGeneratingAudio, startAudioGenerationTransition] = useTransition();
 
     const recognitionRef = useRef<any>(null);
     const resultsRef = useRef<HTMLDivElement>(null);
@@ -391,13 +391,47 @@ export default function SymptomCheckerPage() {
     useEffect(() => {
         setSymptomSearchTerm(selectedTopics.join(', '));
     }, [selectedTopics]);
+    
+    const getSymptomAnalysisAudioText = (result: DiseaseInfoOutput) => {
+        let text = `Analysis for: ${result.diseaseName}. Summary: ${result.summary}. `;
+        if (result.isDisease) {
+            text += `Common symptoms include: ${result.symptoms.join(', ')}. `;
+        } else {
+            text += `Suggested first aid: ${result.symptoms.join(', ')}. `;
+        }
+        text += `We recommend a diet of: ${result.recommendedDiet.join(', ')}. `;
+        text += `Recommended tests to discuss with your doctor are: ${result.recommendedTests.join(', ')}. `;
+        if(result.affectedOrgans){
+            text += `Neglecting this could affect: ${result.affectedOrgans}. `;
+        }
+        text += `The recommended specialist is a ${result.recommendedSpecialist}. Please consult a doctor for a diagnosis.`;
+        return text;
+    };
 
-    const generateAudioForAnalysis = (analysisText: string) => {
-        setIsGeneratingAudio(async () => {
+    const getReportAnalysisAudioText = (result: ReportAnalysisOutput) => {
+        let text = `Analysis of your report. Summary: ${result.summary}. `;
+        if (result.abnormalities && result.abnormalities.length > 0) {
+            text += `Abnormal findings include: ${result.abnormalities.map(a => `${a.item} was ${a.result}, which is outside the normal range of ${a.normalRange}`).join('. ')}. `;
+        } else {
+            text += "No major abnormalities were found. ";
+        }
+        if (result.diseaseName) {
+            text += `The identified condition is ${result.diseaseName}. `;
+        }
+        if (result.dietSuggestions && result.dietSuggestions.length > 0) {
+            text += `Diet and lifestyle suggestions are: ${result.dietSuggestions.join(', ')}. `;
+        }
+        text += "Please consult a doctor for a detailed diagnosis.";
+        return text;
+    };
+
+
+    const generateAudioForAnalysis = (textToSpeak: string) => {
+        startAudioGenerationTransition(async () => {
             setAudioUrl(null);
             setIsPlaying(false);
             try {
-                const result = await textToSpeech({ text: analysisText });
+                const result = await textToSpeech({ text: textToSpeak });
                 setAudioUrl(result.audio);
             } catch (error) {
                 console.error("Error generating audio:", error);
@@ -413,10 +447,7 @@ export default function SymptomCheckerPage() {
         startSymptomTransition(async () => {
             const result = await getDiseaseInfo({ diseaseName: term, language: lang });
             setSymptomAnalysisResult(result);
-            
-            const audioText = `Analysis for ${result.diseaseName}. Summary: ${result.summary}. Recommended Specialist: ${result.recommendedSpecialist}`;
-            generateAudioForAnalysis(audioText);
-
+            generateAudioForAnalysis(getSymptomAnalysisAudioText(result));
             scrollToResults();
         });
     };
@@ -432,19 +463,7 @@ export default function SymptomCheckerPage() {
                 const photoDataUri = reader.result as string;
                 const result = await analyzeReport({ photoDataUri, language: analysisLanguage });
                 setReportAnalysisResult(result);
-
-                let audioText = `Analysis of your report. Summary: ${result.summary}. `;
-                if (result.abnormalities.length > 0) {
-                    audioText += `Abnormal findings include: ${result.abnormalities.map(a => a.item).join(', ')}. `;
-                } else {
-                    audioText += "No major abnormalities were found. ";
-                }
-                if (result.diseaseName) {
-                    audioText += `The identified condition is ${result.diseaseName}. `;
-                }
-                audioText += "Please consult a doctor for a detailed diagnosis.";
-                generateAudioForAnalysis(audioText);
-
+                generateAudioForAnalysis(getReportAnalysisAudioText(result));
                 scrollToResults();
             };
         });
@@ -478,8 +497,7 @@ export default function SymptomCheckerPage() {
         setAnalysisLanguage(newLang);
         if (type === 'symptom' && originalSearchTerm) {
             handleSymptomSearch(originalSearchTerm, newLang);
-        }
-        if (type === 'report' && reportFiles.length > 0) {
+        } else if (type === 'report' && reportFiles.length > 0) {
             startReportTransition(async () => {
                 const file = reportFiles[0];
                 const reader = new FileReader();
@@ -488,6 +506,9 @@ export default function SymptomCheckerPage() {
                     const photoDataUri = reader.result as string;
                     const result = await analyzeReport({ photoDataUri, language: newLang });
                     setReportAnalysisResult(result);
+                    if(result) {
+                       generateAudioForAnalysis(getReportAnalysisAudioText(result));
+                    }
                 };
             });
         }
@@ -569,14 +590,14 @@ export default function SymptomCheckerPage() {
                     <h2 className="text-2xl font-bold">{t.analyzing}</h2>
                 </div>
             )}
-            <div className="text-center mb-4">
+             <div className="text-center mb-4">
                 <h1 className="text-xl md:text-2xl font-bold" style={{color: 'hsl(var(--nav-symptoms))'}}>{t.title}</h1>
             </div>
 
             <div
                 className={cn(
                     "mb-4 space-y-4",
-                    (reportAnalysisResult) && activeTab === 'report' && "sticky top-16 z-20 bg-background py-2"
+                    (reportAnalysisResult || symptomAnalysisResult) && "sticky top-16 z-20 bg-background py-2"
                 )}
             >
                 <div className="grid grid-cols-2 gap-2">
@@ -588,7 +609,7 @@ export default function SymptomCheckerPage() {
                         onClick={() => handleTabClick('symptoms')}
                     >
                         <CardContent className="p-3 flex flex-col items-center justify-center gap-1">
-                            <h2 className={cn("font-bold text-base", activeTab === 'symptoms' ? "text-green-700" : "text-foreground")}>{t.symptomsTab}</h2>
+                            <h2 className={cn("font-bold text-base text-center", activeTab === 'symptoms' ? "text-green-700" : "text-foreground")}>{t.symptomsTab}</h2>
                         </CardContent>
                     </Card>
                      <Card 
@@ -599,7 +620,7 @@ export default function SymptomCheckerPage() {
                         onClick={() => handleTabClick('report')}
                     >
                          <CardContent className="p-3 flex flex-col items-center justify-center gap-1">
-                            <h2 className={cn("font-bold text-base", activeTab === 'report' ? "text-green-700" : "text-foreground")}>{t.reportTab}</h2>
+                            <h2 className={cn("font-bold text-base text-center", activeTab === 'report' ? "text-green-700" : "text-foreground")}>{t.reportTab}</h2>
                         </CardContent>
                     </Card>
                 </div>
@@ -736,10 +757,6 @@ export default function SymptomCheckerPage() {
                                             {isGeneratingAudio ? <Loader2 className="h-4 w-4 animate-spin"/> : (isPlaying ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />)}
                                         </Button>
                                     )}
-                                    <Button variant="outline" size="sm" onClick={handleBack} className="h-9 border">
-                                        <ArrowLeft className="mr-2 h-4 w-4" />
-                                        {t.back}
-                                    </Button>
                                      <Button variant="outline" size="sm" onClick={() => handleLanguageToggle('symptom')} className="h-9 border">
                                         <Languages className="mr-2 h-4 w-4" />
                                         {analysisLanguage === 'en' ? 'తెలుగులో' : 'English'}
@@ -795,24 +812,17 @@ export default function SymptomCheckerPage() {
                 )}
                  {reportAnalysisResult && activeTab === 'report' && !isReportPending && (
                     <div className="space-y-2">
-                        <div className="flex justify-between items-center gap-2">
-                            <Button variant="outline" size="sm" onClick={handleBack} className="border">
-                                <ArrowLeft className="mr-2 h-4 w-4" />
-                                {t.back}
-                            </Button>
-                             <div className='flex items-center gap-2'>
-                                {audioUrl && (
-                                    <Button variant="outline" size="icon" onClick={togglePlay} className="h-9 w-9 border" disabled={isGeneratingAudio}>
-                                        {isGeneratingAudio ? <Loader2 className="h-4 w-4 animate-spin"/> : (isPlaying ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />)}
-                                    </Button>
-                                )}
-                                <Button variant="outline" size="sm" onClick={() => handleLanguageToggle('report')} className="border">
-                                    <Languages className="mr-2 h-4 w-4" />
-                                    {analysisLanguage === 'en' ? 'తెలుగులో' : 'English'}
+                         <div className="flex justify-end items-center gap-2">
+                            {audioUrl && (
+                                <Button variant="outline" size="icon" onClick={togglePlay} className="h-9 w-9 border" disabled={isGeneratingAudio}>
+                                    {isGeneratingAudio ? <Loader2 className="h-4 w-4 animate-spin"/> : (isPlaying ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />)}
                                 </Button>
-                            </div>
+                            )}
+                            <Button variant="outline" size="sm" onClick={() => handleLanguageToggle('report')} className="border">
+                                <Languages className="mr-2 h-4 w-4" />
+                                {analysisLanguage === 'en' ? 'తెలుగులో' : 'English'}
+                            </Button>
                         </div>
-
                         {Object.entries(reportAnalysisResult).map(([key, value]) => {
                             if (!value || (Array.isArray(value) && value.length === 0)) return null;
 
