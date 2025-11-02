@@ -517,15 +517,27 @@ export default function SymptomCheckerPage() {
             </div>
 
             <div ref={searchCardRef} className={cn("mb-4", (symptomAnalysisResult || reportAnalysisResult) && activeTab === 'symptoms' && "sticky top-16 z-10")}>
-                 <Card className="shadow-md border-2 border-foreground">
-                    <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-                         <div className={cn((reportAnalysisResult && activeTab === 'report') && "sticky top-16 z-20 bg-background")}>
-                            <TabsList className="grid w-full grid-cols-2">
-                                <TabsTrigger value="symptoms">{t.symptomsTab}</TabsTrigger>
-                                <TabsTrigger value="report">{t.reportTab}</TabsTrigger>
-                            </TabsList>
+                <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
+                    <div className={cn("p-1 bg-muted rounded-lg", (reportAnalysisResult && activeTab === 'report') && "sticky top-16 z-20 bg-background")}>
+                        <div className="grid w-full grid-cols-2 gap-1">
+                            <Button 
+                                onClick={() => setActiveTab('symptoms')} 
+                                variant={activeTab === 'symptoms' ? 'default' : 'ghost'}
+                                className="h-11 font-bold text-base"
+                            >
+                                {t.symptomsTab}
+                            </Button>
+                             <Button 
+                                onClick={() => setActiveTab('report')} 
+                                variant={activeTab === 'report' ? 'default' : 'ghost'}
+                                className="h-11 font-bold text-base"
+                            >
+                                {t.reportTab}
+                            </Button>
                         </div>
-                        <TabsContent value="symptoms">
+                    </div>
+                    <Card className="shadow-md border-2 border-foreground mt-2">
+                        <TabsContent value="symptoms" className="mt-0">
                              <CardContent className="p-4 space-y-4">
                                 <div className="relative">
                                     <Textarea 
@@ -547,7 +559,7 @@ export default function SymptomCheckerPage() {
                                 </Button>
                             </CardContent>
                         </TabsContent>
-                        <TabsContent value="report">
+                        <TabsContent value="report" className="mt-0">
                              <CardContent className="p-4 space-y-4">
                                 <div className="flex items-center gap-2">
                                      <Button asChild variant="outline" className="flex-1 h-20 border-dashed border-2">
@@ -564,8 +576,8 @@ export default function SymptomCheckerPage() {
                                 </Button>
                             </CardContent>
                         </TabsContent>
-                    </Tabs>
-                </Card>
+                    </Card>
+                </Tabs>
             </div>
             
             { !symptomAnalysisResult && !reportAnalysisResult && activeTab === 'symptoms' && (
@@ -764,5 +776,3 @@ export default function SymptomCheckerPage() {
         </div>
     );
 }
-
-    
