@@ -6,8 +6,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter }
 import { Button } from '@/components/ui/button';
 import { getDiseaseInfo, DiseaseInfoOutput } from '@/ai/flows/ai-disease-info';
 import { analyzeReport, ReportAnalysisOutput } from '@/ai/flows/ai-report-analysis';
-import { askAiAssistant } from '@/ai/flows/ai-assistant';
-import { Loader2, Mic, Sparkles, Search, AlertTriangle, CheckCircle2, Utensils, FileText, Stethoscope, User, ArrowLeft, Languages, Upload, Info, MessageSquare, Send, Microscope } from 'lucide-react';
+import { Loader2, Mic, Sparkles, Search, AlertTriangle, CheckCircle2, Utensils, FileText, Stethoscope, User, ArrowLeft, Languages, Upload, Info, Microscope } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import Link from 'next/link';
 import { Textarea } from '@/components/ui/textarea';
@@ -325,7 +324,6 @@ export default function SymptomCheckerPage() {
             symptomsTab: "Check Symptoms",
             reportTab: "Analyze Report",
             searchPlaceholder: "e.g., 'fever and headache' or 'Diabetes'",
-            reportPlaceholder: "Upload a medical report to get a simple, easy-to-understand analysis.",
             commonTopics: "Common Symptoms and Diseases",
             getAnalysis: "Get AI Analysis",
             analyzing: "Analyzing...",
@@ -354,7 +352,6 @@ export default function SymptomCheckerPage() {
             symptomsTab: "లక్షణాలను తనిఖీ చేయండి",
             reportTab: "నివేదికను విశ్లేషించండి",
             searchPlaceholder: "ఉదా., 'జ్వరం మరియు తలనొప్పి' లేదా 'డయాబెటిస్'",
-            reportPlaceholder: "సులభంగా అర్థమయ్యే విశ్లేషణ కోసం మీ వైద్య నివేదికను అప్‌లోడ్ చేయండి.",
             commonTopics: "సాధారణ లక్షణాలు మరియు వ్యాధులు",
             getAnalysis: "AI విశ్లేషణ పొందండి",
             analyzing: "విశ్లేషిస్తోంది...",
@@ -440,8 +437,7 @@ export default function SymptomCheckerPage() {
         setTimeout(() => {
             const searchCardHeight = searchCardRef.current?.offsetHeight || 0;
             const resultsTop = resultsRef.current?.offsetTop || 0;
-            const isReportTab = activeTab === 'report';
-            const extraOffset = isReportTab ? 80 : 20;
+            const extraOffset = 80;
             
             window.scrollTo({
                 top: resultsTop - searchCardHeight - extraOffset,
@@ -508,12 +504,9 @@ export default function SymptomCheckerPage() {
     };
 
     const handleTabChange = (newTab: string) => {
+        if (activeTab === newTab) return;
         setActiveTab(newTab);
-        setSymptomAnalysisResult(null);
-        setReportAnalysisResult(null);
-        setSymptomSearchTerm('');
-        setSelectedTopics([]);
-        setReportFileName('');
+        handleBack();
     };
 
     return (
@@ -528,55 +521,122 @@ export default function SymptomCheckerPage() {
                 <h1 className="text-3xl font-bold" style={{color: 'hsl(var(--nav-symptoms))'}}>{t.title}</h1>
             </div>
 
-            <div 
+            <div
                 ref={searchCardRef}
-                 className={cn("mb-4", (reportAnalysisResult && activeTab === 'report') && "sticky top-16 z-20 bg-background py-2")}
+                className={cn(
+                    "mb-4",
+                    (symptomAnalysisResult || reportAnalysisResult) && "sticky top-16 z-20 bg-background py-2"
+                )}
             >
-                 <div className="grid grid-cols-2 gap-2">
+                <div className="grid grid-cols-2 gap-2">
                     <Card
                         onClick={() => handleTabChange('symptoms')}
-                        className={cn("cursor-pointer border-2 shadow-md", activeTab === 'symptoms' ? "border-primary" : "bg-muted")}
+                        className={cn(
+                            "cursor-pointer shadow-md",
+                            activeTab === 'symptoms' 
+                                ? "border-2 border-primary bg-primary/5" 
+                                : "border-2 border-border bg-muted/50"
+                        )}
                     >
                         <CardContent className="p-3 text-center">
-                            <h3 className="font-bold text-base">{t.symptomsTab}</h3>
+                            <h3 className={cn(
+                                "font-bold text-base",
+                                activeTab === 'symptoms' ? 'text-primary' : 'text-foreground'
+                            )}>{t.symptomsTab}</h3>
                         </CardContent>
                     </Card>
                     <Card
                         onClick={() => handleTabChange('report')}
-                        className={cn("cursor-pointer border-2 shadow-md", activeTab === 'report' ? "border-primary" : "bg-muted")}
+                         className={cn(
+                            "cursor-pointer shadow-md",
+                            activeTab === 'report' 
+                                ? "border-2 border-primary bg-primary/5" 
+                                : "border-2 border-border bg-muted/50"
+                        )}
                     >
                         <CardContent className="p-3 text-center">
-                            <h3 className="font-bold text-base">{t.reportTab}</h3>
+                            <h3 className={cn(
+                                "font-bold text-base",
+                                activeTab === 'report' ? 'text-primary' : 'text-foreground'
+                            )}>{t.reportTab}</h3>
                         </CardContent>
                     </Card>
                 </div>
-                
-                {activeTab === 'symptoms' && (
-                    <Card className="shadow-md border-2 border-foreground mt-2">
-                        <CardContent className="p-4 space-y-4">
-                            <div className="relative">
-                                <Textarea
-                                    placeholder={t.searchPlaceholder}
-                                    className="min-h-[80px] pr-24 text-base border"
-                                    value={symptomSearchTerm}
-                                    onChange={(e) => setSymptomSearchTerm(e.target.value)}
-                                    onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); handleSymptomSearch(symptomSearchTerm); }}}
-                                />
-                                <div className='absolute top-2 right-2 flex flex-col gap-2'>
-                                    <Button variant="ghost" size="icon" onClick={() => {}}>
-                                        <Mic className={cn("h-5 w-5", isListening ? "text-destructive animation-blink" : "")} style={{color: 'hsl(var(--nav-symptoms))'}}/>
-                                    </Button>
+            </div>
+            
+            <div className="space-y-4">
+                {activeTab === 'symptoms' && !symptomAnalysisResult && (
+                    <>
+                        <Card className="shadow-md border-2 border-foreground">
+                            <CardContent className="p-4 space-y-4">
+                                <div className="relative">
+                                    <Textarea
+                                        placeholder={t.searchPlaceholder}
+                                        className="min-h-[80px] pr-24 text-base border"
+                                        value={symptomSearchTerm}
+                                        onChange={(e) => setSymptomSearchTerm(e.target.value)}
+                                        onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); handleSymptomSearch(symptomSearchTerm); }}}
+                                    />
+                                    <div className='absolute top-2 right-2 flex flex-col gap-2'>
+                                        <Button variant="ghost" size="icon" onClick={() => {}}>
+                                            <Mic className={cn("h-5 w-5", isListening ? "text-destructive animation-blink" : "")} style={{color: 'hsl(var(--nav-symptoms))'}}/>
+                                        </Button>
+                                    </div>
                                 </div>
-                            </div>
-                            <Button onClick={() => handleSymptomSearch(symptomSearchTerm)} disabled={isSymptomPending || !symptomSearchTerm.trim()} className="w-full h-11 text-base">
-                                {isSymptomPending ? <Loader2 className="mr-2 h-5 w-5 animate-spin" /> : <Search className="mr-2 h-5 w-5" />}
-                                {t.getAnalysis}
-                            </Button>
-                        </CardContent>
-                    </Card>
+                                <Button onClick={() => handleSymptomSearch(symptomSearchTerm)} disabled={isSymptomPending || !symptomSearchTerm.trim()} className="w-full h-11 text-base" style={{backgroundColor: 'hsl(var(--nav-symptoms))'}}>
+                                    {isSymptomPending ? <Loader2 className="mr-2 h-5 w-5 animate-spin" /> : <Search className="mr-2 h-5 w-5" />}
+                                    {t.getAnalysis}
+                                </Button>
+                            </CardContent>
+                        </Card>
+                        <Card className="shadow-md border-2 border-foreground">
+                            <CardHeader>
+                                <CardTitle>{t.commonTopics}</CardTitle>
+                            </CardHeader>
+                            <CardContent className="pb-0">
+                                <div className="grid grid-cols-[repeat(auto-fit,minmax(32px,1fr))] gap-1 mb-4">
+                                    {combinedFilters.map(letter => (
+                                        <Button
+                                            key={letter}
+                                            size="sm"
+                                            variant={activeFilter === letter || (activeFilter === null && letter === 'All') ? 'default' : 'outline'}
+                                            onClick={() => setActiveFilter(letter === 'All' ? null : letter)}
+                                            className="h-8 w-full p-0 border"
+                                            style={activeFilter === letter || (activeFilter === null && letter === 'All') ? {backgroundColor: 'hsl(var(--nav-symptoms))'} : {}}
+                                        >
+                                            {letter}
+                                        </Button>
+                                    ))}
+                                </div>
+                                <ScrollArea className="h-60">
+                                    <div className="flex flex-wrap gap-2 pr-4 pb-4">
+                                        {filteredTopics.map(topic => {
+                                            const currentTopic = language === 'en' ? topic.english : topic.telugu;
+                                            const isSelected = selectedTopics.includes(currentTopic);
+                                            return (
+                                                <Button
+                                                    key={topic.english}
+                                                    variant={isSelected ? "default" : "outline"}
+                                                    size="sm"
+                                                    className="h-auto border"
+                                                    onClick={() => handleTopicClick(currentTopic)}
+                                                     style={isSelected ? {backgroundColor: 'hsl(var(--nav-symptoms))'} : {}}
+                                                >
+                                                    <div className="text-center p-1">
+                                                        <p className="font-semibold text-sm">{currentTopic}</p>
+                                                    </div>
+                                                </Button>
+                                            )
+                                        })}
+                                    </div>
+                                </ScrollArea>
+                            </CardContent>
+                        </Card>
+                    </>
                 )}
-                {activeTab === 'report' && (
-                     <Card className="shadow-md border-2 border-foreground mt-2">
+
+                {activeTab === 'report' && !reportAnalysisResult && (
+                    <Card className="shadow-md border-2 border-foreground">
                         <CardContent className="p-4 space-y-4">
                             <div className="flex items-center gap-2">
                                 <Button asChild variant="outline" className="flex-1 h-20 border-dashed border-2">
@@ -587,7 +647,7 @@ export default function SymptomCheckerPage() {
                                 </Button>
                                 <input ref={reportFileRef} id="report-upload" type="file" className="hidden" accept="image/*,.pdf" onChange={handleFileChange}/>
                             </div>
-                            <Button onClick={handleReportAnalysis} disabled={isReportPending || !reportFileName} className="w-full h-11 text-base">
+                            <Button onClick={handleReportAnalysis} disabled={isReportPending || !reportFileName} className="w-full h-11 text-base" style={{backgroundColor: 'hsl(var(--nav-symptoms))'}}>
                                 {isReportPending ? <Loader2 className="mr-2 h-5 w-5 animate-spin" /> : <Sparkles className="mr-2 h-5 w-5" />}
                                 {t.getAnalysis}
                             </Button>
@@ -595,50 +655,6 @@ export default function SymptomCheckerPage() {
                     </Card>
                 )}
             </div>
-            
-            { !symptomAnalysisResult && !reportAnalysisResult && activeTab === 'symptoms' && (
-                <Card className="shadow-md border-2 border-foreground">
-                     <CardHeader>
-                        <CardTitle>{t.commonTopics}</CardTitle>
-                    </CardHeader>
-                    <CardContent className="pb-0">
-                        <div className="grid grid-cols-[repeat(auto-fit,minmax(32px,1fr))] gap-1 mb-4">
-                            {combinedFilters.map(letter => (
-                                <Button
-                                    key={letter}
-                                    size="sm"
-                                    variant={activeFilter === letter || (activeFilter === null && letter === 'All') ? 'default' : 'outline'}
-                                    onClick={() => setActiveFilter(letter === 'All' ? null : letter)}
-                                    className="h-8 w-full p-0 border"
-                                >
-                                    {letter}
-                                </Button>
-                            ))}
-                        </div>
-                        <ScrollArea className="h-60">
-                            <div className="flex flex-wrap gap-2 pr-4 pb-4">
-                                {filteredTopics.map(topic => {
-                                    const currentTopic = language === 'en' ? topic.english : topic.telugu;
-                                    const isSelected = selectedTopics.includes(currentTopic);
-                                    return (
-                                        <Button
-                                            key={topic.english}
-                                            variant={isSelected ? "default" : "outline"}
-                                            size="sm"
-                                            className="h-auto border"
-                                            onClick={() => handleTopicClick(currentTopic)}
-                                        >
-                                            <div className="text-center p-1">
-                                                <p className="font-semibold text-sm">{currentTopic}</p>
-                                            </div>
-                                        </Button>
-                                    )
-                                })}
-                            </div>
-                        </ScrollArea>
-                    </CardContent>
-                </Card>
-            )}
 
             <div ref={resultsRef} className="space-y-4">
                 {symptomAnalysisResult && activeTab === 'symptoms' && !isSymptomPending && (
