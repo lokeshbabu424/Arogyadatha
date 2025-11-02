@@ -440,8 +440,7 @@ export default function SymptomCheckerPage() {
         if (type === 'symptom' && originalSearchTerm) {
             handleSymptomSearch(originalSearchTerm, newLang);
         } else if (type === 'report' && reportFiles.length > 0) {
-            startReportTransition(async () => {
-                // Re-analyze with the new language
+             startReportTransition(async () => {
                 const file = reportFiles[0];
                 const reader = new FileReader();
                 reader.readAsDataURL(file);
@@ -494,11 +493,11 @@ export default function SymptomCheckerPage() {
     
     const reportSections = [
         { key: 'summary', title: 'Basic Summary' },
+        { key: 'abnormalities', title: 'Abnormal Findings' },
         { key: 'diseaseName', title: 'Identified Condition' },
         { key: 'symptoms', title: 'Symptoms' },
         { key: 'affectedOrgans', title: 'Affected Organs' },
         { key: 'dietSuggestions', title: 'Diet & Lifestyle Suggestions' },
-        { key: 'abnormalities', title: 'Abnormal Findings' },
     ];
 
 
@@ -775,8 +774,8 @@ export default function SymptomCheckerPage() {
                                 </div>
                             </CardContent>
                              <CardFooter className="flex-col items-start gap-2 bg-muted/40 p-4 border-t">
-                                 <p className="text-sm font-semibold text-muted-foreground">Specialist to consult:</p>
-                                <p className="font-bold text-xl" style={{color: 'hsl(var(--nav-symptoms))'}}>Cardiologist, Endocrinologist</p>
+                                 <p className="text-sm font-semibold text-muted-foreground">{t.specialistRec}</p>
+                                <p className="font-bold text-xl" style={{color: 'hsl(var(--nav-symptoms))'}}>Cardiologist, Endocrinologist.</p>
                                 <Link href="/appointments" className="w-full">
                                     <Button className="w-full mt-2" style={{backgroundColor: 'hsl(var(--nav-symptoms))'}}>
                                        Book Appointment
