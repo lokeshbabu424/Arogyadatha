@@ -185,7 +185,7 @@ export default function DashboardPage() {
                 <CardContent>
                     <div className="grid grid-cols-4 gap-2">
                         {quickAccessItems.map((item) => (
-                            <Link key={item.href} href={item.href} passHref>
+                            <Link key={item.label} href={item.href} passHref>
                                 <div
                                 className="transition-colors hover:bg-background cursor-pointer h-full flex flex-col items-center justify-start text-center gap-1 p-2 rounded-lg"
                                 >
