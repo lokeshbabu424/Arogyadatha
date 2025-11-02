@@ -81,7 +81,7 @@ const allTopics = [
     { english: "Crohn's Disease", telugu: "క్రోన్స్ వ్యాధి" },
     { english: "Cushing's Syndrome", telugu: "కుషింగ్స్ సిండ్రోమ్" },
     { english: "Cuts and Scrapes", telugu: "కోతలు మరియు గీతలు" },
-    { english: "Cystic Fibrosis", telugu: "సిస్టిక్ ఫైబ్రోసిస్" },
+    { english: "Cystic Fibrosis", telugu: "సిస్టిక్ ఫైброసిస్" },
     { english: "Dandruff", telugu: "చుండ్రు" },
     { english: "Deep Vein Thrombosis (DVT)", telugu: "డీప్ వెయిన్ థ్రాంబోసిస్" },
     { english: "Dehydration", telugu: "డీహైడ్రేషన్" },
@@ -439,8 +439,11 @@ export default function SymptomCheckerPage() {
         setTimeout(() => {
             const searchCardHeight = searchCardRef.current?.offsetHeight || 0;
             const resultsTop = resultsRef.current?.offsetTop || 0;
+            const isReportTab = activeTab === 'report';
+            const extraOffset = isReportTab ? 80 : 20;
+            
             window.scrollTo({
-                top: resultsTop - searchCardHeight - 20, // 20px buffer
+                top: resultsTop - searchCardHeight - extraOffset,
                 behavior: 'smooth'
             });
         }, 100);
@@ -516,25 +519,29 @@ export default function SymptomCheckerPage() {
                 <h1 className="text-3xl font-bold" style={{color: 'hsl(var(--nav-symptoms))'}}>{t.title}</h1>
             </div>
 
-            <div ref={searchCardRef} className="mb-4">
-                <div className={cn("p-1 bg-muted rounded-lg", (reportAnalysisResult && activeTab === 'report') && "sticky top-16 z-20 bg-background")}>
-                    <div className="grid w-full grid-cols-2 gap-1">
-                        <Button
-                            onClick={() => setActiveTab('symptoms')}
-                            variant={activeTab === 'symptoms' ? 'default' : 'ghost'}
-                            className="h-11 font-bold text-base"
-                        >
-                            {t.symptomsTab}
-                        </Button>
-                        <Button
-                            onClick={() => setActiveTab('report')}
-                            variant={activeTab === 'report' ? 'default' : 'ghost'}
-                            className="h-11 font-bold text-base"
-                        >
-                            {t.reportTab}
-                        </Button>
-                    </div>
+            <div 
+                ref={searchCardRef}
+                className={cn("mb-4", (reportAnalysisResult && activeTab === 'report') && "sticky top-16 z-20 bg-background py-2")}
+            >
+                <div className="grid grid-cols-2 gap-2">
+                    <Card
+                        onClick={() => setActiveTab('symptoms')}
+                        className={cn("cursor-pointer border-2 shadow-md", activeTab === 'symptoms' ? "border-primary" : "border-transparent")}
+                    >
+                        <CardContent className="p-3 text-center">
+                            <h3 className="font-bold text-base">{t.symptomsTab}</h3>
+                        </CardContent>
+                    </Card>
+                    <Card
+                        onClick={() => setActiveTab('report')}
+                        className={cn("cursor-pointer border-2 shadow-md", activeTab === 'report' ? "border-primary" : "border-transparent")}
+                    >
+                        <CardContent className="p-3 text-center">
+                            <h3 className="font-bold text-base">{t.reportTab}</h3>
+                        </CardContent>
+                    </Card>
                 </div>
+                
                 <Card className="shadow-md border-2 border-foreground mt-2">
                     {activeTab === 'symptoms' && (
                         <CardContent className="p-4 space-y-4">
@@ -564,7 +571,7 @@ export default function SymptomCheckerPage() {
                                 <Button asChild variant="outline" className="flex-1 h-20 border-dashed border-2">
                                     <label htmlFor="report-upload" className="cursor-pointer flex flex-col items-center justify-center gap-1">
                                         <Upload className="h-5 w-5" />
-                                        <span>{reportFileName || t.uploadReport}</span>
+                                        <span className="text-sm font-semibold">{reportFileName || t.uploadReport}</span>
                                     </label>
                                 </Button>
                                 <input ref={reportFileRef} id="report-upload" type="file" className="hidden" accept="image/*,.pdf" onChange={handleFileChange}/>
@@ -694,83 +701,80 @@ export default function SymptomCheckerPage() {
                     </Card>
                 )}
                  {reportAnalysisResult && !isReportPending && (
-                    <Card className="shadow-md border-2 border-foreground">
-                        <CardHeader>
-                            <div className="flex justify-between items-center">
-                                <CardTitle className="flex items-center gap-2" style={{color: 'hsl(var(--nav-symptoms))'}}>
-                                    <Sparkles /> {t.analysisResult}
-                                </CardTitle>
-                                <Button variant="outline" size="sm" onClick={handleBack} className="border">
-                                    <ArrowLeft className="mr-2 h-4 w-4" />
-                                    {t.back}
-                                </Button>
-                            </div>
-                            <CardDescription>
-                                Analysis for: <span className="font-bold">{reportFileName || "Uploaded Report"}</span>
-                            </CardDescription>
-                        </CardHeader>
-                        <CardContent className="space-y-6">
-                            <div className="bg-yellow-50 border-yellow-200 text-yellow-900 dark:bg-yellow-900/20 dark:border-yellow-800/50 dark:text-yellow-300 rounded-lg p-3 text-sm border">
-                               <div className="flex items-start gap-2">
-                                    <AlertTriangle className="h-4 w-4 mt-0.5 flex-shrink-0"/>
-                                    <div>
-                                        <h4 className="font-bold">{t.disclaimerTitle}</h4>
-                                        <p>{t.disclaimerText}</p>
-                                    </div>
-                               </div>
-                            </div>
-                            
-                            <div className="space-y-4">
-                                {Object.entries(reportAnalysisResult).map(([key, value]) => {
-                                    if (!value || (Array.isArray(value) && value.length === 0)) return null;
-
-                                    const sectionTitle = getSectionTitle(key, undefined);
-                                    const icon = getSectionIcon(key);
-
-                                    if (key === 'abnormalities') {
-                                        return (
-                                            <div key={key}>
-                                                <h3 className="font-bold text-lg mb-2 flex items-center gap-2" style={{color: 'hsl(var(--nav-symptoms))'}}>
-                                                    {icon} {sectionTitle}
-                                                </h3>
-                                                <div className="space-y-3">
-                                                    {(value as any[]).map((item, index) => (
-                                                        <div key={index} className="p-3 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800/50 rounded-lg">
-                                                            <div className="flex justify-between font-bold"><p>{item.item}</p><p>{item.result}</p></div>
-                                                            <p className="text-xs text-muted-foreground">Normal Range: {item.normalRange}</p>
-                                                            <p className="text-sm mt-2">{item.explanation}</p>
-                                                        </div>
-                                                    ))}
-                                                </div>
-                                            </div>
-                                        )
-                                    }
-
-                                    return (
-                                        <div key={key}>
-                                            <h3 className="font-bold text-lg mb-2 flex items-center gap-2" style={{color: 'hsl(var(--nav-symptoms))'}}>
-                                                {icon} {sectionTitle}
-                                            </h3>
-                                            {Array.isArray(value) ? (
-                                                <ul className="space-y-2">
-                                                    {(value as string[]).map((point, i) => (
-                                                        <li key={i} className="flex items-start gap-3">
-                                                            <CheckCircle2 className="h-5 w-5 mt-1 text-green-500 flex-shrink-0" />
-                                                            <span className="text-muted-foreground">{point}</span>
-                                                        </li>
-                                                    ))}
-                                                </ul>
-                                            ) : (
-                                                <p className="text-muted-foreground">{value.toString()}</p>
-                                            )}
+                    <div className="space-y-4">
+                        <Card className="shadow-md border-2 border-foreground">
+                             <CardHeader>
+                                <div className="flex justify-between items-center">
+                                    <CardTitle className="flex items-center gap-2" style={{color: 'hsl(var(--nav-symptoms))'}}>
+                                        <Sparkles /> {t.analysisResult}
+                                    </CardTitle>
+                                    <Button variant="outline" size="sm" onClick={handleBack} className="border">
+                                        <ArrowLeft className="mr-2 h-4 w-4" />
+                                        {t.back}
+                                    </Button>
+                                </div>
+                                <CardDescription>
+                                    Analysis for: <span className="font-bold">{reportFileName || "Uploaded Report"}</span>
+                                </CardDescription>
+                            </CardHeader>
+                            <CardContent className="space-y-6">
+                                <div className="bg-yellow-50 border-yellow-200 text-yellow-900 dark:bg-yellow-900/20 dark:border-yellow-800/50 dark:text-yellow-300 rounded-lg p-3 text-sm border">
+                                <div className="flex items-start gap-2">
+                                        <AlertTriangle className="h-4 w-4 mt-0.5 flex-shrink-0"/>
+                                        <div>
+                                            <h4 className="font-bold">{t.disclaimerTitle}</h4>
+                                            <p>{t.disclaimerText}</p>
                                         </div>
-                                    );
-                                })}
-                            </div>
-                        </CardContent>
-                    </Card>
+                                </div>
+                                </div>
+                            </CardContent>
+                        </Card>
+                        
+                        {Object.entries(reportAnalysisResult).map(([key, value]) => {
+                            if (!value || (Array.isArray(value) && value.length === 0)) return null;
+
+                            const sectionTitle = getSectionTitle(key, undefined);
+                            const icon = getSectionIcon(key);
+
+                            return (
+                                <Card key={key} className="shadow-md border-2 border-foreground">
+                                    <CardHeader>
+                                        <CardTitle className="font-bold text-lg flex items-center gap-2" style={{color: 'hsl(var(--nav-symptoms))'}}>
+                                            {icon} {sectionTitle}
+                                        </CardTitle>
+                                    </CardHeader>
+                                    <CardContent>
+                                        {key === 'abnormalities' ? (
+                                            <div className="space-y-3">
+                                                {(value as any[]).map((item, index) => (
+                                                    <div key={index} className="p-3 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800/50 rounded-lg">
+                                                        <div className="flex justify-between font-bold"><p>{item.item}</p><p>{item.result}</p></div>
+                                                        <p className="text-xs text-muted-foreground">Normal Range: {item.normalRange}</p>
+                                                        <p className="text-sm mt-2">{item.explanation}</p>
+                                                    </div>
+                                                ))}
+                                            </div>
+                                        ) : Array.isArray(value) ? (
+                                            <ul className="space-y-2">
+                                                {(value as string[]).map((point, i) => (
+                                                    <li key={i} className="flex items-start gap-3">
+                                                        <CheckCircle2 className="h-5 w-5 mt-1 text-green-500 flex-shrink-0" />
+                                                        <span className="text-muted-foreground">{point}</span>
+                                                    </li>
+                                                ))}
+                                            </ul>
+                                        ) : (
+                                            <p className="text-muted-foreground">{value.toString()}</p>
+                                        )}
+                                    </CardContent>
+                                </Card>
+                            )
+                        })}
+                    </div>
                 )}
             </div>
         </div>
     );
 }
+
+    
