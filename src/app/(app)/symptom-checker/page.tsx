@@ -507,6 +507,14 @@ export default function SymptomCheckerPage() {
         }
     };
 
+    const handleTabChange = (newTab: string) => {
+        setActiveTab(newTab);
+        setSymptomAnalysisResult(null);
+        setReportAnalysisResult(null);
+        setSymptomSearchTerm('');
+        setSelectedTopics([]);
+        setReportFileName('');
+    };
 
     return (
         <div>
@@ -524,9 +532,9 @@ export default function SymptomCheckerPage() {
                 ref={searchCardRef}
                  className={cn("mb-4", (reportAnalysisResult && activeTab === 'report') && "sticky top-16 z-20 bg-background py-2")}
             >
-                <div className="grid grid-cols-2 gap-2">
+                 <div className="grid grid-cols-2 gap-2">
                     <Card
-                        onClick={() => setActiveTab('symptoms')}
+                        onClick={() => handleTabChange('symptoms')}
                         className={cn("cursor-pointer border-2 shadow-md", activeTab === 'symptoms' ? "border-primary" : "bg-muted")}
                     >
                         <CardContent className="p-3 text-center">
@@ -534,7 +542,7 @@ export default function SymptomCheckerPage() {
                         </CardContent>
                     </Card>
                     <Card
-                        onClick={() => setActiveTab('report')}
+                        onClick={() => handleTabChange('report')}
                         className={cn("cursor-pointer border-2 shadow-md", activeTab === 'report' ? "border-primary" : "bg-muted")}
                     >
                         <CardContent className="p-3 text-center">
@@ -633,7 +641,7 @@ export default function SymptomCheckerPage() {
             )}
 
             <div ref={resultsRef} className="space-y-4">
-                {symptomAnalysisResult && !isSymptomPending && (
+                {symptomAnalysisResult && activeTab === 'symptoms' && !isSymptomPending && (
                     <Card className="shadow-md border-2 border-foreground">
                         <CardHeader>
                             <div className="flex justify-between items-start">
@@ -703,7 +711,7 @@ export default function SymptomCheckerPage() {
                         </CardFooter>
                     </Card>
                 )}
-                 {reportAnalysisResult && !isReportPending && (
+                 {reportAnalysisResult && activeTab === 'report' && !isReportPending && (
                     <div className="space-y-4">
                         <Card className="shadow-md border-2 border-foreground">
                              <CardHeader>
@@ -779,5 +787,3 @@ export default function SymptomCheckerPage() {
         </div>
     );
 }
-
-    
