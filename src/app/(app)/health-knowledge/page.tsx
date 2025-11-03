@@ -53,27 +53,20 @@ const diseaseCategories = [
 
 const HealthKnowledgeCategory = ({ icon: Icon, title, description, children, color }: { icon: React.ElementType, title: string, description: string, children: React.ReactNode, color: string }) => (
     <Card className="border">
-        <Collapsible defaultOpen>
-            <CollapsibleTrigger className="w-full p-4">
-                <div className="flex flex-row items-center justify-between gap-4 text-left">
-                    <div className='flex items-center gap-4'>
-                        <div className="p-3 rounded-full bg-primary/10">
-                            <Icon className="h-8 w-8" style={{ color }} />
-                        </div>
-                        <div>
-                            <CardTitle>{title}</CardTitle>
-                            <CardDescription>{description}</CardDescription>
-                        </div>
-                    </div>
-                    <ChevronDown className="h-5 w-5 transition-transform duration-200 [&[data-state=open]]:rotate-180" />
+        <CardHeader>
+            <div className='flex items-center gap-4'>
+                <div className="p-3 rounded-full bg-primary/10">
+                    <Icon className="h-8 w-8" style={{ color }} />
                 </div>
-            </CollapsibleTrigger>
-            <CollapsibleContent>
-                <CardContent>
-                    {children}
-                </CardContent>
-            </CollapsibleContent>
-        </Collapsible>
+                <div>
+                    <CardTitle>{title}</CardTitle>
+                    <CardDescription>{description}</CardDescription>
+                </div>
+            </div>
+        </CardHeader>
+        <CardContent>
+            {children}
+        </CardContent>
     </Card>
 );
 
@@ -278,4 +271,5 @@ export default function HealthKnowledgePage() {
             </div>
         </div>
     );
-}
+
+    
