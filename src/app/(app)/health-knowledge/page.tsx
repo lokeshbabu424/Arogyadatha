@@ -1,5 +1,4 @@
 
-
 'use client';
 
 import React, { useState, useTransition, useMemo, useRef } from 'react';
@@ -7,7 +6,7 @@ import Image from 'next/image';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Loader2, Sparkles, BookOpenCheck, Heart, FileText, Utensils, AlertTriangle, Search, ShieldAlert, TestTube2, Microscope, Brain, Globe, Dumbbell, Zap, Wind, Waves } from 'lucide-react';
+import { Loader2, Sparkles, BookOpenCheck, Heart, FileText, Utensils, AlertTriangle, Search, ShieldAlert, TestTube2, Microscope, Brain, Globe, Dumbbell, Zap, Wind, Waves, ChevronDown } from 'lucide-react';
 import { getDiseaseInfo, DiseaseInfoOutput } from '@/ai/flows/ai-disease-info';
 import { getDeepDive, DeepDiveOutput } from '@/ai/flows/ai-deep-dive';
 import { Alert, AlertTitle, AlertDescription } from '@/components/ui/alert';
@@ -54,17 +53,20 @@ const diseaseCategories = [
 
 const HealthKnowledgeCategory = ({ icon: Icon, title, description, children, color }: { icon: React.ElementType, title: string, description: string, children: React.ReactNode, color: string }) => (
     <Card className="border">
-        <Collapsible>
-            <CollapsibleTrigger className="w-full">
-                <CardHeader className="flex flex-row items-center gap-4 text-left">
-                    <div className="p-3 rounded-full bg-primary/10">
-                        <Icon className="h-8 w-8" style={{ color }} />
+        <Collapsible defaultOpen>
+            <CollapsibleTrigger className="w-full p-4">
+                <div className="flex flex-row items-center justify-between gap-4 text-left">
+                    <div className='flex items-center gap-4'>
+                        <div className="p-3 rounded-full bg-primary/10">
+                            <Icon className="h-8 w-8" style={{ color }} />
+                        </div>
+                        <div>
+                            <CardTitle>{title}</CardTitle>
+                            <CardDescription>{description}</CardDescription>
+                        </div>
                     </div>
-                    <div>
-                        <CardTitle>{title}</CardTitle>
-                        <CardDescription>{description}</CardDescription>
-                    </div>
-                </CardHeader>
+                    <ChevronDown className="h-5 w-5 transition-transform duration-200 [&[data-state=open]]:rotate-180" />
+                </div>
             </CollapsibleTrigger>
             <CollapsibleContent>
                 <CardContent>
@@ -83,26 +85,31 @@ const PlaceholderContent = ({ featureName }: { featureName: string }) => (
 );
 
 const FirstAidItem = ({ title, imageUrl, imageAlt, children }: { title: string, imageUrl?: string, imageAlt?: string, children: React.ReactNode }) => (
-    <Card className="border">
-        <CardHeader>
-            <CardTitle className="text-lg">{title}</CardTitle>
-        </CardHeader>
-        <CardContent className="space-y-3 text-muted-foreground">
-             {imageUrl && imageAlt && (
-                <div className="my-4">
-                    <Image
-                        src={imageUrl}
-                        alt={imageAlt}
-                        width={600}
-                        height={400}
-                        data-ai-hint={imageAlt}
-                        className="rounded-lg w-full object-cover"
-                    />
-                </div>
-            )}
-            {children}
-        </CardContent>
-    </Card>
+    <Collapsible>
+        <CollapsibleTrigger className="w-full">
+             <div className="flex items-center justify-between p-4 border rounded-lg hover:bg-muted/50 w-full text-left">
+                <h3 className="text-lg font-semibold">{title}</h3>
+                <ChevronDown className="h-5 w-5 transition-transform duration-200 [&[data-state=open]]:rotate-180" />
+            </div>
+        </CollapsibleTrigger>
+        <CollapsibleContent className="p-4 border-t">
+            <div className="space-y-3 text-muted-foreground">
+                {imageUrl && imageAlt && (
+                    <div className="my-4">
+                        <Image
+                            src={imageUrl}
+                            alt={imageAlt}
+                            width={600}
+                            height={400}
+                            data-ai-hint={imageAlt}
+                            className="rounded-lg w-full object-cover"
+                        />
+                    </div>
+                )}
+                {children}
+            </div>
+        </CollapsibleContent>
+    </Collapsible>
 );
 
 export default function HealthKnowledgePage() {
@@ -134,7 +141,7 @@ export default function HealthKnowledgePage() {
                 >
                     <div className="space-y-4">
                         <FirstAidItem 
-                            title="How to Perform CPR (Cardiopulmonary Resuscitation)"
+                            title="How to Perform CPR"
                             imageUrl="https://picsum.photos/seed/cpr-steps/600/400"
                             imageAlt="cpr steps diagram"
                         >
@@ -272,5 +279,3 @@ export default function HealthKnowledgePage() {
         </div>
     );
 }
-
-    
