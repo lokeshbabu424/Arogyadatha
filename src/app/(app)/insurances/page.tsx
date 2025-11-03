@@ -220,14 +220,14 @@ export default function InsurancesPage() {
                     </div>
                     {showUhid && (
                         <div className="border rounded-lg p-4 bg-green-50/50 mt-4" style={{borderColor: 'hsl(var(--primary))'}}>
-                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div className="grid grid-cols-2 gap-2">
                                  <div>
-                                    <p className="font-semibold text-center text-sm mb-2">Front</p>
-                                    <Image src={insuranceData.aarogyasri.frontImage} alt="Aarogyasri Card Front" width={428} height={270} className="rounded-lg shadow-md w-full border" data-ai-hint="Aarogyasri card"/>
+                                    <p className="font-semibold text-center text-xs mb-1">Front</p>
+                                    <Image src={insuranceData.aarogyasri.frontImage} alt="Aarogyasri Card Front" width={214} height={135} className="rounded-md shadow-md w-full border" data-ai-hint="Aarogyasri card"/>
                                  </div>
                                   <div>
-                                    <p className="font-semibold text-center text-sm mb-2">Back</p>
-                                    <Image src={insuranceData.aarogyasri.backImage} alt="Aarogyasri Card Back" width={428} height={270} className="rounded-lg shadow-md w-full border" data-ai-hint="card back"/>
+                                    <p className="font-semibold text-center text-xs mb-1">Back</p>
+                                    <Image src={insuranceData.aarogyasri.backImage} alt="Aarogyasri Card Back" width={214} height={135} className="rounded-md shadow-md w-full border" data-ai-hint="card back"/>
                                  </div>
                             </div>
                              <div className="mt-4 flex gap-2 justify-end">
@@ -417,14 +417,14 @@ export default function InsurancesPage() {
                     </div>
                     {showAbha && (
                         <div className="border rounded-lg p-4 bg-blue-50/50 mt-4" style={{borderColor: 'hsl(var(--primary))'}}>
-                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div className="grid grid-cols-2 gap-2">
                                  <div>
-                                    <p className="font-semibold text-center text-sm mb-2">Front</p>
-                                    <Image src={insuranceData.abha.frontImage} alt="ABHA Card Front" width={428} height={270} className="rounded-lg shadow-md w-full border" data-ai-hint="ABHA card"/>
+                                    <p className="font-semibold text-center text-xs mb-1">Front</p>
+                                    <Image src={insuranceData.abha.frontImage} alt="ABHA Card Front" width={214} height={135} className="rounded-md shadow-md w-full border" data-ai-hint="ABHA card"/>
                                  </div>
                                   <div>
-                                    <p className="font-semibold text-center text-sm mb-2">Back</p>
-                                    <Image src={insuranceData.abha.backImage} alt="ABHA Card Back" width={428} height={270} className="rounded-lg shadow-md w-full border" data-ai-hint="card back"/>
+                                    <p className="font-semibold text-center text-xs mb-1">Back</p>
+                                    <Image src={insuranceData.abha.backImage} alt="ABHA Card Back" width={214} height={135} className="rounded-md shadow-md w-full border" data-ai-hint="card back"/>
                                  </div>
                             </div>
                             <div className="mt-4 flex gap-2 justify-end">
