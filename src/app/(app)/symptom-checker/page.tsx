@@ -513,10 +513,10 @@ export default function SymptomCheckerPage() {
     return (
         <div className="space-y-4">
              <div className="text-center mb-4">
-                <h1 className="text-xl md:text-2xl font-bold" style={{color: 'hsl(var(--nav-symptoms))'}}>{t.title}</h1>
+                <h1 className="text-xl md:text-2xl font-bold scroll-m-20 tracking-tight" style={{color: 'hsl(var(--nav-symptoms))'}}>{t.title}</h1>
             </div>
             <div className="sticky top-[64px] z-10 bg-background py-2">
-                 <div className="grid grid-cols-2 gap-2 p-1 rounded-lg border-2 border-foreground shadow-md bg-muted">
+                 <div className={cn("grid grid-cols-2 gap-2 p-1 rounded-lg border-2 border-foreground shadow-md bg-muted", hasResult && 'border-green-500')}>
                     <div 
                         className={cn(
                             "cursor-pointer rounded-md p-2",
@@ -723,14 +723,10 @@ export default function SymptomCheckerPage() {
                                                 <Sparkles /> {t.aiAnalysedReport}
                                             </CardTitle>
                                         </div>
-                                        <Button variant="outline" size="sm" onClick={() => handleLanguageToggle('report')} className="h-9 border">
-                                            <Languages className="mr-2 h-4 w-4" />
-                                            {analysisLanguage === 'en' ? 'తెలుగులో' : 'English'}
-                                        </Button>
                                     </div>
                                 </CardHeader>
                                  <CardContent className="space-y-4">
-                                    {reportSections.map(({ key, title }) => {
+                                    {reportSections.map(({ key }) => {
                                         const value = (reportAnalysisResult as any)[key];
                                         if (!value || (Array.isArray(value) && value.length === 0)) return null;
 
@@ -794,3 +790,5 @@ export default function SymptomCheckerPage() {
         </div>
     );
 }
+
+    
