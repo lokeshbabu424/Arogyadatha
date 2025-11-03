@@ -470,13 +470,13 @@ export default function SymptomCheckerPage() {
 
     const getSectionTitle = (key: string, isDisease?: boolean) => {
         if (key === 'summary') return t.basicSummary;
+        if (key === 'abnormalities') return t.abnormalFindings;
         if (key === 'symptoms' && isDisease === false) return t.firstAid;
         if (key === 'symptoms' && isDisease === true) return t.symptoms;
         if (key === 'recommendedDiet') return t.diet;
         if (key === 'recommendedTests') return t.tests;
         if (key === 'affectedOrgans') return t.affectedOrgans;
         if (key === 'recommendedSpecialist') return t.specialist;
-        if (key === 'abnormalities') return t.abnormalFindings;
         if (key === 'diseaseName') return t.diseaseName;
         if (key === 'dietSuggestions') return t.dietSuggestions;
 
@@ -486,12 +486,12 @@ export default function SymptomCheckerPage() {
     const getSectionIcon = (key: string) => {
         switch(key) {
             case 'summary': return <Info className="h-5 w-5"/>;
+            case 'abnormalities': return <AlertTriangle className="h-5 w-5"/>;
             case 'symptoms': return <Stethoscope className="h-5 w-5"/>;
             case 'recommendedDiet': return <Utensils className="h-5 w-5"/>;
             case 'dietSuggestions': return <Utensils className="h-5 w-5"/>;
             case 'recommendedTests': return <TestTube2 className="h-5 w-5"/>;
             case 'affectedOrgans': return <AlertTriangle className="h-5 w-5"/>;
-            case 'abnormalities': return <AlertTriangle className="h-5 w-5"/>;
             case 'recommendedSpecialist': return <User className="h-5 w-5"/>;
             case 'diseaseName': return <FileText className="h-5 w-5"/>;
             default: return <Sparkles className="h-5 w-5"/>;
@@ -522,6 +522,7 @@ export default function SymptomCheckerPage() {
                             "cursor-pointer rounded-md p-2",
                             activeTab === 'symptoms' ? "bg-primary text-primary-foreground shadow-sm" : ""
                         )}
+                        style={{backgroundColor: activeTab === 'symptoms' ? 'hsl(var(--nav-symptoms))' : ''}}
                         onClick={() => activeTab !== 'symptoms' && handleBack() || setActiveTab('symptoms')}
                     >
                         <h2 className="font-bold text-base text-center">{t.symptomsTab}</h2>
@@ -531,6 +532,7 @@ export default function SymptomCheckerPage() {
                             "cursor-pointer rounded-md p-2",
                             activeTab === 'report' ? "bg-primary text-primary-foreground shadow-sm" : ""
                         )}
+                        style={{backgroundColor: activeTab === 'report' ? 'hsl(var(--nav-symptoms))' : ''}}
                         onClick={() => activeTab !== 'report' && handleBack() || setActiveTab('report')}
                     >
                          <h2 className="font-bold text-base text-center">{t.reportTab}</h2>
@@ -613,7 +615,7 @@ export default function SymptomCheckerPage() {
                                     <Button
                                         key={letter}
                                         size="sm"
-                                        variant={activeFilter === letter || (activeFilter === null && letter === 'All') ? 'default' : 'outline'}
+                                        variant={activeFilter === letter || (activeFilter === null && letter === 'All') ? "default" : "outline"}
                                         onClick={() => setActiveFilter(letter === 'All' ? null : letter)}
                                         className="h-8 w-full p-0 border"
                                         style={activeFilter === letter || (activeFilter === null && letter === 'All') ? {backgroundColor: 'hsl(var(--nav-symptoms))'} : {}}
@@ -723,9 +725,22 @@ export default function SymptomCheckerPage() {
                                                 <Sparkles /> {t.aiAnalysedReport}
                                             </CardTitle>
                                         </div>
+                                         <Button variant="outline" size="sm" onClick={() => handleLanguageToggle('report')} className="h-9 border">
+                                            <Languages className="mr-2 h-4 w-4" />
+                                            {analysisLanguage === 'en' ? 'తెలుగులో' : 'English'}
+                                        </Button>
                                     </div>
                                 </CardHeader>
                                  <CardContent className="space-y-4">
+                                     <div className="bg-yellow-50 border-yellow-200 text-yellow-900 dark:bg-yellow-900/20 dark:border-yellow-800/50 dark:text-yellow-300 rounded-lg p-3 text-sm border">
+                                        <div className="flex items-start gap-2">
+                                            <AlertTriangle className="h-4 w-4 mt-0.5 flex-shrink-0"/>
+                                            <div>
+                                                <h4 className="font-bold">{t.disclaimerTitle}</h4>
+                                                <p>{t.disclaimerText}</p>
+                                            </div>
+                                        </div>
+                                    </div>
                                     {reportSections.map(({ key }) => {
                                         const value = (reportAnalysisResult as any)[key];
                                         if (!value || (Array.isArray(value) && value.length === 0)) return null;
@@ -763,15 +778,7 @@ export default function SymptomCheckerPage() {
                                             </div>
                                         )
                                     })}
-                                    <div className="bg-yellow-50 border-yellow-200 text-yellow-900 dark:bg-yellow-900/20 dark:border-yellow-800/50 dark:text-yellow-300 rounded-lg p-3 text-sm border">
-                                        <div className="flex items-start gap-2">
-                                            <AlertTriangle className="h-4 w-4 mt-0.5 flex-shrink-0"/>
-                                            <div>
-                                                <h4 className="font-bold">{t.disclaimerTitle}</h4>
-                                                <p>{t.disclaimerText}</p>
-                                            </div>
-                                        </div>
-                                    </div>
+                                    
                                 </CardContent>
                                  <CardFooter className="flex-col items-start gap-2 bg-muted/40 p-4 border-t">
                                      <p className="text-sm font-semibold text-muted-foreground">{t.specialistRec}</p>
@@ -790,5 +797,3 @@ export default function SymptomCheckerPage() {
         </div>
     );
 }
-
-    

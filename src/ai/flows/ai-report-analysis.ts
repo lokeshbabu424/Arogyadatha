@@ -15,6 +15,7 @@ import {z} from 'genkit';
 const ReportAnalysisInputSchema = z.object({
   reportContent: z.string().describe('The full content or summary of the medical report to be analyzed.').optional(),
    photoDataUri: z.string().describe("A photo of the report, as a data URI that must include a MIME type and use Base64 encoding. Expected format: 'data:<mimetype>;base64,<encoded_data>'.").optional(),
+   language: z.string().describe("The language for the response (e.g., 'en' for English, 'te' for Telugu).").optional(),
 });
 export type ReportAnalysisInput = z.infer<typeof ReportAnalysisInputSchema>;
 
@@ -41,7 +42,10 @@ const prompt = ai.definePrompt({
   name: 'analyzeReportPrompt',
   input: {schema: ReportAnalysisInputSchema},
   output: {schema: ReportAnalysisOutputSchema},
-  prompt: `You are a helpful AI medical assistant. Your role is to analyze a medical report for a patient named "Chinta Lokesh Babu" and provide a simple, reassuring summary.
+  prompt: `You are a helpful AI medical assistant. Your role is to analyze a medical report for a patient named "Chinta Lokesh Babu" and provide a simple, reassuring summary in the specified language: {{language}}.
+
+  The response must be in the specified language, ensuring it is clear and easily understandable for a native speaker. For Telugu, use simple, common terms.
+  
   The report may be provided as text or as an image. If an image is provided, perform OCR to extract the text first.
 
   Analyze the following medical report. Identify any values that are outside the normal range. 
