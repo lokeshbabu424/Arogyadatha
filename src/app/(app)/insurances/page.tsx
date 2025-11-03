@@ -198,6 +198,106 @@ export default function InsurancesPage() {
             
             <Card className="border-2 border-foreground shadow-md">
                 <CardHeader>
+                    <div className="flex items-center gap-3">
+                        <GovIdIcon className="h-8 w-8" style={{color: 'hsl(var(--primary))'}}/>
+                        <div>
+                            <CardTitle>{insuranceData.aarogyasri.cardName}</CardTitle>
+                        </div>
+                         <EditInsuranceDialog id="aarogyasri" data={insuranceData.aarogyasri} setData={setInsuranceData}>
+                            <Button variant="ghost" size="icon" className="h-8 w-8 text-muted-foreground ml-auto"><Pencil className="h-4 w-4" /></Button>
+                        </EditInsuranceDialog>
+                    </div>
+                </CardHeader>
+                <CardContent>
+                    <div className="flex items-center justify-between p-3 rounded-lg bg-muted/40">
+                         <div>
+                            <p className="text-sm font-medium text-muted-foreground">UHID Number</p>
+                            <p className="font-semibold tracking-wider">{showUhid ? insuranceData.aarogyasri.uhid : `****${insuranceData.aarogyasri.uhid.slice(-4)}`}</p>
+                        </div>
+                        <Button variant="ghost" size="icon" onClick={() => setShowUhid(!showUhid)}>
+                            {showUhid ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
+                        </Button>
+                    </div>
+                    {showUhid && (
+                        <div className="border rounded-lg p-4 bg-green-50/50 mt-4" style={{borderColor: 'hsl(var(--primary))'}}>
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                 <div>
+                                    <p className="font-semibold text-center text-sm mb-2">Front</p>
+                                    <Image src={insuranceData.aarogyasri.frontImage} alt="Aarogyasri Card Front" width={428} height={270} className="rounded-lg shadow-md w-full border" data-ai-hint="Aarogyasri card"/>
+                                 </div>
+                                  <div>
+                                    <p className="font-semibold text-center text-sm mb-2">Back</p>
+                                    <Image src={insuranceData.aarogyasri.backImage} alt="Aarogyasri Card Back" width={428} height={270} className="rounded-lg shadow-md w-full border" data-ai-hint="card back"/>
+                                 </div>
+                            </div>
+                             <div className="mt-4 flex gap-2 justify-end">
+                                <Button size="sm" variant="outline" className="border">
+                                    <Download className="mr-2 h-4 w-4"/> Download
+                                </Button>
+                                <ViewCardDialog 
+                                    frontImage={insuranceData.aarogyasri.frontImage}
+                                    backImage={insuranceData.aarogyasri.backImage}
+                                    cardType="Aarogyasri"
+                                    trigger={
+                                        <Button size="sm" style={{backgroundColor: 'hsl(var(--primary))'}}>
+                                            <View className="mr-2 h-4 w-4"/> View Full Card
+                                        </Button>
+                                    }
+                                />
+                            </div>
+                        </div>
+                    )}
+                </CardContent>
+                <CardFooter className="flex-col sm:flex-row gap-2 border-t pt-4">
+                     <Button asChild className="w-full sm:w-auto bg-green-600 hover:bg-green-700">
+                        <Link href="/pre-authorization?type=aarogyasri">
+                            <Sparkles className="mr-2 h-4 w-4"/> AI Pre-Authorization
+                        </Link>
+                     </Button>
+                     <Button asChild variant="outline" className="w-full sm:w-auto border"><Link href="/appointments"><Users className="mr-2 h-4 w-4"/> Get Second Opinion</Link></Button>
+                    <Dialog>
+                        <DialogTrigger asChild>
+                            <Button variant="outline" className="w-full sm:w-auto border"><FileText className="mr-2 h-4 w-4"/> View Audit Trail</Button>
+                        </DialogTrigger>
+                        <DialogContent className="sm:max-w-3xl border">
+                            <DialogHeader>
+                                <DialogTitle>Claim Audit Trail (Aarogyasri)</DialogTitle>
+                                <DialogDescription>History of your claims under the Aarogyasri scheme.</DialogDescription>
+                            </DialogHeader>
+                            <div className="max-h-[60vh] overflow-y-auto">
+                                <Table>
+                                    <TableHeader>
+                                        <TableRow>
+                                            <TableHead>Claim ID</TableHead>
+                                            <TableHead>Procedure</TableHead>
+                                            <TableHead>Amount</TableHead>
+                                            <TableHead>Status</TableHead>
+                                            <TableHead>Date</TableHead>
+                                        </TableRow>
+                                    </TableHeader>
+                                    <TableBody>
+                                        {auditTrailData.map((claim) => (
+                                            <TableRow key={claim.claimId}>
+                                                <TableCell className="font-medium">{claim.claimId}</TableCell>
+                                                <TableCell>{claim.surgery}</TableCell>
+                                                <TableCell>{claim.amount}</TableCell>
+                                                <TableCell>
+                                                    <Badge variant="outline" className={getStatusBadgeVariant(claim.status)}>{claim.status}</Badge>
+                                                </TableCell>
+                                                <TableCell>{format(new Date(claim.date), 'dd-MMM-yyyy')}</TableCell>
+                                            </TableRow>
+                                        ))}
+                                    </TableBody>
+                                </Table>
+                            </div>
+                        </DialogContent>
+                    </Dialog>
+                     <Button className="w-full sm:w-auto" style={{backgroundColor: 'hsl(var(--primary))'}}><Send className="mr-2 h-4 w-4"/>Submit to Aarogyamithra</Button>
+                 </CardFooter>
+            </Card>
+
+            <Card className="border-2 border-foreground shadow-md">
+                <CardHeader>
                     <div className="flex justify-between items-start">
                         <div>
                             <CardTitle>{insuranceData.starHealth.cardName}</CardTitle>
@@ -293,169 +393,60 @@ export default function InsurancesPage() {
                 </CardFooter>
             </Card>
 
-            <Card id="gov-health-ids" className="border-2 border-foreground shadow-md">
-                <CardHeader>
+            <Card className="border-2 border-foreground shadow-md">
+                 <CardHeader>
                     <div className="flex items-center gap-3">
-                        <GovIdIcon className="h-8 w-8" style={{color: 'hsl(var(--primary))'}}/>
+                         <GovIdIcon className="h-8 w-8" style={{color: 'hsl(var(--primary))'}}/>
                         <div>
-                            <CardTitle>Government Health IDs</CardTitle>
-                            <CardDescription>Aarogyasri (UHID) & ABHA ID</CardDescription>
+                             <CardTitle>{insuranceData.abha.cardName}</CardTitle>
                         </div>
+                        <EditInsuranceDialog id="abha" data={insuranceData.abha} setData={setInsuranceData}>
+                            <Button variant="ghost" size="icon" className="h-8 w-8 text-muted-foreground ml-auto"><Pencil className="h-4 w-4" /></Button>
+                        </EditInsuranceDialog>
                     </div>
                 </CardHeader>
-                <CardContent className="space-y-6">
-                    <div className="space-y-4 p-4 border rounded-lg">
-                        <div className="flex flex-col sm:flex-row justify-between sm:items-center gap-2">
-                             <h4 className="font-bold text-lg">{insuranceData.abha.cardName}</h4>
-                             <div className="flex gap-2 shrink-0">
-                                <EditInsuranceDialog id="abha" data={insuranceData.abha} setData={setInsuranceData}>
-                                    <Button variant="outline" size="sm" className="border">
-                                        <Pencil className="mr-2 h-4 w-4" /> Edit
-                                    </Button>
-                                </EditInsuranceDialog>
-                                 <Button variant="outline" onClick={() => setShowAbha(!showAbha)} className="border w-24">
-                                    {showAbha ? <EyeOff className="mr-2 h-4 w-4"/> : <Eye className="mr-2 h-4 w-4"/>}
-                                    {showAbha ? "Hide" : "Show"}
-                                 </Button>
-                            </div>
+                <CardContent>
+                     <div className="flex items-center justify-between p-3 rounded-lg bg-muted/40">
+                         <div>
+                            <p className="text-sm font-medium text-muted-foreground">ABHA ID</p>
+                            <p className="font-semibold tracking-wider">{showAbha ? insuranceData.abha.id : `****-****-${insuranceData.abha.id.slice(-4)}`}</p>
                         </div>
-                        {showAbha ? (
-                             <div className="border rounded-lg p-4 bg-blue-50/50" style={{borderColor: 'hsl(var(--primary))'}}>
-                                <div className="grid grid-cols-2 gap-4">
-                                     <div>
-                                        <p className="font-semibold text-center text-sm mb-2">Front</p>
-                                        <Image src={insuranceData.abha.frontImage} alt="ABHA Card Front" width={428} height={270} className="rounded-lg shadow-md w-full border" data-ai-hint="ABHA card"/>
-                                     </div>
-                                      <div>
-                                        <p className="font-semibold text-center text-sm mb-2">Back</p>
-                                        <Image src={insuranceData.abha.backImage} alt="ABHA Card Back" width={428} height={270} className="rounded-lg shadow-md w-full border" data-ai-hint="card back"/>
-                                     </div>
-                                </div>
-                                <div className="mt-4 flex gap-2 justify-end">
-                                    <Button size="sm" variant="outline" className="border">
-                                        <Download className="mr-2 h-4 w-4"/> Download
-                                    </Button>
-                                    <ViewCardDialog 
-                                        frontImage={insuranceData.abha.frontImage}
-                                        backImage={insuranceData.abha.backImage}
-                                        cardType="ABHA"
-                                        trigger={
-                                            <Button size="sm" style={{backgroundColor: 'hsl(var(--primary))'}}>
-                                                <View className="mr-2 h-4 w-4"/> View Full Card
-                                            </Button>
-                                        }
-                                    />
-                                </div>
-                            </div>
-                        ) : (
-                            <div className="border rounded-lg p-6 flex flex-col items-center justify-center text-center bg-muted/40 min-h-[150px]">
-                                <ShieldAlert className="h-10 w-10 text-muted-foreground mb-2"/>
-                                <h3 className="font-bold">ABHA Card Hidden</h3>
-                                <p className="text-sm text-muted-foreground">Click "Show" to view your ABHA details.</p>
-                            </div>
-                        )}
+                        <Button variant="ghost" size="icon" onClick={() => setShowAbha(!showAbha)}>
+                            {showAbha ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
+                        </Button>
                     </div>
-
-                    <div className="space-y-4 p-4 border rounded-lg">
-                        <div className="flex flex-col sm:flex-row justify-between sm:items-center gap-2">
-                           <h4 className="font-bold text-lg">{insuranceData.aarogyasri.cardName}</h4>
-                            <div className="flex gap-2 shrink-0">
-                               <EditInsuranceDialog id="aarogyasri" data={insuranceData.aarogyasri} setData={setInsuranceData}>
-                                    <Button variant="outline" size="sm" className="border">
-                                        <Pencil className="mr-2 h-4 w-4" /> Edit
-                                    </Button>
-                                </EditInsuranceDialog>
-                                <Button variant="outline" onClick={() => setShowUhid(!showUhid)} className="border w-24">
-                                    {showUhid ? <EyeOff className="mr-2 h-4 w-4"/> : <Eye className="mr-2 h-4 w-4"/>}
-                                    {showUhid ? "Hide" : "Show"}
+                    {showAbha && (
+                        <div className="border rounded-lg p-4 bg-blue-50/50 mt-4" style={{borderColor: 'hsl(var(--primary))'}}>
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                 <div>
+                                    <p className="font-semibold text-center text-sm mb-2">Front</p>
+                                    <Image src={insuranceData.abha.frontImage} alt="ABHA Card Front" width={428} height={270} className="rounded-lg shadow-md w-full border" data-ai-hint="ABHA card"/>
+                                 </div>
+                                  <div>
+                                    <p className="font-semibold text-center text-sm mb-2">Back</p>
+                                    <Image src={insuranceData.abha.backImage} alt="ABHA Card Back" width={428} height={270} className="rounded-lg shadow-md w-full border" data-ai-hint="card back"/>
+                                 </div>
+                            </div>
+                            <div className="mt-4 flex gap-2 justify-end">
+                                <Button size="sm" variant="outline" className="border">
+                                    <Download className="mr-2 h-4 w-4"/> Download
                                 </Button>
+                                <ViewCardDialog 
+                                    frontImage={insuranceData.abha.frontImage}
+                                    backImage={insuranceData.abha.backImage}
+                                    cardType="ABHA"
+                                    trigger={
+                                        <Button size="sm" style={{backgroundColor: 'hsl(var(--primary))'}}>
+                                            <View className="mr-2 h-4 w-4"/> View Full Card
+                                        </Button>
+                                    }
+                                />
                             </div>
                         </div>
-                        {showUhid ? (
-                             <div className="border rounded-lg p-4 bg-green-50/50" style={{borderColor: 'hsl(var(--primary))'}}>
-                                <div className="grid grid-cols-2 gap-4">
-                                     <div>
-                                        <p className="font-semibold text-center text-sm mb-2">Front</p>
-                                        <Image src={insuranceData.aarogyasri.frontImage} alt="Aarogyasri Card Front" width={428} height={270} className="rounded-lg shadow-md w-full border" data-ai-hint="Aarogyasri card"/>
-                                     </div>
-                                      <div>
-                                        <p className="font-semibold text-center text-sm mb-2">Back</p>
-                                        <Image src={insuranceData.aarogyasri.backImage} alt="Aarogyasri Card Back" width={428} height={270} className="rounded-lg shadow-md w-full border" data-ai-hint="card back"/>
-                                     </div>
-                                </div>
-                                 <div className="mt-4 flex gap-2 justify-end">
-                                    <Button size="sm" variant="outline" className="border">
-                                        <Download className="mr-2 h-4 w-4"/> Download
-                                    </Button>
-                                    <ViewCardDialog 
-                                        frontImage={insuranceData.aarogyasri.frontImage}
-                                        backImage={insuranceData.aarogyasri.backImage}
-                                        cardType="Aarogyasri"
-                                        trigger={
-                                            <Button size="sm" style={{backgroundColor: 'hsl(var(--primary))'}}>
-                                                <View className="mr-2 h-4 w-4"/> View Full Card
-                                            </Button>
-                                        }
-                                    />
-                                </div>
-                            </div>
-                        ) : (
-                            <div className="border rounded-lg p-6 flex flex-col items-center justify-center text-center bg-muted/40 min-h-[150px]">
-                                <ShieldAlert className="h-10 w-10 text-muted-foreground mb-2"/>
-                                <h3 className="font-bold">Aarogyasri Card Hidden</h3>
-                                <p className="text-sm text-muted-foreground">Click "Show" to view your Aarogyasri details.</p>
-                            </div>
-                        )}
-                        <Separator />
-                         <div className="flex flex-col sm:flex-row gap-2">
-                             <Button asChild className="w-full sm:w-auto bg-green-600 hover:bg-green-700">
-                                <Link href="/pre-authorization?type=aarogyasri">
-                                    <Sparkles className="mr-2 h-4 w-4"/> AI Pre-Authorization
-                                </Link>
-                             </Button>
-                             <Button asChild variant="outline" className="w-full sm:w-auto border"><Link href="/appointments"><Users className="mr-2 h-4 w-4"/> Get Second Opinion</Link></Button>
-                            <Dialog>
-                                <DialogTrigger asChild>
-                                    <Button variant="outline" className="w-full sm:w-auto border"><FileText className="mr-2 h-4 w-4"/> View Audit Trail</Button>
-                                </DialogTrigger>
-                                <DialogContent className="sm:max-w-3xl border">
-                                    <DialogHeader>
-                                        <DialogTitle>Claim Audit Trail (Aarogyasri)</DialogTitle>
-                                        <DialogDescription>History of your claims under the Aarogyasri scheme.</DialogDescription>
-                                    </DialogHeader>
-                                    <div className="max-h-[60vh] overflow-y-auto">
-                                        <Table>
-                                            <TableHeader>
-                                                <TableRow>
-                                                    <TableHead>Claim ID</TableHead>
-                                                    <TableHead>Procedure</TableHead>
-                                                    <TableHead>Amount</TableHead>
-                                                    <TableHead>Status</TableHead>
-                                                    <TableHead>Date</TableHead>
-                                                </TableRow>
-                                            </TableHeader>
-                                            <TableBody>
-                                                {auditTrailData.map((claim) => (
-                                                    <TableRow key={claim.claimId}>
-                                                        <TableCell className="font-medium">{claim.claimId}</TableCell>
-                                                        <TableCell>{claim.surgery}</TableCell>
-                                                        <TableCell>{claim.amount}</TableCell>
-                                                        <TableCell>
-                                                            <Badge variant="outline" className={getStatusBadgeVariant(claim.status)}>{claim.status}</Badge>
-                                                        </TableCell>
-                                                        <TableCell>{format(new Date(claim.date), 'dd-MMM-yyyy')}</TableCell>
-                                                    </TableRow>
-                                                ))}
-                                            </TableBody>
-                                        </Table>
-                                    </div>
-                                </DialogContent>
-                            </Dialog>
-                             <Button className="w-full sm:w-auto" style={{backgroundColor: 'hsl(var(--primary))'}}><Send className="mr-2 h-4 w-4"/>Submit to Aarogyamithra</Button>
-                         </div>
-                    </div>
+                    )}
                 </CardContent>
             </Card>
+
         </div>
     );
 }
