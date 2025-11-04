@@ -1,4 +1,5 @@
 
+
 'use client';
 
 import React, { useState, useMemo, useEffect, useTransition, useRef } from 'react';
@@ -453,28 +454,71 @@ function FollowUpForm({ onSave, onCancel, appointmentId, existingFollowUp }: { o
     );
 }
 
-function TimeSlotSelector({ slots, selectedTime, onSelectTime, title, icon: Icon }: { slots: string[], selectedTime: string | null, onSelectTime: (time: string) => void, title: string, icon: React.ElementType }) {
-    return (
-        <div className="space-y-3">
-            <div className="flex items-center justify-between">
-                <h4 className="font-semibold flex items-center gap-2"><Icon className="h-5 w-5" />{title}</h4>
-                <p className="text-xs text-muted-foreground">{slots.length} SLOTS</p>
-            </div>
-            <div className="flex flex-wrap gap-2">
-                {slots.map(time => (
-                    <Button 
-                        key={time} 
-                        variant={selectedTime === time ? "default" : "outline"}
-                        className={cn("font-semibold", selectedTime === time && "text-primary-foreground")}
-                        style={selectedTime === time ? { backgroundColor: 'hsl(var(--nav-appointments))' } : {}}
-                        onClick={() => onSelectTime(time)}
-                    >
-                        {time}
-                    </Button>
-                ))}
-            </div>
-        </div>
-    );
+type Slot = {
+  time: string;
+  traffic: "Available" | "Busy" | "Full";
+};
+
+function TimeSlotSelector({
+  slots,
+  selectedTime,
+  onSelectTime,
+  title,
+  icon: Icon,
+}: {
+  slots: Slot[];
+  selectedTime: string | null;
+  onSelectTime: (time: string) => void;
+  title: string;
+  icon: React.ElementType;
+}) {
+
+  const getTrafficClasses = (traffic: Slot['traffic']) => {
+    switch (traffic) {
+      case "Available":
+        return "text-green-600";
+      case "Busy":
+        return "text-orange-500";
+      case "Full":
+        return "text-red-500";
+      default:
+        return "text-muted-foreground";
+    }
+  };
+
+  return (
+    <div className="space-y-3">
+      <div className="flex items-center justify-between">
+        <h4 className="font-semibold flex items-center gap-2">
+          <Icon className="h-5 w-5" />
+          {title}
+        </h4>
+        <p className="text-xs text-muted-foreground">{slots.length} SLOTS</p>
+      </div>
+      <div className="grid grid-cols-3 gap-2">
+        {slots.map((slot) => (
+          <div key={slot.time} className="flex flex-col items-center">
+            <Button
+              variant={selectedTime === slot.time ? "default" : "outline"}
+              className={cn(
+                "font-semibold w-full",
+                selectedTime === slot.time && "text-primary-foreground",
+                slot.traffic === "Full" && "bg-destructive/10 border-destructive/30 text-destructive/70 cursor-not-allowed hover:bg-destructive/20"
+              )}
+              style={selectedTime === slot.time ? { backgroundColor: 'hsl(var(--nav-appointments))' } : {}}
+              onClick={() => onSelectTime(slot.time)}
+              disabled={slot.traffic === "Full"}
+            >
+              {slot.time}
+            </Button>
+            <span className={cn("text-xs font-semibold mt-1", getTrafficClasses(slot.traffic))}>
+              {slot.traffic}
+            </span>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
 }
 
 const DateSelector = ({ selectedDate, onSelectDate }: { selectedDate: Date, onSelectDate: (date: Date) => void }) => {
@@ -514,6 +558,24 @@ function BookingDialog({ open, onOpenChange, doctor, onBookingComplete, existing
     
     const router = useRouter();
 
+    const afternoonSlots: Slot[] = [
+      { time: "12:00 PM", traffic: "Available" },
+      { time: "12:10 PM", traffic: "Available" },
+      { time: "12:20 PM", traffic: "Busy" },
+      { time: "12:30 PM", traffic: "Busy" },
+      { time: "12:40 PM", traffic: "Full" },
+    ];
+
+    const eveningSlots: Slot[] = [
+      { time: "03:00 PM", traffic: "Available" },
+      { time: "03:10 PM", traffic: "Available" },
+      { time: "03:20 PM", traffic: "Available" },
+      { time: "03:30 PM", traffic: "Busy" },
+      { time: "03:40 PM", traffic: "Busy" },
+      { time: "03:50 PM", traffic: "Full" },
+    ];
+
+
     const handleContinue = () => {
         setStep(prev => prev + 1);
     };
@@ -525,10 +587,24 @@ function BookingDialog({ open, onOpenChange, doctor, onBookingComplete, existing
     const handlePay = () => {
         const finalReason = selectedExistingProblem || visitReason;
         const isFollowUp = !!selectedExistingProblem;
+        
+        let finalTime = selectedTime;
+        const selectedSlot = [...afternoonSlots, ...eveningSlots].find(s => s.time === selectedTime);
+
+        if (selectedSlot && (selectedSlot.traffic === 'Busy' || selectedSlot.traffic === 'Full')) {
+            alert(`The selected time ${selectedTime} is busy. We will book the next available slot for you, which might be around 5-10 minutes later.`);
+            // In a real app, you'd find the next "Available" slot. Here we'll just simulate.
+            const allSlots = [...afternoonSlots, ...eveningSlots];
+            const currentIndex = allSlots.findIndex(s => s.time === selectedTime);
+            const nextAvailable = allSlots.find((s, i) => i > currentIndex && s.traffic === 'Available');
+            finalTime = nextAvailable ? nextAvailable.time : selectedTime; // Fallback to original time if no next available
+        }
+
+
         onBookingComplete({
             doctor,
             date: selectedDate,
-            time: selectedTime,
+            time: finalTime,
             reason: finalReason,
             isFollowUp,
             consultationType,
@@ -671,7 +747,7 @@ function BookingDialog({ open, onOpenChange, doctor, onBookingComplete, existing
                             <TimeSlotSelector 
                                 title="Afternoon"
                                 icon={Sun}
-                                slots={["12:00 PM", "12:10 PM", "12:20 PM", "12:30 PM", "12:40 PM"]}
+                                slots={afternoonSlots}
                                 selectedTime={selectedTime}
                                 onSelectTime={setSelectedTime}
                             />
@@ -679,7 +755,7 @@ function BookingDialog({ open, onOpenChange, doctor, onBookingComplete, existing
                             <TimeSlotSelector 
                                 title="Evening"
                                 icon={Moon}
-                                slots={["03:00 PM", "03:10 PM", "03:20 PM", "03:30 PM", "03:40 PM", "03:50 PM"]}
+                                slots={eveningSlots}
                                 selectedTime={selectedTime}
                                 onSelectTime={setSelectedTime}
                             />
