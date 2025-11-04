@@ -260,17 +260,10 @@ function PreAuthPageComponent() {
                     <CardDescription>Once the AI check is complete, submit the claim packet for final approval.</CardDescription>
                 </CardHeader>
                 <CardFooter className="flex-col sm:flex-row gap-2">
-                    {submissionType === 'aarogyasri' ? (
-                        <Button className="w-full sm:w-auto" disabled={isSubmissionDisabled} onClick={() => handleSubmission('aarogyamithra')}>
-                            {isSubmitting === 'aarogyamithra' ? <Loader2 className="mr-2 h-4 w-4 animate-spin"/> : <Send className="mr-2 h-4 w-4"/>}
-                            {isSubmitting === 'aarogyamithra' ? 'Submitting...' : 'Submit to Aarogyamithra'}
-                        </Button>
-                    ) : (
-                        <Button variant="secondary" className="w-full sm:w-auto" disabled={isSubmissionDisabled} onClick={() => handleSubmission('insurance')}>
-                            {isSubmitting === 'insurance' ? <Loader2 className="mr-2 h-4 w-4 animate-spin"/> : <Send className="mr-2 h-4 w-4"/>}
-                            {isSubmitting === 'insurance' ? 'Submitting...' : `Submit to ${insuranceName || 'Insurance'}`}
-                        </Button>
-                    )}
+                    <Button className="w-full sm:w-auto" disabled={isSubmissionDisabled} onClick={() => handleSubmission('aarogyamithra')}>
+                        {isSubmitting === 'aarogyamithra' ? <Loader2 className="mr-2 h-4 w-4 animate-spin"/> : <Send className="mr-2 h-4 w-4"/>}
+                        {isSubmitting === 'aarogyamithra' ? 'Submitting...' : 'Submit to Aarogyamithra'}
+                    </Button>
                 </CardFooter>
             </Card>
 
