@@ -562,72 +562,82 @@ function InsurancesPageComponent() {
 
             <Separator />
             
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
-                 <div className="space-y-4">
-                    <h2 className="text-xl font-bold text-center lg:text-left">Your Aarogyasri Claim History</h2>
-                     {pastAarogyasriClaims.map((claim) => (
-                        <Collapsible key={claim.id} className="border-2 rounded-lg bg-background">
-                            <CollapsibleTrigger className="w-full p-4 flex items-center justify-between hover:bg-muted/50 text-left">
-                                <div className="flex-1 min-w-0">
-                                    <p className="font-bold text-lg truncate">{claim.procedure}</p>
-                                    <p className="text-sm text-muted-foreground truncate">{claim.hospital}</p>
-                                    <p className="text-xs text-muted-foreground">{format(new Date(claim.claimDate), "dd MMM, yyyy")}</p>
-                                </div>
-                                <div className="flex flex-col items-end gap-2 ml-4">
-                                    <Badge variant={claim.status === 'Claim Settled' ? 'default' : 'destructive'} className={cn('w-fit', claim.status === 'Claim Settled' && 'bg-green-100 text-green-800 border-green-200')}>
-                                        {claim.status}
-                                    </Badge>
-                                    <ChevronDown className="h-5 w-5 transition-transform duration-200 group-data-[state=open]:-rotate-180" />
-                                </div>
-                            </CollapsibleTrigger>
-                            <CollapsibleContent className="px-4 pb-4">
-                                <div className="space-y-4 pt-4 border-t">
-                                    <div>
-                                        <h4 className="text-sm font-semibold mb-3">Claim Status Tracker</h4>
-                                        <ClaimTracker claim={claim} color="primary" />
+            <Tabs defaultValue="aarogyasri" className="w-full">
+                <div className="border-2 border-foreground shadow-md rounded-lg p-1 bg-muted">
+                    <TabsList className="grid w-full grid-cols-2">
+                        <TabsTrigger value="aarogyasri" className="font-bold">Aarogyasri Claims</TabsTrigger>
+                        <TabsTrigger value="star" className="font-bold">Star Health Claims</TabsTrigger>
+                    </TabsList>
+                </div>
+                
+                <TabsContent value="aarogyasri" className="mt-6">
+                    <div className="space-y-4">
+                        {pastAarogyasriClaims.map((claim) => (
+                            <Collapsible key={claim.id} className="border-2 rounded-lg bg-background">
+                                <CollapsibleTrigger className="w-full p-4 flex items-center justify-between hover:bg-muted/50 text-left">
+                                    <div className="flex-1 min-w-0">
+                                        <p className="font-bold text-lg truncate">{claim.procedure}</p>
+                                        <p className="text-sm text-muted-foreground truncate">{claim.hospital}</p>
+                                        <p className="text-xs text-muted-foreground">{format(new Date(claim.claimDate), "dd MMM, yyyy")}</p>
                                     </div>
-                                    <div className="p-0 pt-4 mt-4 border-t">
-                                        <VerificationDialog claim={claim} />
+                                    <div className="flex flex-col items-end gap-2 ml-4">
+                                        <Badge variant={claim.status === 'Claim Settled' ? 'default' : 'destructive'} className={cn('w-fit', claim.status === 'Claim Settled' && 'bg-green-100 text-green-800 border-green-200')}>
+                                            {claim.status}
+                                        </Badge>
+                                        <ChevronDown className="h-5 w-5 transition-transform duration-200 group-data-[state=open]:-rotate-180" />
                                     </div>
-                                </div>
-                            </CollapsibleContent>
-                        </Collapsible>
-                    ))}
-                 </div>
-                 <div className="space-y-4">
-                    <h2 className="text-xl font-bold text-center lg:text-left">Star Health Insurance Claims</h2>
-                     {pastStarClaims.map((claim) => (
-                        <Collapsible key={claim.id} className="border-2 rounded-lg bg-background">
-                            <CollapsibleTrigger className="w-full p-4 flex items-center justify-between hover:bg-muted/50 text-left">
-                                <div className="flex-1 min-w-0">
-                                    <p className="font-bold text-lg truncate">{claim.procedure}</p>
-                                    <p className="text-sm text-muted-foreground truncate">{claim.hospital}</p>
-                                    <p className="text-xs text-muted-foreground">{format(new Date(claim.claimDate), "dd MMM, yyyy")}</p>
-                                </div>
-                                <div className="flex flex-col items-end gap-2 ml-4">
-                                     <Badge variant={claim.status === 'Claim Settled' ? 'default' : 'destructive'} className={cn('w-fit', claim.status === 'Claim Settled' ? 'bg-yellow-100 text-yellow-800 border-yellow-200' : 'bg-orange-100 text-orange-800 border-orange-200')}>
-                                        {claim.status}
-                                    </Badge>
-                                    <ChevronDown className="h-5 w-5 transition-transform duration-200 group-data-[state=open]:-rotate-180" />
-                                </div>
-                            </CollapsibleTrigger>
-                            <CollapsibleContent className="px-4 pb-4">
-                                <div className="space-y-4 pt-4 border-t">
-                                    <div>
-                                        <h4 className="text-sm font-semibold mb-3">Claim Status Tracker</h4>
-                                        <ClaimTracker claim={claim} color="yellow" />
+                                </CollapsibleTrigger>
+                                <CollapsibleContent className="px-4 pb-4">
+                                    <div className="space-y-4 pt-4 border-t">
+                                        <div>
+                                            <h4 className="text-sm font-semibold mb-3">Claim Status Tracker</h4>
+                                            <ClaimTracker claim={claim} color="primary" />
+                                        </div>
+                                        <div className="p-0 pt-4 mt-4 border-t">
+                                            <VerificationDialog claim={claim} />
+                                        </div>
                                     </div>
-                                     <div className="p-0 pt-4 mt-4 border-t">
-                                         <Button variant="outline" className="w-full border">
-                                            <FileText className="mr-2 h-4 w-4" /> View Documents
-                                        </Button>
+                                </CollapsibleContent>
+                            </Collapsible>
+                        ))}
+                    </div>
+                </TabsContent>
+                
+                <TabsContent value="star" className="mt-6">
+                    <div className="space-y-4">
+                         {pastStarClaims.map((claim) => (
+                            <Collapsible key={claim.id} className="border-2 rounded-lg bg-background">
+                                <CollapsibleTrigger className="w-full p-4 flex items-center justify-between hover:bg-muted/50 text-left">
+                                    <div className="flex-1 min-w-0">
+                                        <p className="font-bold text-lg truncate">{claim.procedure}</p>
+                                        <p className="text-sm text-muted-foreground truncate">{claim.hospital}</p>
+                                        <p className="text-xs text-muted-foreground">{format(new Date(claim.claimDate), "dd MMM, yyyy")}</p>
                                     </div>
-                                </div>
-                            </CollapsibleContent>
-                        </Collapsible>
-                    ))}
-                 </div>
-            </div>
+                                    <div className="flex flex-col items-end gap-2 ml-4">
+                                        <Badge variant={claim.status === 'Claim Settled' ? 'default' : 'destructive'} className={cn('w-fit', claim.status === 'Claim Settled' ? 'bg-yellow-100 text-yellow-800 border-yellow-200' : 'bg-orange-100 text-orange-800 border-orange-200')}>
+                                            {claim.status}
+                                        </Badge>
+                                        <ChevronDown className="h-5 w-5 transition-transform duration-200 group-data-[state=open]:-rotate-180" />
+                                    </div>
+                                </CollapsibleTrigger>
+                                <CollapsibleContent className="px-4 pb-4">
+                                    <div className="space-y-4 pt-4 border-t">
+                                        <div>
+                                            <h4 className="text-sm font-semibold mb-3">Claim Status Tracker</h4>
+                                            <ClaimTracker claim={claim} color="yellow" />
+                                        </div>
+                                        <div className="p-0 pt-4 mt-4 border-t">
+                                            <Button variant="outline" className="w-full border">
+                                                <FileText className="mr-2 h-4 w-4" /> View Documents
+                                            </Button>
+                                        </div>
+                                    </div>
+                                </CollapsibleContent>
+                            </Collapsible>
+                        ))}
+                    </div>
+                </TabsContent>
+            </Tabs>
         </div>
     );
 }
