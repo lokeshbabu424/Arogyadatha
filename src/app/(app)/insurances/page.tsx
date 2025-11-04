@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
-import { Sparkles, Loader2, CheckCircle, XCircle, Info, FileText, Upload, Phone, ShieldAlert, BookOpen, User, Calendar, Briefcase, Bot, Paperclip, Send, Hospital, Share2, Download, Eye, EyeOff, ShieldCheck, FileWarning, Camera, ArrowRight, Check } from "lucide-react";
+import { Sparkles, Loader2, CheckCircle, XCircle, Info, FileText, Upload, Phone, ShieldAlert, BookOpen, User, Calendar, Briefcase, Bot, Paperclip, Send, Hospital, Share2, Download, Eye, EyeOff, ShieldCheck, FileWarning, Camera, ArrowRight, Check, Wallet, Banknote, Gift, MessageSquare } from "lucide-react";
 import { preAuth, PreAuthOutput } from '@/ai/flows/ai-pre-auth';
 import { previousAppointments } from '@/lib/appointments-data';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
@@ -23,6 +23,8 @@ import { Textarea } from '@/components/ui/textarea';
 import { Table, TableHeader, TableRow, TableHead, TableBody, TableCell } from '@/components/ui/table';
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
+import { format } from "date-fns";
+
 
 const insuranceData = {
     star: {
@@ -49,26 +51,34 @@ const insuranceData = {
 
 const pastClaims = [
     {
-        id: "CLAIM-1654321098",
-        hospital: "Guntur Government Hospital",
+        id: "ARS-2025-00487",
+        hospital: "Sunrise Multispeciality, Vijayawada",
         procedure: "Appendectomy",
-        claimDate: "2023-11-15",
+        claimDate: "2023-11-02",
         sanctionedAmount: 50000,
-        status: "Closed & Verified",
+        finalBillAmount: 40000,
+        refundAmount: 10000,
+        status: "Claim Settled",
         expenditure: [
             { item: "Room Rent (General Ward)", amount: 5000 },
             { item: "Surgeon Fees", amount: 15000 },
             { item: "Anesthetist Fees", amount: 5000 },
-            { item: "Pharmacy & Consumables", amount: 12000 },
-            { item: "Diagnostic Tests (Blood, USG)", amount: 8000 },
-            { item: "Post-op Care", amount: 5000 },
+            { item: "Pharmacy & Consumables", amount: 8000 },
+            { item: "Diagnostic Tests (Blood, USG)", amount: 7000 },
         ],
         tracking: [
-            { stage: "Claim Submitted", status: "Completed" },
-            { stage: "AI Review", status: "Completed" },
-            { stage: "Aarogyamithra Review", status: "Completed" },
-            { stage: "Amount Sanctioned", status: "Completed" },
-            { stage: "Patient Verification", status: "Completed" },
+            { stage: "Report Uploaded", status: "Completed", date: "2023-11-02" },
+            { stage: "AI Verification Completed", status: "Completed", date: "2023-11-02" },
+            { stage: "Doctor Review / Pre-Authorization", status: "Completed", date: "2023-11-03" },
+            { stage: "Arogyadhatha Verified", status: "Completed", date: "2023-11-03" },
+            { stage: "Patient Admitted", status: "Completed", date: "2023-11-03" },
+            { stage: "Treatment in Progress", status: "Completed", date: "2023-11-04" },
+            { stage: "Discharge Summary Uploaded", status: "Completed", date: "2023-11-05" },
+            { stage: "Patient OTP & Selfie Verification", status: "Completed", date: "2023-11-05" },
+            { stage: "Claim Under Settlement", status: "Completed", date: "2023-11-06" },
+            { stage: "Claim Settled", status: "Completed", date: "2023-11-06" },
+            { stage: "Refund to Government (if any)", status: "Completed", date: "2023-11-07" },
+            { stage: "Case Closed", status: "Completed", date: "2023-11-07" },
         ]
     },
     {
@@ -77,20 +87,23 @@ const pastClaims = [
         procedure: "Angioplasty",
         claimDate: "2024-03-22",
         sanctionedAmount: 125000,
-        status: "Pending Approval",
-        expenditure: [
-            { item: "Stent & Balloon Cost", amount: 60000 },
-            { item: "Cardiologist Fees", amount: 25000 },
-            { item: "Cath Lab Charges", amount: 15000 },
-            { item: "ICU Stay (2 days)", amount: 10000 },
-            { item: "Pharmacy & Injections", amount: 15000 },
-        ],
+        finalBillAmount: null,
+        refundAmount: null,
+        status: "Doctor Review / Pre-Authorization",
+        expenditure: [],
         tracking: [
-            { stage: "Claim Submitted", status: "Completed" },
-            { stage: "AI Review", status: "Completed" },
-            { stage: "Aarogyamithra Review", status: "Active" },
-            { stage: "Amount Sanctioned", status: "Pending" },
-            { stage: "Patient Verification", status: "Pending" },
+            { stage: "Report Uploaded", status: "Completed", date: "2024-03-22" },
+            { stage: "AI Verification Completed", status: "Completed", date: "2024-03-22" },
+            { stage: "Doctor Review / Pre-Authorization", status: "Active", date: "2024-03-23" },
+            { stage: "Arogyadhatha Verified", status: "Pending" },
+            { stage: "Patient Admitted", status: "Pending" },
+            { stage: "Treatment in Progress", status: "Pending" },
+            { stage: "Discharge Summary Uploaded", status: "Pending" },
+            { stage: "Patient OTP & Selfie Verification", status: "Pending" },
+            { stage: "Claim Under Settlement", status: "Pending" },
+            { stage: "Claim Settled", status: "Pending" },
+            { stage: "Refund to Government (if any)", status: "Pending" },
+            { stage: "Case Closed", status: "Pending" },
         ]
     }
 ];
@@ -188,30 +201,45 @@ function GovIdCard({
     );
 }
 
-const ClaimTracker = ({ steps }: { steps: { stage: string, status: 'Completed' | 'Active' | 'Pending' }[] }) => {
+const ClaimTracker = ({ claim }: { claim: any }) => {
     return (
-        <div className="relative w-full overflow-x-auto pb-4">
-            <div className="flex items-start" style={{ minWidth: `${steps.length * 80}px` }}>
-                {steps.map((step, index) => (
-                    <React.Fragment key={step.stage}>
-                        <div className="flex flex-col items-center text-center z-10 w-20">
-                            <div className={cn(
-                                "w-10 h-10 rounded-full flex items-center justify-center border-2",
-                                step.status === 'Completed' && "bg-primary text-primary-foreground border-primary",
-                                step.status === 'Active' && "bg-blue-500 text-white border-blue-500",
-                                step.status === 'Pending' && "bg-muted border-dashed"
-                            )}>
-                                {step.status === 'Completed' ? <Check className="h-6 w-6" /> : <p className="font-bold text-sm">{index + 1}</p>}
-                                {step.status === 'Active' && <span className="absolute h-10 w-10 rounded-full animate-ping bg-blue-500 opacity-75"></span>}
-                            </div>
-                            <p className="text-xs font-semibold mt-2">{step.stage}</p>
+        <div className="space-y-4">
+            {claim.tracking.map((step: any, index: number) => (
+                 <div key={index} className="flex items-start gap-4">
+                     <div className="flex flex-col items-center">
+                        <div className={cn(
+                            "w-8 h-8 rounded-full flex items-center justify-center border-2",
+                            step.status === 'Completed' && "bg-primary text-primary-foreground border-primary",
+                            step.status === 'Active' && "bg-blue-500 text-white border-blue-500",
+                            step.status === 'Pending' && "bg-muted border-dashed"
+                        )}>
+                            {step.status === 'Completed' ? <Check className="h-5 w-5" /> : <p className="font-bold text-xs">{index + 1}</p>}
+                            {step.status === 'Active' && <span className="absolute h-8 w-8 rounded-full animate-ping bg-blue-500 opacity-75"></span>}
                         </div>
-                        {index < steps.length - 1 && (
-                            <div className="flex-1 h-1 mt-4" style={{ background: step.status === 'Completed' ? 'hsl(var(--primary))' : 'hsl(var(--border))' }} />
+                        {index < claim.tracking.length - 1 && (
+                            <div className={cn("w-0.5 flex-1", step.status === 'Completed' ? "bg-primary" : "bg-border")} />
                         )}
-                    </React.Fragment>
-                ))}
-            </div>
+                    </div>
+                    <div>
+                         <p className={cn("font-semibold", step.status === 'Active' && "text-blue-600", step.status === 'Completed' && "text-primary")}>{step.stage}</p>
+                        <p className="text-xs text-muted-foreground">{step.date || 'Pending'}</p>
+                    </div>
+                </div>
+            ))}
+
+            {claim.refundAmount > 0 && (
+                <div className="flex items-start gap-4">
+                    <div className="flex flex-col items-center">
+                         <div className="w-8 h-8 rounded-full flex items-center justify-center border-2 bg-green-100 text-green-700 border-green-300">
+                           <Banknote className="h-5 w-5"/>
+                        </div>
+                    </div>
+                     <div>
+                        <p className="font-semibold text-green-700">Refund to Government</p>
+                        <p className="text-xs text-muted-foreground">₹{claim.refundAmount.toLocaleString('en-IN')} returned to the government.</p>
+                    </div>
+                </div>
+            )}
         </div>
     );
 };
@@ -295,9 +323,9 @@ function VerificationDialog({ claim, children }: { claim: any, children: React.R
                                     <label className="cursor-pointer">
                                         <Camera className="mr-2 h-4 w-4"/>
                                         {selfie ? selfie.name : "Take Verification Selfie"}
+                                        <input type="file" accept="image/*" capture="user" className="hidden" onChange={(e) => setSelfie(e.target.files?.[0] || null)} />
                                     </label>
                                 </Button>
-                                <input type="file" accept="image/*" capture="user" className="hidden" onChange={(e) => setSelfie(e.target.files?.[0] || null)} />
                             </div>
                         </CardContent>
                     </Card>
@@ -408,38 +436,61 @@ export default function InsurancesPage() {
                     <CardDescription>A transparent log of all your past claims and their status.</CardDescription>
                 </CardHeader>
                 <CardContent className="space-y-6">
-                    {pastClaims.map((claim) => (
-                        <Card key={claim.id} className="p-4 border">
-                            <div className="space-y-2">
-                                <div className="flex justify-between items-start">
-                                    <div>
-                                        <p className="font-bold text-lg">{claim.procedure}</p>
-                                        <p className="text-sm text-muted-foreground">{claim.hospital}</p>
-                                        <p className="text-xs text-muted-foreground">{claim.claimDate}</p>
+                    {pastClaims.map((claim) => {
+                        const activeStep = claim.tracking.find(s => s.status === 'Active');
+                        const isArogyadhathaVerified = claim.tracking.find(s => s.stage === 'Arogyadhatha Verified' && s.status === 'Completed');
+                        
+                        return (
+                            <Card key={claim.id} className="p-4 border">
+                                <div className="space-y-2">
+                                    <div className="flex flex-col sm:flex-row justify-between sm:items-start">
+                                        <div>
+                                            <p className="font-bold text-lg">{claim.procedure}</p>
+                                            <p className="text-sm text-muted-foreground">{claim.hospital}</p>
+                                            <p className="text-xs text-muted-foreground">{format(new Date(claim.claimDate), "dd MMM, yyyy")}</p>
+                                        </div>
+                                        <Badge variant={claim.status === 'Claim Settled' ? 'default' : 'destructive'} className={cn('w-fit mt-2 sm:mt-0', claim.status === 'Claim Settled' && 'bg-green-100 text-green-800 border-green-200')}>
+                                            {claim.status}
+                                        </Badge>
                                     </div>
-                                    <Badge variant={claim.status === 'Closed & Verified' ? 'default' : 'destructive'} className={cn(claim.status === 'Closed & Verified' && 'bg-green-100 text-green-800')}>{claim.status}</Badge>
+                                    
+                                     {isArogyadhathaVerified && (
+                                        <div className="flex items-center gap-2 pt-2">
+                                            <Badge className="bg-green-100 text-green-800 border-green-200">
+                                                <ShieldCheck className="mr-1.5 h-3 w-3" /> Arogyadhatha Verified
+                                            </Badge>
+                                        </div>
+                                    )}
+
+                                    {claim.status === 'Claim Settled' && (
+                                         <div className="text-sm font-semibold pt-2">
+                                             <p>Claim Amount: <span className="font-bold text-primary">₹{claim.sanctionedAmount.toLocaleString('en-IN')}</span></p>
+                                         </div>
+                                    )}
+
                                 </div>
-                            </div>
-                            <Separator className="my-4" />
-                            <div>
-                                <h4 className="text-sm font-semibold mb-3">Claim Status Tracker</h4>
-                                <ClaimTracker steps={claim.tracking} />
-                            </div>
-                             <CardFooter className="p-0 pt-4 mt-4 border-t">
-                                <VerificationDialog claim={claim}>
-                                    <Button 
-                                        variant="outline" 
-                                        className="w-full border"
-                                    >
-                                        {claim.status === 'Closed & Verified' ? <FileText className="mr-2 h-4 w-4" /> : <CheckCircle className="mr-2 h-4 w-4" />}
-                                        {claim.status === 'Closed & Verified' ? 'View Final Bill' : 'View & Verify Bill'}
-                                    </Button>
-                                </VerificationDialog>
-                            </CardFooter>
-                        </Card>
-                    ))}
+                                <Separator className="my-4" />
+                                <div>
+                                    <h4 className="text-sm font-semibold mb-3">Claim Status Tracker</h4>
+                                    <ClaimTracker claim={claim} />
+                                </div>
+                                <CardFooter className="p-0 pt-4 mt-4 border-t">
+                                    <VerificationDialog claim={claim}>
+                                        <Button 
+                                            variant="outline" 
+                                            className="w-full border"
+                                        >
+                                            {claim.status === 'Claim Settled' ? <FileText className="mr-2 h-4 w-4" /> : <CheckCircle className="mr-2 h-4 w-4" />}
+                                            {claim.status === 'Claim Settled' ? 'View Final Bill' : 'View & Verify Bill'}
+                                        </Button>
+                                    </VerificationDialog>
+                                </CardFooter>
+                            </Card>
+                        )
+                    })}
                 </CardContent>
             </Card>
         </div>
     );
 }
+
