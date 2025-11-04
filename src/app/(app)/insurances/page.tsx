@@ -167,11 +167,47 @@ function GovIdCard({
     const { toast } = useToast();
     const [showId, setShowId] = useState(false);
     const [showPhoto, setShowPhoto] = useState(false);
+    const uploadInputRef = React.useRef<HTMLInputElement>(null);
 
-    const handleShare = () => {
-        navigator.clipboard.writeText(`${title}: ${idValue}`);
-        toast({ title: "Copied to Clipboard", description: `${title} copied.` });
+    const handleShare = async () => {
+        const shareData = {
+            title: `My ${title}`,
+            text: `Here is my ${title}: ${idValue}`,
+            url: window.location.href,
+        };
+        try {
+            if (navigator.share) {
+                await navigator.share(shareData);
+            } else {
+                throw new Error("Web Share API not supported");
+            }
+        } catch (error) {
+            navigator.clipboard.writeText(shareData.text);
+            toast({ title: "Copied to Clipboard", description: `${title} details copied.` });
+        }
     };
+
+    const handleDownload = () => {
+        const link = document.createElement('a');
+        link.href = frontImage;
+        link.download = `${title.replace(/ /g, '_')}_Front.png`;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        toast({ title: "Download Started", description: `Downloading ${title} card image.` });
+    };
+
+    const handleUploadClick = () => {
+        uploadInputRef.current?.click();
+    };
+
+    const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+        if (event.target.files && event.target.files[0]) {
+            toast({ title: "File Selected", description: `${event.target.files[0].name} is ready for upload.` });
+            // In a real app, you would proceed with the upload process here.
+        }
+    };
+
 
     const maskedId = `**** **** ${idValue.slice(-4)}`;
 
@@ -233,8 +269,9 @@ function GovIdCard({
                     </Button>
                 </Link>
                 <div className="grid grid-cols-3 gap-2 w-full">
-                    <Button variant="outline" className="border"><Download className="mr-2 h-4 w-4" /> Download</Button>
-                    <Button variant="outline" className="border"><Upload className="mr-2 h-4 w-4" /> Upload</Button>
+                    <Button variant="outline" className="border" onClick={handleDownload}><Download className="mr-2 h-4 w-4" /> Download</Button>
+                    <Button variant="outline" className="border" onClick={handleUploadClick}><Upload className="mr-2 h-4 w-4" /> Upload</Button>
+                    <input type="file" ref={uploadInputRef} onChange={handleFileChange} className="hidden" />
                     <Button variant="outline" onClick={handleShare} className="border"><Share2 className="mr-2 h-4 w-4" /> Share</Button>
                 </div>
             </CardFooter>
@@ -495,11 +532,46 @@ function VerificationDialog({ claim }: { claim: any }) {
 function PrivateInsuranceCard() {
     const { toast } = useToast();
     const data = insuranceData.star;
+    const uploadInputRef = React.useRef<HTMLInputElement>(null);
 
-    const handleShare = () => {
-        navigator.clipboard.writeText(`Insurance: ${data.name}, Policy ID: ${data.policyId}`);
-        toast({ title: "Copied to Clipboard", description: "Insurance details copied." });
+    const handleShare = async () => {
+        const shareData = {
+            title: `My ${data.name}`,
+            text: `Here is my insurance info: ${data.name}, Policy ID: ${data.policyId}`,
+            url: window.location.href,
+        };
+        try {
+            if (navigator.share) {
+                await navigator.share(shareData);
+            } else {
+                throw new Error("Web Share API not supported");
+            }
+        } catch (error) {
+            navigator.clipboard.writeText(shareData.text);
+            toast({ title: "Copied to Clipboard", description: "Insurance details copied." });
+        }
     };
+
+    const handleDownload = () => {
+        const link = document.createElement('a');
+        link.href = data.frontImage;
+        link.download = `${data.name.replace(/ /g, '_')}_Card.png`;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        toast({ title: "Download Started", description: `Downloading ${data.name} card image.` });
+    };
+
+    const handleUploadClick = () => {
+        uploadInputRef.current?.click();
+    };
+
+    const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+        if (event.target.files && event.target.files[0]) {
+            toast({ title: "File Selected", description: `${event.target.files[0].name} is ready for upload.` });
+        }
+    };
+
 
     return (
         <Card className="border-2 border-foreground shadow-md flex flex-col">
@@ -527,8 +599,9 @@ function PrivateInsuranceCard() {
                     </Button>
                 </Link>
                 <div className="grid grid-cols-3 gap-2 w-full">
-                    <Button variant="outline" className="border"><Download className="mr-2 h-4 w-4" /> Download</Button>
-                    <Button variant="outline" className="border"><Upload className="mr-2 h-4 w-4" /> Upload</Button>
+                    <Button variant="outline" className="border" onClick={handleDownload}><Download className="mr-2 h-4 w-4" /> Download</Button>
+                    <Button variant="outline" className="border" onClick={handleUploadClick}><Upload className="mr-2 h-4 w-4" /> Upload</Button>
+                    <input type="file" ref={uploadInputRef} onChange={handleFileChange} className="hidden" />
                     <Button variant="outline" onClick={handleShare} className="border"><Share2 className="mr-2 h-4 w-4" /> Share</Button>
                 </div>
             </CardFooter>
@@ -652,3 +725,4 @@ export default function InsurancesPage() {
         </Suspense>
     );
 }
+
