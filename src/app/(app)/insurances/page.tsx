@@ -1,5 +1,4 @@
 
-
 'use client';
 
 import React, { useState, useMemo, Suspense } from 'react';
@@ -648,5 +647,7 @@ export default function InsurancesPage() {
         <Suspense fallback={<div>Loading...</div>}>
             <InsurancesPageComponent />
         </Suspense>
-    )
+    );
 }
+
+    
