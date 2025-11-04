@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
-import { Sparkles, Loader2, CheckCircle, XCircle, Info, FileText, Upload, Phone, ShieldAlert, BookOpen, User, Calendar, Briefcase, Bot, Paperclip, Send, Hospital, Share2, Download, Eye, EyeOff, ShieldCheck, FileWarning, Camera } from "lucide-react";
+import { Sparkles, Loader2, CheckCircle, XCircle, Info, FileText, Upload, Phone, ShieldAlert, BookOpen, User, Calendar, Briefcase, Bot, Paperclip, Send, Hospital, Share2, Download, Eye, EyeOff, ShieldCheck, FileWarning, Camera, ArrowRight } from "lucide-react";
 import { preAuth, PreAuthOutput } from '@/ai/flows/ai-pre-auth';
 import { previousAppointments } from '@/lib/appointments-data';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
@@ -34,7 +34,7 @@ const insuranceData = {
         backImage: "https://picsum.photos/seed/star_back/400/250",
     },
     aarogyasri: {
-        name: "Dr. YSR Aarogyasri",
+        name: "Dr. NTR Aarogyasri Trust",
         uhid: "AARYS123456789",
         frontImage: "https://picsum.photos/seed/ysr_front/400/250",
         backImage: "https://picsum.photos/seed/ysr_back/400/250",
@@ -62,6 +62,13 @@ const pastClaims = [
             { item: "Pharmacy & Consumables", amount: 12000 },
             { item: "Diagnostic Tests (Blood, USG)", amount: 8000 },
             { item: "Post-op Care", amount: 5000 },
+        ],
+        tracking: [
+            { stage: "Claim Submitted", status: "Completed" },
+            { stage: "AI Review", status: "Completed" },
+            { stage: "Aarogyamithra Review", status: "Completed" },
+            { stage: "Amount Sanctioned", status: "Completed" },
+            { stage: "Patient Verification", status: "Completed" },
         ]
     },
     {
@@ -70,87 +77,23 @@ const pastClaims = [
         procedure: "Angioplasty",
         claimDate: "2024-03-22",
         sanctionedAmount: 125000,
-        status: "Pending Verification",
+        status: "Pending Approval",
         expenditure: [
             { item: "Stent & Balloon Cost", amount: 60000 },
             { item: "Cardiologist Fees", amount: 25000 },
             { item: "Cath Lab Charges", amount: 15000 },
             { item: "ICU Stay (2 days)", amount: 10000 },
             { item: "Pharmacy & Injections", amount: 15000 },
+        ],
+        tracking: [
+            { stage: "Claim Submitted", status: "Completed" },
+            { stage: "AI Review", status: "Completed" },
+            { stage: "Aarogyamithra Review", status: "Active" },
+            { stage: "Amount Sanctioned", status: "Pending" },
+            { stage: "Patient Verification", status: "Pending" },
         ]
     }
 ];
-
-function InsuranceCard({
-    title,
-    policyName,
-    policyId,
-    validity,
-    frontImage,
-    backImage,
-    children
-}: {
-    title: string,
-    policyName: string,
-    policyId: string,
-    validity?: string,
-    frontImage: string,
-    backImage: string,
-    children?: React.ReactNode
-}) {
-    const { toast } = useToast();
-    const handleShare = () => {
-        navigator.clipboard.writeText(`Insurance: ${title}\nPolicy: ${policyName}\nID: ${policyId}`);
-        toast({ title: "Copied to Clipboard", description: "Insurance details copied." });
-    };
-
-    return (
-        <Card className="border-2 border-foreground shadow-md">
-            <CardHeader>
-                <CardTitle>{title}</CardTitle>
-                <CardDescription>{policyName}</CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-4">
-                <div className="flex items-center justify-between p-3 rounded-lg bg-muted border">
-                    <div>
-                        <p className="text-sm font-semibold">Policy ID</p>
-                        <p className="font-bold text-lg">{policyId}</p>
-                    </div>
-                    {validity && (
-                        <div className="text-right">
-                            <p className="text-sm font-semibold">Validity</p>
-                            <p className="font-bold text-lg">{validity}</p>
-                        </div>
-                    )}
-                </div>
-                <div className="grid grid-cols-2 gap-4">
-                    <Dialog>
-                        <DialogTrigger asChild>
-                            <Image src={frontImage} alt={`${title} front`} width={200} height={125} data-ai-hint="insurance card front" className="rounded-lg cursor-pointer w-full" />
-                        </DialogTrigger>
-                        <DialogContent>
-                            <Image src={frontImage} alt={`${title} front`} width={600} height={375} data-ai-hint="insurance card front" className="rounded-lg w-full" />
-                        </DialogContent>
-                    </Dialog>
-                    <Dialog>
-                        <DialogTrigger asChild>
-                             <Image src={backImage} alt={`${title} back`} width={200} height={125} data-ai-hint="insurance card back" className="rounded-lg cursor-pointer w-full" />
-                        </DialogTrigger>
-                         <DialogContent>
-                            <Image src={backImage} alt={`${title} back`} width={600} height={375} data-ai-hint="insurance card back" className="rounded-lg w-full" />
-                        </DialogContent>
-                    </Dialog>
-                </div>
-                {children}
-            </CardContent>
-            <CardFooter className="grid grid-cols-3 gap-2">
-                <Button variant="outline" className="border"><Download className="mr-2 h-4 w-4" /> Download</Button>
-                <Button variant="outline" className="border"><Upload className="mr-2 h-4 w-4" /> Upload New</Button>
-                <Button variant="outline" onClick={handleShare} className="border"><Share2 className="mr-2 h-4 w-4" /> Share</Button>
-            </CardFooter>
-        </Card>
-    );
-}
 
 function GovIdCard({
     title,
@@ -238,6 +181,33 @@ function GovIdCard({
     );
 }
 
+const ClaimTracker = ({ steps }: { steps: { stage: string, status: 'Completed' | 'Active' | 'Pending' }[] }) => {
+    return (
+        <div className="flex items-center justify-between">
+            {steps.map((step, index) => (
+                <React.Fragment key={step.stage}>
+                    <div className="flex flex-col items-center">
+                        <div className={cn(
+                            "w-8 h-8 rounded-full flex items-center justify-center border-2",
+                            step.status === 'Completed' && "bg-primary text-primary-foreground border-primary",
+                            step.status === 'Active' && "bg-blue-500 text-white border-blue-500 animate-pulse",
+                            step.status === 'Pending' && "bg-muted border-dashed"
+                        )}>
+                            {step.status === 'Completed' ? <CheckCircle className="h-5 w-5" /> : <p className="font-bold">{index + 1}</p>}
+                        </div>
+                        <p className="text-xs text-center mt-1 font-semibold max-w-20">{step.stage}</p>
+                    </div>
+                    {index < steps.length - 1 && (
+                        <div className={cn(
+                            "flex-1 h-1 mx-2",
+                            step.status === 'Completed' ? "bg-primary" : "bg-muted"
+                        )} />
+                    )}
+                </React.Fragment>
+            ))}
+        </div>
+    );
+};
 
 function VerificationDialog({ claim, children }: { claim: any, children: React.ReactNode }) {
     const { toast } = useToast();
@@ -253,7 +223,6 @@ function VerificationDialog({ claim, children }: { claim: any, children: React.R
                 title: "Claim Verified & Closed",
                 description: `Claim ID ${claim.id} has been successfully verified and closed.`,
             });
-            // Here you'd close the dialog
         }, 2000);
     }
     
@@ -357,75 +326,106 @@ function VerificationDialog({ claim, children }: { claim: any, children: React.R
 }
 
 export default function InsurancesPage() {
-    const [editableAarogyasri, setEditableAarogyasri] = useState(insuranceData.aarogyasri);
-
     return (
-        <div className="space-y-6">
+        <div className="space-y-8">
             <div className="text-center">
-                <h1 className="text-3xl font-bold" style={{color: 'hsl(var(--primary))'}}>Insurances & Govt. IDs</h1>
-                <p className="text-muted-foreground mt-2">Manage your health IDs and insurance policies.</p>
+                <h1 className="text-3xl font-bold" style={{color: 'hsl(var(--primary))'}}>Insurance & Claims Hub</h1>
+                <p className="text-muted-foreground mt-2">Manage IDs, pre-authorize procedures, and track claims.</p>
             </div>
-            
-            <div className="grid md:grid-cols-2 gap-6 items-start">
-                <div className="space-y-6">
-                    <GovIdCard
-                        title="Dr. YSR Aarogyasri"
-                        idLabel="UHID Number"
-                        idValue={editableAarogyasri.uhid}
-                        frontImage={editableAarogyasri.frontImage}
-                        backImage={editableAarogyasri.backImage}
-                    />
 
-                    <InsuranceCard
-                        title="Star Health Insurance"
-                        policyName="Family Health Optima"
-                        policyId="P/12345/01/2023/000123"
-                        validity="Dec 2025"
-                        frontImage="https://picsum.photos/seed/star_front/400/250"
-                        backImage="https://picsum.photos/seed/star_back/400/250"
-                    />
-
-                    <GovIdCard
-                        title="ABHA ID Card"
-                        idLabel="ABHA Address"
-                        idValue="lokesh.chinta@abha"
-                        frontImage={insuranceData.abha.frontImage}
-                        backImage={insuranceData.abha.backImage}
-                    />
-
+            <Tabs defaultValue="dashboard" className="w-full">
+                <div className="border-2 border-foreground shadow-md rounded-lg p-1 bg-muted">
+                    <TabsList className="grid w-full grid-cols-3">
+                        <TabsTrigger value="dashboard">Dashboard</TabsTrigger>
+                        <TabsTrigger value="pre-auth">Start Pre-Authorization</TabsTrigger>
+                        <TabsTrigger value="claims">Your Claims</TabsTrigger>
+                    </TabsList>
                 </div>
-                 <div className="space-y-6">
-                    <Card className="border-2 border-foreground shadow-md">
-                        <CardHeader>
-                            <CardTitle>AI Pre-Authorization</CardTitle>
-                            <CardDescription>Get AI-powered necessity checks for cashless claims before hospital admission.</CardDescription>
-                        </CardHeader>
-                        <CardContent>
-                             <Link href="/pre-authorization" passHref>
-                                <Button className="w-full" style={{backgroundColor: 'hsl(var(--primary))'}}>
-                                    <Sparkles className="mr-2 h-4 w-4" /> Start New Pre-Auth
-                                </Button>
-                            </Link>
-                        </CardContent>
-                    </Card>
+                
+                <TabsContent value="dashboard" className="mt-6">
+                    <div className="grid md:grid-cols-2 gap-6 items-start">
+                        <div className="space-y-6">
+                             <GovIdCard
+                                title="Dr. NTR Aarogyasri Trust"
+                                idLabel="UHID Number"
+                                idValue={insuranceData.aarogyasri.uhid}
+                                frontImage={insuranceData.aarogyasri.frontImage}
+                                backImage={insuranceData.aarogyasri.backImage}
+                            />
+                            <GovIdCard
+                                title="ABHA ID Card"
+                                idLabel="ABHA Address"
+                                idValue="lokesh.chinta@abha"
+                                frontImage={insuranceData.abha.frontImage}
+                                backImage={insuranceData.abha.backImage}
+                            />
+                        </div>
+                        <div className="space-y-6">
+                             <Card className="border-2 border-foreground shadow-md">
+                                <CardHeader>
+                                    <CardTitle>Private Health Insurance</CardTitle>
+                                </CardHeader>
+                                <CardContent>
+                                    <p className="text-sm text-muted-foreground">Add your private health insurance for seamless cashless claims.</p>
+                                </CardContent>
+                                <CardFooter>
+                                    <Button variant="outline" className="w-full border">
+                                        <Upload className="mr-2 h-4 w-4" /> Add Insurance Policy
+                                    </Button>
+                                </CardFooter>
+                            </Card>
+                        </div>
+                    </div>
+                </TabsContent>
 
+                <TabsContent value="pre-auth" className="mt-6">
+                    <Link href="/pre-authorization">
+                        <Card className="border-2 border-foreground shadow-md hover:shadow-lg transition-shadow cursor-pointer">
+                            <CardHeader>
+                                <CardTitle className="flex items-center gap-2" style={{color: 'hsl(var(--primary))'}}>
+                                    <Sparkles /> AI-Powered Pre-Authorization
+                                </CardTitle>
+                                <CardDescription>
+                                    Get a medical necessity check for any surgery. Works for both Aarogyasri and private insurance cashless claims.
+                                </CardDescription>
+                            </CardHeader>
+                            <CardContent>
+                                <p className="text-sm text-muted-foreground">
+                                    Click here to start a new request. You can either select a health problem from your history or upload new documents for analysis. The AI will review the data and provide a justification report.
+                                </p>
+                            </CardContent>
+                            <CardFooter>
+                                 <Button className="w-full" style={{backgroundColor: 'hsl(var(--primary))'}}>
+                                    Start New Pre-Auth Request <ArrowRight className="ml-2 h-4 w-4" />
+                                </Button>
+                            </CardFooter>
+                        </Card>
+                    </Link>
+                </TabsContent>
+
+                <TabsContent value="claims" className="mt-6">
                     <Card className="border-2 border-foreground shadow-md">
                         <CardHeader>
-                            <CardTitle>Your Aarogyasri Claim History</CardTitle>
-                            <CardDescription>A transparent log of all your past claims.</CardDescription>
+                            <CardTitle>Your Claim History</CardTitle>
+                            <CardDescription>A transparent log of all your past claims and their status.</CardDescription>
                         </CardHeader>
-                        <CardContent className="space-y-3">
+                        <CardContent className="space-y-6">
                             {pastClaims.map((claim) => (
                                 <Card key={claim.id} className="p-4 border">
-                                    <div className="flex justify-between items-start">
-                                        <div className="space-y-1">
-                                            <p className="font-bold">{claim.procedure}</p>
-                                            <p className="text-sm text-muted-foreground">{claim.hospital}</p>
-                                            <p className="text-xs text-muted-foreground">{claim.claimDate}</p>
+                                    <div className="space-y-2">
+                                        <div className="flex justify-between items-start">
+                                            <p className="font-bold text-lg">{claim.procedure}</p>
+                                            <Badge variant={claim.status === 'Closed & Verified' ? 'default' : 'destructive'} className={cn(claim.status === 'Closed & Verified' && 'bg-green-100 text-green-800')}>{claim.status}</Badge>
                                         </div>
-                                        <Badge variant={claim.status === 'Closed & Verified' ? 'default' : 'destructive'} className={cn(claim.status === 'Closed & Verified' && 'bg-green-100 text-green-800')}>{claim.status}</Badge>
+                                        <p className="text-sm text-muted-foreground">{claim.hospital}</p>
+                                        <p className="text-sm">Claim Amount: <span className="font-bold">₹{claim.sanctionedAmount.toLocaleString('en-IN')}</span></p>
                                     </div>
-                                    <CardFooter className="p-0 pt-4 mt-2 border-t">
+                                    <Separator className="my-4" />
+                                    <div>
+                                        <h4 className="text-sm font-semibold mb-2">Claim Status Tracker</h4>
+                                        <ClaimTracker steps={claim.tracking} />
+                                    </div>
+                                    <CardFooter className="p-0 pt-4 mt-4 border-t">
                                         <VerificationDialog claim={claim}>
                                             <Button 
                                                 variant="outline" 
@@ -433,7 +433,7 @@ export default function InsurancesPage() {
                                                 disabled={claim.status === 'Closed & Verified'}
                                             >
                                                 {claim.status === 'Closed & Verified' ? <CheckCircle className="mr-2 h-4 w-4" /> : <FileText className="mr-2 h-4 w-4" />}
-                                                {claim.status === 'Closed & Verified' ? 'Verified' : 'View & Verify Bill'}
+                                                {claim.status === 'Closed & Verified' ? 'View Final Bill' : 'View & Verify Bill'}
                                             </Button>
                                         </VerificationDialog>
                                     </CardFooter>
@@ -441,8 +441,8 @@ export default function InsurancesPage() {
                             ))}
                         </CardContent>
                     </Card>
-                 </div>
-            </div>
+                </TabsContent>
+            </Tabs>
         </div>
     );
 }
