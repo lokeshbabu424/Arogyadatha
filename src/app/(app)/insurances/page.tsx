@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
-import { Sparkles, Loader2, CheckCircle, XCircle, Info, FileText, Upload, Phone, ShieldAlert, BookOpen, User, Calendar, Briefcase, Bot, Paperclip, Send, Hospital, Share2, Download, Eye, EyeOff, ShieldCheck, FileWarning, Camera, ArrowRight, Check, Wallet, Banknote, Gift, MessageSquare, View, ChevronDown } from "lucide-react";
+import { Sparkles, Loader2, CheckCircle, XCircle, Info, FileText, Upload, Phone, ShieldAlert, BookOpen, User, Calendar, Briefcase, Bot, Paperclip, Send, Hospital, Share2, Download, Eye, EyeOff, ShieldCheck, FileWarning, Camera, ArrowRight, Check, Wallet, Banknote, Gift, MessageSquare, View, ChevronDown, Star } from "lucide-react";
 import { preAuth, PreAuthOutput } from '@/ai/flows/ai-pre-auth';
 import { previousAppointments } from '@/lib/appointments-data';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
@@ -51,7 +51,7 @@ const insuranceData = {
     }
 };
 
-const pastClaims = [
+const pastAarogyasriClaims = [
     {
         id: "ARS-2025-00487",
         hospital: "Sunrise Multispeciality, Vijayawada",
@@ -62,9 +62,9 @@ const pastClaims = [
         refundAmount: 10000,
         status: "Claim Settled",
         expenditure: [
-            { item: "Room Rent (General Ward)", amount: 5000, details: "2 days stay in General Ward at ₹2500/day." },
-            { item: "Surgeon Fees", amount: 15000, details: "Dr. Ashok's fee for Appendectomy surgery." },
-            { item: "Anesthetist Fees", amount: 5000, details: "Anesthesia administration for the procedure." },
+            { item: "Room Rent (General Ward)", amount: 5000, details: {days: 2, costPerDay: 2500, note: "2 days stay in General Ward at ₹2500/day."} },
+            { item: "Surgeon Fees", amount: 15000, details: { doctor: "Dr. Ashok", note: "Dr. Ashok's fee for Appendectomy surgery." } },
+            { item: "Anesthetist Fees", amount: 5000, details: { doctor: "Dr. Priya", note: "Anesthesia administration for the procedure." } },
             { item: "Pharmacy & Consumables", amount: 8000, details: [ { med: 'IV Fluids', cost: 1000 }, { med: 'Antibiotics', cost: 3000 }, { med: 'Painkillers', cost: 1500 }, { med: 'Surgical Supplies', cost: 2500 } ] },
             { item: "Diagnostic Tests (Blood, USG)", amount: 7000, details: [ { test: 'Complete Blood Count', result: 'Normal', bill: 500 }, { test: 'Ultrasound Abdomen', result: 'Shows inflamed appendix', bill: 1500 }, { test: 'Post-op Blood Test', result: 'Normal', bill: 500 } ] },
         ],
@@ -84,7 +84,7 @@ const pastClaims = [
         ]
     },
     {
-        id: "CLAIM-1701234567",
+        id: "ARS-2024-00132",
         hospital: "Care Hospital, Guntur",
         procedure: "Angioplasty",
         claimDate: "2024-03-22",
@@ -97,18 +97,55 @@ const pastClaims = [
             { stage: "Report Uploaded", status: "Completed", date: "2024-03-22", details: "Hospital has uploaded medical reports for Angioplasty." },
             { stage: "AI Verification Completed", status: "Completed", date: "2024-03-22", details: "Arogyadhatha AI has flagged the reports for manual review due to missing diagnostic details." },
             { stage: "Doctor Review / Pre-Authorization", status: "Active", date: "2024-03-23", details: "Your case is under review by Aarogyasri doctors to confirm necessity." },
-            { stage: "Arogyadhatha Verified", status: "Pending", details: "Pending doctor review." },
-            { stage: "Patient Admitted", status: "Pending", details: "Pending pre-authorization." },
-            { stage: "Treatment in Progress", status: "Pending", details: "Pending admission." },
-            { stage: "Discharge Summary Uploaded", status: "Pending", details: "Pending treatment completion." },
-            { stage: "Patient OTP & Selfie Verification", status: "Pending", details: "Pending discharge." },
-            { stage: "Claim Under Settlement", status: "Pending", details: "Pending patient verification." },
-            { stage: "Claim Settled", status: "Pending", details: "Pending settlement process." },
-            { stage: "Refund to Government (if any)", status: "Pending", details: "Claim not yet settled." },
-            { stage: "Case Closed", status: "Pending", details: "Claim not yet settled." },
+            { stage: "Arogyadhatha Verified", status: "Pending", date: null, details: "Pending doctor review." },
+            { stage: "Patient Admitted", status: "Pending", date: null, details: "Pending pre-authorization." },
+            { stage: "Treatment in Progress", status: "Pending", date: null, details: "Pending admission." },
+            { stage: "Discharge Summary Uploaded", status: "Pending", date: null, details: "Pending treatment completion." },
+            { stage: "Patient OTP & Selfie Verification", status: "Pending", date: null, details: "Pending discharge." },
+            { stage: "Claim Under Settlement", status: "Pending", date: null, details: "Pending patient verification." },
+            { stage: "Claim Settled", status: "Pending", date: null, details: "Pending settlement process." },
+            { stage: "Refund to Government (if any)", status: "Pending", date: null, details: "Claim not yet settled." },
+            { stage: "Case Closed", status: "Pending", date: null, details: "Claim not yet settled." },
         ]
     }
 ];
+
+const pastStarClaims = [
+  {
+    id: "STAR-2023-98765",
+    hospital: "KIMS Hospital, Secunderabad",
+    procedure: "Cataract Surgery",
+    claimDate: "2023-10-15",
+    claimAmount: 45000,
+    approvedAmount: 40000,
+    status: "Claim Settled",
+    tracking: [
+        { stage: "Documents Submitted", date: "2023-10-10", status: "Completed", details: "Pre-authorization request and medical documents submitted." },
+        { stage: "Initial Review", date: "2023-10-11", status: "Completed", details: "Claim documents verified by Star Health team." },
+        { stage: "Pre-authorization Approved", date: "2023-10-12", status: "Completed", details: "Cashless treatment for ₹40,000 approved." },
+        { stage: "Treatment Completed", date: "2023-10-15", status: "Completed", details: "Cataract surgery successfully performed." },
+        { stage: "Final Bill Submitted", date: "2023-10-16", status: "Completed", details: "Hospital submitted final bill of ₹45,000." },
+        { stage: "Claim Settled", date: "2023-10-20", status: "Completed", details: "Approved amount of ₹40,000 paid to hospital. Patient paid non-admissible charges of ₹5,000." },
+    ]
+  },
+  {
+    id: "STAR-2024-12345",
+    hospital: "Continental Hospitals, Gachibowli",
+    procedure: "ACL Reconstruction",
+    claimDate: "2024-04-05",
+    claimAmount: 180000,
+    approvedAmount: 0,
+    status: "Query Raised",
+    tracking: [
+        { stage: "Documents Submitted", date: "2024-04-01", status: "Completed", details: "Pre-authorization request and MRI reports submitted." },
+        { stage: "Initial Review", date: "2024-04-02", status: "Active", details: "Claim is under review." },
+        { stage: "Query Raised", date: "2024-04-03", status: "Active", details: "Query raised: 'Please submit detailed physiotherapy records prior to the injury.' Awaiting response from hospital." },
+        { stage: "Pre-authorization Approved", date: null, status: "Pending", details: "" },
+        { stage: "Claim Settled", date: null, status: "Pending", details: "" },
+    ]
+  }
+];
+
 
 function GovIdCard({
     title,
@@ -203,7 +240,7 @@ function GovIdCard({
     );
 }
 
-const ClaimTracker = ({ claim }: { claim: any }) => {
+const ClaimTracker = ({ claim, color = 'primary' }: { claim: any, color?: string }) => {
     return (
         <div className="space-y-4">
             {claim.tracking.map((step: any, index: number) => (
@@ -212,19 +249,21 @@ const ClaimTracker = ({ claim }: { claim: any }) => {
                         <div className={cn(
                             "w-8 h-8 rounded-full flex items-center justify-center border-2",
                             step.status === 'Completed' && "bg-primary text-primary-foreground border-primary",
-                            step.status === 'Active' && "bg-blue-500 text-white border-blue-500",
+                            step.status === 'Active' && `bg-${color}-500 text-white border-${color}-500`,
                             step.status === 'Pending' && "bg-muted border-dashed"
-                        )}>
-                            {step.status === 'Completed' ? <Check className="h-5 w-5" /> : <p className="font-bold text-xs">{index + 1}</p>}
-                            {step.status === 'Active' && <span className="absolute h-8 w-8 rounded-full animate-ping bg-blue-500 opacity-75"></span>}
+                        )} style={{
+                           ...(step.status === 'Completed' && { backgroundColor: `hsl(var(--${color}))`, borderColor: `hsl(var(--${color}))` }),
+                           ...(step.status === 'Active' && { backgroundColor: `hsl(var(--${color}))`, borderColor: `hsl(var(--${color}))`, animation: 'pulse 2s infinite' })
+                        }}>
+                            {step.status === 'Completed' ? <Check className="h-5 w-5" /> : <p className={cn("font-bold text-xs", step.status === 'Active' && 'text-white')}>{index + 1}</p>}
                         </div>
                         {index < claim.tracking.length - 1 && (
-                            <div className={cn("w-0.5 flex-1", step.status === 'Completed' ? "bg-primary" : "bg-border")} />
+                            <div className={cn("w-0.5 flex-1", step.status === 'Completed' ? "bg-primary" : "bg-border")} style={{ backgroundColor: step.status === 'Completed' ? `hsl(var(--${color}))` : undefined }} />
                         )}
                     </div>
                     <div className="flex-1 pb-4">
                         <div className="flex justify-between items-center">
-                             <p className={cn("font-semibold", step.status === 'Active' && "text-blue-600", step.status === 'Completed' && "text-primary")}>{step.stage}</p>
+                             <p className={cn("font-semibold", step.status === 'Active' && `text-${color}-600`, step.status === 'Completed' && `text-${color}`)} style={{ color: (step.status === 'Active' || step.status === 'Completed') ? `hsl(var(--${color}))` : '' }}>{step.stage}</p>
                              {step.details && (
                                 <Dialog>
                                     <DialogTrigger asChild>
@@ -262,10 +301,64 @@ const ClaimTracker = ({ claim }: { claim: any }) => {
 };
 
 function ExpenditureDetailDialog({ item }: { item: any }) {
+    
+    const renderDetails = () => {
+        if (typeof item.details === 'string' || item.details.note) {
+            return <p>{item.details.note || item.details}</p>;
+        }
+
+        if (Array.isArray(item.details) && item.details[0]?.med) { // Pharmacy
+            return (
+                <Table>
+                    <TableHeader>
+                        <TableRow>
+                            <TableHead>Medicine/Consumable</TableHead>
+                            <TableHead className="text-right">Cost</TableHead>
+                        </TableRow>
+                    </TableHeader>
+                    <TableBody>
+                        {item.details.map((d: any, i: number) => (
+                            <TableRow key={i}>
+                                <TableCell>{d.med}</TableCell>
+                                <TableCell className="text-right">₹{d.cost.toLocaleString('en-IN')}</TableCell>
+                            </TableRow>
+                        ))}
+                    </TableBody>
+                </Table>
+            );
+        }
+
+        if (Array.isArray(item.details) && item.details[0]?.test) { // Diagnostics
+            return (
+                 <Table>
+                    <TableHeader>
+                        <TableRow>
+                            <TableHead>Test Name</TableHead>
+                            <TableHead>Result</TableHead>
+                            <TableHead className="text-right">Bill</TableHead>
+                        </TableRow>
+                    </TableHeader>
+                    <TableBody>
+                        {item.details.map((d: any, i: number) => (
+                            <TableRow key={i}>
+                                <TableCell>{d.test}</TableCell>
+                                <TableCell><Badge variant="outline">{d.result}</Badge></TableCell>
+                                <TableCell className="text-right">₹{d.bill.toLocaleString('en-IN')}</TableCell>
+                            </TableRow>
+                        ))}
+                    </TableBody>
+                </Table>
+            );
+        }
+
+        return <p>Details not available in the expected format.</p>;
+    }
+
+
     return (
         <Dialog>
             <DialogTrigger asChild>
-                <button className="w-full text-left text-blue-600 hover:bg-blue-50 p-2 rounded-lg transition-colors">
+                <button className="w-full text-left text-blue-600 hover:bg-blue-50 dark:hover:bg-blue-900/20 p-2 rounded-lg transition-colors">
                     <div className="flex justify-between font-semibold">
                         <span>{item.item}</span>
                         <span>₹{item.amount.toLocaleString('en-IN')}</span>
@@ -277,52 +370,14 @@ function ExpenditureDetailDialog({ item }: { item: any }) {
                     <DialogTitle>Expenditure Details: {item.item}</DialogTitle>
                 </DialogHeader>
                 <div className="py-4">
-                    {typeof item.details === 'string' && <p>{item.details}</p>}
-                    {Array.isArray(item.details) && item.details[0]?.med && (
-                        <Table>
-                            <TableHeader>
-                                <TableRow>
-                                    <TableHead>Medicine/Consumable</TableHead>
-                                    <TableHead className="text-right">Cost</TableHead>
-                                </TableRow>
-                            </TableHeader>
-                            <TableBody>
-                                {item.details.map((d: any, i: number) => (
-                                    <TableRow key={i}>
-                                        <TableCell>{d.med}</TableCell>
-                                        <TableCell className="text-right">₹{d.cost.toLocaleString('en-IN')}</TableCell>
-                                    </TableRow>
-                                ))}
-                            </TableBody>
-                        </Table>
-                    )}
-                     {Array.isArray(item.details) && item.details[0]?.test && (
-                        <Table>
-                            <TableHeader>
-                                <TableRow>
-                                    <TableHead>Test Name</TableHead>
-                                    <TableHead>Result</TableHead>
-                                    <TableHead className="text-right">Bill</TableHead>
-                                </TableRow>
-                            </TableHeader>
-                            <TableBody>
-                                {item.details.map((d: any, i: number) => (
-                                    <TableRow key={i}>
-                                        <TableCell>{d.test}</TableCell>
-                                        <TableCell><Badge variant="outline">{d.result}</Badge></TableCell>
-                                        <TableCell className="text-right">₹{d.bill.toLocaleString('en-IN')}</TableCell>
-                                    </TableRow>
-                                ))}
-                            </TableBody>
-                        </Table>
-                    )}
+                    {renderDetails()}
                 </div>
             </DialogContent>
         </Dialog>
     )
 }
 
-function VerificationDialog({ claim, children }: { claim: any, children: React.ReactNode }) {
+function VerificationDialog({ claim }: { claim: any }) {
     const { toast } = useToast();
     const [otp, setOtp] = useState('');
     const [selfie, setSelfie] = useState<File | null>(null);
@@ -344,7 +399,15 @@ function VerificationDialog({ claim, children }: { claim: any, children: React.R
 
     return (
         <Dialog>
-            <DialogTrigger asChild>{children}</DialogTrigger>
+            <DialogTrigger asChild>
+                <Button 
+                    variant="outline" 
+                    className="w-full border"
+                >
+                    {claim.status === 'Claim Settled' ? <FileText className="mr-2 h-4 w-4" /> : <CheckCircle className="mr-2 h-4 w-4" />}
+                    {claim.status === 'Claim Settled' ? 'View Final Bill' : 'View & Verify Bill'}
+                </Button>
+            </DialogTrigger>
             <DialogContent className="sm:max-w-lg border">
                 <DialogHeader>
                     <DialogTitle>Verify Final Bill for Claim: {claim.id}</DialogTitle>
@@ -439,7 +502,7 @@ function PrivateInsuranceCard() {
     return (
         <Card className="border-2 border-foreground shadow-md flex flex-col">
             <CardHeader>
-                <CardTitle className="flex items-center gap-2"><User className="h-6 w-6 text-primary" /> {data.name}</CardTitle>
+                <CardTitle className="flex items-center gap-2"><Star className="h-6 w-6 text-yellow-500 fill-yellow-400" /> {data.name}</CardTitle>
             </CardHeader>
             <CardContent className="space-y-4 flex-grow">
                 <div className="p-3 rounded-lg bg-muted border">
@@ -497,66 +560,74 @@ function InsurancesPageComponent() {
                 <PrivateInsuranceCard />
             </div>
 
-            <Card className="border-2 border-foreground shadow-md">
-                <CardHeader>
-                    <CardTitle>Your Aarogyasri Claim History</CardTitle>
-                    <CardDescription>A transparent log of all your past claims and their status.</CardDescription>
-                </CardHeader>
-                <CardContent className="space-y-6">
-                    {pastClaims.map((claim) => {
-                        const isArogyadhathaVerified = claim.tracking.find(s => s.stage === 'Arogyadhatha Verified' && s.status === 'Completed');
-                        
-                        return (
-                             <Collapsible key={claim.id} className="border-2 rounded-lg">
-                                <CollapsibleTrigger className="w-full p-4 flex items-center justify-between hover:bg-muted/50">
-                                    <div className="text-left flex-1 min-w-0">
-                                        <p className="font-bold text-lg truncate">{claim.procedure}</p>
-                                        <p className="text-sm text-muted-foreground truncate">{claim.hospital}</p>
-                                        <p className="text-xs text-muted-foreground">{format(new Date(claim.claimDate), "dd MMM, yyyy")}</p>
+            <Separator />
+            
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+                 <div className="space-y-4">
+                    <h2 className="text-xl font-bold text-center lg:text-left">Your Aarogyasri Claim History</h2>
+                     {pastAarogyasriClaims.map((claim) => (
+                        <Collapsible key={claim.id} className="border-2 rounded-lg bg-background">
+                            <CollapsibleTrigger className="w-full p-4 flex items-center justify-between hover:bg-muted/50 text-left">
+                                <div className="flex-1 min-w-0">
+                                    <p className="font-bold text-lg truncate">{claim.procedure}</p>
+                                    <p className="text-sm text-muted-foreground truncate">{claim.hospital}</p>
+                                    <p className="text-xs text-muted-foreground">{format(new Date(claim.claimDate), "dd MMM, yyyy")}</p>
+                                </div>
+                                <div className="flex flex-col items-end gap-2 ml-4">
+                                    <Badge variant={claim.status === 'Claim Settled' ? 'default' : 'destructive'} className={cn('w-fit', claim.status === 'Claim Settled' && 'bg-green-100 text-green-800 border-green-200')}>
+                                        {claim.status}
+                                    </Badge>
+                                    <ChevronDown className="h-5 w-5 transition-transform duration-200 group-data-[state=open]:-rotate-180" />
+                                </div>
+                            </CollapsibleTrigger>
+                            <CollapsibleContent className="px-4 pb-4">
+                                <div className="space-y-4 pt-4 border-t">
+                                    <div>
+                                        <h4 className="text-sm font-semibold mb-3">Claim Status Tracker</h4>
+                                        <ClaimTracker claim={claim} color="primary" />
                                     </div>
-                                    <div className="flex flex-col items-end gap-2 ml-4">
-                                        <Badge variant={claim.status === 'Claim Settled' ? 'default' : 'destructive'} className={cn('w-fit', claim.status === 'Claim Settled' && 'bg-green-100 text-green-800 border-green-200')}>
-                                            {claim.status}
-                                        </Badge>
-                                        <ChevronDown className="h-5 w-5 transition-transform duration-200 group-data-[state=open]:-rotate-180" />
+                                    <div className="p-0 pt-4 mt-4 border-t">
+                                        <VerificationDialog claim={claim} />
                                     </div>
-                                </CollapsibleTrigger>
-                                <CollapsibleContent className="px-4 pb-4">
-                                    <div className="space-y-4 pt-4 border-t">
-                                        {isArogyadhathaVerified && (
-                                            <div className="flex items-center gap-2">
-                                                <Badge className="bg-green-100 text-green-800 border-green-200">
-                                                    <ShieldCheck className="mr-1.5 h-3 w-3" /> Arogyadhatha Verified
-                                                </Badge>
-                                            </div>
-                                        )}
-                                        {claim.status === 'Claim Settled' && (
-                                             <div className="text-sm font-semibold">
-                                                 <p>Claim Amount: <span className="font-bold text-primary">₹{claim.sanctionedAmount.toLocaleString('en-IN')}</span></p>
-                                             </div>
-                                        )}
-                                        <div>
-                                            <h4 className="text-sm font-semibold mb-3">Claim Status Tracker</h4>
-                                            <ClaimTracker claim={claim} />
-                                        </div>
-                                        <div className="p-0 pt-4 mt-4 border-t">
-                                            <VerificationDialog claim={claim}>
-                                                <Button 
-                                                    variant="outline" 
-                                                    className="w-full border"
-                                                >
-                                                    {claim.status === 'Claim Settled' ? <FileText className="mr-2 h-4 w-4" /> : <CheckCircle className="mr-2 h-4 w-4" />}
-                                                    {claim.status === 'Claim Settled' ? 'View Final Bill' : 'View & Verify Bill'}
-                                                </Button>
-                                            </VerificationDialog>
-                                        </div>
+                                </div>
+                            </CollapsibleContent>
+                        </Collapsible>
+                    ))}
+                 </div>
+                 <div className="space-y-4">
+                    <h2 className="text-xl font-bold text-center lg:text-left">Star Health Insurance Claims</h2>
+                     {pastStarClaims.map((claim) => (
+                        <Collapsible key={claim.id} className="border-2 rounded-lg bg-background">
+                            <CollapsibleTrigger className="w-full p-4 flex items-center justify-between hover:bg-muted/50 text-left">
+                                <div className="flex-1 min-w-0">
+                                    <p className="font-bold text-lg truncate">{claim.procedure}</p>
+                                    <p className="text-sm text-muted-foreground truncate">{claim.hospital}</p>
+                                    <p className="text-xs text-muted-foreground">{format(new Date(claim.claimDate), "dd MMM, yyyy")}</p>
+                                </div>
+                                <div className="flex flex-col items-end gap-2 ml-4">
+                                     <Badge variant={claim.status === 'Claim Settled' ? 'default' : 'destructive'} className={cn('w-fit', claim.status === 'Claim Settled' ? 'bg-yellow-100 text-yellow-800 border-yellow-200' : 'bg-orange-100 text-orange-800 border-orange-200')}>
+                                        {claim.status}
+                                    </Badge>
+                                    <ChevronDown className="h-5 w-5 transition-transform duration-200 group-data-[state=open]:-rotate-180" />
+                                </div>
+                            </CollapsibleTrigger>
+                            <CollapsibleContent className="px-4 pb-4">
+                                <div className="space-y-4 pt-4 border-t">
+                                    <div>
+                                        <h4 className="text-sm font-semibold mb-3">Claim Status Tracker</h4>
+                                        <ClaimTracker claim={claim} color="yellow" />
                                     </div>
-                                </CollapsibleContent>
-                            </Collapsible>
-                        )
-                    })}
-                </CardContent>
-            </Card>
+                                     <div className="p-0 pt-4 mt-4 border-t">
+                                         <Button variant="outline" className="w-full border">
+                                            <FileText className="mr-2 h-4 w-4" /> View Documents
+                                        </Button>
+                                    </div>
+                                </div>
+                            </CollapsibleContent>
+                        </Collapsible>
+                    ))}
+                 </div>
+            </div>
         </div>
     );
 }
