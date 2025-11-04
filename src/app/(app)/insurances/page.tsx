@@ -1,3 +1,4 @@
+
 'use client';
 
 import React, { useState, useMemo, Suspense } from 'react';
@@ -20,6 +21,8 @@ import { useToast } from '@/hooks/use-toast';
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { Textarea } from '@/components/ui/textarea';
 import { Table, TableHeader, TableRow, TableHead, TableBody, TableCell } from '@/components/ui/table';
+import { Badge } from "@/components/ui/badge";
+import { cn } from "@/lib/utils";
 
 const insuranceData = {
     star: {
@@ -443,4 +446,3 @@ export default function InsurancesPage() {
         </div>
     );
 }
-
