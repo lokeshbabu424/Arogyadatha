@@ -1,4 +1,5 @@
 
+
 'use client';
 
 import React, { useState, useMemo, Suspense } from 'react';
@@ -8,7 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
-import { Sparkles, Loader2, CheckCircle, XCircle, Info, FileText, Upload, Phone, ShieldAlert, BookOpen, User, Calendar, Briefcase, Bot, Paperclip, Send, Hospital, Share2, Download, Eye, EyeOff, ShieldCheck, FileWarning, Camera, ArrowRight, Check, Wallet, Banknote, Gift, MessageSquare, View } from "lucide-react";
+import { Sparkles, Loader2, CheckCircle, XCircle, Info, FileText, Upload, Phone, ShieldAlert, BookOpen, User, Calendar, Briefcase, Bot, Paperclip, Send, Hospital, Share2, Download, Eye, EyeOff, ShieldCheck, FileWarning, Camera, ArrowRight, Check, Wallet, Banknote, Gift, MessageSquare, View, ChevronDown } from "lucide-react";
 import { preAuth, PreAuthOutput } from '@/ai/flows/ai-pre-auth';
 import { previousAppointments } from '@/lib/appointments-data';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
@@ -24,6 +25,7 @@ import { Table, TableHeader, TableRow, TableHead, TableBody, TableCell } from '@
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 import { format } from "date-fns";
+import { Collapsible, CollapsibleTrigger, CollapsibleContent } from '@/components/ui/collapsible';
 
 
 const insuranceData = {
@@ -60,11 +62,11 @@ const pastClaims = [
         refundAmount: 10000,
         status: "Claim Settled",
         expenditure: [
-            { item: "Room Rent (General Ward)", amount: 5000 },
-            { item: "Surgeon Fees", amount: 15000 },
-            { item: "Anesthetist Fees", amount: 5000 },
-            { item: "Pharmacy & Consumables", amount: 8000 },
-            { item: "Diagnostic Tests (Blood, USG)", amount: 7000 },
+            { item: "Room Rent (General Ward)", amount: 5000, details: "2 days stay in General Ward at ₹2500/day." },
+            { item: "Surgeon Fees", amount: 15000, details: "Dr. Ashok's fee for Appendectomy surgery." },
+            { item: "Anesthetist Fees", amount: 5000, details: "Anesthesia administration for the procedure." },
+            { item: "Pharmacy & Consumables", amount: 8000, details: [ { med: 'IV Fluids', cost: 1000 }, { med: 'Antibiotics', cost: 3000 }, { med: 'Painkillers', cost: 1500 }, { med: 'Surgical Supplies', cost: 2500 } ] },
+            { item: "Diagnostic Tests (Blood, USG)", amount: 7000, details: [ { test: 'Complete Blood Count', result: 'Normal', bill: 500 }, { test: 'Ultrasound Abdomen', result: 'Shows inflamed appendix', bill: 1500 }, { test: 'Post-op Blood Test', result: 'Normal', bill: 500 } ] },
         ],
         tracking: [
             { stage: "Report Uploaded", status: "Completed", date: "2023-11-02", details: "Hospital has uploaded your medical reports and treatment details for Appendectomy." },
@@ -96,14 +98,14 @@ const pastClaims = [
             { stage: "AI Verification Completed", status: "Completed", date: "2024-03-22", details: "Arogyadhatha AI has flagged the reports for manual review due to missing diagnostic details." },
             { stage: "Doctor Review / Pre-Authorization", status: "Active", date: "2024-03-23", details: "Your case is under review by Aarogyasri doctors to confirm necessity." },
             { stage: "Arogyadhatha Verified", status: "Pending", details: "Pending doctor review." },
-            { stage: "Patient Admitted", status: "Pending" },
-            { stage: "Treatment in Progress", status: "Pending" },
-            { stage: "Discharge Summary Uploaded", status: "Pending" },
-            { stage: "Patient OTP & Selfie Verification", status: "Pending" },
-            { stage: "Claim Under Settlement", status: "Pending" },
-            { stage: "Claim Settled", status: "Pending" },
-            { stage: "Refund to Government (if any)", status: "Pending" },
-            { stage: "Case Closed", status: "Pending" },
+            { stage: "Patient Admitted", status: "Pending", details: "Pending pre-authorization." },
+            { stage: "Treatment in Progress", status: "Pending", details: "Pending admission." },
+            { stage: "Discharge Summary Uploaded", status: "Pending", details: "Pending treatment completion." },
+            { stage: "Patient OTP & Selfie Verification", status: "Pending", details: "Pending discharge." },
+            { stage: "Claim Under Settlement", status: "Pending", details: "Pending patient verification." },
+            { stage: "Claim Settled", status: "Pending", details: "Pending settlement process." },
+            { stage: "Refund to Government (if any)", status: "Pending", details: "Claim not yet settled." },
+            { stage: "Case Closed", status: "Pending", details: "Claim not yet settled." },
         ]
     }
 ];
@@ -220,7 +222,7 @@ const ClaimTracker = ({ claim }: { claim: any }) => {
                             <div className={cn("w-0.5 flex-1", step.status === 'Completed' ? "bg-primary" : "bg-border")} />
                         )}
                     </div>
-                    <div className="flex-1">
+                    <div className="flex-1 pb-4">
                         <div className="flex justify-between items-center">
                              <p className={cn("font-semibold", step.status === 'Active' && "text-blue-600", step.status === 'Completed' && "text-primary")}>{step.stage}</p>
                              {step.details && (
@@ -259,6 +261,67 @@ const ClaimTracker = ({ claim }: { claim: any }) => {
     );
 };
 
+function ExpenditureDetailDialog({ item }: { item: any }) {
+    return (
+        <Dialog>
+            <DialogTrigger asChild>
+                <button className="w-full text-left text-blue-600 hover:bg-blue-50 p-2 rounded-lg transition-colors">
+                    <div className="flex justify-between font-semibold">
+                        <span>{item.item}</span>
+                        <span>₹{item.amount.toLocaleString('en-IN')}</span>
+                    </div>
+                </button>
+            </DialogTrigger>
+            <DialogContent>
+                <DialogHeader>
+                    <DialogTitle>Expenditure Details: {item.item}</DialogTitle>
+                </DialogHeader>
+                <div className="py-4">
+                    {typeof item.details === 'string' && <p>{item.details}</p>}
+                    {Array.isArray(item.details) && item.details[0]?.med && (
+                        <Table>
+                            <TableHeader>
+                                <TableRow>
+                                    <TableHead>Medicine/Consumable</TableHead>
+                                    <TableHead className="text-right">Cost</TableHead>
+                                </TableRow>
+                            </TableHeader>
+                            <TableBody>
+                                {item.details.map((d: any, i: number) => (
+                                    <TableRow key={i}>
+                                        <TableCell>{d.med}</TableCell>
+                                        <TableCell className="text-right">₹{d.cost.toLocaleString('en-IN')}</TableCell>
+                                    </TableRow>
+                                ))}
+                            </TableBody>
+                        </Table>
+                    )}
+                     {Array.isArray(item.details) && item.details[0]?.test && (
+                        <Table>
+                            <TableHeader>
+                                <TableRow>
+                                    <TableHead>Test Name</TableHead>
+                                    <TableHead>Result</TableHead>
+                                    <TableHead className="text-right">Bill</TableHead>
+                                </TableRow>
+                            </TableHeader>
+                            <TableBody>
+                                {item.details.map((d: any, i: number) => (
+                                    <TableRow key={i}>
+                                        <TableCell>{d.test}</TableCell>
+                                        <TableCell><Badge variant="outline">{d.result}</Badge></TableCell>
+                                        <TableCell className="text-right">₹{d.bill.toLocaleString('en-IN')}</TableCell>
+                                    </TableRow>
+                                ))}
+                            </TableBody>
+                        </Table>
+                    )}
+                </div>
+            </DialogContent>
+        </Dialog>
+    )
+}
+
 function VerificationDialog({ claim, children }: { claim: any, children: React.ReactNode }) {
     const { toast } = useToast();
     const [otp, setOtp] = useState('');
@@ -295,22 +358,11 @@ function VerificationDialog({ claim, children }: { claim: any, children: React.R
                             <CardTitle>Expenditure Breakdown</CardTitle>
                         </CardHeader>
                         <CardContent className="p-4">
-                             <Table>
-                                <TableHeader>
-                                    <TableRow>
-                                        <TableHead>Item</TableHead>
-                                        <TableHead className="text-right">Amount</TableHead>
-                                    </TableRow>
-                                </TableHeader>
-                                <TableBody>
-                                    {claim.expenditure.map((item: any, index: number) => (
-                                        <TableRow key={index}>
-                                            <TableCell>{item.item}</TableCell>
-                                            <TableCell className="text-right">₹{item.amount.toLocaleString('en-IN')}</TableCell>
-                                        </TableRow>
-                                    ))}
-                                </TableBody>
-                            </Table>
+                            <div className="space-y-1">
+                                {claim.expenditure.map((item: any, index: number) => (
+                                    <ExpenditureDetailDialog key={index} item={item} />
+                                ))}
+                            </div>
                              <Separator className="my-4" />
                             <div className="space-y-2 text-sm">
                                 <div className="flex justify-between font-semibold"><p>Total Sanctioned:</p> <p>₹{claim.sanctionedAmount.toLocaleString('en-IN')}</p></div>
@@ -419,7 +471,7 @@ function PrivateInsuranceCard() {
     )
 }
 
-export default function InsurancesPage() {
+function InsurancesPageComponent() {
     return (
         <div className="space-y-8">
             <div className="text-center">
@@ -452,59 +504,68 @@ export default function InsurancesPage() {
                 </CardHeader>
                 <CardContent className="space-y-6">
                     {pastClaims.map((claim) => {
-                        const activeStep = claim.tracking.find(s => s.status === 'Active');
                         const isArogyadhathaVerified = claim.tracking.find(s => s.stage === 'Arogyadhatha Verified' && s.status === 'Completed');
                         
                         return (
-                            <Card key={claim.id} className="p-4 border">
-                                <div className="space-y-2">
-                                    <div className="flex flex-col sm:flex-row justify-between sm:items-start">
-                                        <div>
-                                            <p className="font-bold text-lg">{claim.procedure}</p>
-                                            <p className="text-sm text-muted-foreground">{claim.hospital}</p>
-                                            <p className="text-xs text-muted-foreground">{format(new Date(claim.claimDate), "dd MMM, yyyy")}</p>
-                                        </div>
-                                        <Badge variant={claim.status === 'Claim Settled' ? 'default' : 'destructive'} className={cn('w-fit mt-2 sm:mt-0', claim.status === 'Claim Settled' && 'bg-green-100 text-green-800 border-green-200')}>
+                             <Collapsible key={claim.id} className="border-2 rounded-lg">
+                                <CollapsibleTrigger className="w-full p-4 flex items-center justify-between hover:bg-muted/50">
+                                    <div className="text-left flex-1 min-w-0">
+                                        <p className="font-bold text-lg truncate">{claim.procedure}</p>
+                                        <p className="text-sm text-muted-foreground truncate">{claim.hospital}</p>
+                                        <p className="text-xs text-muted-foreground">{format(new Date(claim.claimDate), "dd MMM, yyyy")}</p>
+                                    </div>
+                                    <div className="flex flex-col items-end gap-2 ml-4">
+                                        <Badge variant={claim.status === 'Claim Settled' ? 'default' : 'destructive'} className={cn('w-fit', claim.status === 'Claim Settled' && 'bg-green-100 text-green-800 border-green-200')}>
                                             {claim.status}
                                         </Badge>
+                                        <ChevronDown className="h-5 w-5 transition-transform duration-200 group-data-[state=open]:-rotate-180" />
                                     </div>
-                                    
-                                     {isArogyadhathaVerified && (
-                                        <div className="flex items-center gap-2 pt-2">
-                                            <Badge className="bg-green-100 text-green-800 border-green-200">
-                                                <ShieldCheck className="mr-1.5 h-3 w-3" /> Arogyadhatha Verified
-                                            </Badge>
+                                </CollapsibleTrigger>
+                                <CollapsibleContent className="px-4 pb-4">
+                                    <div className="space-y-4 pt-4 border-t">
+                                        {isArogyadhathaVerified && (
+                                            <div className="flex items-center gap-2">
+                                                <Badge className="bg-green-100 text-green-800 border-green-200">
+                                                    <ShieldCheck className="mr-1.5 h-3 w-3" /> Arogyadhatha Verified
+                                                </Badge>
+                                            </div>
+                                        )}
+                                        {claim.status === 'Claim Settled' && (
+                                             <div className="text-sm font-semibold">
+                                                 <p>Claim Amount: <span className="font-bold text-primary">₹{claim.sanctionedAmount.toLocaleString('en-IN')}</span></p>
+                                             </div>
+                                        )}
+                                        <div>
+                                            <h4 className="text-sm font-semibold mb-3">Claim Status Tracker</h4>
+                                            <ClaimTracker claim={claim} />
                                         </div>
-                                    )}
-
-                                    {claim.status === 'Claim Settled' && (
-                                         <div className="text-sm font-semibold pt-2">
-                                             <p>Claim Amount: <span className="font-bold text-primary">₹{claim.sanctionedAmount.toLocaleString('en-IN')}</span></p>
-                                         </div>
-                                    )}
-
-                                </div>
-                                <Separator className="my-4" />
-                                <div>
-                                    <h4 className="text-sm font-semibold mb-3">Claim Status Tracker</h4>
-                                    <ClaimTracker claim={claim} />
-                                </div>
-                                <CardFooter className="p-0 pt-4 mt-4 border-t">
-                                    <VerificationDialog claim={claim}>
-                                        <Button 
-                                            variant="outline" 
-                                            className="w-full border"
-                                        >
-                                            {claim.status === 'Claim Settled' ? <FileText className="mr-2 h-4 w-4" /> : <CheckCircle className="mr-2 h-4 w-4" />}
-                                            {claim.status === 'Claim Settled' ? 'View Final Bill' : 'View & Verify Bill'}
-                                        </Button>
-                                    </VerificationDialog>
-                                </CardFooter>
-                            </Card>
+                                        <div className="p-0 pt-4 mt-4 border-t">
+                                            <VerificationDialog claim={claim}>
+                                                <Button 
+                                                    variant="outline" 
+                                                    className="w-full border"
+                                                >
+                                                    {claim.status === 'Claim Settled' ? <FileText className="mr-2 h-4 w-4" /> : <CheckCircle className="mr-2 h-4 w-4" />}
+                                                    {claim.status === 'Claim Settled' ? 'View Final Bill' : 'View & Verify Bill'}
+                                                </Button>
+                                            </VerificationDialog>
+                                        </div>
+                                    </div>
+                                </CollapsibleContent>
+                            </Collapsible>
                         )
                     })}
                 </CardContent>
             </Card>
         </div>
     );
+}
+
+
+export default function InsurancesPage() {
+    return (
+        <Suspense fallback={<div>Loading...</div>}>
+            <InsurancesPageComponent />
+        </Suspense>
+    )
 }
