@@ -1,5 +1,4 @@
 
-
 'use client';
 
 import React, { useState, useMemo, Suspense } from 'react';
@@ -416,7 +415,7 @@ export default function InsurancesPage() {
                                     <div>
                                         <p className="font-bold text-lg">{claim.procedure}</p>
                                         <p className="text-sm text-muted-foreground">{claim.hospital}</p>
-                                        <p className="text-sm text-muted-foreground">{claim.claimDate}</p>
+                                        <p className="text-xs text-muted-foreground">{claim.claimDate}</p>
                                     </div>
                                     <Badge variant={claim.status === 'Closed & Verified' ? 'default' : 'destructive'} className={cn(claim.status === 'Closed & Verified' && 'bg-green-100 text-green-800')}>{claim.status}</Badge>
                                 </div>
