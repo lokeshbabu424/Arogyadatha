@@ -1,4 +1,5 @@
 
+
 'use client';
 
 import React, { useState, useMemo, Suspense } from 'react';
@@ -72,6 +73,7 @@ const pastAarogyasriClaims = [
             { stage: "AI Verification Completed", status: "Completed", date: "2023-11-02", details: "Arogyadhatha AI has verified your reports for accuracy and confirmed medical necessity based on the diagnosis." },
             { stage: "Doctor Review / Pre-Authorization", status: "Completed", date: "2023-11-03", details: "Your case was reviewed and approved by an Aarogyasri-empanelled doctor." },
             { stage: "Arogyadhatha Verified", status: "Completed", date: "2023-11-03", details: "Your pre-authorization is approved. You are now Arogyadhatha Verified and ready for treatment." },
+            { stage: "Submitted to Aarogyamithra", status: "Completed", date: "2023-11-03", details: "Your verified documents have been submitted to the local Aarogyamithra for final in-hospital coordination." },
             { stage: "Patient Admitted", status: "Completed", date: "2023-11-03", details: "You have been admitted to the hospital under Aarogyasri for the scheduled procedure." },
             { stage: "Treatment in Progress", status: "Completed", date: "2023-11-04", details: "Your Appendectomy surgery was successfully completed." },
             { stage: "Discharge Summary Uploaded", status: "Completed", date: "2023-11-05", details: "Hospital has uploaded your discharge summary and final bill for settlement." },
@@ -97,6 +99,7 @@ const pastAarogyasriClaims = [
             { stage: "AI Verification Completed", status: "Completed", date: "2024-03-22", details: "Arogyadhatha AI has flagged the reports for manual review due to missing diagnostic details." },
             { stage: "Doctor Review / Pre-Authorization", status: "Active", date: "2024-03-23", details: "Your case is under review by Aarogyasri doctors to confirm necessity." },
             { stage: "Arogyadhatha Verified", status: "Pending", date: null, details: "Pending doctor review." },
+            { stage: "Submitted to Aarogyamithra", status: "Pending", date: null, details: "Pending verification." },
             { stage: "Patient Admitted", status: "Pending", date: null, details: "Pending pre-authorization." },
             { stage: "Treatment in Progress", status: "Pending", date: null, details: "Pending admission." },
             { stage: "Discharge Summary Uploaded", status: "Pending", date: null, details: "Pending treatment completion." },
@@ -649,5 +652,3 @@ export default function InsurancesPage() {
         </Suspense>
     );
 }
-
-    
