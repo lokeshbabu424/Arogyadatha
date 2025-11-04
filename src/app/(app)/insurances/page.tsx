@@ -183,24 +183,24 @@ function GovIdCard({
 
 const ClaimTracker = ({ steps }: { steps: { stage: string, status: 'Completed' | 'Active' | 'Pending' }[] }) => {
     return (
-        <div className="flex items-center justify-between">
+        <div className="flex items-start justify-between w-full">
             {steps.map((step, index) => (
                 <React.Fragment key={step.stage}>
-                    <div className="flex flex-col items-center">
+                    <div className="flex flex-col items-center text-center">
                         <div className={cn(
                             "w-8 h-8 rounded-full flex items-center justify-center border-2",
                             step.status === 'Completed' && "bg-primary text-primary-foreground border-primary",
                             step.status === 'Active' && "bg-blue-500 text-white border-blue-500 animate-pulse",
                             step.status === 'Pending' && "bg-muted border-dashed"
                         )}>
-                            {step.status === 'Completed' ? <CheckCircle className="h-5 w-5" /> : <p className="font-bold">{index + 1}</p>}
+                            {step.status === 'Completed' ? <CheckCircle className="h-5 w-5" /> : <p className="font-bold text-sm">{index + 1}</p>}
                         </div>
-                        <p className="text-xs text-center mt-1 font-semibold max-w-20">{step.stage}</p>
+                        <p className="text-xs font-semibold mt-1 w-20">{step.stage}</p>
                     </div>
                     {index < steps.length - 1 && (
                         <div className={cn(
-                            "flex-1 h-1 mx-2",
-                            step.status === 'Completed' ? "bg-primary" : "bg-muted"
+                            "flex-1 h-1 mt-3.5",
+                            step.status === 'Completed' ? "bg-primary" : "bg-border"
                         )} />
                     )}
                 </React.Fragment>
@@ -414,15 +414,17 @@ export default function InsurancesPage() {
                                 <Card key={claim.id} className="p-4 border">
                                     <div className="space-y-2">
                                         <div className="flex justify-between items-start">
-                                            <p className="font-bold text-lg">{claim.procedure}</p>
+                                            <div>
+                                                <p className="font-bold text-lg">{claim.procedure}</p>
+                                                <p className="text-sm text-muted-foreground">{claim.hospital}</p>
+                                            </div>
                                             <Badge variant={claim.status === 'Closed & Verified' ? 'default' : 'destructive'} className={cn(claim.status === 'Closed & Verified' && 'bg-green-100 text-green-800')}>{claim.status}</Badge>
                                         </div>
-                                        <p className="text-sm text-muted-foreground">{claim.hospital}</p>
                                         <p className="text-sm">Claim Amount: <span className="font-bold">₹{claim.sanctionedAmount.toLocaleString('en-IN')}</span></p>
                                     </div>
                                     <Separator className="my-4" />
                                     <div>
-                                        <h4 className="text-sm font-semibold mb-2">Claim Status Tracker</h4>
+                                        <h4 className="text-sm font-semibold mb-3">Claim Status Tracker</h4>
                                         <ClaimTracker steps={claim.tracking} />
                                     </div>
                                     <CardFooter className="p-0 pt-4 mt-4 border-t">
@@ -430,9 +432,9 @@ export default function InsurancesPage() {
                                             <Button 
                                                 variant="outline" 
                                                 className="w-full border"
-                                                disabled={claim.status === 'Closed & Verified'}
+                                                disabled={claim.status !== 'Pending Approval'}
                                             >
-                                                {claim.status === 'Closed & Verified' ? <CheckCircle className="mr-2 h-4 w-4" /> : <FileText className="mr-2 h-4 w-4" />}
+                                                {claim.status === 'Closed & Verified' ? <FileText className="mr-2 h-4 w-4" /> : <CheckCircle className="mr-2 h-4 w-4" />}
                                                 {claim.status === 'Closed & Verified' ? 'View Final Bill' : 'View & Verify Bill'}
                                             </Button>
                                         </VerificationDialog>
