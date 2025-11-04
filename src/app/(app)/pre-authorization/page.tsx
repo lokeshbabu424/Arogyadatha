@@ -1,4 +1,5 @@
 
+
 'use client';
 
 import React, { useState, useTransition, useMemo, Suspense } from 'react';
@@ -36,8 +37,7 @@ const surgeryOptions = [
 
 function PreAuthPageComponent() {
     const searchParams = useSearchParams();
-    const submissionType = searchParams.get('type');
-    const insuranceName = searchParams.get('name');
+    const insuranceName = searchParams.get('name') || 'Insurance';
 
     const [selectedProblem, setSelectedProblem] = useState('');
     const [proposedSurgery, setProposedSurgery] = useState('');
@@ -102,7 +102,7 @@ function PreAuthPageComponent() {
     return (
         <div className="max-w-2xl mx-auto space-y-6">
             <div className="text-center">
-                <h1 className="text-3xl font-bold" style={{color: 'hsl(var(--primary))'}}>AI Pre-Authorization</h1>
+                <h1 className="text-3xl font-bold" style={{color: 'hsl(var(--primary))'}}>AI Pre-Authorization for {insuranceName}</h1>
                 <p className="text-muted-foreground mt-2">Verify medical necessity for surgeries before approval.</p>
             </div>
             
@@ -251,21 +251,14 @@ function PreAuthPageComponent() {
                             </div>
                         </div>
                     </CardContent>
+                     <CardFooter>
+                        <Button className="w-full" disabled={isSubmissionDisabled} onClick={() => handleSubmission(insuranceName.includes('Aarogyasri') ? 'aarogyamithra' : 'insurance')}>
+                            {isSubmitting ? <Loader2 className="mr-2 h-4 w-4 animate-spin"/> : <Send className="mr-2 h-4 w-4"/>}
+                            {isSubmitting ? 'Submitting...' : `Submit to ${insuranceName}`}
+                        </Button>
+                    </CardFooter>
                 </Card>
             )}
-
-             <Card className="border-2 border-foreground shadow-md">
-                <CardHeader>
-                    <CardTitle>Submit for Approval</CardTitle>
-                    <CardDescription>Once the AI check is complete, submit the claim packet for final approval.</CardDescription>
-                </CardHeader>
-                <CardFooter className="flex-col sm:flex-row gap-2">
-                    <Button className="w-full sm:w-auto" disabled={isSubmissionDisabled} onClick={() => handleSubmission('aarogyamithra')}>
-                        {isSubmitting === 'aarogyamithra' ? <Loader2 className="mr-2 h-4 w-4 animate-spin"/> : <Send className="mr-2 h-4 w-4"/>}
-                        {isSubmitting === 'aarogyamithra' ? 'Submitting...' : 'Submit to Aarogyamithra'}
-                    </Button>
-                </CardFooter>
-            </Card>
 
             {submissionStatus && (
                 <Card className="border-2 border-green-500 bg-green-50/50">

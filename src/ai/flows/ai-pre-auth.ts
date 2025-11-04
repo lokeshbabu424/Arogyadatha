@@ -49,14 +49,14 @@ const prompt = ai.definePrompt({
   {{/if}}
 
   **Your Task:**
-  1.  **Deeply Analyze the Data:** Scrutinize the provided data. This is a high-stakes decision. Look for consistency, clear diagnostic evidence, and a logical progression of treatment.
-      *   If analyzing patient history, review the entire timeline: diagnoses, doctor's summaries, all lab results (especially 'Abnormal' ones), and prescribed treatments.
+  1.  **Deeply Analyze the Data:** Scrutinize the provided data. This is a high-stakes decision. Look for consistency, clear diagnostic evidence, and a logical progression of treatment over time.
+      *   If analyzing patient history, review the entire timeline: initial diagnosis, all follow-up visits, doctor's summaries, all lab results (especially 'Abnormal' ones), and prescribed treatments. Check if conservative treatments were tried and failed before proposing surgery.
       *   If analyzing uploaded documents, extract key findings, diagnoses, and doctor recommendations from the text. Be wary of incomplete or vague information.
 
-  2.  **Justification Check (High Scrutiny):** Is the 'Proposed Surgery' a logical and unavoidable next step?
-      *   **Approval Criteria:** Is there definitive proof (e.g., 'Abnormal' scan results, diagnostic tests confirming the condition, expert consultation notes) that conservative treatments have failed or are inappropriate, making the surgery essential? For example, a liver transplant for end-stage liver cirrhosis with multiple abnormal LFTs and encephalopathy is likely justified.
+  2.  **Justification Check (High Scrutiny):** Is the 'Proposed Surgery' a logical and unavoidable next step based on the full history?
+      *   **Approval Criteria:** Is there definitive proof (e.g., 'Abnormal' scan results, diagnostic tests confirming the condition, expert consultation notes) that conservative treatments have failed or are inappropriate, making the surgery essential? For example, a liver transplant for end-stage liver cirrhosis with multiple abnormal LFTs and documented episodes of encephalopathy is likely justified. A knee replacement is justified only after X-rays show severe degeneration AND there's a history of failed physiotherapy or other non-invasive treatments.
       *   **Red Flags for Flagging:** Flag the case if you see any of the following:
-          *   The proposed surgery seems excessive for the diagnosis (e.g., 'Total Knee Replacement' for 'Mild Knee Pain' with a 'Normal' X-ray).
+          *   The proposed surgery seems excessive for the diagnosis (e.g., 'Total Knee Replacement' for 'Mild Knee Pain' with a 'Normal' X-ray and no prior treatment history).
           *   The diagnostic evidence is weak, missing, or contradictory.
           *   There is no record of failed conservative treatments before proposing a major surgery.
           *   The documentation seems generic or lacks specific patient details.
