@@ -1,4 +1,5 @@
 
+
 'use client';
 
 import React, { useState, useMemo, Suspense } from 'react';
@@ -325,6 +326,43 @@ function VerificationDialog({ claim, children }: { claim: any, children: React.R
     );
 }
 
+function PrivateInsuranceCard() {
+    const { toast } = useToast();
+    const data = insuranceData.star;
+
+    const handleShare = () => {
+        navigator.clipboard.writeText(`Insurance: ${data.name}, Policy ID: ${data.policyId}`);
+        toast({ title: "Copied to Clipboard", description: "Insurance details copied." });
+    };
+
+    return (
+        <Card className="border-2 border-foreground shadow-md">
+            <CardHeader>
+                <CardTitle className="flex items-center gap-2"><User className="h-6 w-6 text-primary" /> {data.name}</CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-4">
+                <div className="p-3 rounded-lg bg-muted border">
+                    <p className="text-sm font-semibold">Policy Name</p>
+                    <p className="font-bold text-lg">{data.policyName}</p>
+                </div>
+                <div className="p-3 rounded-lg bg-muted border">
+                    <p className="text-sm font-semibold">Policy ID</p>
+                    <p className="font-bold text-lg">{data.policyId}</p>
+                </div>
+                <div className="p-3 rounded-lg bg-muted border">
+                    <p className="text-sm font-semibold">Validity</p>
+                    <p className="font-bold text-lg">{data.validity}</p>
+                </div>
+            </CardContent>
+            <CardFooter className="grid grid-cols-3 gap-2">
+                <Button variant="outline" className="border"><Download className="mr-2 h-4 w-4" /> Download</Button>
+                <Button variant="outline" className="border"><Upload className="mr-2 h-4 w-4" /> Upload New</Button>
+                <Button variant="outline" onClick={handleShare} className="border"><Share2 className="mr-2 h-4 w-4" /> Share</Button>
+            </CardFooter>
+        </Card>
+    )
+}
+
 export default function InsurancesPage() {
     return (
         <div className="space-y-8">
@@ -361,12 +399,13 @@ export default function InsurancesPage() {
                             />
                         </div>
                         <div className="space-y-6">
+                             <PrivateInsuranceCard />
                              <Card className="border-2 border-foreground shadow-md">
                                 <CardHeader>
-                                    <CardTitle>Private Health Insurance</CardTitle>
+                                    <CardTitle>Add New Insurance</CardTitle>
                                 </CardHeader>
                                 <CardContent>
-                                    <p className="text-sm text-muted-foreground">Add your private health insurance for seamless cashless claims.</p>
+                                    <p className="text-sm text-muted-foreground">Add another private health insurance for seamless cashless claims.</p>
                                 </CardContent>
                                 <CardFooter>
                                     <Button variant="outline" className="w-full border">
