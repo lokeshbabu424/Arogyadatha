@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
-import { Sparkles, Loader2, CheckCircle, XCircle, Info, FileText, Upload, Phone, ShieldAlert, BookOpen, User, Calendar, Briefcase, Bot, Paperclip, Send, Hospital, Share2, Download, Eye, EyeOff, ShieldCheck, FileWarning, Camera, ArrowRight, Check, Wallet, Banknote, Gift, MessageSquare } from "lucide-react";
+import { Sparkles, Loader2, CheckCircle, XCircle, Info, FileText, Upload, Phone, ShieldAlert, BookOpen, User, Calendar, Briefcase, Bot, Paperclip, Send, Hospital, Share2, Download, Eye, EyeOff, ShieldCheck, FileWarning, Camera, ArrowRight, Check, Wallet, Banknote, Gift, MessageSquare, View } from "lucide-react";
 import { preAuth, PreAuthOutput } from '@/ai/flows/ai-pre-auth';
 import { previousAppointments } from '@/lib/appointments-data';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
@@ -67,18 +67,18 @@ const pastClaims = [
             { item: "Diagnostic Tests (Blood, USG)", amount: 7000 },
         ],
         tracking: [
-            { stage: "Report Uploaded", status: "Completed", date: "2023-11-02" },
-            { stage: "AI Verification Completed", status: "Completed", date: "2023-11-02" },
-            { stage: "Doctor Review / Pre-Authorization", status: "Completed", date: "2023-11-03" },
-            { stage: "Arogyadhatha Verified", status: "Completed", date: "2023-11-03" },
-            { stage: "Patient Admitted", status: "Completed", date: "2023-11-03" },
-            { stage: "Treatment in Progress", status: "Completed", date: "2023-11-04" },
-            { stage: "Discharge Summary Uploaded", status: "Completed", date: "2023-11-05" },
-            { stage: "Patient OTP & Selfie Verification", status: "Completed", date: "2023-11-05" },
-            { stage: "Claim Under Settlement", status: "Completed", date: "2023-11-06" },
-            { stage: "Claim Settled", status: "Completed", date: "2023-11-06" },
-            { stage: "Refund to Government (if any)", status: "Completed", date: "2023-11-07" },
-            { stage: "Case Closed", status: "Completed", date: "2023-11-07" },
+            { stage: "Report Uploaded", status: "Completed", date: "2023-11-02", details: "Hospital has uploaded your medical reports and treatment details for Appendectomy." },
+            { stage: "AI Verification Completed", status: "Completed", date: "2023-11-02", details: "Arogyadhatha AI has verified your reports for accuracy and confirmed medical necessity based on the diagnosis." },
+            { stage: "Doctor Review / Pre-Authorization", status: "Completed", date: "2023-11-03", details: "Your case was reviewed and approved by an Aarogyasri-empanelled doctor." },
+            { stage: "Arogyadhatha Verified", status: "Completed", date: "2023-11-03", details: "Your pre-authorization is approved. You are now Arogyadhatha Verified and ready for treatment." },
+            { stage: "Patient Admitted", status: "Completed", date: "2023-11-03", details: "You have been admitted to the hospital under Aarogyasri for the scheduled procedure." },
+            { stage: "Treatment in Progress", status: "Completed", date: "2023-11-04", details: "Your Appendectomy surgery was successfully completed." },
+            { stage: "Discharge Summary Uploaded", status: "Completed", date: "2023-11-05", details: "Hospital has uploaded your discharge summary and final bill for settlement." },
+            { stage: "Patient OTP & Selfie Verification", status: "Completed", date: "2023-11-05", details: "You have successfully verified your discharge and treatment completion using OTP and Selfie verification." },
+            { stage: "Claim Under Settlement", status: "Completed", date: "2023-11-06", details: "Your verified claim is being processed for payment to the hospital." },
+            { stage: "Claim Settled", status: "Completed", date: "2023-11-06", details: "Payment of ₹40,000 has been released to the hospital." },
+            { stage: "Refund to Government (if any)", status: "Completed", date: "2023-11-07", details: "Hospital returned ₹10,000 unutilized amount from the sanctioned amount to the government." },
+            { stage: "Case Closed", status: "Completed", date: "2023-11-07", details: "Your Aarogyasri claim is successfully completed. Thank you for using Arogyadhatha." },
         ]
     },
     {
@@ -92,10 +92,10 @@ const pastClaims = [
         status: "Doctor Review / Pre-Authorization",
         expenditure: [],
         tracking: [
-            { stage: "Report Uploaded", status: "Completed", date: "2024-03-22" },
-            { stage: "AI Verification Completed", status: "Completed", date: "2024-03-22" },
-            { stage: "Doctor Review / Pre-Authorization", status: "Active", date: "2024-03-23" },
-            { stage: "Arogyadhatha Verified", status: "Pending" },
+            { stage: "Report Uploaded", status: "Completed", date: "2024-03-22", details: "Hospital has uploaded medical reports for Angioplasty." },
+            { stage: "AI Verification Completed", status: "Completed", date: "2024-03-22", details: "Arogyadhatha AI has flagged the reports for manual review due to missing diagnostic details." },
+            { stage: "Doctor Review / Pre-Authorization", status: "Active", date: "2024-03-23", details: "Your case is under review by Aarogyasri doctors to confirm necessity." },
+            { stage: "Arogyadhatha Verified", status: "Pending", details: "Pending doctor review." },
             { stage: "Patient Admitted", status: "Pending" },
             { stage: "Treatment in Progress", status: "Pending" },
             { stage: "Discharge Summary Uploaded", status: "Pending" },
@@ -220,8 +220,23 @@ const ClaimTracker = ({ claim }: { claim: any }) => {
                             <div className={cn("w-0.5 flex-1", step.status === 'Completed' ? "bg-primary" : "bg-border")} />
                         )}
                     </div>
-                    <div>
-                         <p className={cn("font-semibold", step.status === 'Active' && "text-blue-600", step.status === 'Completed' && "text-primary")}>{step.stage}</p>
+                    <div className="flex-1">
+                        <div className="flex justify-between items-center">
+                             <p className={cn("font-semibold", step.status === 'Active' && "text-blue-600", step.status === 'Completed' && "text-primary")}>{step.stage}</p>
+                             {step.details && (
+                                <Dialog>
+                                    <DialogTrigger asChild>
+                                        <Button variant="link" size="sm" className="p-0 h-auto text-xs">View Details</Button>
+                                    </DialogTrigger>
+                                    <DialogContent>
+                                        <DialogHeader>
+                                            <DialogTitle>Details for: {step.stage}</DialogTitle>
+                                        </DialogHeader>
+                                        <div className="py-4 text-sm text-muted-foreground">{step.details}</div>
+                                    </DialogContent>
+                                </Dialog>
+                             )}
+                        </div>
                         <p className="text-xs text-muted-foreground">{step.date || 'Pending'}</p>
                     </div>
                 </div>
@@ -493,4 +508,3 @@ export default function InsurancesPage() {
         </div>
     );
 }
-
