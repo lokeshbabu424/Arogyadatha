@@ -4,13 +4,13 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Phone, MapPin, ShieldAlert, AlertTriangle, Droplet, User, Camera, CheckCircle, Loader2 } from "lucide-react";
+import { Phone, MapPin, ShieldAlert, AlertTriangle, Droplet, User, Camera, CheckCircle, Loader2, Ambulance, Timer } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { useLanguage } from "@/context/language-context";
 import { cn } from "@/lib/utils";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { useToast } from '@/hooks/use-toast';
-import { Alert, AlertTitle } from '@/components/ui/alert';
+import { Alert, AlertTitle, AlertDescription } from '@/components/ui/alert';
 
 const emergencyContacts = [
     { name: "Apollo Emergency Ambulance", telugu: "అపోలో ఎమర్జెన్సీ అంబులెన్స్", distance: "2.5 km", available: true },
@@ -75,7 +75,7 @@ function ReportIncidentDialog() {
         <Dialog>
             <DialogTrigger asChild>
                  <Button className="h-24 text-2xl font-bold border-2" variant="secondary">
-                    <Camera className="mr-4 h-8 w-8" /> Report Incident
+                    <Camera className="mr-4 h-8 w-8" /> Report & Share Location
                 </Button>
             </DialogTrigger>
             <DialogContent>
@@ -125,13 +125,32 @@ function ReportIncidentDialog() {
                         </div>
                     )}
                     {step === 3 && (
-                        <div className="text-center space-y-4 py-8">
-                             <CheckCircle className="h-16 w-16 text-green-500 mx-auto mb-4" />
-                            <h3 className="font-bold text-2xl">Alert Sent!</h3>
-                            <p className="text-muted-foreground">
-                                Your location and the incident photo have been shared with the nearest ambulance and hospital. Help is on the way.
-                            </p>
-                             <p className="text-sm text-muted-foreground">You may now safely leave the area if needed.</p>
+                        <div className="text-center space-y-6 py-8">
+                            <CheckCircle className="h-16 w-16 text-green-500 mx-auto mb-4" />
+                            <h3 className="font-bold text-2xl">Help is on the way!</h3>
+                            <div className="space-y-4">
+                                <Card className="p-4 border-2">
+                                    <CardHeader className="p-0">
+                                        <CardTitle className="flex items-center justify-center gap-2">
+                                            <Ambulance className="h-6 w-6 text-primary" /> Ambulance Allocated
+                                        </CardTitle>
+                                    </CardHeader>
+                                    <CardContent className="p-0 pt-2">
+                                        <p className="text-xl font-bold">AP-07-5555</p>
+                                    </CardContent>
+                                </Card>
+                                 <Card className="p-4 border-2">
+                                    <CardHeader className="p-0">
+                                        <CardTitle className="flex items-center justify-center gap-2">
+                                            <Timer className="h-6 w-6 text-primary" /> Estimated Arrival
+                                        </CardTitle>
+                                    </CardHeader>
+                                    <CardContent className="p-0 pt-2">
+                                        <p className="text-xl font-bold">5-7 minutes</p>
+                                    </CardContent>
+                                </Card>
+                            </div>
+                            <p className="text-sm text-muted-foreground pt-4">You may now safely leave the area if needed. The ambulance has your exact location.</p>
                         </div>
                     )}
                 </div>
