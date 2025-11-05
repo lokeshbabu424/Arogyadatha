@@ -4,7 +4,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Phone, MapPin, ShieldAlert, AlertTriangle, Droplet, User, Camera, CheckCircle, Loader2, Ambulance, Timer } from "lucide-react";
+import { Phone, MapPin, ShieldAlert, AlertTriangle, Droplet, User, Camera, CheckCircle, Loader2, Ambulance, Timer, History, View } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { useLanguage } from "@/context/language-context";
 import { cn } from "@/lib/utils";
@@ -18,6 +18,12 @@ const emergencyContacts = [
     { name: "Dr. Rajesh Kumar (Emergency)", telugu: "డా. రాజేష్ కుమార్ (ఎమర్జెన్సీ)", distance: "N/A", available: false },
     { name: "Police Emergency", telugu: "పోలీస్ ఎమర్జెన్సీ", distance: "1.2 km", available: true },
     { name: "Fire Department", telugu: "అగ్నిమాపక శాఖ", distance: "3 km", available: true },
+];
+
+const incidentHistory = [
+    { id: "INC001", date: "2024-07-15", location: "Near Market Yard, Guntur", status: "Patient Rescued" },
+    { id: "INC002", date: "2024-06-28", location: "Highway NH16, near Chilakaluripet", status: "Successfully Handled" },
+    { id: "INC003", date: "2024-05-10", location: "Pattabhipuram Main Road", status: "Patient Rescued" },
 ];
 
 function ReportIncidentDialog() {
@@ -48,14 +54,16 @@ function ReportIncidentDialog() {
           }
         };
     
-        getCameraPermission();
+        if(step === 1){
+            getCameraPermission();
+        }
 
         return () => {
             if (stream) {
                 stream.getTracks().forEach(track => track.stop());
             }
         };
-      }, []);
+      }, [step, toast]);
 
     const handleNextStep = () => {
         setIsProcessing(true);
@@ -72,7 +80,7 @@ function ReportIncidentDialog() {
     };
 
     return (
-        <Dialog>
+        <Dialog onOpenChange={(isOpen) => !isOpen && setStep(1)}>
             <DialogTrigger asChild>
                  <Button className="h-24 text-2xl font-bold border-2" variant="secondary">
                     <Camera className="mr-4 h-8 w-8" /> Report & Share Location
@@ -149,6 +157,19 @@ function ReportIncidentDialog() {
                                         <p className="text-xl font-bold">5-7 minutes</p>
                                     </CardContent>
                                 </Card>
+                                <Card className="p-4 border-2">
+                                    <CardHeader className="p-0 mb-2">
+                                        <CardTitle className="flex items-center justify-center gap-2">
+                                            <User className="h-6 w-6 text-primary" /> Driver Details
+                                        </CardTitle>
+                                    </CardHeader>
+                                    <CardContent className="p-0 space-y-2">
+                                        <p className="text-lg font-bold">Suresh Kumar</p>
+                                        <Button asChild variant="outline" className="w-full border-green-600 text-green-700 hover:bg-green-50 hover:text-green-800">
+                                            <a href="tel:+919876543210"><Phone className="mr-2 h-4 w-4"/> Call Driver</a>
+                                        </Button>
+                                    </CardContent>
+                                </Card>
                             </div>
                             <p className="text-sm text-muted-foreground pt-4">You may now safely leave the area if needed. The ambulance has your exact location.</p>
                         </div>
@@ -188,6 +209,8 @@ export default function EmergencyPage() {
                 "3. Share your live location if possible.",
                 "4. Inform them about your medical alerts.",
             ],
+            incidentHistory: "Incident Report History",
+            livesSaved: "Lives Saved: 3",
         },
         te: {
             title: "అత్యవసర సేవలు",
@@ -214,6 +237,8 @@ export default function EmergencyPage() {
                 "3. వీలైతే మీ ప్రత్యక్ష లొకేషన్‌ను పంచుకోండి.",
                 "4. మీ వైద్య హెచ్చరికల గురించి వారికి తెలియజేయండి.",
             ],
+            incidentHistory: "సంఘటన నివేదిక చరిత్ర",
+            livesSaved: "కాపాడిన ప్రాణాలు: 3",
         }
     }[language];
 
@@ -225,8 +250,10 @@ export default function EmergencyPage() {
             </div>
 
             <div className="grid md:grid-cols-2 gap-6">
-                <Button className="h-24 text-2xl font-bold border-2" variant="destructive">
-                    <Phone className="mr-4 h-8 w-8" /> {t.callAmbulance}
+                 <Button className="h-24 text-2xl font-bold border-2" variant="destructive" asChild>
+                    <a href="tel:108">
+                        <Phone className="mr-4 h-8 w-8" /> {t.callAmbulance}
+                    </a>
                 </Button>
                 <ReportIncidentDialog />
             </div>
@@ -241,6 +268,41 @@ export default function EmergencyPage() {
                     <p><strong>{t.age}:</strong> 27 {t.years}</p>
                     <p><strong>{t.bloodGroup}:</strong> O+ Positive</p>
                     <p><strong>{t.contact}:</strong> +91 8008334948</p>
+                </CardContent>
+            </Card>
+
+            <Card className="border-2">
+                <CardHeader>
+                    <CardTitle className="flex justify-between items-center">
+                        <span>{t.incidentHistory}</span>
+                        <Badge variant="secondary" className="text-base border">{t.livesSaved}</Badge>
+                    </CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-3">
+                    {incidentHistory.map(item => (
+                        <div key={item.id} className="p-3 rounded-lg bg-muted/50 border flex justify-between items-center">
+                           <div>
+                                <p className="font-semibold">{item.date} - <span className="text-muted-foreground">{item.location}</span></p>
+                                <p className="text-sm text-green-600 font-bold">{item.status}</p>
+                           </div>
+                           <Dialog>
+                               <DialogTrigger asChild>
+                                    <Button variant="ghost" size="sm"><View className="h-4 w-4 mr-1"/> Details</Button>
+                               </DialogTrigger>
+                               <DialogContent>
+                                   <DialogHeader>
+                                       <DialogTitle>Incident Details: {item.id}</DialogTitle>
+                                   </DialogHeader>
+                                   <div className="py-4 space-y-2">
+                                       <p><strong>Date:</strong> {item.date}</p>
+                                       <p><strong>Location:</strong> {item.location}</p>
+                                       <p><strong>Outcome:</strong> {item.status}</p>
+                                       <p><strong>Summary:</strong> An ambulance was dispatched immediately and the patient was transported to the nearest hospital. Your quick report was critical.</p>
+                                   </div>
+                               </DialogContent>
+                           </Dialog>
+                        </div>
+                    ))}
                 </CardContent>
             </Card>
 
