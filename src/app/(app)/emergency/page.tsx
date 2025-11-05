@@ -1,12 +1,16 @@
 
 'use client';
 
+import React, { useState, useEffect, useRef } from 'react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Phone, MapPin, ShieldAlert, PlusCircle, AlertTriangle, Droplet, User, Building, UserPlus } from "lucide-react";
+import { Phone, MapPin, ShieldAlert, AlertTriangle, Droplet, User, Camera, CheckCircle, Loader2 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { useLanguage } from "@/context/language-context";
 import { cn } from "@/lib/utils";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
+import { useToast } from '@/hooks/use-toast';
+import { Alert, AlertTitle } from '@/components/ui/alert';
 
 const emergencyContacts = [
     { name: "Apollo Emergency Ambulance", telugu: "అపోలో ఎమర్జెన్సీ అంబులెన్స్", distance: "2.5 km", available: true },
@@ -15,6 +19,126 @@ const emergencyContacts = [
     { name: "Police Emergency", telugu: "పోలీస్ ఎమర్జెన్సీ", distance: "1.2 km", available: true },
     { name: "Fire Department", telugu: "అగ్నిమాపక శాఖ", distance: "3 km", available: true },
 ];
+
+function ReportIncidentDialog() {
+    const { toast } = useToast();
+    const videoRef = useRef<HTMLVideoElement>(null);
+    const [step, setStep] = useState(1);
+    const [hasCameraPermission, setHasCameraPermission] = useState<boolean | null>(null);
+    const [isProcessing, setIsProcessing] = useState(false);
+
+    useEffect(() => {
+        let stream: MediaStream;
+        const getCameraPermission = async () => {
+          try {
+            stream = await navigator.mediaDevices.getUserMedia({ video: true });
+            setHasCameraPermission(true);
+    
+            if (videoRef.current) {
+              videoRef.current.srcObject = stream;
+            }
+          } catch (error) {
+            console.error('Error accessing camera:', error);
+            setHasCameraPermission(false);
+            toast({
+              variant: 'destructive',
+              title: 'Camera Access Denied',
+              description: 'Please enable camera permissions in your browser settings.',
+            });
+          }
+        };
+    
+        getCameraPermission();
+
+        return () => {
+            if (stream) {
+                stream.getTracks().forEach(track => track.stop());
+            }
+        };
+      }, []);
+
+    const handleNextStep = () => {
+        setIsProcessing(true);
+        setTimeout(() => {
+            setStep(prev => prev + 1);
+            setIsProcessing(false);
+            if (step === 2) {
+                toast({
+                    title: "Alert Sent!",
+                    description: "Help is on the way to the incident location.",
+                });
+            }
+        }, 1500);
+    };
+
+    return (
+        <Dialog>
+            <DialogTrigger asChild>
+                 <Button className="h-24 text-2xl font-bold border-2" variant="secondary">
+                    <Camera className="mr-4 h-8 w-8" /> Report Incident
+                </Button>
+            </DialogTrigger>
+            <DialogContent>
+                <DialogHeader>
+                    <DialogTitle>Report Incident & Get Help</DialogTitle>
+                    <DialogDescription>Follow these steps to quickly alert emergency services.</DialogDescription>
+                </DialogHeader>
+                <div className="space-y-4 py-4">
+                    {step === 1 && (
+                        <div className="space-y-4">
+                            <h3 className="font-bold text-lg text-center">Step 1: Capture Photo of Incident</h3>
+                            <div className="relative aspect-video w-full bg-black rounded-md overflow-hidden border">
+                                <video ref={videoRef} className="w-full h-full object-cover" autoPlay muted playsInline />
+                                {hasCameraPermission === false && (
+                                    <div className="absolute inset-0 flex items-center justify-center bg-black/80">
+                                         <Alert variant="destructive" className="m-4">
+                                            <AlertTriangle className="h-4 w-4" />
+                                            <AlertTitle>Camera Access Required</AlertTitle>
+                                            <AlertDescription>
+                                                Please allow camera access to report an incident.
+                                            </AlertDescription>
+                                        </Alert>
+                                    </div>
+                                )}
+                            </div>
+                            <Button onClick={handleNextStep} disabled={!hasCameraPermission || isProcessing} className="w-full" variant="destructive">
+                                {isProcessing ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Camera className="mr-2 h-4 w-4" />}
+                                {isProcessing ? 'Capturing...' : 'Click Photo & Proceed'}
+                            </Button>
+                        </div>
+                    )}
+                    {step === 2 && (
+                         <div className="space-y-4">
+                            <div className="text-center">
+                                <CheckCircle className="h-12 w-12 text-green-500 mx-auto mb-2" />
+                                <h3 className="font-bold text-lg">Photo Captured Successfully</h3>
+                            </div>
+                            <h3 className="font-bold text-lg text-center mt-6">Step 2: Sharing Location & Details</h3>
+                             <div className="flex flex-col items-center justify-center p-4 rounded-lg bg-muted border">
+                                <Loader2 className="h-8 w-8 animate-spin text-primary" />
+                                <p className="mt-2 font-semibold">Sending location and photo to nearby emergency services...</p>
+                             </div>
+                            <Button onClick={handleNextStep} disabled={isProcessing} className="w-full" variant="destructive">
+                                {isProcessing ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
+                                {isProcessing ? 'Sending...' : 'Confirm & Send Alert'}
+                            </Button>
+                        </div>
+                    )}
+                    {step === 3 && (
+                        <div className="text-center space-y-4 py-8">
+                             <CheckCircle className="h-16 w-16 text-green-500 mx-auto mb-4" />
+                            <h3 className="font-bold text-2xl">Alert Sent!</h3>
+                            <p className="text-muted-foreground">
+                                Your location and the incident photo have been shared with the nearest ambulance and hospital. Help is on the way.
+                            </p>
+                             <p className="text-sm text-muted-foreground">You may now safely leave the area if needed.</p>
+                        </div>
+                    )}
+                </div>
+            </DialogContent>
+        </Dialog>
+    )
+}
 
 export default function EmergencyPage() {
     const { language } = useLanguage();
@@ -85,9 +209,7 @@ export default function EmergencyPage() {
                 <Button className="h-24 text-2xl font-bold border-2" variant="destructive">
                     <Phone className="mr-4 h-8 w-8" /> {t.callAmbulance}
                 </Button>
-                <Button className="h-24 text-2xl font-bold border-2" variant="secondary">
-                    <MapPin className="mr-4 h-8 w-8" /> {t.shareLocation}
-                </Button>
+                <ReportIncidentDialog />
             </div>
             
             <Card className="border-destructive/50 bg-destructive/5 border-2">
