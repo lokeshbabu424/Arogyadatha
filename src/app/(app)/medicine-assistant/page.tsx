@@ -28,6 +28,7 @@ export default function MedicineAssistantPage() {
             sideEffectsTitle: "Side Effects",
             disclaimerTitle: "Disclaimer",
             disclaimerText: "This information is AI-generated and for informational purposes only. It is not a substitute for professional medical advice. Always consult with a qualified healthcare provider before making any decisions about your health or treatment.",
+            disclaimerICMR: "ICMR Approved Info",
             loadingTitle: "Fetching Medicine Data...",
             loadingDescription: "Our AI is preparing the information for you."
         },
@@ -43,6 +44,7 @@ export default function MedicineAssistantPage() {
             sideEffectsTitle: "దుష్ప్రభావాలు",
             disclaimerTitle: "గమనిక",
             disclaimerText: "ఈ సమాచారం AI ద్వారా రూపొందించబడింది మరియు సమాచార ప్రయోజనాల కోసం మాత్రమే. ఇది వృత్తిపరమైన వైద్య సలహాకు ప్రత్యామ్నాయం కాదు. మీ ఆరోగ్యం లేదా చికిత్స గురించి ఏదైనా నిర్ణయాలు తీసుకునే ముందు ఎల్లప్పుడూ అర్హతగల ఆరోగ్య సంరక్షణ ప్రదాతని సంప్రదించండి.",
+            disclaimerICMR: "ICMR ఆమోదించిన సమాచారం",
             loadingTitle: "మందుల డేటాను పొందుతోంది...",
             loadingDescription: "మా AI మీ కోసం సమాచారాన్ని సిద్ధం చేస్తోంది."
         }
@@ -127,7 +129,7 @@ export default function MedicineAssistantPage() {
                                 <div>
                                     <h4 className="font-semibold text-yellow-800">{t.disclaimerTitle}</h4>
                                     <p className="text-sm text-yellow-700">
-                                        {t.disclaimerText}
+                                        {t.disclaimerText} <span className="font-semibold">({t.disclaimerICMR})</span>
                                     </p>
                                 </div>
                            </div>

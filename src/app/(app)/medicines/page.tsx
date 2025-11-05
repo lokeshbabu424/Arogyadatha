@@ -133,7 +133,8 @@ function DietPlanDialog() {
             advice: "General Advice",
             reason: "Reason",
             disclaimerTitle: "Disclaimer",
-            disclaimerText: "This diet plan is AI-generated and for informational purposes only. It is not a substitute for professional medical advice. Always consult a qualified doctor or dietitian."
+            disclaimerText: "This diet plan is AI-generated and for informational purposes only. It is not a substitute for professional medical advice. Always consult a qualified doctor or dietitian.",
+            disclaimerICMR: "ICMR Approved Info",
         },
         te: {
             title: "AI వ్యక్తిగతీకరించిన ఆహార ప్రణాళిక",
@@ -147,7 +148,8 @@ function DietPlanDialog() {
             advice: "సాధారణ సలహా",
             reason: "కారణం",
             disclaimerTitle: "గమనిక",
-            disclaimerText: "ఈ ఆహార ప్రణాళిక AI ద్వారా రూపొందించబడింది మరియు సమాచార ప్రయోజనాల కోసం మాత్రమే. ఇది వృత్తిపరమైన వైద్య సలహాకు ప్రత్యామ్నాయం కాదు. ఎల్లప్పుడూ అర్హతగల వైద్యుడిని లేదా డైటీషియన్‌ను సంప్రదించండి."
+            disclaimerText: "ఈ ఆహార ప్రణాళిక AI ద్వారా రూపొందించబడింది మరియు సమాచార ప్రయోజనాల కోసం మాత్రమే. ఇది వృత్తిపరమైన వైద్య సలహాకు ప్రత్యామ్నాయం కాదు. ఎల్లప్పుడూ అర్హతగల వైద్యుడిని లేదా డైటీషియన్‌ను సంప్రదించండి.",
+            disclaimerICMR: "ICMR ఆమోదించిన సమాచారం",
         }
     }[language];
 
@@ -253,7 +255,7 @@ function DietPlanDialog() {
                             <div>
                                 <h4 className="font-semibold text-yellow-800">{t.disclaimerTitle}</h4>
                                 <p className="text-sm text-yellow-700">
-                                    {t.disclaimerText}
+                                    {t.disclaimerText} <span className="font-semibold">({t.disclaimerICMR})</span>
                                 </p>
                             </div>
                         </div>

@@ -328,6 +328,7 @@ export default function SymptomCheckerPage() {
             specialistRec: "Specialist to consult:",
             disclaimerTitle: "Disclaimer",
             disclaimerText: "This AI tool helps suggest the right specialist. It is not a medical diagnosis. Always consult a human doctor.",
+            disclaimerICMR: "ICMR Approved Info",
             symptoms: "Symptoms",
             firstAid: "Suggested First Aid",
             diet: "Recommended Diet",
@@ -357,6 +358,7 @@ export default function SymptomCheckerPage() {
             specialistRec: "సంప్రదించవలసిన నిపుణులు:",
             disclaimerTitle: "గమనిక",
             disclaimerText: "ఈ AI సాధనం సరైన నిపుణుడిని సూచించడంలో సహాయపడుతుంది. ఇది వైద్య నిర్ధారణ కాదు. ఎల్లప్పుడూ మానవ వైద్యుడిని సంప్రదించండి.",
+            disclaimerICMR: "ICMR ఆమోదించిన సమాచారం",
             symptoms: "లక్షణాలు",
             firstAid: "సూచించబడిన ప్రథమ చికిత్స",
             diet: "సిఫార్సు చేయబడిన ఆహారం",
@@ -675,7 +677,7 @@ export default function SymptomCheckerPage() {
                                         <AlertTriangle className="h-4 w-4 mt-0.5 flex-shrink-0"/>
                                         <div>
                                             <h4 className="font-bold">{t.disclaimerTitle}</h4>
-                                            <p>{t.disclaimerText}</p>
+                                            <p>{t.disclaimerText} <span className="font-semibold">({t.disclaimerICMR})</span></p>
                                         </div>
                                    </div>
                                 </div>
@@ -737,7 +739,7 @@ export default function SymptomCheckerPage() {
                                             <AlertTriangle className="h-4 w-4 mt-0.5 flex-shrink-0"/>
                                             <div>
                                                 <h4 className="font-bold">{t.disclaimerTitle}</h4>
-                                                <p>{t.disclaimerText}</p>
+                                                <p>{t.disclaimerText} <span className="font-semibold">({t.disclaimerICMR})</span></p>
                                             </div>
                                         </div>
                                     </div>

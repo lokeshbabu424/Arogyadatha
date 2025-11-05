@@ -110,7 +110,7 @@ function PreAuthPageComponent() {
                 <ShieldAlert className="h-4 w-4" />
                 <AlertTitle className="font-bold">How This Works</AlertTitle>
                 <AlertDescription>
-                    This AI tool is a **gatekeeper**, not a final judge. It analyzes data to fast-track clearly justified claims. If a claim is ambiguous or lacks evidence, it is **FLAGGED for a mandatory second opinion** from a human doctor. No claim is ever rejected by AI alone.
+                    This AI tool is a **gatekeeper**, not a final judge. It analyzes data to fast-track clearly justified claims and is based on **ICMR Approved Info**. If a claim is ambiguous or lacks evidence, it is **FLAGGED for a mandatory second opinion** from a human doctor. No claim is ever rejected by AI alone.
                 </AlertDescription>
             </Alert>
 
