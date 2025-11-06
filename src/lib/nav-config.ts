@@ -47,6 +47,7 @@ export const allMenuItems: MenuItem[] = [
   { id: 'diagnostics', href: "/lab-reports", label: "Diagnostics", telugu: "రిపోర్టులు", icon: TestTube, color: "hsl(var(--nav-diagnostics))", defaultVisible: true, customizable: false },
   { id: 'medicines', href: "/medicines", label: "Medicines", telugu: "మందులు", icon: Pill, color: "hsl(var(--nav-medicines))", defaultVisible: true, customizable: false },
   { id: 'aarogyasri', href: "/insurances", label: "Aarogyasri", telugu: "ఆరోగ్యశ్రీ", icon: GovIdIcon, color: "hsl(var(--primary))", defaultVisible: true, customizable: false },
+  { id: 'jeevandan', href: "/jeevandan", label: "Jeevandan", telugu: "జీవన్‌దాన్", icon: HandHeart, color: "hsl(var(--nav-symptoms))", defaultVisible: true, customizable: true },
   { id: 'crowdFunding', href: "/community-fund", label: "Crowd Funding", telugu: "క్రౌడ్ ఫండింగ్", icon: HandHeart, color: "hsl(var(--nav-blood-bank))", defaultVisible: false, customizable: true },
   { id: 'oldAgeAssistant', href: "/old-age-assistant", label: "Old Age Assistant", telugu: "వృద్ధాప్య సహాయం", icon: Users2, color: "hsl(var(--nav-old-age))", defaultVisible: false, customizable: true },
   { id: 'healthKnowledge', href: "/health-knowledge", label: "Health Knowledge", telugu: "ఆరోగ్య పరిజ్ఞానం", icon: BookOpenCheck, color: "hsl(var(--nav-profile))", defaultVisible: false, customizable: true },
