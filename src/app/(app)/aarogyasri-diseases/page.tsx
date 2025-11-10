@@ -85,15 +85,15 @@ const specialties = {
 };
 
 
-export default function AarogyasriDiseasesPage() {
+export default function NTRVaidyasevaDiseasesPage() {
     const { language } = useLanguage();
 
     const t = {
         en: {
-            pageTitle: "Aarogyasri Covered Diseases",
+            pageTitle: "NTR Vaidyaseva Covered Diseases",
             pageDescription: "A general list of diseases and therapies covered under the scheme.",
             disclaimerTitle: "Disclaimer",
-            disclaimerText: "This list is for informational purposes only. Coverage is determined by the official guidelines of the Dr. NTR Aarogyasri Health Care Trust. Always confirm with the trust or hospital.",
+            disclaimerText: "This list is for informational purposes only. Coverage is determined by the official guidelines of the Dr. NTR Vaidyaseva Health Care Trust. Always confirm with the trust or hospital.",
             notCoveredTitle: "What is Generally NOT Covered?",
             notCoveredItems: [
                 "Primary care services (common cold, fever).",
@@ -103,10 +103,10 @@ export default function AarogyasriDiseasesPage() {
             ]
         },
         te: {
-            pageTitle: "ఆరోగ్యశ్రీ పరిధిలోని వ్యాధులు",
+            pageTitle: "ఎన్టీఆర్ వైద్యసేవ పరిధిలోని వ్యాధులు",
             pageDescription: "పథకం కింద కవర్ చేయబడిన వ్యాధులు మరియు చికిత్సల సాధారణ జాబితా.",
             disclaimerTitle: "గమనిక",
-            disclaimerText: "ఈ జాబితా సమాచార ప్రయోజనాల కోసం మాత్రమే. డాక్టర్ ఎన్టీఆర్ ఆరోగ్యశ్రీ హెల్త్ కేర్ ట్రస్ట్ యొక్క అధికారిక మార్గదర్శకాల ద్వారా కవరేజ్ నిర్ణయించబడుతుంది. ఎల్లప్పుడూ ట్రస్ట్ లేదా ఆసుపత్రితో నిర్ధారించుకోండి.",
+            disclaimerText: "ఈ జాబితా సమాచార ప్రయోజనాల కోసం మాత్రమే. డాక్టర్ ఎన్టీఆర్ వైద్యసేవ హెల్త్ కేర్ ట్రస్ట్ యొక్క అధికారిక మార్గదర్శకాల ద్వారా కవరేజ్ నిర్ణయించబడుతుంది. ఎల్లప్పుడూ ట్రస్ట్ లేదా ఆసుపత్రితో నిర్ధారించుకోండి.",
             notCoveredTitle: "సాధారణంగా ఏవి కవర్ చేయబడవు?",
             notCoveredItems: [
                 "ప్రాథమిక సంరక్షణ సేవలు (సాధారణ జలుబు, జ్వరం).",

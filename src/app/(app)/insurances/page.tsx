@@ -37,8 +37,8 @@ const insuranceData = {
         frontImage: "https://picsum.photos/seed/star_front/400/250",
         backImage: "https://picsum.photos/seed/star_back/400/250",
     },
-    aarogyasri: {
-        name: "Dr. NTR Aarogyasri Trust",
+    ntrVaidyaseva: {
+        name: "Dr. NTR Vaidyaseva Trust",
         uhid: "AARYS123456789",
         frontImage: "https://picsum.photos/seed/ysr_front/400/250",
         backImage: "https://picsum.photos/seed/ysr_back/400/250",
@@ -51,7 +51,7 @@ const insuranceData = {
     }
 };
 
-const pastAarogyasriClaims = [
+const pastNTRVaidyasevaClaims = [
     {
         id: "ARS-2025-00487",
         hospital: "Sunrise Multispeciality, Vijayawada",
@@ -71,17 +71,17 @@ const pastAarogyasriClaims = [
         tracking: [
             { stage: "Report Uploaded", status: "Completed", date: "2023-11-02", details: "Hospital has uploaded your medical reports and treatment details for Appendectomy." },
             { stage: "AI Verification Completed", status: "Completed", date: "2023-11-02", details: "Arogyadhatha AI has verified your reports for accuracy and confirmed medical necessity based on the diagnosis." },
-            { stage: "Doctor Review / Pre-Authorization", status: "Completed", date: "2023-11-03", details: "Your case was reviewed and approved by an Aarogyasri-empanelled doctor." },
+            { stage: "Doctor Review / Pre-Authorization", status: "Completed", date: "2023-11-03", details: "Your case was reviewed and approved by an NTR Vaidyaseva-empanelled doctor." },
             { stage: "Arogyadhatha Verified", status: "Completed", date: "2023-11-03", details: "Your pre-authorization is approved. You are now Arogyadhatha Verified and ready for treatment." },
             { stage: "Submitted to Aarogyamithra", status: "Completed", date: "2023-11-03", details: "Your verified documents have been submitted to the local Aarogyamithra for final in-hospital coordination." },
-            { stage: "Patient Admitted (Approved)", status: "Completed", date: "2023-11-03", details: "You have been admitted to the hospital. The Aarogyasri Trust has sanctioned a total amount of ₹50,000 for your Appendectomy procedure." },
+            { stage: "Patient Admitted (Approved)", status: "Completed", date: "2023-11-03", details: "You have been admitted to the hospital. The NTR Vaidyaseva Trust has sanctioned a total amount of ₹50,000 for your Appendectomy procedure." },
             { stage: "Treatment in Progress", status: "Completed", date: "2023-11-04", details: "Your Appendectomy surgery was successfully completed." },
             { stage: "Discharge Summary Uploaded", status: "Completed", date: "2023-11-05", details: "Hospital has uploaded your discharge summary and final bill for settlement." },
             { stage: "Patient OTP & Selfie Verification", status: "Completed", date: "2023-11-05", details: "You have successfully verified your discharge and treatment completion using OTP and Selfie verification." },
             { stage: "Claim Under Settlement", status: "Completed", date: "2023-11-06", details: "Your verified claim is being processed for payment to the hospital." },
             { stage: "Claim Settled", status: "Completed", date: "2023-11-06", details: "Payment of ₹40,000 has been released to the hospital." },
             { stage: "Refund to Government (if any)", status: "Completed", date: "2023-11-07", details: "Hospital returned ₹10,000 unutilized amount from the sanctioned amount to the government." },
-            { stage: "Case Closed", status: "Completed", date: "2023-11-07", details: "Your Aarogyasri claim is successfully completed. Thank you for using Arogyadhatha." },
+            { stage: "Case Closed", status: "Completed", date: "2023-11-07", details: "Your NTR Vaidyaseva claim is successfully completed. Thank you for using Arogyadhatha." },
         ]
     },
     {
@@ -97,7 +97,7 @@ const pastAarogyasriClaims = [
         tracking: [
             { stage: "Report Uploaded", status: "Completed", date: "2024-03-22", details: "Hospital has uploaded medical reports for Angioplasty." },
             { stage: "AI Verification Completed", status: "Completed", date: "2024-03-22", details: "Arogyadhatha AI has flagged the reports for manual review due to missing diagnostic details." },
-            { stage: "Doctor Review / Pre-Authorization", status: "Active", date: "2024-03-23", details: "Your case is under review by Aarogyasri doctors to confirm necessity." },
+            { stage: "Doctor Review / Pre-Authorization", status: "Active", date: "2024-03-23", details: "Your case is under review by NTR Vaidyaseva doctors to confirm necessity." },
             { stage: "Arogyadhatha Verified", status: "Pending", date: null, details: "Pending doctor review." },
             { stage: "Submitted to Aarogyamithra", status: "Pending", date: null, details: "Pending verification." },
             { stage: "Patient Admitted", status: "Pending", date: null, details: "Pending pre-authorization." },
@@ -619,11 +619,11 @@ function InsurancesPageComponent() {
 
              <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
                  <GovIdCard
-                    title="Dr. NTR Aarogyasri Trust"
+                    title="Dr. NTR Vaidyaseva Trust"
                     idLabel="UHID Number"
-                    idValue={insuranceData.aarogyasri.uhid}
-                    frontImage={insuranceData.aarogyasri.frontImage}
-                    backImage={insuranceData.aarogyasri.backImage}
+                    idValue={insuranceData.ntrVaidyaseva.uhid}
+                    frontImage={insuranceData.ntrVaidyaseva.frontImage}
+                    backImage={insuranceData.ntrVaidyaseva.backImage}
                 />
                 <GovIdCard
                     title="ABHA ID Card"
@@ -637,17 +637,17 @@ function InsurancesPageComponent() {
 
             <Separator />
             
-            <Tabs defaultValue="aarogyasri" className="w-full">
+            <Tabs defaultValue="ntrVaidyaseva" className="w-full">
                 <div className="border-2 border-foreground shadow-md rounded-lg p-1 bg-muted">
                     <TabsList className="grid w-full grid-cols-2">
-                        <TabsTrigger value="aarogyasri" className="font-bold">Aarogyasri Claims</TabsTrigger>
+                        <TabsTrigger value="ntrVaidyaseva" className="font-bold">NTR Vaidyaseva Claims</TabsTrigger>
                         <TabsTrigger value="star" className="font-bold">Star Health Claims</TabsTrigger>
                     </TabsList>
                 </div>
                 
-                <TabsContent value="aarogyasri" className="mt-6">
+                <TabsContent value="ntrVaidyaseva" className="mt-6">
                     <div className="space-y-4">
-                        {pastAarogyasriClaims.map((claim) => (
+                        {pastNTRVaidyasevaClaims.map((claim) => (
                             <Collapsible key={claim.id} className="border-2 rounded-lg bg-background">
                                 <CollapsibleTrigger className="w-full p-4 flex items-center justify-between hover:bg-muted/50 text-left">
                                     <div className="flex-1 min-w-0">
@@ -725,4 +725,3 @@ export default function InsurancesPage() {
         </Suspense>
     );
 }
-

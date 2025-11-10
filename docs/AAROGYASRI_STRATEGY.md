@@ -1,8 +1,8 @@
-# Strategy: Combating Aarogyasri Fraud with Arogyadhatha
+# Strategy: Combating NTR Vaidyaseva Fraud with Arogyadhatha
 
 ## 1. The Problem: A Leak in the System
 
-The Aarogyasri Health Insurance Scheme is a lifeline for millions. However, it is vulnerable to significant fraud, primarily through:
+The NTR Vaidyaseva Health Insurance Scheme is a lifeline for millions. However, it is vulnerable to significant fraud, primarily through:
 
 -   **Unnecessary Procedures:** Hospitals performing surgeries that are not medically required to claim funds.
 -   **Inflated Claims:** Billing for services or treatments that were never provided.
@@ -17,7 +17,7 @@ This misuse of funds drains public resources, harms patients, and undermines the
 Arogyadhatha can partner with the governments of Andhra Pradesh and Telangana to create a transparent, verifiable, and efficient system that drastically reduces fraud. Our solution is built on three core principles: **AI-Powered Gatekeeping, Mandatory Human Verification, and an Immutable Digital Trail.**
 
 ### Step 1: AI-Powered Gatekeeping & Triage
--   **How it Works:** Before any non-emergency surgery under Aarogyasri can be approved, the empanelled hospital must submit the patient's diagnostic reports and the proposed surgical procedure through the Arogyadhatha app.
+-   **How it Works:** Before any non-emergency surgery under NTR Vaidyaseva can be approved, the empanelled hospital must submit the patient's diagnostic reports and the proposed surgical procedure through the Arogyadhatha app.
 -   **AI Gatekeeper:** Our proprietary AI model performs an instant "medical necessity check."
     -   It cross-references the patient's data with the proposed surgery, looking for clear evidence and justification.
     -   **APPROVED:** If the surgery is clearly justified by the data (e.g., reports confirm a condition that requires this specific surgery), the claim is fast-tracked.
@@ -59,4 +59,4 @@ Arogyadhatha can partner with the governments of Andhra Pradesh and Telangana to
 
 ## 4. Conclusion
 
-By integrating the Arogyadhatha platform as the official technology backbone for Aarogyasri claim verification, we can create a win-win-win scenario. **Patients** are protected, the **Government** saves public funds, and **honest hospitals** are rewarded. We use AI not as a final judge, but as an intelligent assistant to make the entire system more efficient and trustworthy.
+By integrating the Arogyadhatha platform as the official technology backbone for NTR Vaidyaseva claim verification, we can create a win-win-win scenario. **Patients** are protected, the **Government** saves public funds, and **honest hospitals** are rewarded. We use AI not as a final judge, but as an intelligent assistant to make the entire system more efficient and trustworthy.

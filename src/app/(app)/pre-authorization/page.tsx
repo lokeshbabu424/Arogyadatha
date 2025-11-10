@@ -211,7 +211,7 @@ function PreAuthPageComponent() {
                  <div className="p-4 pt-0">
                     <Link href="/aarogyasri-diseases" passHref>
                         <Button variant="link" className="p-0 h-auto text-blue-600 underline">
-                            <BookOpen className="mr-2 h-4 w-4" /> View Aarogyasri Covered Diseases
+                            <BookOpen className="mr-2 h-4 w-4" /> View NTR Vaidyaseva Covered Diseases
                         </Button>
                     </Link>
                  </div>
@@ -252,7 +252,7 @@ function PreAuthPageComponent() {
                         </div>
                     </CardContent>
                      <CardFooter>
-                        <Button className="w-full" disabled={isSubmissionDisabled} onClick={() => handleSubmission(insuranceName.includes('Aarogyasri') ? 'aarogyamithra' : 'insurance')}>
+                        <Button className="w-full" disabled={isSubmissionDisabled} onClick={() => handleSubmission(insuranceName.includes('NTR Vaidyaseva') ? 'aarogyamithra' : 'insurance')}>
                             {isSubmitting ? <Loader2 className="mr-2 h-4 w-4 animate-spin"/> : <Send className="mr-2 h-4 w-4"/>}
                             {isSubmitting ? 'Submitting...' : `Submit to ${insuranceName}`}
                         </Button>
@@ -267,7 +267,7 @@ function PreAuthPageComponent() {
                     </CardHeader>
                     <CardContent className="space-y-2 text-sm">
                         <p><strong>Claim ID:</strong> {submissionStatus.id}</p>
-                        <p><strong>Submitted To:</strong> {submissionStatus.type === 'aarogyamithra' ? 'Aarogyasri (Aarogyamithra)' : (insuranceName || 'Insurance')}</p>
+                        <p><strong>Submitted To:</strong> {submissionStatus.type === 'aarogyamithra' ? 'NTR Vaidyaseva (Aarogyamithra)' : (insuranceName || 'Insurance')}</p>
                         <p><strong>Claim Amount:</strong> {submissionStatus.amount}</p>
                         <p><strong>Status:</strong> <span className="font-bold text-yellow-600">{submissionStatus.status}</span></p>
                     </CardContent>

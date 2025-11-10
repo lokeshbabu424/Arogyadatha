@@ -476,7 +476,7 @@ This is a comprehensive list compiled from the symptom checker and other parts o
 - Donor / Request
 - Emergency Contact
 - Insurance
-- Aarogyasri (UHID)
+- NTR Vaidyaseva (UHID)
 - ABHA ID
 - Terms & Conditions
 - Privacy Policy

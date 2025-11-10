@@ -1,8 +1,8 @@
-# Dr. NTR Aarogyasri - Covered Diseases & Therapies
+# Dr. NTR Vaidyaseva - Covered Diseases & Therapies
 
-This document provides a general, non-exhaustive list of the types of diseases and therapies covered under the Dr. NTR Aarogyasri Health Care Trust schemes in Andhra Pradesh and Telangana. The scheme is designed to provide quality healthcare for serious ailments requiring hospitalization, surgery, or complex therapies.
+This document provides a general, non-exhaustive list of the types of diseases and therapies covered under the Dr. NTR Vaidyaseva Health Care Trust schemes in Andhra Pradesh and Telangana. The scheme is designed to provide quality healthcare for serious ailments requiring hospitalization, surgery, or complex therapies.
 
-**Disclaimer:** This list is for informational purposes only. The official and most current list of covered procedures is maintained by the Dr. NTR Aarogyasri Health Care Trust. Please consult the official website or contact them directly for definitive information.
+**Disclaimer:** This list is for informational purposes only. The official and most current list of covered procedures is maintained by the Dr. NTR Vaidyaseva Health Care Trust. Please consult the official website or contact them directly for definitive information.
 
 ---
 
