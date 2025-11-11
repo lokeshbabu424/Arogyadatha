@@ -1,4 +1,5 @@
 
+
 'use client';
 
 import { useState, useMemo } from 'react';
@@ -471,53 +472,55 @@ function NutritionistProfileDialog({ nutritionist }: { nutritionist: typeof nutr
 
 function NutritionistCard({ nutritionist }: { nutritionist: typeof nutritionists[0] }) {
     return (
-        <Card className="p-4 flex items-start gap-4 border-2 border-foreground">
-            <Avatar className="h-16 w-16 border-2 border-green-500/50 flex-shrink-0">
-                <AvatarImage src={nutritionist.avatarUrl} data-ai-hint={nutritionist.dataAiHint} />
-                <AvatarFallback>{nutritionist.name.split(' ').map(n => n[0]).join('')}</AvatarFallback>
-            </Avatar>
-            <div className="flex-1 space-y-3">
-                <div>
-                    <h3 className="text-lg font-bold">{nutritionist.name}</h3>
-                    <p className="text-xs text-muted-foreground">{nutritionist.credentials}</p>
-                </div>
-                <div className="flex items-center gap-2">
-                    <Star className="w-4 h-4 text-yellow-500 fill-yellow-400" />
-                    <span className="font-bold text-sm">{nutritionist.rating}</span>
-                    <span className="text-xs text-muted-foreground">({nutritionist.reviews} reviews)</span>
-                </div>
-                <div>
-                    <p className="text-sm font-semibold mb-1">Expert in:</p>
-                    <div className="flex flex-wrap gap-1">
-                        {nutritionist.expertise.map((exp, index) => (
-                            <Dialog key={index}>
-                                <DialogTrigger asChild>
-                                    <Badge variant="secondary" className="cursor-pointer border hover:bg-muted">{exp}</Badge>
-                                </DialogTrigger>
-                                <DialogContent className="sm:max-w-md border-2 border-foreground">
-                                    <DialogHeader>
-                                        <DialogTitle>Inquiry for: {exp}</DialogTitle>
-                                        <DialogDescription>
-                                            To learn more about how {nutritionist.name} can help with {exp}, please book a consultation.
-                                        </DialogDescription>
-                                    </DialogHeader>
-                                    <DialogFooter>
-                                        <ComingSoonDialog toolName="Book Consultation">
-                                            <Button className="w-full bg-green-600 hover:bg-green-700">Book Consultation</Button>
-                                        </ComingSoonDialog>
-                                    </DialogFooter>
-                                </DialogContent>
-                            </Dialog>
-                        ))}
+        <Card className="p-4 border-2 border-foreground">
+            <div className="flex items-start gap-4">
+                <Avatar className="h-16 w-16 border-2 border-green-500/50 flex-shrink-0">
+                    <AvatarImage src={nutritionist.avatarUrl} data-ai-hint={nutritionist.dataAiHint} />
+                    <AvatarFallback>{nutritionist.name.split(' ').map(n => n[0]).join('')}</AvatarFallback>
+                </Avatar>
+                <div className="flex-1 space-y-2">
+                    <div>
+                        <h3 className="text-lg font-bold">{nutritionist.name}</h3>
+                        <p className="text-xs text-muted-foreground">{nutritionist.credentials}</p>
+                    </div>
+                    <div className="flex items-center gap-2">
+                        <Star className="w-4 h-4 text-yellow-500 fill-yellow-400" />
+                        <span className="font-bold text-sm">{nutritionist.rating}</span>
+                        <span className="text-xs text-muted-foreground">({nutritionist.reviews} reviews)</span>
+                    </div>
+                    <div>
+                        <p className="text-sm font-semibold mb-1">Expert in:</p>
+                        <div className="flex flex-wrap gap-1">
+                            {nutritionist.expertise.map((exp, index) => (
+                                <Dialog key={index}>
+                                    <DialogTrigger asChild>
+                                        <Badge variant="secondary" className="cursor-pointer border hover:bg-muted">{exp}</Badge>
+                                    </DialogTrigger>
+                                    <DialogContent className="sm:max-w-md border-2 border-foreground">
+                                        <DialogHeader>
+                                            <DialogTitle>Inquiry for: {exp}</DialogTitle>
+                                            <DialogDescription>
+                                                To learn more about how {nutritionist.name} can help with {exp}, please book a consultation.
+                                            </DialogDescription>
+                                        </DialogHeader>
+                                        <DialogFooter>
+                                            <ComingSoonDialog toolName="Book Consultation">
+                                                <Button className="w-full bg-green-600 hover:bg-green-700">Book Consultation</Button>
+                                            </ComingSoonDialog>
+                                        </DialogFooter>
+                                    </DialogContent>
+                                </Dialog>
+                            ))}
+                        </div>
                     </div>
                 </div>
-                <Separator />
-                <div className="flex flex-col sm:flex-row gap-2">
-                    <NutritionistProfileDialog nutritionist={nutritionist} />
-                     <ComingSoonDialog toolName="Book Consultation">
-                        <Button className="w-full sm:w-auto bg-green-600 hover:bg-green-700">Book Consultation</Button>
-                    </ComingSoonDialog>
-                </div>
+            </div>
+            <Separator className="my-4" />
+            <div className="flex flex-col sm:flex-row gap-2">
+                <NutritionistProfileDialog nutritionist={nutritionist} />
+                 <ComingSoonDialog toolName="Book Consultation">
+                    <Button className="w-full sm:w-auto bg-green-600 hover:bg-green-700">Book Consultation</Button>
+                </ComingSoonDialog>
             </div>
         </Card>
     )
