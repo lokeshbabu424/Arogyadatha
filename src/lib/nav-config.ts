@@ -21,7 +21,8 @@ import {
   HeartHandshake,
   Video,
   FileText,
-  Sparkles
+  Sparkles,
+  Leaf
 } from "lucide-react";
 import { PregnantLadyIcon } from "@/components/icons/pregnant-lady-icon";
 import { Users2 } from 'lucide-react';
@@ -46,6 +47,7 @@ export const allMenuItems: MenuItem[] = [
   { id: 'videoCall', href: "/video-call", label: "Video Call", telugu: "వీడియో కాల్", icon: Video, color: "hsl(var(--nav-chat))", defaultVisible: false, customizable: true },
   { id: 'diagnostics', href: "/lab-reports", label: "Diagnostics", telugu: "రిపోర్టులు", icon: TestTube, color: "hsl(var(--nav-diagnostics))", defaultVisible: true, customizable: false },
   { id: 'medicines', href: "/medicines", label: "Medicines", telugu: "మందులు", icon: Pill, color: "hsl(var(--nav-medicines))", defaultVisible: true, customizable: false },
+  { id: 'functionalNutrition', href: "/functional-nutrition", label: "Functional Nutrition", telugu: "ఫంక్షనల్ న్యూట్రిషన్", icon: Leaf, color: "hsl(var(--primary))", defaultVisible: true, customizable: true },
   { id: 'ntrVaidyaseva', href: "/insurances", label: "NTR Vaidyaseva", telugu: "ఎన్టీఆర్ వైద్యసేవ", icon: GovIdIcon, color: "hsl(var(--primary))", defaultVisible: true, customizable: false },
   { id: 'jeevandan', href: "/jeevandan", label: "Jeevandan", telugu: "జీవన్‌దాన్", icon: HandHeart, color: "hsl(var(--nav-symptoms))", defaultVisible: true, customizable: true },
   { id: 'crowdFunding', href: "/community-fund", label: "Crowd Funding", telugu: "క్రౌడ్ ఫండింగ్", icon: HandHeart, color: "hsl(var(--nav-blood-bank))", defaultVisible: false, customizable: true },

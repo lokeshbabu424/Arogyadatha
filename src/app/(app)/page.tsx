@@ -31,6 +31,7 @@ const quickAccessItems = [
   { href: '/opd-queue', icon: MessageSquare, label: 'OP STATUS', telugu: 'OP స్థితి', color: 'hsl(var(--nav-chat))' },
   { href: '/lab-reports', icon: TestTube, label: 'Diagnostics', telugu: 'రిపోర్టులు చూడండి', color: 'hsl(var(--nav-diagnostics))' },
   { href: '/medicines', icon: Pill, label: 'My Medicines', telugu: 'మీ మందులు', color: 'hsl(var(--nav-medicines))' },
+  { href: '/functional-nutrition', icon: Leaf, label: 'Functional Nutrition', telugu: 'ఫంక్షనల్ న్యూట్రిషన్', color: 'hsl(var(--primary))' },
   { href: '/health-knowledge', icon: BookOpenCheck, label: 'Health Knowledge', telugu: 'ఆరోగ్య పరిజ్ఞానం', color: 'hsl(var(--nav-profile))' },
   { href: '/insurances', icon: Shield, label: 'Insurances', telugu: 'భీమా', color: 'hsl(var(--nav-profile))' },
   { href: '/community-fund', icon: HandHeart, label: 'Crowd Funding', telugu: 'క్రౌడ్ ఫండింగ్', color: 'hsl(var(--nav-blood-bank))' },
@@ -189,7 +190,7 @@ export default function DashboardPage() {
                                 className="transition-colors hover:bg-background cursor-pointer h-full flex flex-col items-center justify-start text-center gap-1 p-2 rounded-lg"
                                 >
                                 <div className="p-3 rounded-full mb-1 bg-background">
-                                    <item.icon className="h-6 w-6 text-primary" />
+                                    <item.icon className="h-6 w-6" style={{color: item.color}} />
                                 </div>
                                 <p className="font-bold text-xs leading-tight text-foreground">{language === 'en' ? item.label : item.telugu}</p>
                                 </div>
