@@ -221,7 +221,7 @@ export default function DashboardPage() {
                <div className="grid grid-cols-3 sm:grid-cols-3 md:grid-cols-6 gap-2">
                     {organHealthData.map((organ) => (
                          <OrganHealthDialog key={organ.name} organ={organ}>
-                            <Card className="p-2 flex flex-col items-center text-center cursor-pointer hover:bg-muted/50 border">
+                            <Card className="p-2 flex flex-col items-center text-center cursor-pointer hover:bg-muted/50 border-2">
                                 <CircularProgress percentage={organ.healthScore} size={60} strokeWidth={5} color={organ.color}>
                                     <Image
                                         src={organ.image}
@@ -242,7 +242,7 @@ export default function DashboardPage() {
                     ))}
                 </div>
                 <Separator className="my-4" />
-                <div className="p-4 rounded-lg border bg-muted/40">
+                <div className="p-4 rounded-lg border-2 bg-muted/40">
                   <h3 className="text-base font-semibold mb-1">Health Score Guide</h3>
                   <p className="text-xs text-muted-foreground mb-3">This guide helps you understand the scores. Do not worry; a human doctor can solve these problems.</p>
                   <div className="space-y-2 text-sm">
