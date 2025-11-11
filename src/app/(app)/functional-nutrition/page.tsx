@@ -360,6 +360,25 @@ function ComingSoonDialog({ toolName, children }: { toolName: string; children: 
     );
 }
 
+function NutritionistDialogs({ nutritionist, trigger, buttonType }: { nutritionist: any, trigger: React.ReactNode, buttonType: 'profile' | 'book' }) {
+    return (
+        <Dialog>
+            <DialogTrigger asChild>{trigger}</DialogTrigger>
+            <DialogContent>
+                <DialogHeader>
+                    <DialogTitle>{buttonType === 'profile' ? `Profile of ${nutritionist.name}` : `Book a Consultation`}</DialogTitle>
+                    <DialogDescription>
+                         {buttonType === 'profile' ? `Details about ${nutritionist.name}'s expertise and certifications.` : `Schedule an appointment with ${nutritionist.name}.`}
+                    </DialogDescription>
+                </DialogHeader>
+                 <div className="py-4">
+                    <p>This feature is coming soon!</p>
+                </div>
+            </DialogContent>
+        </Dialog>
+    )
+}
+
 
 export default function FunctionalNutritionPage() {
     
@@ -404,17 +423,17 @@ export default function FunctionalNutritionPage() {
                 </CardHeader>
                 <CardContent className="space-y-4">
                     {nutritionists.map((nutritionist, index) => (
-                        <Card key={index} className="p-4 flex flex-col sm:flex-row items-center gap-4 text-center sm:text-left border-2 border-foreground">
-                            <Avatar className="w-24 h-24 mb-4 sm:mb-0 sm:mr-4 border-4 border-green-500/50 flex-shrink-0">
+                        <Card key={index} className="p-4 flex items-start gap-4 border-2 border-foreground">
+                            <Avatar className="w-16 h-16 sm:w-20 sm:h-20 border-2 border-green-500/50 flex-shrink-0">
                                 <AvatarImage src={nutritionist.avatarUrl} data-ai-hint={nutritionist.dataAiHint} />
                                 <AvatarFallback>{nutritionist.name.split(' ').map(n => n[0]).join('')}</AvatarFallback>
                             </Avatar>
                             <div className="flex-1 space-y-2">
                                 <div>
-                                    <h3 className="text-xl font-bold">{nutritionist.name}</h3>
-                                    <p className="text-sm text-muted-foreground">{nutritionist.credentials}</p>
+                                    <h3 className="text-lg font-bold">{nutritionist.name}</h3>
+                                    <p className="text-xs text-muted-foreground">{nutritionist.credentials}</p>
                                 </div>
-                                <div className='flex items-center justify-center sm:justify-start gap-2'>
+                                <div className='flex items-center gap-2'>
                                     <div className="flex items-center gap-1">
                                         <Star className="w-4 h-4 text-yellow-500 fill-yellow-400" />
                                         <span className="font-bold text-sm">{nutritionist.rating}</span>
@@ -422,10 +441,18 @@ export default function FunctionalNutritionPage() {
                                     </div>
                                 </div>
                                 <Badge variant="secondary" className="border">{nutritionist.specialty}</Badge>
-                            </div>
-                            <div className="flex flex-col gap-2 w-full sm:w-auto mt-4 sm:mt-0 flex-shrink-0">
-                                <Button variant="outline" className="w-full">View Profile</Button>
-                                <Button className="w-full bg-green-600 hover:bg-green-700">Book Consultation</Button>
+                                <div className="flex flex-col sm:flex-row gap-2 pt-2">
+                                     <NutritionistDialogs
+                                        nutritionist={nutritionist}
+                                        buttonType="profile"
+                                        trigger={<Button variant="outline" size="sm" className="w-full sm:w-auto">View Profile</Button>}
+                                    />
+                                    <NutritionistDialogs
+                                        nutritionist={nutritionist}
+                                        buttonType="book"
+                                        trigger={<Button size="sm" className="w-full sm:w-auto bg-green-600 hover:bg-green-700">Book Consultation</Button>}
+                                    />
+                                </div>
                             </div>
                         </Card>
                     ))}
