@@ -26,7 +26,8 @@ import {
   Users2,
   Gift,
   Award,
-  Phone
+  Phone,
+  Baby
 } from "lucide-react";
 import { PregnantLadyIcon } from "@/components/icons/pregnant-lady-icon";
 import { GovIdIcon } from "@/components/icons/gov-id-icon";
@@ -60,7 +61,7 @@ export const allMenuItems: MenuItem[] = [
   { id: 'bloodBank', href: "/blood-bank", label: "Blood Bank", telugu: "రక్త నిధి", icon: Droplets, color: "hsl(var(--nav-blood-bank))", defaultVisible: true, customizable: true },
   { id: 'healthTracker', href: "/health-tracker", label: "Health Tracker", telugu: "ఆరోగ్య ట్రాకర్", icon: Activity, color: "hsl(var(--nav-profile))", defaultVisible: false, customizable: true },
   { id: 'jrDoctors', href: "/junior-doctors", label: "24/7 Jr. Doctors", telugu: "ఉచిత సలహా", icon: Phone, color: "hsl(var(--nav-junior-doctors))", defaultVisible: false, customizable: true },
-  { id: 'pregnancy', href: "/pregnancy-tracker", label: "Pregnancy Care", telugu: "గర్భం", icon: PregnantLadyIcon, color: "hsl(var(--nav-appointments))", defaultVisible: false, customizable: true },
+  { id: 'pregnancy', href: "/pregnancy-tracker", label: "Pregnancy Care", telugu: "గర్భం", icon: Baby, color: "hsl(var(--nav-appointments))", defaultVisible: false, customizable: true },
   { id: 'profile', href: "/profile", label: "Profile", telugu: "ప్రొఫైల్", icon: User, color: "hsl(var(--nav-profile))", defaultVisible: true, customizable: true },
   { id: 'emergency', href: "/emergency", label: "Emergency", telugu: "తక్షణ సహాయం", icon: Siren, color: "hsl(var(--destructive))", defaultVisible: true, customizable: false },
 ];

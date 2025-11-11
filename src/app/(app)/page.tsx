@@ -39,7 +39,7 @@ const quickAccessItems = [
   { href: '/jeevandan', icon: Award, label: 'Jeevandan', telugu: 'జీవన్‌దాన్', color: 'hsl(var(--nav-symptoms))' },
   { href: '/health-tracker', label: 'Health Tracker', telugu: 'ఆరోగ్య ట్రాకర్', icon: Activity, color: 'hsl(var(--nav-profile))' },
   { href: '/junior-doctors', icon: Phone, label: '24/7 Jr. Doctors', telugu: 'ఉచిత సలహా', color: 'hsl(var(--nav-junior-doctors))' },
-  { href: '/pregnancy-tracker', label: 'Pregnancy Care', telugu: 'గర్భం', icon: PregnantLadyIcon, color: 'hsl(var(--nav-appointments))' },
+  { href: '/pregnancy-tracker', label: 'Pregnancy Care', telugu: 'గర్భం', icon: Baby, color: 'hsl(var(--nav-appointments))' },
   { href: '/old-age-assistant', label: 'Old Age Assistant', telugu: 'వృద్ధాప్య సహాయం', icon: HeartHandshake, color: 'hsl(var(--nav-old-age))' },
   { href: '/profile', icon: User, label: 'Profile', telugu: 'ప్రొఫైల్', color: 'hsl(var(--nav-profile))' },
   { href: '/emergency', icon: Siren, label: 'Emergency', telugu: 'తక్షణ సహాయం', color: 'hsl(var(--nav-emergency))' },
