@@ -82,7 +82,7 @@ const carouselSlides = [
         bgColor: "bg-green-500",
     },
     {
-        title: "New Feature: Link your Aarogyasri & ABHA ID to manage all health records in one place.",
+        title: "New Feature: Link your NTR Vaidyaseva & ABHA ID to manage all health records in one place.",
         buttonText: "Link Now",
         buttonIcon: Link2,
         href: "/insurances#gov-health-ids",
@@ -222,7 +222,7 @@ export default function DashboardPage() {
                     {organHealthData.map((organ) => (
                          <OrganHealthDialog key={organ.name} organ={organ}>
                             <Card className="p-2 flex flex-col items-center text-center cursor-pointer hover:bg-muted/50 border">
-                                <CircularProgress percentage={organ.healthScore} size={60} strokeWidth={5} color={'hsl(var(--primary))'}>
+                                <CircularProgress percentage={organ.healthScore} size={60} strokeWidth={5} color={organ.color}>
                                     <Image
                                         src={organ.image}
                                         alt={organ.name}
@@ -233,12 +233,10 @@ export default function DashboardPage() {
                                     />
                                 </CircularProgress>
                                 <p className="mt-2 text-xs font-bold">{organ.name}</p>
-                                {(organ.healthScore === null || organ.healthScore >= 85) && (
-                                     <p className="font-semibold text-sm text-green-600">
-                                        {organ.healthScore !== null ? `${'${organ.healthScore}'}%` : '--%'}
-                                     </p>
-                                )}
-                                <p className="text-xs font-semibold text-green-600">{organ.status}</p>
+                                <p className="font-semibold text-sm" style={{color: organ.color}}>
+                                    {organ.healthScore !== null ? `${organ.healthScore}%` : '--%'}
+                                </p>
+                                <p className="text-xs font-semibold" style={{color: organ.color}}>{organ.status}</p>
                             </Card>
                         </OrganHealthDialog>
                     ))}
@@ -298,7 +296,7 @@ export default function DashboardPage() {
                               "h-2 w-2 rounded-full transition-all bg-white/50",
                               current === index + 1 ? "w-4 bg-white" : "hover:bg-white/80"
                           )}
-                          aria-label={`Go to slide ${'${index + 1}'}`}
+                          aria-label={`Go to slide ${index + 1}`}
                       />
                   ))}
               </div>
@@ -354,5 +352,7 @@ export default function DashboardPage() {
       </div>
   );
 }
+
+    
 
     
