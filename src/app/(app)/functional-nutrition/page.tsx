@@ -396,7 +396,7 @@ function NutritionistProfileDialog({ nutritionist }: { nutritionist: typeof nutr
     return (
         <Dialog>
             <DialogTrigger asChild>
-                <Button variant="outline" size="sm" className="w-full border-2 border-foreground">View Profile</Button>
+                <Button variant="outline" className="w-full border-2 border-foreground">View Profile</Button>
             </DialogTrigger>
             <DialogContent className="sm:max-w-2xl border-2 border-foreground">
                 <DialogHeader>
@@ -478,21 +478,19 @@ function NutritionistCard({ nutritionist }: { nutritionist: typeof nutritionists
                     <AvatarImage src={nutritionist.avatarUrl} data-ai-hint={nutritionist.dataAiHint} />
                     <AvatarFallback>{nutritionist.name.split(' ').map(n => n[0]).join('')}</AvatarFallback>
                 </Avatar>
-                <div className="flex-1 space-y-2">
-                    <div>
-                        <h3 className="text-lg font-bold">{nutritionist.name}</h3>
-                        <p className="text-xs text-muted-foreground">{nutritionist.credentials}</p>
+                <div className="flex-1 space-y-1">
+                    <h3 className="text-lg font-bold">{nutritionist.name}</h3>
+                    <p className="text-xs text-muted-foreground">{nutritionist.credentials}</p>
+                     <div className="flex items-center gap-2">
+                        <Star className="w-4 h-4 text-yellow-500 fill-yellow-400" />
+                        <span className="font-bold text-sm">{nutritionist.rating}</span>
+                        <span className="text-xs text-muted-foreground">({nutritionist.reviews} reviews)</span>
                     </div>
                 </div>
             </div>
 
-            <div className="mt-3 space-y-3">
-                <div className="flex items-center gap-2">
-                    <Star className="w-4 h-4 text-yellow-500 fill-yellow-400" />
-                    <span className="font-bold text-sm">{nutritionist.rating}</span>
-                    <span className="text-xs text-muted-foreground">({nutritionist.reviews} reviews)</span>
-                </div>
-                <div>
+            <div className="mt-3 space-y-2">
+                 <div>
                     <p className="text-sm font-semibold mb-1">Expert in:</p>
                     <div className="flex flex-wrap gap-1">
                         {nutritionist.expertise.map((exp, index) => (
@@ -518,11 +516,13 @@ function NutritionistCard({ nutritionist }: { nutritionist: typeof nutritionists
                     </div>
                 </div>
             </div>
+            
             <Separator className="my-4" />
-            <div className="flex flex-col sm:flex-row gap-2">
+            
+            <div className="flex gap-2">
                 <NutritionistProfileDialog nutritionist={nutritionist} />
                  <ComingSoonDialog toolName="Book Consultation">
-                    <Button className="w-full sm:w-auto bg-green-600 hover:bg-green-700">Book Consultation</Button>
+                    <Button className="flex-1 bg-green-600 hover:bg-green-700">Book Consultation</Button>
                 </ComingSoonDialog>
             </div>
         </Card>
@@ -552,7 +552,7 @@ export default function FunctionalNutritionPage() {
     return (
         <div className="space-y-8">
             <div className="text-center space-y-2">
-                <h1 className="text-3xl font-extrabold tracking-tight text-green-700 dark:text-green-400">
+                 <h1 className="text-3xl font-extrabold tracking-tight text-green-700 dark:text-green-400">
                     Functional Nutrition
                 </h1>
                 <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
