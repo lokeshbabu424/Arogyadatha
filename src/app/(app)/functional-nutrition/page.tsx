@@ -381,10 +381,7 @@ export default function FunctionalNutritionPage() {
     return (
         <div className="space-y-8">
             <div className="text-center space-y-2">
-                <div className="inline-block p-4 bg-green-100 dark:bg-green-900/20 rounded-full">
-                    <Leaf className="h-10 w-10 text-green-600 dark:text-green-400" />
-                </div>
-                <h1 className="text-4xl font-extrabold tracking-tight text-green-700 dark:text-green-400">
+                <h1 className="text-3xl font-extrabold tracking-tight text-green-700 dark:text-green-400">
                     Functional Nutrition
                 </h1>
                 <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
