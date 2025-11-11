@@ -54,7 +54,7 @@ export const allMenuItems: MenuItem[] = [
   { id: 'functionalNutrition', href: "/functional-nutrition", label: "Functional Nutrition", telugu: "ఫంక్షనల్ న్యూట్రిషన్", icon: Leaf, color: "hsl(var(--primary))", defaultVisible: true, customizable: true },
   { id: 'ntrVaidyaseva', href: "/insurances", label: "Insurances", telugu: "భీమా", icon: Shield, color: "hsl(var(--primary))", defaultVisible: true, customizable: false },
   { id: 'jeevandan', href: "/jeevandan", label: "Jeevandan", telugu: "జీవన్‌దాన్", icon: Award, color: "hsl(var(--primary))", defaultVisible: true, customizable: true },
-  { id: 'crowdFunding', href: "/community-fund", label: "Crowd Funding", telugu: "క్రౌడ్ ఫండింగ్", icon: Gift, color: "hsl(var(--nav-blood-bank))", defaultVisible: true, customizable: true },
+  { id: 'crowdFunding', href: "/community-fund", label: "Crowd Funding", telugu: "క్రౌడ్ ఫండింగ్", icon: Gift, color: "hsl(var(--primary))", defaultVisible: true, customizable: true },
   { id: 'oldAgeAssistant', href: "/old-age-assistant", label: "Old Age Assistant", telugu: "వృద్ధాప్య సహాయం", icon: HeartHandshake, color: "hsl(var(--primary))", defaultVisible: false, customizable: true },
   { id: 'healthKnowledge', href: "/health-knowledge", label: "Health Knowledge", telugu: "ఆరోగ్య పరిజ్ఞానం", icon: BookOpenCheck, color: "hsl(var(--primary))", defaultVisible: false, customizable: true },
   { id: 'surgery', href: '/surgery-care', label: 'Surgery Care', telugu: 'సర్జరీ కేర్', icon: Stethoscope, color: 'hsl(var(--primary))', defaultVisible: false, customizable: true },
