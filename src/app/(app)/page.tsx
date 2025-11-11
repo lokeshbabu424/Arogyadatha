@@ -190,8 +190,8 @@ export default function DashboardPage() {
                                 <div
                                 className="transition-colors hover:bg-background cursor-pointer h-full flex flex-col items-center justify-start text-center gap-1 p-2 rounded-lg"
                                 >
-                                <div className="p-3 rounded-full mb-1 bg-background">
-                                    <item.icon className="h-6 w-6" style={{color: item.color}} />
+                                <div className="mb-1 flex items-center justify-center h-10 w-10">
+                                    <item.icon className="h-8 w-8" style={{color: item.color}} />
                                 </div>
                                 <p className="font-bold text-xs leading-tight text-foreground">{language === 'en' ? item.label : item.telugu}</p>
                                 </div>
