@@ -5,7 +5,7 @@ import { useState, useMemo } from 'react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { Leaf, Award, ChevronRight, Scale, Utensils, HeartPulse, Droplets, BookOpen, Dna, Target, Dumbbell, Check, Info } from "lucide-react";
+import { Leaf, Award, ChevronRight, Scale, Utensils, HeartPulse, Droplets, BookOpen, Dna, Target, Dumbbell, Check, Info, Star } from "lucide-react";
 import { Badge } from '@/components/ui/badge';
 import { Separator } from '@/components/ui/separator';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
@@ -22,6 +22,7 @@ const nutritionists = [
         specialty: "Root Cause Analysis, Gut Health",
         avatarUrl: "https://picsum.photos/seed/nutri1/100/100",
         dataAiHint: "female nutritionist portrait",
+        rating: 4.9,
     },
     {
         name: "Rohan Varma",
@@ -29,6 +30,7 @@ const nutritionists = [
         specialty: "Hormonal Balance, Weight Management",
         avatarUrl: "https://picsum.photos/seed/nutri2/100/100",
         dataAiHint: "male nutritionist smiling",
+        rating: 4.8,
     },
     {
         name: "Priya Singh",
@@ -36,6 +38,7 @@ const nutritionists = [
         specialty: "Autoimmune Disorders, Food Intolerance",
         avatarUrl: "https://picsum.photos/seed/nutri3/100/100",
         dataAiHint: "female nutritionist professional",
+        rating: 4.9,
     },
 ];
 
@@ -399,17 +402,31 @@ export default function FunctionalNutritionPage() {
                         Our experts analyze where doctors might not, focusing on the root cause to guide you to optimal health.
                     </CardDescription>
                 </CardHeader>
-                <CardContent className="grid md:grid-cols-3 gap-6">
+                <CardContent className="space-y-4">
                     {nutritionists.map((nutritionist, index) => (
-                        <Card key={index} className="p-4 flex flex-col items-center text-center border-2">
-                            <Avatar className="w-24 h-24 mb-4 border-4 border-green-500/50">
+                        <Card key={index} className="p-4 flex flex-col sm:flex-row items-center gap-4 text-center sm:text-left border-2 border-foreground">
+                            <Avatar className="w-24 h-24 mb-4 sm:mb-0 sm:mr-4 border-4 border-green-500/50 flex-shrink-0">
                                 <AvatarImage src={nutritionist.avatarUrl} data-ai-hint={nutritionist.dataAiHint} />
                                 <AvatarFallback>{nutritionist.name.split(' ').map(n => n[0]).join('')}</AvatarFallback>
                             </Avatar>
-                            <h3 className="text-lg font-bold">{nutritionist.name}</h3>
-                            <p className="text-sm text-muted-foreground">{nutritionist.credentials}</p>
-                            <Badge variant="secondary" className="mt-2 border">{nutritionist.specialty}</Badge>
-                            <Button className="w-full mt-4 bg-green-600 hover:bg-green-700">Book Consultation</Button>
+                            <div className="flex-1 space-y-2">
+                                <div>
+                                    <h3 className="text-xl font-bold">{nutritionist.name}</h3>
+                                    <p className="text-sm text-muted-foreground">{nutritionist.credentials}</p>
+                                </div>
+                                <div className='flex items-center justify-center sm:justify-start gap-2'>
+                                    <div className="flex items-center gap-1">
+                                        <Star className="w-4 h-4 text-yellow-500 fill-yellow-400" />
+                                        <span className="font-bold text-sm">{nutritionist.rating}</span>
+                                        <span className="text-xs text-muted-foreground">(Patient Rating)</span>
+                                    </div>
+                                </div>
+                                <Badge variant="secondary" className="border">{nutritionist.specialty}</Badge>
+                            </div>
+                            <div className="flex flex-col gap-2 w-full sm:w-auto mt-4 sm:mt-0 flex-shrink-0">
+                                <Button variant="outline" className="w-full">View Profile</Button>
+                                <Button className="w-full bg-green-600 hover:bg-green-700">Book Consultation</Button>
+                            </div>
                         </Card>
                     ))}
                 </CardContent>
