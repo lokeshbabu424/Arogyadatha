@@ -2,10 +2,10 @@
 'use client';
 
 import { useState, useMemo } from 'react';
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { Leaf, Award, ChevronRight, Scale, Utensils, HeartPulse, Droplets, BookOpen, Dna, Target, Dumbbell, Check, Info, Star } from "lucide-react";
+import { Leaf, Award, ChevronRight, Scale, Utensils, HeartPulse, Droplets, BookOpen, Dna, Target, Dumbbell, Check, Info, Star, Book, GraduationCap, Microscope, Heart, Quote } from "lucide-react";
 import { Badge } from '@/components/ui/badge';
 import { Separator } from '@/components/ui/separator';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
@@ -19,26 +19,57 @@ const nutritionists = [
     {
         name: "Dr. Anjali Mehta",
         credentials: "MD, Certified Functional Nutritionist",
-        specialty: "Root Cause Analysis, Gut Health",
+        specialty: "Root Cause Analysis",
+        expertise: ["Gut Health", "Autoimmune Disorders", "Metabolic Syndrome"],
         avatarUrl: "https://picsum.photos/seed/nutri1/100/100",
         dataAiHint: "female nutritionist portrait",
         rating: 4.9,
+        reviews: 124,
+        profile: {
+            education: "MD (Internal Medicine), Certified Functional Medicine Practitioner (IFM)",
+            experience: "12+ years of experience blending conventional and functional medicine.",
+            philosophy: "I believe in a science-based, patient-centered approach. My goal is to move beyond symptom management to identify and address the underlying drivers of chronic illness.",
+            testimonials: [
+                { name: "S. Rao", text: "Dr. Mehta's approach changed my life. After years of struggling with digestive issues that no one could solve, her root-cause analysis identified the problem. I feel better than I have in a decade." },
+                { name: "Priya K.", text: "Her guidance on managing my autoimmune condition through nutrition has been invaluable. She is incredibly knowledgeable and supportive." },
+            ]
+        }
     },
     {
         name: "Rohan Varma",
         credentials: "M.Sc. Nutrition, Dietetics",
-        specialty: "Hormonal Balance, Weight Management",
+        specialty: "Hormonal Balance & Weight Management",
+        expertise: ["PCOS/PCOD", "Thyroid Health", "Sustainable Weight Loss"],
         avatarUrl: "https://picsum.photos/seed/nutri2/100/100",
         dataAiHint: "male nutritionist smiling",
         rating: 4.8,
+        reviews: 98,
+        profile: {
+            education: "M.Sc. in Clinical Nutrition and Dietetics, Certified Diabetes Educator",
+            experience: "9 years specializing in hormonal health and lifestyle modification for weight management.",
+            philosophy: "Food is medicine. I help clients understand the connection between their diet and hormonal well-being, creating sustainable plans that fit their lifestyle without extreme restrictions.",
+            testimonials: [
+                { name: "Anitha G.", text: "Rohan helped me finally understand my PCOS. His diet plan was practical and I've seen amazing results in my cycle regulation and energy levels." },
+            ]
+        }
     },
     {
         name: "Priya Singh",
         credentials: "Certified Clinical Nutritionist",
-        specialty: "Autoimmune Disorders, Food Intolerance",
+        specialty: "Food Intolerance & Allergies",
+        expertise: ["Food Sensitivities", "Elimination Diets", "Pediatric Nutrition"],
         avatarUrl: "https://picsum.photos/seed/nutri3/100/100",
         dataAiHint: "female nutritionist professional",
         rating: 4.9,
+        reviews: 150,
+         profile: {
+            education: "Post Graduate Diploma in Clinical Nutrition, Certified in Food Allergy Management",
+            experience: "10 years of experience helping adults and children navigate complex food intolerances.",
+            philosophy: "There is no one-size-fits-all diet. I use careful analysis and guided elimination diets to pinpoint trigger foods and build a nutritious, enjoyable eating plan that restores health.",
+            testimonials: [
+                 { name: "Aarav's Mother", text: "Priya was amazing with my son. She helped us identify his food sensitivities and now his eczema and digestive issues are completely gone. We are so grateful." },
+            ]
+        }
     },
 ];
 
@@ -306,7 +337,7 @@ function BmiCalculatorDialog({ children }: { children: React.ReactNode }) {
     return (
         <Dialog>
             <DialogTrigger asChild>{children}</DialogTrigger>
-            <DialogContent className="sm:max-w-lg">
+            <DialogContent className="sm:max-w-lg border-2 border-foreground">
                 <DialogHeader>
                     <DialogTitle>BMI Calculator</DialogTitle>
                     <DialogDescription>Calculate your Body Mass Index based on standard medical formulas.</DialogDescription>
@@ -318,19 +349,19 @@ function BmiCalculatorDialog({ children }: { children: React.ReactNode }) {
                                 <div className="flex justify-between items-center">
                                     <Label htmlFor="height">Height</Label>
                                     <Tabs defaultValue={heightUnit} onValueChange={setHeightUnit} className="w-auto">
-                                        <TabsList className="h-7 text-xs"><TabsTrigger value="cm" className="h-5 px-2">cm</TabsTrigger><TabsTrigger value="ft" className="h-5 px-2">ft</TabsTrigger></TabsList>
+                                        <TabsList className="h-7 text-xs border"><TabsTrigger value="cm" className="h-5 px-2">cm</TabsTrigger><TabsTrigger value="ft" className="h-5 px-2">ft</TabsTrigger></TabsList>
                                     </Tabs>
                                 </div>
-                                <Input id="height" type="number" placeholder={heightPlaceholders[heightUnit]} value={height} onChange={(e) => setHeight(e.target.value)} />
+                                <Input id="height" type="number" placeholder={heightPlaceholders[heightUnit]} value={height} onChange={(e) => setHeight(e.target.value)} className="border"/>
                             </div>
                             <div className="space-y-2">
                                 <div className="flex justify-between items-center">
                                     <Label htmlFor="calc-weight">Weight</Label>
                                     <Tabs defaultValue={weightUnit} onValueChange={setWeightUnit} className="w-auto">
-                                        <TabsList className="h-7 text-xs"><TabsTrigger value="kg" className="h-5 px-2">kg</TabsTrigger><TabsTrigger value="lbs" className="h-5 px-2">lbs</TabsTrigger></TabsList>
+                                        <TabsList className="h-7 text-xs border"><TabsTrigger value="kg" className="h-5 px-2">kg</TabsTrigger><TabsTrigger value="lbs" className="h-5 px-2">lbs</TabsTrigger></TabsList>
                                     </Tabs>
                                 </div>
-                                <Input id="calc-weight" type="number" placeholder={weightPlaceholders[weightUnit]} value={weight} onChange={(e) => setWeight(e.target.value)} />
+                                <Input id="calc-weight" type="number" placeholder={weightPlaceholders[weightUnit]} value={weight} onChange={(e) => setWeight(e.target.value)} className="border"/>
                             </div>
                         </div>
                         <div className="flex flex-col items-center justify-center pt-4 md:pt-0">
@@ -348,7 +379,7 @@ function ComingSoonDialog({ toolName, children }: { toolName: string; children: 
     return (
         <Dialog>
             <DialogTrigger asChild>{children}</DialogTrigger>
-            <DialogContent className="sm:max-w-md">
+            <DialogContent className="sm:max-w-md border-2 border-foreground">
                 <DialogHeader>
                     <DialogTitle>Feature Coming Soon!</DialogTitle>
                     <DialogDescription>
@@ -360,25 +391,123 @@ function ComingSoonDialog({ toolName, children }: { toolName: string; children: 
     );
 }
 
-function NutritionistDialogs({ nutritionist, trigger, buttonType }: { nutritionist: any, trigger: React.ReactNode, buttonType: 'profile' | 'book' }) {
+function NutritionistProfileDialog({ nutritionist }: { nutritionist: typeof nutritionists[0] }) {
     return (
         <Dialog>
-            <DialogTrigger asChild>{trigger}</DialogTrigger>
-            <DialogContent>
+            <DialogTrigger asChild>
+                <Button variant="outline" size="sm" className="w-full sm:w-auto border-2 border-foreground">View Profile</Button>
+            </DialogTrigger>
+            <DialogContent className="sm:max-w-2xl border-2 border-foreground">
                 <DialogHeader>
-                    <DialogTitle>{buttonType === 'profile' ? `Profile of ${nutritionist.name}` : `Book a Consultation`}</DialogTitle>
-                    <DialogDescription>
-                         {buttonType === 'profile' ? `Details about ${nutritionist.name}'s expertise and certifications.` : `Schedule an appointment with ${nutritionist.name}.`}
-                    </DialogDescription>
+                    <div className="flex flex-col sm:flex-row items-center gap-4 text-center sm:text-left">
+                        <Avatar className="h-24 w-24 border-2 border-primary">
+                            <AvatarImage src={nutritionist.avatarUrl} data-ai-hint={nutritionist.dataAiHint}/>
+                            <AvatarFallback className="text-3xl">{nutritionist.name.split(' ').map(n => n[0]).join('')}</AvatarFallback>
+                        </Avatar>
+                        <div>
+                            <DialogTitle className="text-2xl">{nutritionist.name}</DialogTitle>
+                            <DialogDescription>{nutritionist.credentials}</DialogDescription>
+                             <div className="flex items-center justify-center sm:justify-start gap-2 mt-2">
+                                <Star className="w-5 h-5 text-yellow-500 fill-yellow-400" />
+                                <span className="font-bold text-lg">{nutritionist.rating}</span>
+                                <span className="text-sm text-muted-foreground">({nutritionist.reviews} reviews)</span>
+                            </div>
+                        </div>
+                    </div>
                 </DialogHeader>
-                 <div className="py-4">
-                    <p>This feature is coming soon!</p>
+                <div className="max-h-[60vh] overflow-y-auto p-1 space-y-6">
+                    <Card className="border-2 border-foreground">
+                        <CardHeader>
+                            <CardTitle className="text-lg flex items-center gap-2"><Microscope className="text-primary"/> Root Cause Philosophy</CardTitle>
+                        </CardHeader>
+                        <CardContent>
+                            <p className="text-muted-foreground">{nutritionist.profile.philosophy}</p>
+                        </CardContent>
+                    </Card>
+                     <Card className="border-2 border-foreground">
+                        <CardHeader>
+                            <CardTitle className="text-lg flex items-center gap-2"><Book className="text-primary"/> Education & Experience</CardTitle>
+                        </CardHeader>
+                        <CardContent className="space-y-3">
+                             <div className="flex items-start gap-3">
+                                <GraduationCap className="h-5 w-5 mt-1 text-muted-foreground flex-shrink-0"/>
+                                <div>
+                                    <h4 className="font-semibold">Education</h4>
+                                    <p className="text-sm text-muted-foreground">{nutritionist.profile.education}</p>
+                                </div>
+                            </div>
+                            <div className="flex items-start gap-3">
+                                <Award className="h-5 w-5 mt-1 text-muted-foreground flex-shrink-0"/>
+                                <div>
+                                    <h4 className="font-semibold">Experience</h4>
+                                    <p className="text-sm text-muted-foreground">{nutritionist.profile.experience}</p>
+                                </div>
+                            </div>
+                        </CardContent>
+                    </Card>
+                     <Card className="border-2 border-foreground">
+                        <CardHeader>
+                            <CardTitle className="text-lg flex items-center gap-2"><Heart className="text-primary"/> Patient Stories</CardTitle>
+                        </CardHeader>
+                        <CardContent className="space-y-4">
+                            {nutritionist.profile.testimonials.map((testimonial, index) => (
+                                <blockquote key={index} className="border-l-4 border-primary pl-4 italic">
+                                    <p className="text-muted-foreground">"{testimonial.text}"</p>
+                                    <footer className="mt-2 font-semibold">- {testimonial.name}</footer>
+                                </blockquote>
+                            ))}
+                        </CardContent>
+                    </Card>
                 </div>
+                 <DialogFooter>
+                    <ComingSoonDialog toolName="Book Consultation" >
+                        <Button className="w-full bg-green-600 hover:bg-green-700">Book Consultation</Button>
+                    </ComingSoonDialog>
+                </DialogFooter>
             </DialogContent>
         </Dialog>
     )
 }
 
+function NutritionistCard({ nutritionist }: { nutritionist: typeof nutritionists[0] }) {
+    return (
+        <Card className="p-4 flex flex-col sm:flex-row items-start gap-4 border-2 border-foreground">
+            <Avatar className="w-16 h-16 sm:w-20 sm:h-20 border-2 border-green-500/50 flex-shrink-0">
+                <AvatarImage src={nutritionist.avatarUrl} data-ai-hint={nutritionist.dataAiHint} />
+                <AvatarFallback>{nutritionist.name.split(' ').map(n => n[0]).join('')}</AvatarFallback>
+            </Avatar>
+            <div className="flex-1 space-y-2">
+                <div>
+                    <h3 className="text-lg font-bold">{nutritionist.name}</h3>
+                    <p className="text-xs text-muted-foreground">{nutritionist.credentials}</p>
+                </div>
+                <div className='flex items-center gap-2'>
+                    <div className="flex items-center gap-1">
+                        <Star className="w-4 h-4 text-yellow-500 fill-yellow-400" />
+                        <span className="font-bold text-sm">{nutritionist.rating}</span>
+                        <span className="text-xs text-muted-foreground">({nutritionist.reviews} reviews)</span>
+                    </div>
+                </div>
+                <div>
+                    <p className="text-sm font-semibold mb-1">Expert in:</p>
+                    <div className="flex flex-wrap gap-1">
+                        {nutritionist.expertise.map((exp, index) => (
+                             <ComingSoonDialog key={index} toolName={exp}>
+                                <Badge variant="secondary" className="cursor-pointer border hover:bg-muted">{exp}</Badge>
+                            </ComingSoonDialog>
+                        ))}
+                    </div>
+                </div>
+                <div className="flex flex-col sm:flex-row gap-2 pt-2">
+                    <NutritionistProfileDialog nutritionist={nutritionist} />
+                     <ComingSoonDialog toolName="Book Consultation">
+                        <Button size="sm" className="w-full sm:w-auto bg-green-600 hover:bg-green-700">Book Consultation</Button>
+                    </ComingSoonDialog>
+                </div>
+            </div>
+        </Card>
+    )
+}
 
 export default function FunctionalNutritionPage() {
     
@@ -386,7 +515,7 @@ export default function FunctionalNutritionPage() {
         const button = (
             <Button
                 variant="outline"
-                className="h-auto p-4 flex justify-between items-center text-left border-2 bg-background hover:bg-muted/50 hover:border-primary/50 group"
+                className="h-auto p-4 flex justify-between items-center text-left border-2 bg-background hover:bg-muted/50 hover:border-primary/50 group border-foreground"
             >
                 <span className="text-base font-semibold">{item.name}</span>
                 <ChevronRight className="h-5 w-5 text-muted-foreground group-hover:text-primary transition-transform group-hover:translate-x-1" />
@@ -423,38 +552,7 @@ export default function FunctionalNutritionPage() {
                 </CardHeader>
                 <CardContent className="space-y-4">
                     {nutritionists.map((nutritionist, index) => (
-                        <Card key={index} className="p-4 flex items-start gap-4 border-2 border-foreground">
-                            <Avatar className="w-16 h-16 sm:w-20 sm:h-20 border-2 border-green-500/50 flex-shrink-0">
-                                <AvatarImage src={nutritionist.avatarUrl} data-ai-hint={nutritionist.dataAiHint} />
-                                <AvatarFallback>{nutritionist.name.split(' ').map(n => n[0]).join('')}</AvatarFallback>
-                            </Avatar>
-                            <div className="flex-1 space-y-2">
-                                <div>
-                                    <h3 className="text-lg font-bold">{nutritionist.name}</h3>
-                                    <p className="text-xs text-muted-foreground">{nutritionist.credentials}</p>
-                                </div>
-                                <div className='flex items-center gap-2'>
-                                    <div className="flex items-center gap-1">
-                                        <Star className="w-4 h-4 text-yellow-500 fill-yellow-400" />
-                                        <span className="font-bold text-sm">{nutritionist.rating}</span>
-                                        <span className="text-xs text-muted-foreground">(Patient Rating)</span>
-                                    </div>
-                                </div>
-                                <Badge variant="secondary" className="border">{nutritionist.specialty}</Badge>
-                                <div className="flex flex-col sm:flex-row gap-2 pt-2">
-                                     <NutritionistDialogs
-                                        nutritionist={nutritionist}
-                                        buttonType="profile"
-                                        trigger={<Button variant="outline" size="sm" className="w-full sm:w-auto">View Profile</Button>}
-                                    />
-                                    <NutritionistDialogs
-                                        nutritionist={nutritionist}
-                                        buttonType="book"
-                                        trigger={<Button size="sm" className="w-full sm:w-auto bg-green-600 hover:bg-green-700">Book Consultation</Button>}
-                                    />
-                                </div>
-                            </div>
-                        </Card>
+                        <NutritionistCard key={index} nutritionist={nutritionist} />
                     ))}
                 </CardContent>
             </Card>
