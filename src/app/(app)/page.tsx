@@ -36,6 +36,7 @@ const quickAccessItems = [
   { href: '/insurances', icon: Shield, label: 'Insurances', telugu: 'భీమా', color: 'hsl(var(--nav-profile))' },
   { href: '/community-fund', icon: HandHeart, label: 'Crowd Funding', telugu: 'క్రౌడ్ ఫండింగ్', color: 'hsl(var(--nav-blood-bank))' },
   { href: '/blood-bank', icon: Droplets, label: 'Blood Bank', telugu: 'రక్త నిధి', color: 'hsl(var(--nav-blood-bank))' },
+  { href: '/jeevandan', icon: HandHeart, label: 'Jeevandan', telugu: 'జీవన్‌దాన్', color: 'hsl(var(--nav-symptoms))' },
   { href: '/health-tracker', label: 'Health Tracker', telugu: 'ఆరోగ్య ట్రాకర్', icon: Activity, color: 'hsl(var(--nav-profile))' },
   { href: '/junior-doctors', icon: Headset, label: '24/7 Jr. Doctors', telugu: 'ఉచిత సలహా', color: 'hsl(var(--nav-junior-doctors))' },
   { href: '/pregnancy-tracker', label: 'Pregnancy Care', telugu: 'గర్భం', icon: PregnantLadyIcon, color: 'hsl(var(--nav-appointments))' },
@@ -234,7 +235,7 @@ export default function DashboardPage() {
                                 <p className="mt-2 text-xs font-bold">{organ.name}</p>
                                 {(organ.healthScore === null || organ.healthScore >= 85) && (
                                      <p className="font-semibold text-sm text-green-600">
-                                        {organ.healthScore !== null ? `${organ.healthScore}%` : '--%'}
+                                        {organ.healthScore !== null ? `${'${organ.healthScore}'}%` : '--%'}
                                      </p>
                                 )}
                                 <p className="text-xs font-semibold text-green-600">{organ.status}</p>
@@ -297,7 +298,7 @@ export default function DashboardPage() {
                               "h-2 w-2 rounded-full transition-all bg-white/50",
                               current === index + 1 ? "w-4 bg-white" : "hover:bg-white/80"
                           )}
-                          aria-label={`Go to slide ${index + 1}`}
+                          aria-label={`Go to slide ${'${index + 1}'}`}
                       />
                   ))}
               </div>
