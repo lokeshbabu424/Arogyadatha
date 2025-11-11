@@ -9,7 +9,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Leaf, Award, ChevronRight, Scale, Utensils, HeartPulse, Droplets, BookOpen, Dna, Target, Dumbbell, Check, Info, Star, Book, GraduationCap, Microscope, Heart, Quote } from "lucide-react";
 import { Badge } from '@/components/ui/badge';
 import { Separator } from '@/components/ui/separator';
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger, DialogFooter } from '@/components/ui/dialog';
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogFooter } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
@@ -483,7 +483,7 @@ function NutritionistCard({ nutritionist }: { nutritionist: typeof nutritionists
                         <h3 className="text-lg font-bold">{nutritionist.name}</h3>
                         <p className="text-xs text-muted-foreground">{nutritionist.credentials}</p>
                     </div>
-                    <div className="flex items-center gap-2">
+                     <div className="flex items-center gap-2">
                         <Star className="w-4 h-4 text-yellow-500 fill-yellow-400" />
                         <span className="font-bold text-sm">{nutritionist.rating}</span>
                         <span className="text-xs text-muted-foreground">({nutritionist.reviews} reviews)</span>
