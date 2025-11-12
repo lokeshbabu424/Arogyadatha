@@ -10,7 +10,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Input } from "@/components/ui/input";
-import { Search, MapPin, HeartPulse, Bone, Brain, Stethoscope as StethoscopeIcon, Baby, Leaf, Phone, Globe, Share2, Copy, Loader2, Star, Calendar, History, ChevronDown, FileText, Pill, CheckCircle, XCircle, Filter, X, PartyPopper, MessageSquare, Upload, Printer, Download, View, XCircleIcon, ImageIcon, File as FileIcon, Sparkles, Map as MapIcon, Clock, PlusCircle, Pencil, Trash2, CreditCard, Lock, Sun, Moon, Separator as SeparatorIcon, ArrowLeft, ChevronRight, HelpCircle, Wifi, Hospital, Briefcase, User, Wallet, Users, HeartHandshake, Bot, Shield, Droplets, SlidersHorizontal, ArrowUpDown, Video, Landmark, Wind, Eye } from "lucide-react";
+import { Search, MapPin, HeartPulse, Bone, Brain, Stethoscope as StethoscopeIcon, Baby, Leaf, Phone, Globe, Share2, Copy, Loader2, Star, Calendar, History, ChevronDown, FileText, Pill, CheckCircle, XCircle, Filter, X, PartyPopper, MessageSquare, Upload, Printer, Download, View, XCircleIcon, ImageIcon, File as FileIcon, Sparkles, Map as MapIcon, Clock, PlusCircle, Pencil, Trash2, CreditCard, Lock, Sun, Moon, Separator as SeparatorIcon, ArrowLeft, ChevronRight, HelpCircle, Wifi, Hospital, Briefcase, User, Wallet, Users, HeartHandshake, Bot, Shield, Droplets, SlidersHorizontal, ArrowUpDown, Video, Landmark } from "lucide-react";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger, DialogFooter, DialogClose } from '@/components/ui/dialog';
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogHeader, AlertDialogTitle, AlertDialogFooter, AlertDialogTrigger } from '@/components/ui/alert-dialog';
 import { useToast } from '@/hooks/use-toast';
@@ -93,13 +93,13 @@ const initialDoctors = [
     { name: "Orthopedics OP", specialty: "Orthopedic Surgeon", experience: 20, hospital: "AIIMS, Mangalagiri", surgeries: "N/A", mainDealing: "Bone, joint, and muscle related issues.", avatar: "https://picsum.photos/seed/govdoc2/100/100", dataAiHint: "hospital icon", opFee: 10, availability: "Mon - Fri, 9 AM - 1 PM", consultationType: "Offline", gender: "Both", rating: 4.4 },
     { name: "Cardiology OP", specialty: "Cardiologist", experience: 18, hospital: "Guntur Government Hospital", surgeries: "N/A", mainDealing: "Heart-related diseases and check-ups.", avatar: "https://picsum.photos/seed/govdoc3/100/100", dataAiHint: "heart icon", opFee: 10, availability: "Mon - Sat, 10 AM - 2 PM", consultationType: "Offline", gender: "Both", rating: 4.3 },
     { name: "Dermatology OP", specialty: "Dermatologist", experience: 12, hospital: "Guntur Government Hospital", surgeries: "N/A", mainDealing: "Skin, hair, and nail problems.", avatar: "https://picsum.photos/seed/govdoc4/100/100", dataAiHint: "medical cross", opFee: 10, availability: "Mon, Wed, Fri, 2 PM - 5 PM", consultationType: "Offline", gender: "Both", rating: 4.1 },
-    { name: "Dr. Ramana", specialty: "Cardiologist", experience: 15, hospital: "Aster Ramesh Hospitals", surgeries: "500+ Angioplasties", mainDealing: "Interventional Cardiology, Heart Failure Management.", avatar: "https://picsum.photos/seed/doc_ramana/100/100", dataAiHint: "male doctor serious", opFee: 800, availability: "Mon - Sat, 9 AM - 5 PM", consultationType: "Offline", gender: "Male", rating: 4.9 },
+    { name: "Dr. Ramana", specialty: "Cardiologist", experience: 15, hospital: "Aster Ramesh Hospitals", surgeries: "500+ Angioplasties", mainDealing: "Interventional Cardiology, Heart Failure Management.", avatar: "https://picsum.photos/seed/doc_ramana/100/100", dataAiHint: "male doctor serious", opFee: 800, availability: "Mon - Sat, 9 AM - 5 PM", consultationType: "Both", gender: "Male", rating: 4.9 },
     { name: "Dr. Lakshminarayana", specialty: "Orthopedic Surgeon", experience: 22, hospital: "Aster Ramesh Hospitals", surgeries: "1000+ Joint Replacements", mainDealing: "Knee and Hip Replacement, Trauma Surgery.", avatar: "https://picsum.photos/seed/doc_lakshmi/100/100", dataAiHint: "male doctor experienced", opFee: 750, availability: "Mon - Fri, 10 AM - 4 PM", consultationType: "Offline", gender: "Male", rating: 4.8 },
     { name: "Dr. Ashok", specialty: "Neurologist", experience: 18, hospital: "Aster Ramesh Hospitals", surgeries: "N/A", mainDealing: "Stroke, Epilepsy, Headache Management.", avatar: "https://picsum.photos/seed/doc_ashok/100/100", dataAiHint: "male doctor thinking", opFee: 900, availability: "Tue, Thu, Sat, 11 AM - 3 PM", consultationType: "Offline", gender: "Male", rating: 4.7 },
-    { name: "Dr. Siva Parvathi", specialty: "Gynaecologist", experience: 20, hospital: "Aster Ramesh Hospitals", surgeries: "2000+ Deliveries", mainDealing: "High-risk Pregnancy, Infertility.", avatar: "https://picsum.photos/seed/doc_siva/100/100", dataAiHint: "female doctor smiling", opFee: 700, availability: "Mon - Sat, 10 AM - 5 PM", consultationType: "Offline", gender: "Female", rating: 4.9 },
-    { name: "Dr. Sathyam", specialty: "General Physician", experience: 12, hospital: "Aster Ramesh Hospitals", surgeries: "N/A", mainDealing: "Diabetes, Hypertension, Infectious Diseases.", avatar: "https://picsum.photos/seed/doc_sathyam/100/100", dataAiHint: "male doctor friendly", opFee: 600, availability: "Mon - Sat, 9 AM - 6 PM", consultationType: "Offline", gender: "Male", rating: 4.6 },
+    { name: "Dr. Siva Parvathi", specialty: "Gynaecologist", experience: 20, hospital: "Aster Ramesh Hospitals", surgeries: "2000+ Deliveries", mainDealing: "High-risk Pregnancy, Infertility.", avatar: "https://picsum.photos/seed/doc_siva/100/100", dataAiHint: "female doctor smiling", opFee: 700, availability: "Mon - Sat, 10 AM - 5 PM", consultationType: "Both", gender: "Female", rating: 4.9 },
+    { name: "Dr. Sathyam", specialty: "General Physician", experience: 12, hospital: "Aster Ramesh Hospitals", surgeries: "N/A", mainDealing: "Diabetes, Hypertension, Infectious Diseases.", avatar: "https://picsum.photos/seed/doc_sathyam/100/100", dataAiHint: "male doctor friendly", opFee: 600, availability: "Mon - Sat, 9 AM - 6 PM", consultationType: "Online", gender: "Male", rating: 4.6 },
     { name: "Dr. Ramana", specialty: "Pediatrician", experience: 10, hospital: "Aster Ramesh Hospitals", surgeries: "N/A", mainDealing: "General Pediatrics, Vaccinations.", avatar: "https://picsum.photos/seed/doc_ramana_ped/100/100", dataAiHint: "male doctor with child", opFee: 650, availability: "Mon - Fri, 9 AM - 1 PM", consultationType: "Offline", gender: "Male", rating: 4.5 },
-    { name: "Dr. Lakshminarayana", specialty: "Dermatologist", experience: 8, hospital: "Aster Ramesh Hospitals", surgeries: "N/A", mainDealing: "Acne, Psoriasis, Skin Allergies.", avatar: "https://picsum.photos/seed/doc_lakshmi_derm/100/100", dataAiHint: "doctor examining skin", opFee: 700, availability: "Mon, Wed, Fri, 3 PM - 6 PM", consultationType: "Offline", gender: "Male", rating: 4.4 },
+    { name: "Dr. Lakshminarayana", specialty: "Dermatologist", experience: 8, hospital: "Aster Ramesh Hospitals", surgeries: "N/A", mainDealing: "Acne, Psoriasis, Skin Allergies.", avatar: "https://picsum.photos/seed/doc_lakshmi_derm/100/100", dataAiHint: "doctor examining skin", opFee: 700, availability: "Mon, Wed, Fri, 3 PM - 6 PM", consultationType: "Online", gender: "Male", rating: 4.4 },
     { name: "Dr. P.V. Raghava Sarma", specialty: "Cardiologist", experience: 30, hospital: "Lalitha Super Speciality Hospitals", surgeries: "Founder, HOD & Senior Consultant", mainDealing: "Interventional Cardiology, Structural Heart Disease.", avatar: "https://picsum.photos/seed/lalitha1/100/100", dataAiHint: "senior male doctor", opFee: 1200, availability: "Mon - Sat, 10 AM - 5 PM", consultationType: "Offline", gender: "Male", rating: 4.9 },
     { name: "Dr. G. Deepthi", specialty: "Cardiologist", experience: 10, hospital: "Lalitha Super Speciality Hospitals", surgeries: "Senior Resident/Consultant", mainDealing: "Echocardiography, Heart Failure.", avatar: "https://picsum.photos/seed/lalitha2/100/100", dataAiHint: "female doctor professional", opFee: 900, availability: "Mon - Sat, 9 AM - 4 PM", consultationType: "Offline", gender: "Female", rating: 4.8 },
     { name: "Dr. K. Phani", specialty: "Cardiologist", experience: 8, hospital: "Lalitha Super Speciality Hospitals", surgeries: "MD, DM Cardiology", mainDealing: "General Cardiology", avatar: "https://picsum.photos/seed/lalitha3/100/100", dataAiHint: "male doctor friendly", opFee: 800, availability: "By Appointment", consultationType: "Offline", gender: "Male", rating: 4.7 },
@@ -111,7 +111,7 @@ const initialDoctors = [
     { name: "Dr. N. Praveen", specialty: "Nephrologist", experience: 15, hospital: "Lalitha Super Speciality Hospitals", surgeries: "MD., DM (Nephrologist)", mainDealing: "Kidney Disease, Dialysis, Transplant Nephrology.", avatar: "https://picsum.photos/seed/lalitha9/100/100", dataAiHint: "male doctor portrait", opFee: 900, availability: "Mon - Fri, 2 PM - 6 PM", consultationType: "Offline", gender: "Male", rating: 4.6 },
     { name: "Dr. S. Lakshmi Kumari", specialty: "Pulmonologist", experience: 12, hospital: "Lalitha Super Speciality Hospitals", surgeries: "MD (Pulmonologist)", mainDealing: "Asthma, COPD, Sleep Apnea.", avatar: "https://picsum.photos/seed/lalitha10/100/100", dataAiHint: "female doctor thoughtful", opFee: 850, availability: "Mon - Sat, 10 AM - 1 PM", consultationType: "Offline", gender: "Female", rating: 4.7 },
     { name: "Dr. P. Saravana Kumar", specialty: "Urologist", experience: 14, hospital: "Lalitha Super Speciality Hospitals", surgeries: "MBBS, MS, M Ch (Urology)", mainDealing: "Kidney Stones, Prostate Issues, Uro-oncology.", avatar: "https://picsum.photos/seed/lalitha11/100/100", dataAiHint: "male urologist", opFee: 950, availability: "Tue, Thu, 10 AM - 3 PM", consultationType: "Offline", gender: "Male", rating: 4.6 },
-    { name: "Dr. P. Sirisha", specialty: "Gynaecologist", experience: 16, hospital: "Lalitha Super Speciality Hospitals", surgeries: "MS., OBG., MRCP (Gynaecologist)", mainDealing: "Obstetrics, Gynaecology, Laparoscopic Surgery.", avatar: "https://picsum.photos/seed/lalitha12/100/100", dataAiHint: "female gynaecologist", opFee: 800, availability: "Mon - Sat, 9 AM - 5 PM", consultationType: "Offline", gender: "Female", rating: 4.8 },
+    { name: "Dr. P. Sirisha", specialty: "Gynaecologist", experience: 16, hospital: "Lalitha Super Speciality Hospitals", surgeries: "MS., OBG., MRCP (Gynaecologist)", mainDealing: "Obstetrics, Gynaecology, Laparoscopic Surgery.", avatar: "https://picsum.photos/seed/lalitha12/100/100", dataAiHint: "female gynaecologist", opFee: 800, availability: "Mon - Sat, 9 AM - 5 PM", consultationType: "Both", gender: "Female", rating: 4.8 },
     { name: "Dr. Sravani", specialty: "Ophthalmologist", experience: 7, hospital: "Lalitha Super Speciality Hospitals", surgeries: "DNB (Ophthalmologist)", mainDealing: "Cataract, Refractive Surgery.", avatar: "https://picsum.photos/seed/lalitha13/100/100", dataAiHint: "female ophthalmologist", opFee: 700, availability: "Mon, Wed, Fri, 10 AM - 2 PM", consultationType: "Offline", gender: "Female", rating: 4.5 },
 ];
 
@@ -663,15 +663,20 @@ function BookingDialog({ open, onOpenChange, doctor, onBookingComplete, existing
     
     useEffect(() => {
         if (open) {
-            setStep(1);
-            setConsultationType(null);
+            // Pre-select consultation type if doctor only offers one
+            if (doctor?.consultationType === 'Online' || doctor?.consultationType === 'Offline') {
+                setConsultationType(doctor.consultationType);
+                setStep(2); // Skip step 1
+            } else {
+                setStep(1);
+            }
             setPaymentMethod(null);
             setSelectedTime(null);
             setSelectedDate(addDays(new Date(), 1));
             setVisitReason('');
             setSelectedExistingProblem('');
         }
-    }, [open]);
+    }, [open, doctor]);
 
     if (!doctor) return null;
 
@@ -1175,7 +1180,7 @@ function AppointmentsPageComponent() {
             const hospitalDetails = hospitalsData[doctor.hospital];
             const locationMatch = !locationString || (hospitalDetails && hospitalDetails.location.toLowerCase() === locationString.toLowerCase());
     
-            const consultationTypeMatch = newAdvanced.consultationType.length === 0 || newAdvanced.consultationType.includes(doctor.consultationType);
+            const consultationTypeMatch = newAdvanced.consultationType.length === 0 || newAdvanced.consultationType.includes(doctor.consultationType) || doctor.consultationType === 'Both';
             const genderMatch = newAdvanced.gender.length === 0 || newAdvanced.gender.includes(doctor.gender) || doctor.gender === 'Both';
             const availabilityMatch = !newAdvanced.availableToday || doctor.availability.includes(format(new Date(), 'EEE'));
             
@@ -1642,24 +1647,32 @@ function AppointmentsPageComponent() {
                                 {filteredDoctors.length > 0 ? filteredDoctors.map((doctor, index) => (
                                      <Card key={index} className="transition-shadow hover:shadow-md relative overflow-hidden text-black border-2 border-black dark:border-white">
                                         <CardContent className="p-4 space-y-3">
-                                            <div className="flex flex-row items-center gap-4">
+                                            <div className="flex flex-row items-start gap-4">
                                                 <Avatar className="h-20 w-20 border-2 flex-shrink-0" style={{borderColor: 'hsl(var(--nav-appointments))'}}>
                                                     <AvatarImage src={doctor.avatar} data-ai-hint={doctor.dataAiHint} />
                                                     <AvatarFallback className="text-lg">{doctor.name.split(' ').map(n => n[0]).join('')}</AvatarFallback>
                                                 </Avatar>
                                                 <div className="flex-1 space-y-0.5 min-w-0">
-                                                    <h3 className="font-extrabold text-xl text-black leading-tight truncate">{doctor.name}</h3>
+                                                    <h3 className="font-extrabold text-xl text-black dark:text-white leading-tight truncate">{doctor.name}</h3>
                                                     <p style={{color: 'hsl(var(--nav-appointments))'}} className="font-bold text-base">{doctor.specialty}</p>
-                                                    <p className="text-sm font-bold text-black">{doctor.experience} {t.yearsExp}</p>
+                                                    <p className="text-sm font-bold text-black dark:text-white">{doctor.experience} {t.yearsExp}</p>
                                                     <HospitalInfoDialog hospitalName={doctor.hospital}>
                                                         <button className="text-sm font-bold text-blue-600 hover:underline text-left truncate">{doctor.hospital}</button>
                                                     </HospitalInfoDialog>
                                                 </div>
                                             </div>
                                             <div className="space-y-1 text-sm">
-                                                <p><span className="text-black font-bold">Focus:</span> <span className="text-black">{doctor.mainDealing}</span></p>
-                                                <p><span className="text-black font-bold">Surgeries:</span> <span className="text-black">{doctor.surgeries}</span></p>
-                                                <p><span className="text-black font-bold">Availability:</span> <span className="text-black">{doctor.availability}</span></p>
+                                                <p><span className="text-black dark:text-white font-bold">Focus:</span> <span className="text-black dark:text-gray-300">{doctor.mainDealing}</span></p>
+                                                <p><span className="text-black dark:text-white font-bold">Surgeries:</span> <span className="text-black dark:text-gray-300">{doctor.surgeries}</span></p>
+                                                <div className="flex items-center gap-2">
+                                                    <span className="text-black dark:text-white font-bold">Mode:</span>
+                                                    <div className="flex items-center gap-1.5 font-semibold">
+                                                        {(doctor.consultationType === 'Both' || doctor.consultationType === 'Online') && <span className="flex items-center gap-1 text-xs"><Wifi className="h-3 w-3"/>Online</span>}
+                                                        {(doctor.consultationType === 'Both') && <span>&</span>}
+                                                        {(doctor.consultationType === 'Both' || doctor.consultationType === 'Offline') && <span className="flex items-center gap-1 text-xs"><Hospital className="h-3 w-3"/>Offline</span>}
+                                                    </div>
+                                                </div>
+                                                <p><span className="text-black dark:text-white font-bold">Availability:</span> <span className="text-black dark:text-gray-300">{doctor.availability}</span></p>
                                             </div>
                                              <div className="flex justify-between items-center gap-2 pt-2">
                                                 <p className="text-2xl font-bold" style={{color: 'hsl(var(--nav-appointments))'}}>₹{doctor.opFee}</p>
@@ -2077,4 +2090,5 @@ export default function AppointmentsPage() {
     
 
     
+
 
