@@ -1577,30 +1577,29 @@ function AppointmentsPageComponent() {
                         {showDoctorList ? (
                              <div className="grid grid-cols-1 gap-4">
                                 {filteredDoctors.length > 0 ? filteredDoctors.map((doctor, index) => (
-                                    <Card key={index} className="transition-shadow hover:shadow-md relative overflow-hidden border-2 border-black/20 dark:border-white/20">
+                                    <Card key={index} className="transition-shadow hover:shadow-md relative overflow-hidden border-2 border-black dark:border-white text-black">
                                         <CardContent className="p-4 space-y-3">
                                             <div className="flex flex-row items-center gap-4">
-                                                <Avatar className="h-20 w-20 border flex-shrink-0" style={{borderColor: 'hsl(var(--nav-appointments))'}}>
+                                                <Avatar className="h-20 w-20 border-2 flex-shrink-0" style={{borderColor: 'hsl(var(--nav-appointments))'}}>
                                                     <AvatarImage src={doctor.avatar} data-ai-hint={doctor.dataAiHint} />
                                                     <AvatarFallback className="text-lg">{doctor.name.split(' ').map(n => n[0]).join('')}</AvatarFallback>
                                                 </Avatar>
                                                 <div className="flex-1 space-y-0.5 min-w-0">
-                                                    <h3 className="font-bold text-lg leading-tight truncate">{doctor.name}</h3>
-                                                    <p style={{color: 'hsl(var(--nav-appointments))'}} className="font-semibold text-sm">{doctor.specialty}</p>
-                                                    <p className="text-xs text-muted-foreground">{doctor.experience} {t.yearsExp}</p>
-                                                    <p className="text-xs text-muted-foreground font-medium truncate">{doctor.hospital}</p>
+                                                    <h3 className="font-bold text-xl leading-tight truncate">{doctor.name}</h3>
+                                                    <p style={{color: 'hsl(var(--nav-appointments))'}} className="font-semibold text-base">{doctor.specialty}</p>
+                                                    <p className="text-sm font-semibold">{doctor.experience} {t.yearsExp}</p>
+                                                    <p className="text-sm font-semibold truncate">{doctor.hospital}</p>
                                                 </div>
                                             </div>
-                                            <div className="space-y-1.5 text-sm font-medium">
-                                                <p className="text-xs"><strong className="font-bold text-foreground">{t.focus}</strong> <span className="text-muted-foreground">{doctor.mainDealing}</span></p>
-                                                <p className="text-xs"><strong className="font-bold text-foreground">{t.surgeries}</strong> <span className="text-muted-foreground">{doctor.surgeries}</span></p>
-                                                <p className="text-xs"><strong className="font-bold text-foreground">{t.availability}</strong> <span className="text-muted-foreground">{doctor.availability}</span></p>
+                                            <div className="space-y-1.5 text-base font-bold">
+                                                <p><strong className="text-foreground">Focus:</strong> <span className="">{doctor.mainDealing}</span></p>
+                                                <p><strong className="text-foreground">Surgeries:</strong> <span className="">{doctor.surgeries}</span></p>
+                                                <p><strong className="text-foreground">Availability:</strong> <span className="">{doctor.availability}</span></p>
                                             </div>
-                                            <Separator />
-                                             <div className="flex justify-between items-center gap-2">
-                                                <p className="text-xl font-bold" style={{color: 'hsl(var(--nav-appointments))'}}>₹{doctor.opFee}</p>
+                                             <div className="flex justify-between items-center gap-2 pt-2">
+                                                <p className="text-2xl font-bold" style={{color: 'hsl(var(--nav-appointments))'}}>₹{doctor.opFee}</p>
                                                 <div className="flex shrink-0 gap-2">
-                                                    <Button variant="outline" size="sm" onClick={() => handleViewProfile(doctor)} className="border-2 border-black/20 dark:border-white/20">{t.viewProfile}</Button>
+                                                    <Button variant="outline" size="sm" onClick={() => handleViewProfile(doctor)} className="border-2 border-black dark:border-white">{t.viewProfile}</Button>
                                                     <Button size="sm" style={{backgroundColor: 'hsl(var(--nav-appointments))'}} onClick={() => handleBookAppointment(doctor)}>
                                                         {t.book}
                                                     </Button>
@@ -2007,5 +2006,7 @@ export default function AppointmentsPage() {
 
 
 
+
+    
 
     
