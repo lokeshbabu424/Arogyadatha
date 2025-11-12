@@ -45,36 +45,45 @@ const ToothIcon = (props: React.SVGProps<SVGSVGElement>) => (
 );
 
 
-const hospitalsData: Record<string, { location: string; address: string; phone: string; website: string; }> = {
+const hospitalsData: Record<string, { location: string; address: string; phone: string; website: string; hours?: string; rating?: string; reviews?: string }> = {
     "Guntur Kidney & Multispeciality Hospital": {
         location: "Guntur",
         address: "Kothapet, Guntur, Andhra Pradesh 522001",
         phone: "8008334948",
-        website: "https://gunturkidneyhospital.com"
+        website: "https://gunturkidneyhospital.com",
+        hours: "Open 24 hours"
     },
     "AIIMS, Mangalagiri": {
         location: "Mangalagiri",
-        address: "Mangalagiri, Guntur, Andhra Pradesh 522503",
+        address: "Mangalagiri, Andhra Pradesh 522503",
         phone: "08645 295 000",
-        website: "https://www.aiimsmangalagiri.edu.in/"
+        website: "https://www.aiimsmangalagiri.edu.in/",
+        hours: "Open ⋅ Closes 5pm"
     },
     "Guntur Government Hospital": {
         location: "Guntur",
-        address: "Medical College Rd, Kanna Vari Thota, Guntur, Andhra Pradesh 522004",
+        address: "7CXV+Q6M, Sambasiva Pet, Guntur, Andhra Pradesh 522001",
         phone: "0863 223 4594",
-        website: "https://gmc.ap.gov.in/ggh-guntur.html"
+        website: "https://gmc.ap.gov.in/ggh-guntur.html",
+        hours: "Open 24 hours"
     },
-    "Aster Ramesh Multispeciality Hospital": {
+    "Aster Ramesh Hospitals": {
         location: "Guntur",
-        address: "Ring Road, Guntur, Andhra Pradesh 522007",
-        phone: "0863 222 3333",
-        website: "https://www.asterramesh.com"
+        address: "Collector Office Rd, Beside Hindu College Grounds, Nagarampalem, Guntur, Andhra Pradesh 522004",
+        phone: "0863 237 7777",
+        website: "https://www.asterramesh.com/",
+        hours: "Open 24 hours",
+        rating: "4.8",
+        reviews: "23,960 Google reviews"
     },
     "Lalitha Super Speciality Hospitals": {
         location: "Guntur",
-        address: "Kothapet, Guntur, Andhra Pradesh",
-        phone: "0863-2222222",
-        website: "https://lalithahospitals.com/"
+        address: "12-21-13, Kothapet Main Rd, Kothapeta, Guntur, Andhra Pradesh 522001",
+        phone: "094907 59378",
+        website: "https://lalithahospitals.com/",
+        hours: "Open 24 hours",
+        rating: "4.5",
+        reviews: "2,629 Google reviews"
     },
 };
 
@@ -84,13 +93,13 @@ const initialDoctors = [
     { name: "Orthopedics OP", specialty: "Orthopedic Surgeon", experience: 20, hospital: "AIIMS, Mangalagiri", surgeries: "N/A", mainDealing: "Bone, joint, and muscle related issues.", avatar: "https://picsum.photos/seed/govdoc2/100/100", dataAiHint: "hospital icon", opFee: 10, availability: "Mon - Fri, 9 AM - 1 PM", consultationType: "Offline", gender: "Both", rating: 4.4 },
     { name: "Cardiology OP", specialty: "Cardiologist", experience: 18, hospital: "Guntur Government Hospital", surgeries: "N/A", mainDealing: "Heart-related diseases and check-ups.", avatar: "https://picsum.photos/seed/govdoc3/100/100", dataAiHint: "heart icon", opFee: 10, availability: "Mon - Sat, 10 AM - 2 PM", consultationType: "Offline", gender: "Both", rating: 4.3 },
     { name: "Dermatology OP", specialty: "Dermatologist", experience: 12, hospital: "Guntur Government Hospital", surgeries: "N/A", mainDealing: "Skin, hair, and nail problems.", avatar: "https://picsum.photos/seed/govdoc4/100/100", dataAiHint: "medical cross", opFee: 10, availability: "Mon, Wed, Fri, 2 PM - 5 PM", consultationType: "Offline", gender: "Both", rating: 4.1 },
-    { name: "Dr. Ramana", specialty: "Cardiologist", experience: 15, hospital: "Aster Ramesh Multispeciality Hospital", surgeries: "500+ Angioplasties", mainDealing: "Interventional Cardiology, Heart Failure Management.", avatar: "https://picsum.photos/seed/doc_ramana/100/100", dataAiHint: "male doctor serious", opFee: 800, availability: "Mon - Sat, 9 AM - 5 PM", consultationType: "Offline", gender: "Male", rating: 4.9 },
-    { name: "Dr. Lakshminarayana", specialty: "Orthopedic Surgeon", experience: 22, hospital: "Aster Ramesh Multispeciality Hospital", surgeries: "1000+ Joint Replacements", mainDealing: "Knee and Hip Replacement, Trauma Surgery.", avatar: "https://picsum.photos/seed/doc_lakshmi/100/100", dataAiHint: "male doctor experienced", opFee: 750, availability: "Mon - Fri, 10 AM - 4 PM", consultationType: "Offline", gender: "Male", rating: 4.8 },
-    { name: "Dr. Ashok", specialty: "Neurologist", experience: 18, hospital: "Aster Ramesh Multispeciality Hospital", surgeries: "N/A", mainDealing: "Stroke, Epilepsy, Headache Management.", avatar: "https://picsum.photos/seed/doc_ashok/100/100", dataAiHint: "male doctor thinking", opFee: 900, availability: "Tue, Thu, Sat, 11 AM - 3 PM", consultationType: "Offline", gender: "Male", rating: 4.7 },
-    { name: "Dr. Siva Parvathi", specialty: "Gynaecologist", experience: 20, hospital: "Aster Ramesh Multispeciality Hospital", surgeries: "2000+ Deliveries", mainDealing: "High-risk Pregnancy, Infertility.", avatar: "https://picsum.photos/seed/doc_siva/100/100", dataAiHint: "female doctor smiling", opFee: 700, availability: "Mon - Sat, 10 AM - 5 PM", consultationType: "Offline", gender: "Female", rating: 4.9 },
-    { name: "Dr. Sathyam", specialty: "General Physician", experience: 12, hospital: "Aster Ramesh Multispeciality Hospital", surgeries: "N/A", mainDealing: "Diabetes, Hypertension, Infectious Diseases.", avatar: "https://picsum.photos/seed/doc_sathyam/100/100", dataAiHint: "male doctor friendly", opFee: 600, availability: "Mon - Sat, 9 AM - 6 PM", consultationType: "Offline", gender: "Male", rating: 4.6 },
-    { name: "Dr. Ramana", specialty: "Pediatrician", experience: 10, hospital: "Aster Ramesh Multispeciality Hospital", surgeries: "N/A", mainDealing: "General Pediatrics, Vaccinations.", avatar: "https://picsum.photos/seed/doc_ramana_ped/100/100", dataAiHint: "male doctor with child", opFee: 650, availability: "Mon - Fri, 9 AM - 1 PM", consultationType: "Offline", gender: "Male", rating: 4.5 },
-    { name: "Dr. Lakshminarayana", specialty: "Dermatologist", experience: 8, hospital: "Aster Ramesh Multispeciality Hospital", surgeries: "N/A", mainDealing: "Acne, Psoriasis, Skin Allergies.", avatar: "https://picsum.photos/seed/doc_lakshmi_derm/100/100", dataAiHint: "doctor examining skin", opFee: 700, availability: "Mon, Wed, Fri, 3 PM - 6 PM", consultationType: "Offline", gender: "Male", rating: 4.4 },
+    { name: "Dr. Ramana", specialty: "Cardiologist", experience: 15, hospital: "Aster Ramesh Hospitals", surgeries: "500+ Angioplasties", mainDealing: "Interventional Cardiology, Heart Failure Management.", avatar: "https://picsum.photos/seed/doc_ramana/100/100", dataAiHint: "male doctor serious", opFee: 800, availability: "Mon - Sat, 9 AM - 5 PM", consultationType: "Offline", gender: "Male", rating: 4.9 },
+    { name: "Dr. Lakshminarayana", specialty: "Orthopedic Surgeon", experience: 22, hospital: "Aster Ramesh Hospitals", surgeries: "1000+ Joint Replacements", mainDealing: "Knee and Hip Replacement, Trauma Surgery.", avatar: "https://picsum.photos/seed/doc_lakshmi/100/100", dataAiHint: "male doctor experienced", opFee: 750, availability: "Mon - Fri, 10 AM - 4 PM", consultationType: "Offline", gender: "Male", rating: 4.8 },
+    { name: "Dr. Ashok", specialty: "Neurologist", experience: 18, hospital: "Aster Ramesh Hospitals", surgeries: "N/A", mainDealing: "Stroke, Epilepsy, Headache Management.", avatar: "https://picsum.photos/seed/doc_ashok/100/100", dataAiHint: "male doctor thinking", opFee: 900, availability: "Tue, Thu, Sat, 11 AM - 3 PM", consultationType: "Offline", gender: "Male", rating: 4.7 },
+    { name: "Dr. Siva Parvathi", specialty: "Gynaecologist", experience: 20, hospital: "Aster Ramesh Hospitals", surgeries: "2000+ Deliveries", mainDealing: "High-risk Pregnancy, Infertility.", avatar: "https://picsum.photos/seed/doc_siva/100/100", dataAiHint: "female doctor smiling", opFee: 700, availability: "Mon - Sat, 10 AM - 5 PM", consultationType: "Offline", gender: "Female", rating: 4.9 },
+    { name: "Dr. Sathyam", specialty: "General Physician", experience: 12, hospital: "Aster Ramesh Hospitals", surgeries: "N/A", mainDealing: "Diabetes, Hypertension, Infectious Diseases.", avatar: "https://picsum.photos/seed/doc_sathyam/100/100", dataAiHint: "male doctor friendly", opFee: 600, availability: "Mon - Sat, 9 AM - 6 PM", consultationType: "Offline", gender: "Male", rating: 4.6 },
+    { name: "Dr. Ramana", specialty: "Pediatrician", experience: 10, hospital: "Aster Ramesh Hospitals", surgeries: "N/A", mainDealing: "General Pediatrics, Vaccinations.", avatar: "https://picsum.photos/seed/doc_ramana_ped/100/100", dataAiHint: "male doctor with child", opFee: 650, availability: "Mon - Fri, 9 AM - 1 PM", consultationType: "Offline", gender: "Male", rating: 4.5 },
+    { name: "Dr. Lakshminarayana", specialty: "Dermatologist", experience: 8, hospital: "Aster Ramesh Hospitals", surgeries: "N/A", mainDealing: "Acne, Psoriasis, Skin Allergies.", avatar: "https://picsum.photos/seed/doc_lakshmi_derm/100/100", dataAiHint: "doctor examining skin", opFee: 700, availability: "Mon, Wed, Fri, 3 PM - 6 PM", consultationType: "Offline", gender: "Male", rating: 4.4 },
     { name: "Dr. P.V. Raghava Sarma", specialty: "Cardiologist", experience: 30, hospital: "Lalitha Super Speciality Hospitals", surgeries: "Founder, HOD & Senior Consultant", mainDealing: "Interventional Cardiology, Structural Heart Disease.", avatar: "https://picsum.photos/seed/lalitha1/100/100", dataAiHint: "senior male doctor", opFee: 1200, availability: "Mon - Sat, 10 AM - 5 PM", consultationType: "Offline", gender: "Male", rating: 4.9 },
     { name: "Dr. G. Deepthi", specialty: "Cardiologist", experience: 10, hospital: "Lalitha Super Speciality Hospitals", surgeries: "Senior Resident/Consultant", mainDealing: "Echocardiography, Heart Failure.", avatar: "https://picsum.photos/seed/lalitha2/100/100", dataAiHint: "female doctor professional", opFee: 900, availability: "Mon - Sat, 9 AM - 4 PM", consultationType: "Offline", gender: "Female", rating: 4.8 },
     { name: "Dr. K. Phani", specialty: "Cardiologist", experience: 8, hospital: "Lalitha Super Speciality Hospitals", surgeries: "MD, DM Cardiology", mainDealing: "General Cardiology", avatar: "https://picsum.photos/seed/lalitha3/100/100", dataAiHint: "male doctor friendly", opFee: 800, availability: "By Appointment", consultationType: "Offline", gender: "Male", rating: 4.7 },
@@ -907,21 +916,42 @@ function HospitalInfoDialog({ hospitalName, children }: { hospitalName: string, 
     return (
         <Dialog>
             <DialogTrigger asChild>{children}</DialogTrigger>
-            <DialogContent>
+            <DialogContent className="sm:max-w-md border-2 border-foreground">
                 <DialogHeader>
-                    <DialogTitle>{hospitalName}</DialogTitle>
+                    <DialogTitle className="text-2xl">{hospitalName}</DialogTitle>
                     <DialogDescription>{hospital.location}</DialogDescription>
                 </DialogHeader>
                 <div className="space-y-4 py-4">
-                    <p className="flex items-start gap-2"><MapPin className="h-4 w-4 mt-1 flex-shrink-0"/> {hospital.address}</p>
-                    <p className="flex items-center gap-2"><Phone className="h-4 w-4"/> {hospital.phone}</p>
-                    <a href={hospital.website} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-primary hover:underline">
-                        <Globe className="h-4 w-4"/> Visit Website
-                    </a>
+                    <div className="flex items-center gap-2 text-sm">
+                        <MapPin className="h-4 w-4 flex-shrink-0 text-muted-foreground" /> 
+                        <span className="text-muted-foreground">{hospital.address}</span>
+                    </div>
+                    <div className="flex items-center gap-2 text-sm">
+                        <Phone className="h-4 w-4 flex-shrink-0 text-muted-foreground" /> 
+                        <a href={`tel:${hospital.phone}`} className="text-blue-600 hover:underline">{hospital.phone}</a>
+                    </div>
+                    {hospital.hours && (
+                        <div className="flex items-center gap-2 text-sm">
+                            <Clock className="h-4 w-4 flex-shrink-0 text-muted-foreground" /> 
+                            <span className="text-muted-foreground">{hospital.hours}</span>
+                        </div>
+                    )}
+                     {hospital.website && (
+                         <div className="flex items-center gap-2 text-sm">
+                            <Globe className="h-4 w-4 flex-shrink-0 text-muted-foreground" /> 
+                            <a href={hospital.website} target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline truncate">
+                                Visit Website
+                            </a>
+                        </div>
+                    )}
                 </div>
-                <DialogFooter>
-                    <Button variant="outline"><MapIcon className="mr-2 h-4 w-4"/> Directions</Button>
-                    <Button><Phone className="mr-2 h-4 w-4"/> Call Now</Button>
+                <DialogFooter className="grid grid-cols-2 gap-2">
+                    <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(hospital.address)}`} target="_blank" rel="noopener noreferrer" className="w-full">
+                        <Button variant="outline" className="w-full border-2 border-foreground"><MapIcon className="mr-2 h-4 w-4"/> Directions</Button>
+                    </a>
+                     <a href={`tel:${hospital.phone}`} className="w-full">
+                        <Button className="w-full bg-green-600 hover:bg-green-700"><Phone className="mr-2 h-4 w-4"/> Call Now</Button>
+                    </a>
                 </DialogFooter>
             </DialogContent>
         </Dialog>
@@ -1626,10 +1656,10 @@ function AppointmentsPageComponent() {
                                                     </HospitalInfoDialog>
                                                 </div>
                                             </div>
-                                            <div className="space-y-1 text-base">
-                                                <p><strong className="text-black font-bold">Focus:</strong> <span className="text-black text-sm">{doctor.mainDealing}</span></p>
-                                                <p><strong className="text-black font-bold">Surgeries:</strong> <span className="text-black text-sm">{doctor.surgeries}</span></p>
-                                                <p><strong className="text-black font-bold">Availability:</strong> <span className="text-black text-sm">{doctor.availability}</span></p>
+                                            <div className="space-y-1 text-sm">
+                                                <p><span className="text-black font-bold">Focus:</span> <span className="text-black">{doctor.mainDealing}</span></p>
+                                                <p><span className="text-black font-bold">Surgeries:</span> <span className="text-black">{doctor.surgeries}</span></p>
+                                                <p><span className="text-black font-bold">Availability:</span> <span className="text-black">{doctor.availability}</span></p>
                                             </div>
                                              <div className="flex justify-between items-center gap-2 pt-2">
                                                 <p className="text-2xl font-bold" style={{color: 'hsl(var(--nav-appointments))'}}>₹{doctor.opFee}</p>
@@ -2047,3 +2077,4 @@ export default function AppointmentsPage() {
     
 
     
+
