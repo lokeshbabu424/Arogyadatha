@@ -395,7 +395,7 @@ function ViewReportDialog({ report, trigger, children }: { report: any; trigger?
                             <Button variant="outline" className="w-full sm:w-auto"><Download className="mr-2 h-4 w-4" />Download</Button>
                         </DialogTrigger>
                         <DialogContent className="sm:max-w-xs">
-                            <DialogHeader>
+                           <DialogHeader>
                                 <DialogTitle>Download Report</DialogTitle>
                                 <DialogDescription>Choose a format to download.</DialogDescription>
                             </DialogHeader>
@@ -1516,6 +1516,9 @@ function AppointmentsPageComponent() {
                                                 </Button>
                                             </DialogTrigger>
                                             <DialogContent className="p-0">
+                                                <DialogHeader className="hidden">
+                                                    <DialogTitle>Search</DialogTitle>
+                                                </DialogHeader>
                                                 <Command>
                                                     <CommandInput 
                                                         placeholder={t.searchPlaceholder}
@@ -1959,21 +1962,24 @@ function AppointmentsPageComponent() {
 
             <Dialog open={isProfileOpen} onOpenChange={setProfileOpen}>
                 <DialogContent className="sm:max-w-2xl">
+                    <DialogHeader>
+                        <DialogTitle>Doctor Profile</DialogTitle>
+                    </DialogHeader>
                     {selectedDoctor && (
                         <>
-                            <DialogHeader>
+                           
                                 <div className="flex items-center gap-4">
                                      <Avatar className="h-20 w-20 border" style={{borderColor: 'hsl(var(--nav-appointments))'}}>
                                         <AvatarImage src={selectedDoctor.avatar} data-ai-hint={selectedDoctor.dataAiHint} />
                                         <AvatarFallback>{selectedDoctor.name.split(' ').map((n: string) => n[0]).join('')}</AvatarFallback>
                                     </Avatar>
                                     <div>
-                                        <DialogTitle className="text-2xl">{selectedDoctor.name}</DialogTitle>
-                                        <DialogDescription className="text-base" style={{color: 'hsl(var(--nav-appointments))'}}>{selectedDoctor.specialty}</DialogDescription>
+                                        <h3 className="text-2xl font-bold">{selectedDoctor.name}</h3>
+                                        <p className="text-base" style={{color: 'hsl(var(--nav-appointments))'}}>{selectedDoctor.specialty}</p>
                                         <p className="text-sm text-muted-foreground">{selectedDoctor.experience} years of experience</p>
                                     </div>
                                 </div>
-                            </DialogHeader>
+                          
                             <div className="space-y-4 py-4">
                                 <div className="p-4 rounded-lg bg-muted/50">
                                     <h4 className="font-semibold text-lg mb-2 flex items-center gap-2">
@@ -2090,6 +2096,7 @@ export default function AppointmentsPage() {
     
 
     
+
 
 
 
