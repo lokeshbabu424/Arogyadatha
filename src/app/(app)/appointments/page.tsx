@@ -70,6 +70,12 @@ const hospitalsData: Record<string, { location: string; address: string; phone: 
         phone: "0863 222 3333",
         website: "https://www.asterramesh.com"
     },
+    "Lalitha Super Speciality Hospitals": {
+        location: "Guntur",
+        address: "Kothapet, Guntur, Andhra Pradesh",
+        phone: "0863-2222222",
+        website: "https://lalithahospitals.com/"
+    },
 };
 
 const initialDoctors = [
@@ -85,6 +91,19 @@ const initialDoctors = [
     { name: "Dr. Sathyam", specialty: "General Physician", experience: 12, hospital: "Aster Ramesh Multispeciality Hospital", surgeries: "N/A", mainDealing: "Diabetes, Hypertension, Infectious Diseases.", avatar: "https://picsum.photos/seed/doc_sathyam/100/100", dataAiHint: "male doctor friendly", opFee: 600, availability: "Mon - Sat, 9 AM - 6 PM", consultationType: "Offline", gender: "Male", recommended: false, rating: 4.6 },
     { name: "Dr. Ramana", specialty: "Pediatrician", experience: 10, hospital: "Aster Ramesh Multispeciality Hospital", surgeries: "N/A", mainDealing: "General Pediatrics, Vaccinations.", avatar: "https://picsum.photos/seed/doc_ramana_ped/100/100", dataAiHint: "male doctor with child", opFee: 650, availability: "Mon - Fri, 9 AM - 1 PM", consultationType: "Offline", gender: "Male", recommended: false, rating: 4.5 },
     { name: "Dr. Lakshminarayana", specialty: "Dermatologist", experience: 8, hospital: "Aster Ramesh Multispeciality Hospital", surgeries: "N/A", mainDealing: "Acne, Psoriasis, Skin Allergies.", avatar: "https://picsum.photos/seed/doc_lakshmi_derm/100/100", dataAiHint: "doctor examining skin", opFee: 700, availability: "Mon, Wed, Fri, 3 PM - 6 PM", consultationType: "Offline", gender: "Male", recommended: false, rating: 4.4 },
+    { name: "Dr. P.V. Raghava Sarma", specialty: "Cardiologist", experience: 30, hospital: "Lalitha Super Speciality Hospitals", surgeries: "Founder, HOD & Senior Consultant", mainDealing: "Interventional Cardiology, Structural Heart Disease.", avatar: "https://picsum.photos/seed/lalitha1/100/100", dataAiHint: "senior male doctor", opFee: 1200, availability: "Mon - Sat, 10 AM - 5 PM", consultationType: "Offline", gender: "Male", recommended: true, rating: 4.9 },
+    { name: "Dr. G. Deepthi", specialty: "Cardiologist", experience: 10, hospital: "Lalitha Super Speciality Hospitals", surgeries: "Senior Resident/Consultant", mainDealing: "Echocardiography, Heart Failure.", avatar: "https://picsum.photos/seed/lalitha2/100/100", dataAiHint: "female doctor professional", opFee: 900, availability: "Mon - Sat, 9 AM - 4 PM", consultationType: "Offline", gender: "Female", recommended: true, rating: 4.8 },
+    { name: "Dr. K. Phani", specialty: "Cardiologist", experience: 8, hospital: "Lalitha Super Speciality Hospitals", surgeries: "MD, DM Cardiology", mainDealing: "General Cardiology", avatar: "https://picsum.photos/seed/lalitha3/100/100", dataAiHint: "male doctor friendly", opFee: 800, availability: "By Appointment", consultationType: "Offline", gender: "Male", recommended: false, rating: 4.7 },
+    { name: "Dr. P. Vijaya", specialty: "Neurologist", experience: 28, hospital: "Lalitha Super Speciality Hospitals", surgeries: "Founder, HOD & Chief Neurologist/Stroke Specialist", mainDealing: "Stroke Management, Epilepsy, Movement Disorders.", avatar: "https://picsum.photos/seed/lalitha4/100/100", dataAiHint: "senior female doctor", opFee: 1100, availability: "Mon - Fri, 10 AM - 4 PM", consultationType: "Offline", gender: "Female", recommended: true, rating: 4.9 },
+    { name: "Dr. I. Maruthi Prasad", specialty: "Cardiothoracic & Vascular Surgeon", experience: 20, hospital: "Lalitha Super Speciality Hospitals", surgeries: "M.S., M.Ch (CTVS), Bypass, Thoracic and Vascular Surgeon", mainDealing: "Bypass Surgery, Valve Repair, Vascular Surgery.", avatar: "https://picsum.photos/seed/lalitha5/100/100", dataAiHint: "male surgeon", opFee: 1500, availability: "By Appointment", consultationType: "Offline", gender: "Male", recommended: true, rating: 4.8 },
+    { name: "Dr. N. Srinivasa Rao", specialty: "Neurosurgeon", experience: 22, hospital: "Lalitha Super Speciality Hospitals", surgeries: "M.S., M.Ch (Neurosurgeon)", mainDealing: "Brain Tumors, Spine Surgery, Trauma.", avatar: "https://picsum.photos/seed/lalitha6/100/100", dataAiHint: "experienced male surgeon", opFee: 1400, availability: "Mon, Wed, Fri, 11 AM - 3 PM", consultationType: "Offline", gender: "Male", recommended: true, rating: 4.8 },
+    { name: "Dr. S. Uma Shanker", specialty: "General & Laparoscopic Surgeon", experience: 18, hospital: "Lalitha Super Speciality Hospitals", surgeries: "DNB., MRCS., FAIS., FHPB. (HOD)", mainDealing: "Laparoscopic Procedures, Hernia, Gallbladder.", avatar: "https://picsum.photos/seed/lalitha7/100/100", dataAiHint: "male surgeon smiling", opFee: 950, availability: "Mon - Sat, 10 AM - 5 PM", consultationType: "Offline", gender: "Male", recommended: false, rating: 4.7 },
+    { name: "Dr. N.V. Siva Rama Krishna", specialty: "Orthopedic Surgeon", experience: 25, hospital: "Lalitha Super Speciality Hospitals", surgeries: "M.S Ortho., Mch Ortho., FRNA (Joint replacement, Spine & Trauma Surgeon)", mainDealing: "Joint Replacement, Spine Surgery, Trauma.", avatar: "https://picsum.photos/seed/lalitha8/100/100", dataAiHint: "orthopedic surgeon", opFee: 1000, availability: "Tue, Thu, Sat, 9 AM - 2 PM", consultationType: "Offline", gender: "Male", recommended: true, rating: 4.9 },
+    { name: "Dr. N. Praveen", specialty: "Nephrologist", experience: 15, hospital: "Lalitha Super Speciality Hospitals", surgeries: "MD., DM (Nephrologist)", mainDealing: "Kidney Disease, Dialysis, Transplant Nephrology.", avatar: "https://picsum.photos/seed/lalitha9/100/100", dataAiHint: "male doctor portrait", opFee: 900, availability: "Mon - Fri, 2 PM - 6 PM", consultationType: "Offline", gender: "Male", recommended: false, rating: 4.6 },
+    { name: "Dr. S. Lakshmi Kumari", specialty: "Pulmonologist", experience: 12, hospital: "Lalitha Super Speciality Hospitals", surgeries: "MD (Pulmonologist)", mainDealing: "Asthma, COPD, Sleep Apnea.", avatar: "https://picsum.photos/seed/lalitha10/100/100", dataAiHint: "female doctor thoughtful", opFee: 850, availability: "Mon - Sat, 10 AM - 1 PM", consultationType: "Offline", gender: "Female", recommended: false, rating: 4.7 },
+    { name: "Dr. P. Saravana Kumar", specialty: "Urologist", experience: 14, hospital: "Lalitha Super Speciality Hospitals", surgeries: "MBBS, MS, M Ch (Urology)", mainDealing: "Kidney Stones, Prostate Issues, Uro-oncology.", avatar: "https://picsum.photos/seed/lalitha11/100/100", dataAiHint: "male urologist", opFee: 950, availability: "Tue, Thu, 10 AM - 3 PM", consultationType: "Offline", gender: "Male", recommended: false, rating: 4.6 },
+    { name: "Dr. P. Sirisha", specialty: "Gynaecologist", experience: 16, hospital: "Lalitha Super Speciality Hospitals", surgeries: "MS., OBG., MRCP (Gynaecologist)", mainDealing: "Obstetrics, Gynaecology, Laparoscopic Surgery.", avatar: "https://picsum.photos/seed/lalitha12/100/100", dataAiHint: "female gynaecologist", opFee: 800, availability: "Mon - Sat, 9 AM - 5 PM", consultationType: "Offline", gender: "Female", recommended: true, rating: 4.8 },
+    { name: "Dr. Sravani", specialty: "Ophthalmologist", experience: 7, hospital: "Lalitha Super Speciality Hospitals", surgeries: "DNB (Ophthalmologist)", mainDealing: "Cataract, Refractive Surgery.", avatar: "https://picsum.photos/seed/lalitha13/100/100", dataAiHint: "female ophthalmologist", opFee: 700, availability: "Mon, Wed, Fri, 10 AM - 2 PM", consultationType: "Offline", gender: "Female", recommended: false, rating: 4.5 },
 ];
 
 const departments = [
@@ -102,6 +121,11 @@ const departments = [
     { value: "Urologist", label: "Urology", telugu: "యూరాలజీ", Icon: Droplets },
     { value: "Intensivist", label: "Intensive Care", telugu: "ఇంటెన్సివ్ కేర్", Icon: StethoscopeIcon },
     { value: "General Surgeon", label: "Surgery", telugu: "సర్జరీ", Icon: Briefcase },
+    { value: "Cardiothoracic & Vascular Surgeon", label: "CTVS", telugu: "సిటివిఎస్", Icon: HeartPulse },
+    { value: "Neurosurgeon", label: "Neuro Surgery", telugu: "న్యూరో సర్జరీ", Icon: Brain },
+    { value: "General & Laparoscopic Surgeon", label: "Laparoscopic Surgery", telugu: "లాపరోస్కోపిక్ సర్జరీ", Icon: Briefcase },
+    { value: "Pulmonologist", label: "Pulmonology", telugu: "పల్మోనాలజీ", Icon: Wind },
+    { value: "Ophthalmologist", label: "Ophthalmology", telugu: "ఆప్తాల్మాలజీ", Icon: Eye },
 ];
 
 const uniqueDepartments = Array.from(new Map(departments.map(item => [item.label, item])).values());
@@ -1988,3 +2012,4 @@ export default function AppointmentsPage() {
 }
 
     
+
