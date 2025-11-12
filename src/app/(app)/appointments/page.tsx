@@ -900,6 +900,35 @@ function BookingDialog({ open, onOpenChange, doctor, onBookingComplete, existing
     );
 }
 
+function HospitalInfoDialog({ hospitalName, children }: { hospitalName: string, children: React.ReactNode }) {
+    const hospital = hospitalsData[hospitalName];
+    if (!hospital) return <>{children}</>;
+
+    return (
+        <Dialog>
+            <DialogTrigger asChild>{children}</DialogTrigger>
+            <DialogContent>
+                <DialogHeader>
+                    <DialogTitle>{hospitalName}</DialogTitle>
+                    <DialogDescription>{hospital.location}</DialogDescription>
+                </DialogHeader>
+                <div className="space-y-4 py-4">
+                    <p className="flex items-start gap-2"><MapPin className="h-4 w-4 mt-1 flex-shrink-0"/> {hospital.address}</p>
+                    <p className="flex items-center gap-2"><Phone className="h-4 w-4"/> {hospital.phone}</p>
+                    <a href={hospital.website} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-primary hover:underline">
+                        <Globe className="h-4 w-4"/> Visit Website
+                    </a>
+                </div>
+                <DialogFooter>
+                    <Button variant="outline"><MapIcon className="mr-2 h-4 w-4"/> Directions</Button>
+                    <Button><Phone className="mr-2 h-4 w-4"/> Call Now</Button>
+                </DialogFooter>
+            </DialogContent>
+        </Dialog>
+    );
+}
+
+
 function AppointmentsPageComponent() {
     const { language } = useLanguage();
     const router = useRouter();
@@ -1581,7 +1610,7 @@ function AppointmentsPageComponent() {
                         {showDoctorList ? (
                              <div className="grid grid-cols-1 gap-4">
                                 {filteredDoctors.length > 0 ? filteredDoctors.map((doctor, index) => (
-                                    <Card key={index} className="transition-shadow hover:shadow-md relative overflow-hidden text-black border-2 border-black dark:border-white">
+                                     <Card key={index} className="transition-shadow hover:shadow-md relative overflow-hidden text-black border-2 border-black dark:border-white">
                                         <CardContent className="p-4 space-y-3">
                                             <div className="flex flex-row items-center gap-4">
                                                 <Avatar className="h-20 w-20 border-2 flex-shrink-0" style={{borderColor: 'hsl(var(--nav-appointments))'}}>
@@ -1592,13 +1621,15 @@ function AppointmentsPageComponent() {
                                                     <h3 className="font-extrabold text-xl text-black leading-tight truncate">{doctor.name}</h3>
                                                     <p style={{color: 'hsl(var(--nav-appointments))'}} className="font-bold text-base">{doctor.specialty}</p>
                                                     <p className="text-sm font-bold text-black">{doctor.experience} {t.yearsExp}</p>
-                                                    <p className="text-sm font-bold text-black truncate">{doctor.hospital}</p>
+                                                    <HospitalInfoDialog hospitalName={doctor.hospital}>
+                                                        <button className="text-sm font-bold text-blue-600 hover:underline text-left truncate">{doctor.hospital}</button>
+                                                    </HospitalInfoDialog>
                                                 </div>
                                             </div>
-                                            <div className="space-y-1.5 text-base">
-                                                <p><strong className="text-black">Focus:</strong> <span className="text-black">{doctor.mainDealing}</span></p>
-                                                <p><strong className="text-black">Surgeries:</strong> <span className="text-black">{doctor.surgeries}</span></p>
-                                                <p><strong className="text-black">Availability:</strong> <span className="text-black">{doctor.availability}</span></p>
+                                            <div className="space-y-1 text-base">
+                                                <p><strong className="text-black font-bold">Focus:</strong> <span className="text-black text-sm">{doctor.mainDealing}</span></p>
+                                                <p><strong className="text-black font-bold">Surgeries:</strong> <span className="text-black text-sm">{doctor.surgeries}</span></p>
+                                                <p><strong className="text-black font-bold">Availability:</strong> <span className="text-black text-sm">{doctor.availability}</span></p>
                                             </div>
                                              <div className="flex justify-between items-center gap-2 pt-2">
                                                 <p className="text-2xl font-bold" style={{color: 'hsl(var(--nav-appointments))'}}>₹{doctor.opFee}</p>
