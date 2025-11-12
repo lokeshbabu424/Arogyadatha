@@ -992,6 +992,7 @@ function AppointmentsPageComponent() {
 
 
     const preselectedHospital = searchParams.get('hospital');
+    const preselectedSpecialty = searchParams.get('specialty');
     
     const [doctors, setDoctors] = useState(initialDoctors);
     const [selectedDoctor, setSelectedDoctor] = useState<any | null>(null);
@@ -1007,7 +1008,7 @@ function AppointmentsPageComponent() {
     const [selectedHospital, setSelectedHospital] = useState(preselectedHospital || 'all');
     
     const [filteredDoctors, setFilteredDoctors] = useState<typeof doctors>([]);
-    const [selectedDepartment, setSelectedDepartment] = useState<string | null>(null);
+    const [selectedDepartment, setSelectedDepartment] = useState<string | null>(preselectedSpecialty || null);
     const [showSearchDialog, setShowSearchDialog] = useState(false);
     
     // History filters and state
@@ -1035,7 +1036,10 @@ function AppointmentsPageComponent() {
         if (preselectedHospital) {
             handleFilter('', 'recommended', { consultationType: [], gender: [], availableToday: false }, null, preselectedHospital);
         }
-    }, [preselectedHospital]);
+        if (preselectedSpecialty) {
+            handleFilter('', 'recommended', { consultationType: [], gender: [], availableToday: false }, preselectedSpecialty, selectedHospital);
+        }
+    }, [preselectedHospital, preselectedSpecialty]);
 
     const [appointments, setAppointments] = useState(() => 
         initialAppointmentsData.map(appt => ({
@@ -1420,11 +1424,11 @@ function AppointmentsPageComponent() {
         );
     }
 
-    const showDoctorList = selectedDepartment || searchQuery || selectedHospital !== 'all';
+    const showDoctorList = selectedDepartment || searchQuery || selectedHospital !== 'all' || preselectedSpecialty;
 
     return (
         <div className="space-y-6">
-            <Tabs defaultValue="find-doctor" className="w-full">
+            <Tabs defaultValue={preselectedSpecialty ? "find-doctor" : "find-doctor"} className="w-full">
                 <div className="sticky top-16 z-10 bg-background pt-2">
                     <div className="border-2 border-foreground shadow-md rounded-lg p-1 bg-muted">
                         <TabsList className="grid w-full grid-cols-2">
@@ -1577,7 +1581,7 @@ function AppointmentsPageComponent() {
                         {showDoctorList ? (
                              <div className="grid grid-cols-1 gap-4">
                                 {filteredDoctors.length > 0 ? filteredDoctors.map((doctor, index) => (
-                                    <Card key={index} className="transition-shadow hover:shadow-md relative overflow-hidden border-2 border-black dark:border-white text-black">
+                                    <Card key={index} className="transition-shadow hover:shadow-md relative overflow-hidden text-black border-2 border-black dark:border-white">
                                         <CardContent className="p-4 space-y-3">
                                             <div className="flex flex-row items-center gap-4">
                                                 <Avatar className="h-20 w-20 border-2 flex-shrink-0" style={{borderColor: 'hsl(var(--nav-appointments))'}}>
@@ -1585,16 +1589,16 @@ function AppointmentsPageComponent() {
                                                     <AvatarFallback className="text-lg">{doctor.name.split(' ').map(n => n[0]).join('')}</AvatarFallback>
                                                 </Avatar>
                                                 <div className="flex-1 space-y-0.5 min-w-0">
-                                                    <h3 className="font-bold text-xl leading-tight truncate">{doctor.name}</h3>
-                                                    <p style={{color: 'hsl(var(--nav-appointments))'}} className="font-semibold text-base">{doctor.specialty}</p>
-                                                    <p className="text-sm font-semibold">{doctor.experience} {t.yearsExp}</p>
-                                                    <p className="text-sm font-semibold truncate">{doctor.hospital}</p>
+                                                    <h3 className="font-extrabold text-xl text-black leading-tight truncate">{doctor.name}</h3>
+                                                    <p style={{color: 'hsl(var(--nav-appointments))'}} className="font-bold text-base">{doctor.specialty}</p>
+                                                    <p className="text-sm font-bold text-black">{doctor.experience} {t.yearsExp}</p>
+                                                    <p className="text-sm font-bold text-black truncate">{doctor.hospital}</p>
                                                 </div>
                                             </div>
-                                            <div className="space-y-1.5 text-base font-bold">
-                                                <p><strong className="text-foreground">Focus:</strong> <span className="">{doctor.mainDealing}</span></p>
-                                                <p><strong className="text-foreground">Surgeries:</strong> <span className="">{doctor.surgeries}</span></p>
-                                                <p><strong className="text-foreground">Availability:</strong> <span className="">{doctor.availability}</span></p>
+                                            <div className="space-y-1.5 text-base">
+                                                <p><strong className="text-black">Focus:</strong> <span className="text-black">{doctor.mainDealing}</span></p>
+                                                <p><strong className="text-black">Surgeries:</strong> <span className="text-black">{doctor.surgeries}</span></p>
+                                                <p><strong className="text-black">Availability:</strong> <span className="text-black">{doctor.availability}</span></p>
                                             </div>
                                              <div className="flex justify-between items-center gap-2 pt-2">
                                                 <p className="text-2xl font-bold" style={{color: 'hsl(var(--nav-appointments))'}}>₹{doctor.opFee}</p>
@@ -2006,6 +2010,8 @@ export default function AppointmentsPage() {
 
 
 
+
+    
 
     
 
