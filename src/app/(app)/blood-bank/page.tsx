@@ -144,13 +144,17 @@ export default function BloodBankPage() {
                         </CardHeader>
                         <CardContent>
                              <Tabs defaultValue="find" className="w-full">
-                                <TabsList className="grid w-full grid-cols-3">
-                                    <TabsTrigger value="find" className="text-xs sm:text-sm font-semibold data-[state=active]:bg-destructive data-[state=active]:text-destructive-foreground">Find a Donor</TabsTrigger>
-                                    <TabsTrigger value="request" className="text-xs sm:text-sm font-semibold data-[state=active]:bg-destructive data-[state=active]:text-destructive-foreground">Request Blood</TabsTrigger>
-                                    <TabsTrigger value="register" className="text-xs sm:text-sm font-semibold flex items-center gap-1 sm:gap-2 data-[state=active]:bg-destructive data-[state=active]:text-destructive-foreground">
-                                        <UserPlus className="h-4 w-4"/>Become a Donor
-                                    </TabsTrigger>
-                                </TabsList>
+                                <div className="sticky top-32 z-10 bg-background py-2">
+                                    <div className="border-2 border-foreground rounded-lg p-1 bg-muted">
+                                        <TabsList className="grid w-full grid-cols-3">
+                                            <TabsTrigger value="find" className="text-xs sm:text-sm font-semibold data-[state=active]:bg-destructive data-[state=active]:text-destructive-foreground">Find a Donor</TabsTrigger>
+                                            <TabsTrigger value="request" className="text-xs sm:text-sm font-semibold data-[state=active]:bg-destructive data-[state=active]:text-destructive-foreground">Request Blood</TabsTrigger>
+                                            <TabsTrigger value="register" className="text-xs sm:text-sm font-semibold flex items-center gap-1 sm:gap-2 data-[state=active]:bg-destructive data-[state=active]:text-destructive-foreground">
+                                                <UserPlus className="h-4 w-4"/>Become a Donor
+                                            </TabsTrigger>
+                                        </TabsList>
+                                    </div>
+                                </div>
                                 <div className="mt-6">
                                     <TabsContent value="find" className="mt-0">
                                         <div className="space-y-4">
