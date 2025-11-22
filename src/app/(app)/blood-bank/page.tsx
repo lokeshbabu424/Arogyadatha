@@ -77,6 +77,17 @@ export default function BloodBankPage() {
     // States for applied filters
     const [appliedBloodType, setAppliedBloodType] = useState('All');
     const [appliedCity, setAppliedCity] = useState('All');
+    
+    const [isClient, setIsClient] = useState(false);
+
+    useEffect(() => {
+        setIsClient(true);
+        // This runs only on the client, after hydration
+        setBloodRequests(bloodRequestsData.map(req => ({
+            ...req,
+            postedAtString: formatDistanceToNow(req.postedAt, { addSuffix: true })
+        })));
+    }, []);
 
     const handleApplyFilters = () => {
         setAppliedBloodType(selectedBloodType);
@@ -101,14 +112,6 @@ export default function BloodBankPage() {
             });
         }, 1500);
     };
-
-    useEffect(() => {
-        // This runs only on the client, after hydration
-        setBloodRequests(bloodRequestsData.map(req => ({
-            ...req,
-            postedAtString: formatDistanceToNow(req.postedAt, { addSuffix: true })
-        })));
-    }, []);
 
     const filteredBloodRequests = useMemo(() => {
         return bloodRequests.filter(req => {
@@ -202,7 +205,7 @@ export default function BloodBankPage() {
                                                                 <Link href="tel:8008334948">
                                                                     <Button className="bg-green-600 hover:bg-green-700">Contact</Button>
                                                                 </Link>
-                                                                <p className="text-xs text-muted-foreground mt-2">{req.postedAtString}</p>
+                                                                <p className="text-xs text-muted-foreground mt-2">{isClient ? req.postedAtString : '...'}</p>
                                                             </div>
                                                         </div>
                                                     </Card>
