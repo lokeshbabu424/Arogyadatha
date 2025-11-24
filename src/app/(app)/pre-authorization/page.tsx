@@ -1,5 +1,4 @@
 
-
 'use client';
 
 import React, { useState, useTransition, useMemo, Suspense } from 'react';
@@ -10,7 +9,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
-import { Sparkles, Loader2, CheckCircle, XCircle, Info, FileText, Upload, Phone, ShieldAlert, BookOpen, User, Calendar, Briefcase, Bot, Paperclip, Send } from "lucide-react";
+import { Sparkles, Loader2, CheckCircle, XCircle, Info, FileText, Upload, Phone, ShieldAlert, BookOpen, User, Calendar, Briefcase, Bot, Paperclip, Send, UserCheck } from "lucide-react";
 import { preAuth, PreAuthOutput } from '@/ai/flows/ai-pre-auth';
 import { previousAppointments } from '@/lib/appointments-data';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
@@ -45,8 +44,9 @@ function PreAuthPageComponent() {
     const [analysisResult, setAnalysisResult] = useState<PreAuthOutput | null>(null);
     const [newProblem, setNewProblem] = useState('');
     const [fileName, setFileName] = useState('');
-    const [isSubmitting, setIsSubmitting] = useState<'aarogyamithra' | 'insurance' | null>(null);
+    const [isSubmitting, setIsSubmitting] = useState<'aarogyamithra' | 'insurance' | 'secondOpinion' | null>(null);
     const [submissionStatus, setSubmissionStatus] = useState<any>(null);
+    const [secondOpinionStatus, setSecondOpinionStatus] = useState<'idle' | 'pending' | 'approved'>('idle');
 
 
     const problems = useMemo(() => {
@@ -66,6 +66,7 @@ function PreAuthPageComponent() {
         setAnalysisResult(null);
         setSubmissionStatus(null);
         setIsSubmitting(null);
+        setSecondOpinionStatus('idle');
 
         startTransition(async () => {
             const documentContent = type === 'new' ? `
@@ -83,6 +84,14 @@ function PreAuthPageComponent() {
         });
     };
     
+    const handleSecondOpinion = () => {
+        setIsSubmitting('secondOpinion');
+        setTimeout(() => {
+            setSecondOpinionStatus('approved');
+            setIsSubmitting(null);
+        }, 1500);
+    }
+    
     const handleSubmission = (type: 'aarogyamithra' | 'insurance') => {
         setIsSubmitting(type);
         setTimeout(() => {
@@ -97,7 +106,7 @@ function PreAuthPageComponent() {
         }, 1500);
     };
 
-    const isSubmissionDisabled = !analysisResult || !!isSubmitting;
+    const isSubmissionDisabled = !analysisResult || !!isSubmitting || (analysisResult.decision === 'FLAGGED FOR REVIEW' && secondOpinionStatus !== 'approved');
 
     return (
         <div className="max-w-2xl mx-auto space-y-6">
@@ -250,10 +259,35 @@ function PreAuthPageComponent() {
                                 </div>
                             </div>
                         </div>
+
+                        {analysisResult.decision === 'FLAGGED FOR REVIEW' && (
+                            <div className="p-4 rounded-lg border bg-muted/30">
+                                <h3 className="font-bold text-lg mb-2">Second Opinion Required</h3>
+                                {secondOpinionStatus === 'idle' && (
+                                    <>
+                                        <p className="text-sm text-muted-foreground mb-4">Because the AI found ambiguity, this case requires a manual second opinion from a verified doctor to proceed.</p>
+                                        <Button className="w-full" onClick={handleSecondOpinion} disabled={isSubmitting === 'secondOpinion'}>
+                                            {isSubmitting === 'secondOpinion' ? <Loader2 className="mr-2 h-4 w-4 animate-spin"/> : <UserCheck className="mr-2 h-4 w-4"/>}
+                                            {isSubmitting === 'secondOpinion' ? 'Finding Doctor...' : 'Get Second Opinion from Verified Doctor'}
+                                        </Button>
+                                    </>
+                                )}
+                                {secondOpinionStatus === 'approved' && (
+                                     <div className="flex items-center gap-3 text-green-600">
+                                        <CheckCircle className="h-6 w-6"/>
+                                        <div>
+                                            <p className="font-bold">Second Opinion: Approved</p>
+                                            <p className="text-sm">A verified doctor has reviewed the case and confirmed that the surgery is medically necessary. You can now submit the claim.</p>
+                                        </div>
+                                    </div>
+                                )}
+                            </div>
+                        )}
+
                     </CardContent>
                      <CardFooter>
                         <Button className="w-full" disabled={isSubmissionDisabled} onClick={() => handleSubmission(insuranceName.includes('NTR Vaidyaseva') ? 'aarogyamithra' : 'insurance')}>
-                            {isSubmitting ? <Loader2 className="mr-2 h-4 w-4 animate-spin"/> : <Send className="mr-2 h-4 w-4"/>}
+                            {isSubmitting === 'aarogyamithra' || isSubmitting === 'insurance' ? <Loader2 className="mr-2 h-4 w-4 animate-spin"/> : <Send className="mr-2 h-4 w-4"/>}
                             {isSubmitting ? 'Submitting...' : `Submit to ${insuranceName}`}
                         </Button>
                     </CardFooter>
