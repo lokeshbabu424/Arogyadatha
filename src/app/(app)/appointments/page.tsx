@@ -968,6 +968,11 @@ function AppointmentsPageComponent() {
     const { language } = useLanguage();
     const router = useRouter();
     const searchParams = useSearchParams();
+    const [isClient, setIsClient] = useState(false);
+
+    useEffect(() => {
+        setIsClient(true);
+    }, []);
     
     const t = {
         en: {
@@ -1091,12 +1096,8 @@ function AppointmentsPageComponent() {
         gender: [] as string[],
         availableToday: false,
     });
-    const [activeFilterCategory, setActiveFilterCategory] = useState('sort');
-    
-    const [isClient, setIsClient] = useState(false);
     
     useEffect(() => {
-        setIsClient(true);
         if (preselectedHospital) {
             handleFilter('', 'recommended', { consultationType: [], gender: [], availableToday: false }, null, preselectedHospital);
         }
@@ -1311,6 +1312,7 @@ function AppointmentsPageComponent() {
 
     const filteredAppointments = useMemo(() => {
         return appointments.filter((appt) => {
+            if (!isClient) return false;
             const doctorMatch = filterDoctor === 'all' || appt.initialDoctor === filterDoctor || appt.prescriptions.some(p => p.doctor === filterDoctor);
             const dateMatch = !filterDate || appt.date === filterDate.toLocaleDateString();
     
@@ -1343,7 +1345,7 @@ function AppointmentsPageComponent() {
             );
             return keywordMatch && doctorMatch && dateMatch;
         });
-    }, [appointments, historySearchTerm, filterDoctor, filterDate]);
+    }, [appointments, historySearchTerm, filterDoctor, filterDate, isClient]);
 
 
     const clearFilters = () => {
@@ -1516,8 +1518,8 @@ function AppointmentsPageComponent() {
                                                 </Button>
                                             </DialogTrigger>
                                             <DialogContent className="p-0">
-                                                <DialogHeader className="hidden">
-                                                    <DialogTitle>Search</DialogTitle>
+                                                <DialogHeader>
+                                                    <DialogTitle className="sr-only">Search</DialogTitle>
                                                 </DialogHeader>
                                                 <Command>
                                                     <CommandInput 
@@ -1755,7 +1757,7 @@ function AppointmentsPageComponent() {
                                         )}
                                     >
                                         <CalendarIcon className="mr-2 h-4 w-4" />
-                                        {filterDate ? filterDate.toLocaleDateString() : <span>{t.filterByDate}</span>}
+                                        {isClient && filterDate ? filterDate.toLocaleDateString() : <span>{t.filterByDate}</span>}
                                     </Button>
                                     </PopoverTrigger>
                                     <PopoverContent className="w-auto p-0">
@@ -1794,7 +1796,7 @@ function AppointmentsPageComponent() {
                                                       {appt.technicalName && <span className="text-sm text-muted-foreground font-semibold ml-2">({appt.technicalName})</span>}
                                                     </h3>
                                                     <div className="text-xs text-muted-foreground mt-2 space-y-1">
-                                                        <p><strong>First visit:</strong> {format(new Date(appt.date), 'dd MMM, yyyy')}</p>
+                                                        <p><strong>First visit:</strong> {isClient ? format(new Date(appt.date), 'dd MMM, yyyy') : '...'}</p>
                                                         <p><strong>Doctor:</strong> {appt.initialDoctor} ({appt.specialty})</p>
                                                     </div>
                                                 </div>
@@ -1876,7 +1878,7 @@ function AppointmentsPageComponent() {
                                                                             </AlertDialogTrigger>
                                                                             <AlertDialogContent>
                                                                                 <AlertDialogHeader>
-                                                                                <AlertDialogTitle>{t.areYouSure}</AlertDialogTitle>
+                                                                                <DialogTitle>{t.areYouSure}</DialogTitle>
                                                                                 <AlertDialogDescription>
                                                                                     {t.deleteConfirmation.replace('{title}', item.title)}
                                                                                 </AlertDialogDescription>
@@ -2096,6 +2098,7 @@ export default function AppointmentsPage() {
     
 
     
+
 
 
 
