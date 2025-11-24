@@ -969,7 +969,7 @@ function AppointmentsPageComponent() {
     const router = useRouter();
     const searchParams = useSearchParams();
     const [isClient, setIsClient] = useState(false);
-
+    
     useEffect(() => {
         setIsClient(true);
     }, []);
@@ -1090,6 +1090,7 @@ function AppointmentsPageComponent() {
 
     // Advanced Sort & Filter state
     const [isFilterOpen, setFilterOpen] = useState(false);
+    const [activeFilterCategory, setActiveFilterCategory] = useState('sort');
     const [tempSortOption, setTempSortOption] = useState('recommended');
     const [tempAdvancedFilters, setTempAdvancedFilters] = useState({
         consultationType: [] as string[],
@@ -1314,7 +1315,7 @@ function AppointmentsPageComponent() {
         return appointments.filter((appt) => {
             if (!isClient) return false;
             const doctorMatch = filterDoctor === 'all' || appt.initialDoctor === filterDoctor || appt.prescriptions.some(p => p.doctor === filterDoctor);
-            const dateMatch = !filterDate || appt.date === filterDate.toLocaleDateString();
+            const dateMatch = !filterDate || new Date(appt.date).toDateString() === filterDate.toDateString();
     
             if (!historySearchTerm) {
                 return doctorMatch && dateMatch;
@@ -1757,7 +1758,7 @@ function AppointmentsPageComponent() {
                                         )}
                                     >
                                         <CalendarIcon className="mr-2 h-4 w-4" />
-                                        {isClient && filterDate ? filterDate.toLocaleDateString() : <span>{t.filterByDate}</span>}
+                                        {isClient && filterDate ? format(filterDate, 'PPP') : <span>{t.filterByDate}</span>}
                                     </Button>
                                     </PopoverTrigger>
                                     <PopoverContent className="w-auto p-0">
@@ -2098,6 +2099,7 @@ export default function AppointmentsPage() {
     
 
     
+
 
 
 
