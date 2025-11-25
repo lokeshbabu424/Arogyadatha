@@ -52,7 +52,7 @@ export const allMenuItems: MenuItem[] = [
   { id: 'diagnostics', href: "/lab-reports", label: "Diagnostics", telugu: "రిపోర్టులు", icon: TestTube, color: "hsl(var(--primary))", defaultVisible: true, customizable: false },
   { id: 'medicines', href: "/medicines", label: "Medicines", telugu: "మందులు", icon: Pill, color: "hsl(var(--primary))", defaultVisible: true, customizable: false },
   { id: 'functionalNutrition', href: "/functional-nutrition", label: "Functional Nutrition", telugu: "ఫంక్షనల్ న్యూట్రిషన్", icon: Leaf, color: "hsl(var(--primary))", defaultVisible: true, customizable: true },
-  { id: 'ntrVaidyaseva', href: "/insurances", label: "Insurances", telugu: "భీమా", icon: Shield, color: "hsl(var(--primary))", defaultVisible: true, customizable: false },
+  { id: 'insurances', href: "/insurances", label: "Insurances", telugu: "భీమా", icon: Shield, color: "hsl(var(--primary))", defaultVisible: true, customizable: false },
   { id: 'jeevandan', href: "/jeevandan", label: "Jeevandan", telugu: "జీవన్‌దాన్", icon: Award, color: "hsl(var(--primary))", defaultVisible: true, customizable: true },
   { id: 'crowdFunding', href: "/community-fund", label: "Crowd Funding", telugu: "క్రౌడ్ ఫండింగ్", icon: Gift, color: "hsl(var(--primary))", defaultVisible: true, customizable: true },
   { id: 'oldAgeAssistant', href: "/old-age-assistant", label: "Old Age Assistant", telugu: "వృద్ధాప్య సహాయం", icon: HeartHandshake, color: "hsl(var(--primary))", defaultVisible: false, customizable: true },
