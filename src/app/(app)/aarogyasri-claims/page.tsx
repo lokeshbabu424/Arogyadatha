@@ -1,7 +1,7 @@
 
 'use client';
 
-import React, { useState, useMemo, Suspense } from 'react';
+import React, { useState, useMemo, Suspense, useTransition } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -501,20 +501,30 @@ function PreAuthComponent() {
 
             {analysisResult && (
                 <Card className="border-2 border-foreground shadow-md">
-                    <CardHeader><CardTitle>AI Analysis Result & Claim Packet</CardTitle></CardHeader>
-                    <CardContent className="space-y-4">
+                    <CardHeader>
+                        <CardTitle>AI Analysis Result & Claim Packet</CardTitle>
+                    </CardHeader>
+                     <CardContent className="space-y-4">
                         <div className="p-4 rounded-lg border bg-muted/30">
-                            {/* Analysis Result Display */}
-                            <div className="flex items-start gap-2">
-                                <div className="mt-1">
-                                    {analysisResult.decision === 'APPROVED' ? <CheckCircle className="h-4 w-4 text-green-500"/> : <XCircle className="h-4 w-4 text-red-500"/>}
-                                </div>
-                                <div>
-                                    <p className="font-bold">AI Necessity Check: <span className={analysisResult.decision === 'APPROVED' ? 'text-green-600' : 'text-red-600'}>{analysisResult.decision}</span></p>
-                                    <p className="text-xs text-muted-foreground">{analysisResult.reasoning}</p>
+                            <h3 className="font-bold text-lg mb-4">Pre-Authorization Summary</h3>
+                            <div className="space-y-3 text-sm">
+                                <div className="flex items-center gap-2"><User className="h-4 w-4 text-muted-foreground"/> Patient: <span className="font-semibold">Chinta Lokesh Babu (PAT001)</span></div>
+                                <div className="flex items-center gap-2"><Briefcase className="h-4 w-4 text-muted-foreground"/> Health Problem: <span className="font-semibold">{selectedProblem || newProblem}</span></div>
+                                <div className="flex items-center gap-2"><Bot className="h-4 w-4 text-muted-foreground"/> Proposed Surgery: <span className="font-semibold">{proposedSurgery}</span></div>
+                                <div className="flex items-center gap-2"><Paperclip className="h-4 w-4 text-muted-foreground"/> Supporting Evidence: <span className="font-semibold">{fileName ? `Uploaded Document (${fileName})` : 'From Patient History'}</span></div>
+                                <Separator className="my-3"/>
+                                <div className="flex items-start gap-2">
+                                    <div className="mt-1">
+                                        {analysisResult.decision === 'APPROVED' ? <CheckCircle className="h-4 w-4 text-green-500"/> : <XCircle className="h-4 w-4 text-red-500"/>}
+                                    </div>
+                                    <div>
+                                        <p className="font-bold">AI Necessity Check: <span className={analysisResult.decision === 'APPROVED' ? 'text-green-600' : 'text-red-600'}>{analysisResult.decision}</span></p>
+                                        <p className="text-xs text-muted-foreground">{analysisResult.reasoning}</p>
+                                    </div>
                                 </div>
                             </div>
                         </div>
+
                         {analysisResult.decision === 'FLAGGED FOR REVIEW' && (
                             <div className="p-4 rounded-lg border bg-muted/30">
                                 <h3 className="font-bold text-lg mb-2">Second Opinion Required</h3>
@@ -530,16 +540,20 @@ function PreAuthComponent() {
                                 {secondOpinionStatus === 'approved' && (
                                      <div className="flex items-center gap-3 text-green-600">
                                         <CheckCircle className="h-6 w-6"/>
-                                        <div><p className="font-bold">Second Opinion: Approved</p><p className="text-sm">A verified doctor has reviewed the case and confirmed that the surgery is medically necessary. You can now submit the claim.</p></div>
+                                        <div>
+                                            <p className="font-bold">Second Opinion: Approved</p>
+                                            <p className="text-sm">A verified doctor has reviewed the case and confirmed that the surgery is medically necessary. You can now submit the claim.</p>
+                                        </div>
                                     </div>
                                 )}
                             </div>
                         )}
+
                     </CardContent>
                     <CardFooter>
                         <Button className="w-full" disabled={isSubmissionDisabled} onClick={() => handleSubmission(insuranceName.includes('NTR Vaidyaseva') ? 'aarogyamithra' : 'insurance')}>
                             {isSubmitting === 'aarogyamithra' || isSubmitting === 'insurance' ? <Loader2 className="mr-2 h-4 w-4 animate-spin"/> : <Send className="mr-2 h-4 w-4"/>}
-                            {isSubmitting ? 'Submitting...' : `Submit to ${insuranceName}`}
+                            {isSubmitting ? 'Submitting...' : `Submit to NTR Vaidyaseva`}
                         </Button>
                     </CardFooter>
                 </Card>
