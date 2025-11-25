@@ -1,5 +1,3 @@
-
-
 'use client';
 
 import React, { useState, useMemo, Suspense, useTransition } from 'react';
@@ -586,7 +584,7 @@ function PreAuthComponent() {
     );
 }
 
-function AarogyasriClaimsPageComponent() {
+function NTRVaidyasevaClaimsPageComponent() {
     return (
         <div className="space-y-8">
             <div className="text-center">
@@ -659,13 +657,12 @@ function AarogyasriClaimsPageComponent() {
 }
 
 
-export default function AarogyasriClaimsPage() {
+export default function NTRVaidyasevaClaimsPage() {
     return (
         <Suspense fallback={<div>Loading...</div>}>
-            <AarogyasriClaimsPageComponent />
+            <NTRVaidyasevaClaimsPageComponent />
         </Suspense>
     );
 }
 
     
-

@@ -50,7 +50,7 @@ export const allMenuItems: MenuItem[] = [
   { id: 'symptoms', href: "/symptom-checker", label: "AI Symptom Checker", telugu: "లక్షణాలు", icon: HeartPulse, color: "hsl(var(--primary))", defaultVisible: true, customizable: false },
   { id: 'appointments', href: "/appointments", label: "Book appointment & History", telugu: "నమోదులు", icon: CalendarCheck, color: "hsl(var(--primary))", defaultVisible: true, customizable: false },
   { id: 'opd', href: "/opd-queue", label: "OP STATUS", telugu: "OP స్థితి", icon: MessageSquare, color: "hsl(var(--primary))", defaultVisible: true, customizable: false },
-  { id: 'aarogyasri', href: "/aarogyasri-claims", label: "Aarogyasri Claims", telugu: "ఆరోగ్యశ్రీ క్లెయిమ్‌లు", icon: GovIdIcon, color: "hsl(var(--primary))", defaultVisible: true, customizable: false },
+  { id: 'ntrVaidyaseva', href: "/aarogyasri-claims", label: "NTR Vaidyaseva", telugu: "ఎన్టీఆర్ వైద్యసేవ", icon: GovIdIcon, color: "hsl(var(--primary))", defaultVisible: true, customizable: false },
   { id: 'videoCall', href: "/video-call", label: "Video Call", telugu: "వీడియో కాల్", icon: Video, color: "hsl(var(--primary))", defaultVisible: false, customizable: true },
   { id: 'diagnostics', href: "/lab-reports", label: "Diagnostics", telugu: "రిపోర్టులు", icon: TestTube, color: "hsl(var(--primary))", defaultVisible: true, customizable: false },
   { id: 'medicines', href: "/medicines", label: "Medicines", telugu: "మందులు", icon: Pill, color: "hsl(var(--primary))", defaultVisible: true, customizable: false },
@@ -66,6 +66,6 @@ export const allMenuItems: MenuItem[] = [
   { id: 'jrDoctors', href: "/junior-doctors", label: "24/7 Jr. Doctors", telugu: "ఉచిత సలహా", icon: Phone, color: "hsl(var(--primary))", defaultVisible: false, customizable: true },
   { id: 'pregnancy', href: "/pregnancy-tracker", label: "Pregnancy Care", telugu: "గర్భం", icon: Baby, color: "hsl(var(--primary))", defaultVisible: false, customizable: true },
   { id: 'profile', href: "/profile", label: "Profile", telugu: "ప్రొఫైల్", icon: User, color: "hsl(var(--primary))", defaultVisible: true, customizable: true },
-  { id: 'aarogyasriDiseases', href: "/aarogyasri-diseases", label: "Aarogyasri Diseases", telugu: "ఆరోగ్యశ్రీ వ్యాధులు", icon: Book, color: "hsl(var(--primary))", defaultVisible: false, customizable: true },
+  { id: 'ntrVaidyasevaDiseases', href: "/aarogyasri-diseases", label: "NTR Vaidyaseva Diseases", telugu: "ఎన్టీఆర్ వైద్యసేవ వ్యాధులు", icon: Book, color: "hsl(var(--primary))", defaultVisible: false, customizable: true },
   { id: 'emergency', href: "/emergency", label: "Emergency", telugu: "తక్షణ సహాయం", icon: Siren, color: "hsl(var(--destructive))", defaultVisible: true, customizable: false },
 ];
