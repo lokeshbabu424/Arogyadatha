@@ -1,4 +1,5 @@
 
+
 'use client';
 
 import React, { useState, useMemo, Suspense, useTransition } from 'react';
@@ -25,6 +26,7 @@ import { preAuth, PreAuthOutput } from '@/ai/flows/ai-pre-auth';
 import { previousAppointments } from '@/lib/appointments-data';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { GovIdCard } from '@/components/layout/gov-id-card';
 
 const insuranceData = {
     ntrVaidyaseva: {
@@ -578,30 +580,15 @@ function AarogyasriClaimsPageComponent() {
                 <h1 className="text-3xl font-bold" style={{color: 'hsl(var(--primary))'}}>Dr. NTR Vaidyaseva Claims</h1>
                 <p className="text-muted-foreground mt-2">Track your government health scheme claims from start to finish.</p>
             </div>
+            
+            <GovIdCard
+                title={insuranceData.ntrVaidyaseva.name}
+                idLabel="UHID"
+                idValue={insuranceData.ntrVaidyaseva.uhid}
+                frontImage={insuranceData.ntrVaidyaseva.frontImage}
+                backImage={insuranceData.ntrVaidyaseva.backImage}
+            />
 
-            <Card className="border-2 border-foreground shadow-md flex flex-col">
-                <CardHeader>
-                    <CardTitle className="flex justify-between items-center">
-                        <span className="flex items-center gap-2"><GovIdIcon className="h-6 w-6 text-primary" style={{color: 'hsl(var(--primary))'}} /> Dr. NTR Vaidyaseva Trust</span>
-                        <Badge className="bg-green-100 text-green-800 border-green-300"><ShieldCheck className="mr-1.5 h-3 w-3" /> Verified</Badge>
-                    </CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-4 flex-grow">
-                    <div className="flex items-center justify-between p-3 rounded-lg bg-muted border">
-                        <div>
-                            <p className="text-sm font-semibold">UHID</p>
-                            <p className="font-bold text-lg tracking-wider">{insuranceData.ntrVaidyaseva.uhid}</p>
-                        </div>
-                    </div>
-                </CardContent>
-                 <CardFooter className="flex-col gap-2">
-                    <Link href="/aarogyasri-diseases" className="w-full">
-                        <Button className="w-full font-bold border" variant="outline">
-                           <BookOpen className="mr-2 h-4 w-4" /> View Covered Diseases
-                        </Button>
-                    </Link>
-                </CardFooter>
-            </Card>
             
              <Tabs defaultValue="claims" className="w-full">
                 <div className="border-2 border-foreground shadow-md rounded-lg p-1 bg-muted">
@@ -666,3 +653,5 @@ export default function AarogyasriClaimsPage() {
         </Suspense>
     );
 }
+
+    

@@ -42,6 +42,12 @@ const insuranceData = {
         abhaId: "12-3456-7890-1234",
         frontImage: "https://abdm.gov.in/assets/images/abha_card_2.png",
         backImage: "https://abdm.gov.in/assets/images/abha_card_2.png"
+    },
+    ntrVaidyaseva: {
+        name: "Dr. NTR Vaidyaseva Trust",
+        uhid: "AARYS123456789",
+        frontImage: "https://picsum.photos/seed/ysr_front/400/250",
+        backImage: "https://picsum.photos/seed/ysr_back/400/250",
     }
 };
 
@@ -341,15 +347,15 @@ function InsurancesPageComponent() {
     return (
         <div className="space-y-8">
             <div className="text-center">
-                <h1 className="text-3xl font-bold" style={{color: 'hsl(var(--primary))'}}>Insurance & Claims Hub</h1>
-                <p className="text-muted-foreground mt-2">Manage IDs, pre-authorize procedures, and track claims.</p>
+                <h1 className="text-3xl font-bold" style={{color: 'hsl(var(--primary))'}}>Insurance Hub</h1>
+                <p className="text-muted-foreground mt-2">Manage your ABHA ID and private insurance policies.</p>
             </div>
 
              <div className="grid md:grid-cols-2 lg:grid-cols-2 gap-6 items-stretch">
                 <GovIdCard
                     title="ABHA ID Card"
                     idLabel="ABHA Address"
-                    idValue="lokesh.chinta@abha"
+                    idValue={insuranceData.abha.abhaId}
                     frontImage={insuranceData.abha.frontImage}
                     backImage={insuranceData.abha.backImage}
                 />
@@ -412,3 +418,5 @@ export default function InsurancesPage() {
         </Suspense>
     );
 }
+
+    
