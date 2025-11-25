@@ -214,9 +214,6 @@ export default function NTRVaidyasevaPage() {
                                             <Button asChild variant="outline" className="w-full justify-start border-dashed border">
                                                 <label className="cursor-pointer text-muted-foreground"><Upload className="mr-2 h-4 w-4"/> Upload Doctor's Letter & Estimate</label>
                                             </Button>
-                                            <Button asChild variant="outline" className="w-full justify-start border-dashed border">
-                                                <label className="cursor-pointer text-muted-foreground"><Upload className="mr-2 h-4 w-4"/> Upload Patient's Aadhaar Card</label>
-                                            </Button>
                                              <p className="text-xs text-muted-foreground">Upload all relevant documents from your app history or from your device.</p>
                                         </div>
                                     </CardContent>
