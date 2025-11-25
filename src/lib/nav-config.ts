@@ -28,7 +28,8 @@ import {
   Gift,
   Award,
   Phone,
-  Baby
+  Baby,
+  Book
 } from "lucide-react";
 import { PregnantLadyIcon } from "@/components/icons/pregnant-lady-icon";
 import { GovIdIcon } from "@/components/icons/gov-id-icon";
@@ -56,7 +57,7 @@ export const allMenuItems: MenuItem[] = [
   { id: 'functionalNutrition', href: "/functional-nutrition", label: "Functional Nutrition", telugu: "ఫంక్షనల్ న్యూట్రిషన్", icon: Leaf, color: "hsl(var(--primary))", defaultVisible: true, customizable: true },
   { id: 'insurances', href: "/insurances", label: "Insurances", telugu: "భీమా", icon: Shield, color: "hsl(var(--primary))", defaultVisible: false, customizable: true },
   { id: 'jeevandan', href: "/jeevandan", label: "Jeevandan", telugu: "జీవన్‌దాన్", icon: Award, color: "hsl(var(--primary))", defaultVisible: true, customizable: true },
-  { id: 'crowdFunding', href: "/community-fund", label: "Crowd Funding", telugu: "క్రౌడ్ ఫండింగ్", icon: Gift, color: "hsl(var(--primary))", defaultVisible: true, customizable: true },
+  { id: 'communityFund', href: "/community-fund", label: "Crowd Funding", telugu: "క్రౌడ్ ఫండింగ్", icon: Gift, color: "hsl(var(--primary))", defaultVisible: true, customizable: true },
   { id: 'oldAgeAssistant', href: "/old-age-assistant", label: "Old Age Assistant", telugu: "వృద్ధాప్య సహాయం", icon: HeartHandshake, color: "hsl(var(--primary))", defaultVisible: false, customizable: true },
   { id: 'healthKnowledge', href: "/health-knowledge", label: "Health Knowledge", telugu: "ఆరోగ్య పరిజ్ఞానం", icon: BookOpenCheck, color: "hsl(var(--primary))", defaultVisible: false, customizable: true },
   { id: 'surgery', href: '/surgery-care', label: 'Surgery Care', telugu: 'సర్జరీ కేర్', icon: Stethoscope, color: 'hsl(var(--primary))', defaultVisible: false, customizable: true },
@@ -65,5 +66,6 @@ export const allMenuItems: MenuItem[] = [
   { id: 'jrDoctors', href: "/junior-doctors", label: "24/7 Jr. Doctors", telugu: "ఉచిత సలహా", icon: Phone, color: "hsl(var(--primary))", defaultVisible: false, customizable: true },
   { id: 'pregnancy', href: "/pregnancy-tracker", label: "Pregnancy Care", telugu: "గర్భం", icon: Baby, color: "hsl(var(--primary))", defaultVisible: false, customizable: true },
   { id: 'profile', href: "/profile", label: "Profile", telugu: "ప్రొఫైల్", icon: User, color: "hsl(var(--primary))", defaultVisible: true, customizable: true },
+  { id: 'aarogyasriDiseases', href: "/aarogyasri-diseases", label: "Aarogyasri Diseases", telugu: "ఆరోగ్యశ్రీ వ్యాధులు", icon: Book, color: "hsl(var(--primary))", defaultVisible: false, customizable: true },
   { id: 'emergency', href: "/emergency", label: "Emergency", telugu: "తక్షణ సహాయం", icon: Siren, color: "hsl(var(--destructive))", defaultVisible: true, customizable: false },
 ];
