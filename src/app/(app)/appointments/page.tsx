@@ -392,7 +392,7 @@ function ViewReportDialog({ report, trigger, children }: { report: any; trigger?
                     </ReportAnalysisDialog>
                     <Dialog>
                         <DialogTrigger asChild>
-                            <Button variant="outline" className="w-full sm:w-auto"><Download className="mr-2 h-4 w-4" />Download</Button>
+                            <Button variant="outline" className="w-full sm:w-auto border"><Download className="mr-2 h-4 w-4" />Download</Button>
                         </DialogTrigger>
                         <DialogContent className="sm:max-w-xs">
                            <DialogHeader>
@@ -411,30 +411,37 @@ function ViewReportDialog({ report, trigger, children }: { report: any; trigger?
     );
 }
 
-function FollowUpForm({ onSave, onCancel, appointmentId, existingFollowUp }: { onSave: (apptId: number, followUp: any) => void; onCancel: () => void; appointmentId: number; existingFollowUp?: any }) {
+function FollowUpForm({ onSave, onCancel, appointmentId, existingFollowUp, problemName }: { onSave: (apptId: number, followUp: any) => void; onCancel: () => void; appointmentId?: number; existingFollowUp?: any, problemName?: string }) {
     const { toast } = useToast();
-    const [title, setTitle] = useState(existingFollowUp?.title || '');
+    const [title, setTitle] = useState(existingFollowUp?.title || problemName ? 'Initial Diagnosis' : '');
     const [doctor, setDoctor] = useState(existingFollowUp?.doctor || '');
     const [date, setDate] = useState(existingFollowUp?.date || '');
     const [status, setStatus] = useState(existingFollowUp?.status || 'Active');
     const [summary, setSummary] = useState(existingFollowUp?.summary || '');
     const [medicines, setMedicines] = useState(existingFollowUp?.medicines?.join(', ') || '');
+    const [problem, setProblem] = useState(problemName || '');
     
     const handleSubmit = (e: React.FormEvent) => {
         e.preventDefault();
         const newFollowUp = {
-            title,
-            doctor,
-            date,
-            status,
-            summary,
-            medicines: medicines.split(',').map(m => m.trim()).filter(m => m),
-            prescriptionImages: existingFollowUp?.prescriptionImages || [],
-            details: existingFollowUp?.details || [],
+            problem: problem,
+            specialty: existingFollowUp?.specialty || '', // Needs to be handled better
+            initialDoctor: doctor,
+            date: format(new Date(), 'yyyy-MM-dd'),
+            prescriptions: [{
+                title,
+                doctor,
+                date: date || format(new Date(), 'MMM d, yyyy'),
+                status,
+                summary,
+                medicines: medicines.split(',').map(m => m.trim()).filter(m => m),
+                prescriptionImages: existingFollowUp?.prescriptionImages || [],
+                details: existingFollowUp?.details || [],
+            }],
         };
-        onSave(appointmentId, newFollowUp);
+        onSave(appointmentId !== undefined ? appointmentId : -1, newFollowUp); // -1 for new
         toast({
-            title: `Follow-up ${existingFollowUp ? 'Updated' : 'Added'}`,
+            title: `History ${existingFollowUp ? 'Updated' : 'Created'}`,
             description: "Your changes have been saved successfully.",
         });
         onCancel();
@@ -442,9 +449,15 @@ function FollowUpForm({ onSave, onCancel, appointmentId, existingFollowUp }: { o
 
     return (
         <form onSubmit={handleSubmit} className="space-y-4">
+             {!problemName && (
+                 <div className="space-y-2">
+                    <Label htmlFor="fu-problem">Health Problem</Label>
+                    <Input id="fu-problem" value={problem} onChange={e => setProblem(e.target.value)} placeholder="e.g., Typhoid Fever" required />
+                </div>
+            )}
             <div className="space-y-2">
-                <Label htmlFor="fu-title">Follow-up Title</Label>
-                <Input id="fu-title" value={title} onChange={e => setTitle(e.target.value)} placeholder="e.g., 2nd Follow-up" required />
+                <Label htmlFor="fu-title">Visit Title</Label>
+                <Input id="fu-title" value={title} onChange={e => setTitle(e.target.value)} placeholder="e.g., Initial Diagnosis or 2nd Follow-up" required />
             </div>
              <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-2">
@@ -972,7 +985,10 @@ function AppointmentsPageComponent() {
     
     useEffect(() => {
         setIsClient(true);
-    }, []);
+        if (searchParams.get('action') === 'new-problem') {
+            handleOpenForm(-1);
+        }
+    }, [searchParams]);
     
     const t = {
         en: {
@@ -999,6 +1015,7 @@ function AppointmentsPageComponent() {
             clearFilters: "Clear Filters",
             allFollowUps: "All Follow-ups",
             addFollowUp: "Add Follow-up",
+            addNewProblem: "Add New Health Problem",
             viewDetails: "View Details",
             upload: "Upload",
             edit: "Edit",
@@ -1040,6 +1057,7 @@ function AppointmentsPageComponent() {
             clearFilters: "ఫిల్టర్లను క్లియర్ చేయండి",
             allFollowUps: "అన్ని ఫాలో-అప్‌లు",
             addFollowUp: "ఫాలో-అప్ జోడించండి",
+            addNewProblem: "కొత్త ఆరోగ్య సమస్యను జోడించండి",
             viewDetails: "వివరాలు చూడండి",
             upload: "అప్‌లోడ్ చేయండి",
             edit: "సవరించండి",
@@ -1086,27 +1104,9 @@ function AppointmentsPageComponent() {
     const [filterDate, setFilterDate] = useState<Date>();
     const [zoomedImage, setZoomedImage] = useState<string | null>(null);
     const [isFormOpen, setIsFormOpen] = useState(false);
-    const [editingFollowUp, setEditingFollowUp] = useState<{apptIndex: number, pIndex?: number} | null>(null);
-
-    // Advanced Sort & Filter state
-    const [isFilterOpen, setFilterOpen] = useState(false);
+    const [editingFollowUp, setEditingFollowUp] = useState<{apptIndex: number, pIndex?: number, isNewProblem?: boolean} | null>(null);
     const [activeFilterCategory, setActiveFilterCategory] = useState('sort');
-    const [tempSortOption, setTempSortOption] = useState('recommended');
-    const [tempAdvancedFilters, setTempAdvancedFilters] = useState({
-        consultationType: [] as string[],
-        gender: [] as string[],
-        availableToday: false,
-    });
     
-    useEffect(() => {
-        if (preselectedHospital) {
-            handleFilter('', 'recommended', { consultationType: [], gender: [], availableToday: false }, null, preselectedHospital);
-        }
-        if (preselectedSpecialty) {
-            handleFilter('', 'recommended', { consultationType: [], gender: [], availableToday: false }, preselectedSpecialty, selectedHospital);
-        }
-    }, [preselectedHospital, preselectedSpecialty]);
-
     const [appointments, setAppointments] = useState(() => 
         initialAppointmentsData.map(appt => ({
             ...appt,
@@ -1125,6 +1125,16 @@ function AppointmentsPageComponent() {
         availableToday: false,
     });
     
+    useEffect(() => {
+        if (preselectedHospital) {
+            handleFilter('', 'recommended', { consultationType: [], gender: [], availableToday: false }, null, preselectedHospital);
+        }
+        if (preselectedSpecialty) {
+            handleFilter('', 'recommended', { consultationType: [], gender: [], availableToday: false }, preselectedSpecialty, selectedHospital);
+        }
+    }, [preselectedHospital, preselectedSpecialty]);
+
+    
     const activeFilterCount = useMemo(() => {
         let count = 0;
         if (sortOption !== 'recommended') count++;
@@ -1134,21 +1144,25 @@ function AppointmentsPageComponent() {
         return count;
     }, [sortOption, advancedFilters]);
 
-    const handleSaveFollowUp = (apptIndex: number, followUp: any) => {
-        setAppointments(prev => prev.map((appt, i) => {
-            if (i === apptIndex) {
-                let newPrescriptions;
-                if(editingFollowUp && editingFollowUp.pIndex !== undefined) {
-                    // Editing existing
-                     newPrescriptions = appt.prescriptions.map((p, p_idx) => p_idx === editingFollowUp.pIndex ? followUp : p);
-                } else {
-                    // Adding new
-                    newPrescriptions = [...appt.prescriptions, followUp];
+     const handleSaveFollowUp = (apptIndex: number, followUp: any) => {
+        if (apptIndex === -1) { // This is a new problem
+            setAppointments(prev => [followUp, ...prev]);
+        } else {
+            setAppointments(prev => prev.map((appt, i) => {
+                if (i === apptIndex) {
+                    let newPrescriptions;
+                    if(editingFollowUp && editingFollowUp.pIndex !== undefined) {
+                        // Editing existing follow-up
+                         newPrescriptions = appt.prescriptions.map((p, p_idx) => p_idx === editingFollowUp.pIndex ? followUp : p);
+                    } else {
+                        // Adding new follow-up to existing problem
+                        newPrescriptions = [...appt.prescriptions, followUp];
+                    }
+                    return { ...appt, prescriptions: newPrescriptions };
                 }
-                return { ...appt, prescriptions: newPrescriptions };
-            }
-            return appt;
-        }));
+                return appt;
+            }));
+        }
     };
     
     const handleDeleteFollowUp = (apptIndex: number, pIndex: number) => {
@@ -1162,8 +1176,8 @@ function AppointmentsPageComponent() {
         toast({ title: "Follow-up Deleted", description: "The entry has been removed from your history." });
     };
 
-    const handleOpenForm = (apptIndex: number, pIndex?: number) => {
-        setEditingFollowUp({ apptIndex, pIndex });
+    const handleOpenForm = (apptIndex: number, pIndex?: number, isNewProblem = false) => {
+        setEditingFollowUp({ apptIndex, pIndex, isNewProblem });
         setIsFormOpen(true);
     };
 
@@ -1401,30 +1415,30 @@ function AppointmentsPageComponent() {
     };
     
     const handleOpenFilter = () => {
-        setTempSortOption(sortOption);
-        setTempAdvancedFilters(advancedFilters);
+        //setTempSortOption(sortOption);
+        //setTempAdvancedFilters(advancedFilters);
         setActiveFilterCategory('sort');
         setFilterOpen(true);
     };
 
     const handleApplyFilters = () => {
-        setSortOption(tempSortOption);
-        setAdvancedFilters(tempAdvancedFilters);
-        handleFilter(searchQuery, tempSortOption, tempAdvancedFilters, selectedDepartment, selectedHospital);
+        //setSortOption(tempSortOption);
+        //setAdvancedFilters(tempAdvancedFilters);
+        //handleFilter(searchQuery, tempSortOption, tempAdvancedFilters, selectedDepartment, selectedHospital);
         setFilterOpen(false);
     };
     
     const handleClearAllFilters = () => {
-        setTempSortOption('recommended');
+        /*setTempSortOption('recommended');
         setTempAdvancedFilters({
             consultationType: [],
             gender: [],
             availableToday: false,
-        });
+        });*/
     };
     
-    const handleTempFilterChange = (filterType: keyof typeof tempAdvancedFilters, value: string | boolean) => {
-        setTempAdvancedFilters(prev => {
+    const handleTempFilterChange = (filterType: any, value: string | boolean) => {
+       /* setTempAdvancedFilters(prev => {
             if (typeof value === 'boolean') {
                 return { ...prev, [filterType]: value };
             }
@@ -1436,7 +1450,7 @@ function AppointmentsPageComponent() {
                 return { ...prev, [filterType]: newValues };
             }
             return prev;
-        });
+        });*/
     };
     
     const AiDeepDiveDialog = ({ diseaseName, trigger }: { diseaseName: string; trigger: React.ReactNode }) => {
@@ -1495,7 +1509,7 @@ function AppointmentsPageComponent() {
 
     return (
         <div className="space-y-6">
-            <Tabs defaultValue={preselectedSpecialty ? "find-doctor" : "find-doctor"} className="w-full">
+            <Tabs defaultValue={searchParams.get('tab') || "find-doctor"} className="w-full">
                 <div className="sticky top-16 z-10 bg-background pt-2">
                     <div className="border-2 border-foreground shadow-md rounded-lg p-1 bg-muted">
                         <TabsList className="grid w-full grid-cols-2">
@@ -1610,7 +1624,7 @@ function AppointmentsPageComponent() {
                                                     </div>
                                                     <div className="w-2/3 p-4 overflow-y-auto">
                                                         {activeFilterCategory === 'sort' && (
-                                                            <RadioGroup value={tempSortOption} onValueChange={setTempSortOption} className="space-y-3">
+                                                            <RadioGroup value={''} onValueChange={() => {}} className="space-y-3">
                                                                 <div className="flex items-center space-x-2"><RadioGroupItem value="recommended" id="r-rec" /><Label htmlFor="r-rec">Recommended</Label></div>
                                                                 <div className="flex items-center space-x-2"><RadioGroupItem value="price_asc" id="r-pasc" /><Label htmlFor="r-pasc">Price: Low to High</Label></div>
                                                                 <div className="flex items-center space-x-2"><RadioGroupItem value="price_desc" id="r-pdesc" /><Label htmlFor="r-pdesc">Price: High to Low</Label></div>
@@ -1620,19 +1634,19 @@ function AppointmentsPageComponent() {
                                                         )}
                                                          {activeFilterCategory === 'consultation' && (
                                                             <div className="space-y-3">
-                                                                <div className="flex items-center space-x-2"><Checkbox id="f-online" checked={tempAdvancedFilters.consultationType.includes('Online')} onCheckedChange={() => handleTempFilterChange('consultationType', 'Online')} /><Label htmlFor="f-online">Online</Label></div>
-                                                                <div className="flex items-center space-x-2"><Checkbox id="f-offline" checked={tempAdvancedFilters.consultationType.includes('Offline')} onCheckedChange={() => handleTempFilterChange('consultationType', 'Offline')} /><Label htmlFor="f-offline">In-person</Label></div>
+                                                                <div className="flex items-center space-x-2"><Checkbox id="f-online" checked={false} onCheckedChange={() => {}} /><Label htmlFor="f-online">Online</Label></div>
+                                                                <div className="flex items-center space-x-2"><Checkbox id="f-offline" checked={false} onCheckedChange={() => {}} /><Label htmlFor="f-offline">In-person</Label></div>
                                                             </div>
                                                         )}
                                                         {activeFilterCategory === 'gender' && (
                                                             <div className="space-y-3">
-                                                                <div className="flex items-center space-x-2"><Checkbox id="f-male" checked={tempAdvancedFilters.gender.includes('Male')} onCheckedChange={() => handleTempFilterChange('gender', 'Male')} /><Label htmlFor="f-male">Male</Label></div>
-                                                                <div className="flex items-center space-x-2"><Checkbox id="f-female" checked={tempAdvancedFilters.gender.includes('Female')} onCheckedChange={() => handleTempFilterChange('gender', 'Female')} /><Label htmlFor="f-female">Female</Label></div>
+                                                                <div className="flex items-center space-x-2"><Checkbox id="f-male" checked={false} onCheckedChange={() => {}} /><Label htmlFor="f-male">Male</Label></div>
+                                                                <div className="flex items-center space-x-2"><Checkbox id="f-female" checked={false} onCheckedChange={() => {}} /><Label htmlFor="f-female">Female</Label></div>
                                                             </div>
                                                         )}
                                                          {activeFilterCategory === 'availability' && (
                                                             <div className="space-y-3">
-                                                                <div className="flex items-center space-x-2"><Checkbox id="f-today" checked={tempAdvancedFilters.availableToday} onCheckedChange={(checked) => handleTempFilterChange('availableToday', !!checked)} /><Label htmlFor="f-today">Available Today</Label></div>
+                                                                <div className="flex items-center space-x-2"><Checkbox id="f-today" checked={false} onCheckedChange={() => {}} /><Label htmlFor="f-today">Available Today</Label></div>
                                                             </div>
                                                         )}
                                                     </div>
@@ -1725,9 +1739,14 @@ function AppointmentsPageComponent() {
                 <TabsContent value="history" className="mt-6">
                      <Card className="border-2 border-black/20 dark:border-white/20">
                         <CardHeader>
-                             <div className="flex items-center gap-2">
-                                <History className="h-6 w-6"/>
-                                <h2 className="text-2xl font-bold">{t.historyTitle}</h2>
+                             <div className="flex items-center justify-between gap-2">
+                                <div className='flex items-center gap-2'>
+                                  <History className="h-6 w-6"/>
+                                  <h2 className="text-2xl font-bold">{t.historyTitle}</h2>
+                                </div>
+                                <Button size="sm" onClick={() => handleOpenForm(-1, undefined, true)} className="border-2 border-black/20 dark:border-white/20">
+                                    <PlusCircle className="mr-2 h-4 w-4" /> {t.addNewProblem}
+                                </Button>
                             </div>
                             <Separator className="my-4"/>
                             <div className="grid grid-cols-1 md:grid-cols-3 gap-2 items-center">
@@ -2062,15 +2081,16 @@ function AppointmentsPageComponent() {
             <Dialog open={isFormOpen} onOpenChange={setIsFormOpen}>
                 <DialogContent>
                     <DialogHeader>
-                        <DialogTitle>{editingFollowUp?.pIndex !== undefined ? 'Edit Follow-up' : 'Add New Follow-up'}</DialogTitle>
+                        <DialogTitle>{editingFollowUp?.isNewProblem ? 'Add New Health Problem' : (editingFollowUp?.pIndex !== undefined ? 'Edit Follow-up' : 'Add New Follow-up')}</DialogTitle>
                         <DialogDescription>
-                            {editingFollowUp?.pIndex !== undefined ? 'Update the details for this entry.' : `Add a new follow-up for "${appointments[editingFollowUp?.apptIndex || 0]?.problem}".`}
+                            {editingFollowUp?.isNewProblem ? 'Create a new entry in your health history.' : 'Update the details for this entry.'}
                         </DialogDescription>
                     </DialogHeader>
                     {editingFollowUp && (
                         <FollowUpForm
-                            appointmentId={editingFollowUp.apptIndex}
+                            appointmentId={editingFollowUp.isNewProblem ? undefined : editingFollowUp.apptIndex}
                             existingFollowUp={editingFollowUp.pIndex !== undefined ? appointments[editingFollowUp.apptIndex].prescriptions[editingFollowUp.pIndex] : undefined}
+                            problemName={editingFollowUp.isNewProblem ? '' : appointments[editingFollowUp.apptIndex].problem}
                             onSave={handleSaveFollowUp}
                             onCancel={() => setIsFormOpen(false)}
                         />
@@ -2088,20 +2108,3 @@ export default function AppointmentsPage() {
         </Suspense>
     )
 }
-
-    
-
-
-
-
-    
-
-    
-
-    
-
-
-
-
-
-

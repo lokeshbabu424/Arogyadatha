@@ -3,13 +3,13 @@
 'use client';
 
 import React, { useState, useMemo, Suspense, useTransition } from 'react';
-import { useSearchParams } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
-import { Sparkles, Loader2, CheckCircle, XCircle, Info, FileText, Upload, Phone, ShieldAlert, BookOpen, User, Calendar, Briefcase, Bot, Paperclip, Send, Hospital, Share2, Download, Eye, EyeOff, ShieldCheck, FileWarning, Camera, ArrowRight, Check, Wallet, Banknote, Gift, MessageSquare, View, ChevronDown, Star, UserCheck } from "lucide-react";
+import { Sparkles, Loader2, CheckCircle, XCircle, Info, FileText, Upload, Phone, ShieldAlert, BookOpen, User, Calendar, Briefcase, Bot, Paperclip, Send, Hospital, Share2, Download, Eye, EyeOff, ShieldCheck, FileWarning, Camera, ArrowRight, Check, Wallet, Banknote, Gift, MessageSquare, View, ChevronDown, Star, UserCheck, History } from "lucide-react";
 import Link from 'next/link';
 import { Separator } from '@/components/ui/separator';
 import { GovIdIcon } from '@/components/icons/gov-id-icon';
@@ -357,6 +357,7 @@ function VerificationDialog({ claim }: { claim: any }) {
 
 function PreAuthComponent() {
     const searchParams = useSearchParams();
+    const router = useRouter();
     const insuranceName = searchParams.get('name') || 'Dr. NTR Vaidyaseva Trust';
 
     const [selectedProblem, setSelectedProblem] = useState('');
@@ -434,13 +435,25 @@ function PreAuthComponent() {
                 <TabsContent value="history">
                     <form onSubmit={(e) => handleSubmit(e, 'history')}>
                         <CardContent className="space-y-4 pt-6">
-                            {/* Form fields for history */}
-                             <div className="space-y-2">
+                            <div className="space-y-2">
                                 <Label htmlFor="health-problem">Patient's Health Problem</Label>
-                                <Select onValueChange={setSelectedProblem} value={selectedProblem}>
-                                    <SelectTrigger id="health-problem" className="border"><SelectValue placeholder="Select a health problem from history" /></SelectTrigger>
-                                    <SelectContent>{problems.map(p => <SelectItem key={p} value={p}>{p}</SelectItem>)}</SelectContent>
-                                </Select>
+                                {problems.length > 0 ? (
+                                    <Select onValueChange={setSelectedProblem} value={selectedProblem}>
+                                        <SelectTrigger id="health-problem" className="border"><SelectValue placeholder="Select a health problem from history" /></SelectTrigger>
+                                        <SelectContent>{problems.map(p => <SelectItem key={p} value={p}>{p}</SelectItem>)}</SelectContent>
+                                    </Select>
+                                ) : (
+                                    <div className='p-4 border-2 border-dashed rounded-lg text-center'>
+                                        <p className="text-sm text-muted-foreground">No health history found.</p>
+                                        <Button 
+                                            variant="link" 
+                                            className="h-auto p-0 mt-1" 
+                                            onClick={() => router.push('/appointments?tab=history&action=new-problem')}
+                                        >
+                                            Create New Health Problem in History
+                                        </Button>
+                                    </div>
+                                )}
                             </div>
                             <div className="space-y-2">
                                 <Label htmlFor="proposed-surgery-history">Proposed Surgery / Procedure</Label>
@@ -655,3 +668,4 @@ export default function AarogyasriClaimsPage() {
 }
 
     
+
