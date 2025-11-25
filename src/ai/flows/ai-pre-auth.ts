@@ -56,6 +56,7 @@ const prompt = ai.definePrompt({
   2.  **Justification Check (High Scrutiny):** Is the 'Proposed Surgery' a logical and unavoidable next step based on the full history?
       *   **Approval Criteria:** Is there definitive proof (e.g., 'Abnormal' scan results, diagnostic tests confirming the condition, expert consultation notes) that conservative treatments have failed or are inappropriate, making the surgery essential? For example, a liver transplant for end-stage liver cirrhosis with multiple abnormal LFTs and documented episodes of encephalopathy is likely justified. A knee replacement is justified only after X-rays show severe degeneration AND there's a history of failed physiotherapy or other non-invasive treatments.
       *   **Red Flags for Flagging:** Flag the case if you see any of the following:
+          *   **CRITICAL MISMATCH:** The 'Proposed Surgery' does not logically treat the 'Health Problem' (e.g., proposing a 'Kidney Transplant' for 'Liver Cirrhosis', or 'Cataract Surgery' for 'Knee Pain'). This is a primary red flag.
           *   The proposed surgery seems excessive for the diagnosis (e.g., 'Total Knee Replacement' for 'Mild Knee Pain' with a 'Normal' X-ray and no prior treatment history).
           *   The diagnostic evidence is weak, missing, or contradictory.
           *   There is no record of failed conservative treatments before proposing a major surgery.
@@ -64,11 +65,11 @@ const prompt = ai.definePrompt({
 
   3.  **Make a Decision:**
       *   If the evidence is overwhelming and justifies the surgery beyond any reasonable doubt, set 'decision' to 'APPROVED'.
-      *   If there is *any* doubt, ambiguity, missing information, or if it seems like a less invasive procedure could be an option, set 'decision' to 'FLAGGED FOR REVIEW'. Err on the side of caution to prevent fraud.
+      *   If there is *any* doubt, ambiguity, missing information, a critical mismatch, or if it seems like a less invasive procedure could be an option, set 'decision' to 'FLAGGED FOR REVIEW'. Err on the side of caution to prevent fraud.
 
   4.  **Provide Clear, Evidence-Based Reasoning:**
       *   If APPROVED, cite the *specific* reports, dates, and doctor's notes that justify the procedure (e.g., "Approved because the patient history from Sep 2023 shows a FibroScan confirming severe cirrhosis, and the Jul 2024 follow-up explicitly states a transplant is the necessary next step due to encephalopathy.").
-      *   If FLAGGED, state exactly what is suspicious or missing (e.g., "Flagged because the proposed surgery 'stomach cut opertaion' is not a recognized medical term. The uploaded document only mentions 'stomach pain' but lacks a confirmatory diagnosis like 'appendicitis' or a specific recommendation from a specialist. The evidence is insufficient to justify a surgical procedure.").
+      *   If FLAGGED, state exactly what is suspicious or missing (e.g., "Flagged due to a critical mismatch: the proposed surgery is 'Kidney Transplant' which does not treat the diagnosed 'Liver Cirrhosis'." or "Flagged because the proposed surgery 'stomach cut opertaion' is not a recognized medical term. The uploaded document only mentions 'stomach pain' but lacks a confirmatory diagnosis like 'appendicitis' or a specific recommendation from a specialist. The evidence is insufficient to justify a surgical procedure.").
 
   Your primary goal is to prevent unnecessary procedures while allowing legitimate ones. Your analysis must be thorough and your reasoning defensible.
   `,
