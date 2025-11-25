@@ -1125,6 +1125,8 @@ function AppointmentsPageComponent() {
         availableToday: false,
     });
     
+    const [isFilterOpen, setFilterOpen] = useState(false);
+    
     useEffect(() => {
         if (preselectedHospital) {
             handleFilter('', 'recommended', { consultationType: [], gender: [], availableToday: false }, null, preselectedHospital);
@@ -1676,9 +1678,10 @@ function AppointmentsPageComponent() {
                                                     <h3 className="font-extrabold text-xl text-black dark:text-white leading-tight truncate">{doctor.name}</h3>
                                                     <p style={{color: 'hsl(var(--nav-appointments))'}} className="font-bold text-base">{doctor.specialty}</p>
                                                     <p className="text-sm font-bold text-black dark:text-white">{doctor.experience} {t.yearsExp}</p>
-                                                    <HospitalInfoDialog hospitalName={doctor.hospital}>
-                                                        <button className="text-sm font-bold text-blue-600 hover:underline text-left truncate">{doctor.hospital}</button>
-                                                    </HospitalInfoDialog>
+                                                     <div className="flex items-center gap-1">
+                                                        <Star className="w-5 h-5 text-yellow-500 fill-yellow-400" />
+                                                        <span className="font-bold text-lg text-black dark:text-white">{doctor.rating}</span>
+                                                    </div>
                                                 </div>
                                             </div>
                                             <div className="space-y-1 text-sm">
@@ -1999,6 +2002,10 @@ function AppointmentsPageComponent() {
                                         <h3 className="text-2xl font-bold">{selectedDoctor.name}</h3>
                                         <p className="text-base" style={{color: 'hsl(var(--nav-appointments))'}}>{selectedDoctor.specialty}</p>
                                         <p className="text-sm text-muted-foreground">{selectedDoctor.experience} years of experience</p>
+                                        <div className="flex items-center gap-1.5 mt-1">
+                                            <Star className="w-5 h-5 text-yellow-500 fill-yellow-400" />
+                                            <span className="font-bold text-lg">{selectedDoctor.rating}</span>
+                                        </div>
                                     </div>
                                 </div>
                           
