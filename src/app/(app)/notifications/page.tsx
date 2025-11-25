@@ -1,7 +1,7 @@
 
 'use client';
 
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { notifications } from '@/lib/notifications';
@@ -13,6 +13,11 @@ import { useLanguage } from '@/context/language-context';
 const NotificationItem = ({ notification, language }: { notification: (typeof notifications)[0], language: 'en' | 'te' }) => {
     const title = language === 'en' ? notification.title : notification.telugu.title;
     const description = language === 'en' ? notification.description : notification.telugu.description;
+    const [timeAgo, setTimeAgo] = useState('');
+
+    useEffect(() => {
+        setTimeAgo(format(new Date(notification.timestamp), 'dd-MMM-yyyy, h:mm a'));
+    }, [notification.timestamp]);
 
     return (
         <Link href={notification.href} key={notification.id} passHref>
@@ -25,7 +30,7 @@ const NotificationItem = ({ notification, language }: { notification: (typeof no
                     <p className="text-sm text-muted-foreground">{description}</p>
                     <p className="text-xs text-muted-foreground mt-1 flex items-center gap-1.5">
                         <Clock className="h-3 w-3" />
-                        {format(new Date(notification.timestamp), 'dd-MMM-yyyy, h:mm a')}
+                        {timeAgo || '...'}
                     </p>
                 </div>
                 {!notification.read && <div className="mt-1 h-2.5 w-2.5 rounded-full bg-primary" style={{backgroundColor: 'hsl(var(--nav-notifications))'}} />}
@@ -37,6 +42,11 @@ const NotificationItem = ({ notification, language }: { notification: (typeof no
 export default function NotificationsPage() {
     const [filter, setFilter] = useState('All');
     const { language } = useLanguage();
+    const [isClient, setIsClient] = useState(false);
+
+    useEffect(() => {
+        setIsClient(true);
+    }, []);
 
     const t = {
         en: {
@@ -80,6 +90,9 @@ export default function NotificationsPage() {
     }, [filter, notificationCategories]);
 
     const groupedNotifications = useMemo(() => {
+        if (!isClient) {
+            return {};
+        }
         return filteredNotifications.reduce((acc, notification) => {
             const date = new Date(notification.timestamp);
             let group;
@@ -96,7 +109,7 @@ export default function NotificationsPage() {
             acc[group].push(notification);
             return acc;
         }, {} as Record<string, typeof notifications>);
-    }, [filteredNotifications, t.today, t.yesterday]);
+    }, [filteredNotifications, t.today, t.yesterday, isClient]);
 
     return (
         <div className="max-w-4xl mx-auto space-y-6">
@@ -142,7 +155,7 @@ export default function NotificationsPage() {
                         <Bell className="mx-auto h-12 w-12 text-muted-foreground" />
                         <h3 className="mt-4 text-lg font-semibold">{t.noNotifications}</h3>
                         <p className="mt-2 text-sm text-muted-foreground">
-                            {t.noNotificationsInCategory.replace('{filter}', filter)}
+                            {isClient ? t.noNotificationsInCategory.replace('{filter}', filter) : 'Loading...'}
                         </p>
                     </Card>
                 )}
