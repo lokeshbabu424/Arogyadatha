@@ -1,26 +1,11 @@
 
 'use client';
 
-import React, { useState, useMemo } from 'react';
+import React from 'react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
-import { Sparkles, Loader2, CheckCircle, XCircle, Info, FileText, Upload, Phone, ShieldAlert, BookOpen, User, Calendar, Briefcase, Bot, Paperclip, Send, Hospital, Share2, Download, Eye, EyeOff, ShieldCheck, FileWarning, Camera, ArrowRight, Check, Wallet, Banknote, Gift, MessageSquare, View, ChevronDown, Star, Users, ChevronRightIcon } from "lucide-react";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { Separator } from '@/components/ui/separator';
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { GovIdIcon } from '@/components/icons/gov-id-icon';
-import Image from 'next/image';
-import { useToast } from '@/hooks/use-toast';
-import { Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
-import { Textarea } from '@/components/ui/textarea';
-import { Table, TableHeader, TableRow, TableHead, TableBody, TableCell } from '@/components/ui/table';
-import { Badge } from "@/components/ui/badge";
-import { cn } from "@/lib/utils";
-import { format } from "date-fns";
 import { Collapsible, CollapsibleTrigger, CollapsibleContent } from '@/components/ui/collapsible';
+import { ChevronDown, ChevronRightIcon } from "lucide-react";
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts';
 
 const familyDetailsData = [
@@ -61,7 +46,7 @@ export default function NTRVaidyasevaPage() {
                     <p className="font-semibold">Address :</p>
                     <p>RENTALA</p>
                     <p>RENTACHINTALA</p>
-                    <p>GUNTUR</p>
+                    <p>PALNADU</p>
                     <p>ANDHRA PRADESH</p>
                 </CardContent>
             </Card>
@@ -114,10 +99,10 @@ export default function NTRVaidyasevaPage() {
                 </CardHeader>
                 <CardContent>
                     <ResponsiveContainer width="100%" height={300}>
-                        <BarChart data={opStatisticsData} layout="vertical">
+                        <BarChart data={opStatisticsData} layout="vertical" margin={{ top: 5, right: 20, left: 20, bottom: 5 }}>
                             <CartesianGrid strokeDasharray="3 3" />
                             <XAxis type="number" />
-                            <YAxis dataKey="hospital" type="category" width={80} tick={{ fontSize: 12 }} />
+                            <YAxis dataKey="hospital" type="category" width={80} tick={{ fontSize: 10 }} interval={0} />
                             <Tooltip />
                             <Legend />
                             <Bar dataKey="cases" fill="hsl(var(--primary))" name="OP Cases" />
