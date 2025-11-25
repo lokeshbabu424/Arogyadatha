@@ -553,9 +553,9 @@ function PreAuthComponent() {
 
                     </CardContent>
                     <CardFooter>
-                        <Button className="w-full" disabled={isSubmissionDisabled} onClick={() => handleSubmission(insuranceName.includes('NTR Vaidyaseva') ? 'aarogyamithra' : 'insurance')}>
-                            {isSubmitting === 'aarogyamithra' || isSubmitting === 'insurance' ? <Loader2 className="mr-2 h-4 w-4 animate-spin"/> : <Send className="mr-2 h-4 w-4"/>}
-                            {isSubmitting ? 'Submitting...' : `Submit to NTR Vaidyaseva`}
+                        <Button className="w-full" disabled={isSubmissionDisabled} onClick={() => handleSubmission('aarogyamithra')}>
+                            {isSubmitting === 'aarogyamithra' ? <Loader2 className="mr-2 h-4 w-4 animate-spin"/> : <Send className="mr-2 h-4 w-4"/>}
+                            {isSubmitting ? 'Submitting...' : 'Submit to Arogyamithra'}
                         </Button>
                     </CardFooter>
                 </Card>
@@ -565,7 +565,7 @@ function PreAuthComponent() {
                     <CardHeader><CardTitle className="text-green-700 flex items-center gap-2"><CheckCircle /> Claim Submitted</CardTitle></CardHeader>
                     <CardContent className="space-y-2 text-sm">
                         <p><strong>Claim ID:</strong> {submissionStatus.id}</p>
-                        <p><strong>Submitted To:</strong> {submissionStatus.type === 'aarogyamithra' ? 'NTR Vaidyaseva (Aarogyamithra)' : (insuranceName || 'Insurance')}</p>
+                        <p><strong>Submitted To:</strong> Arogyamithra</p>
                     </CardContent>
                 </Card>
             )}
