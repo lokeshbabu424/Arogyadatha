@@ -1,3 +1,4 @@
+
 'use client';
 
 import React, { useState, useMemo, Suspense, useTransition } from 'react';
@@ -53,19 +54,18 @@ const pastNTRVaidyasevaClaims = [
             { item: "Diagnostic Tests (Blood, USG)", amount: 7000, details: [ { test: 'Complete Blood Count', result: 'Normal', bill: 500 }, { test: 'Ultrasound Abdomen', result: 'Shows inflamed appendix', bill: 1500 }, { test: 'Post-op Blood Test', result: 'Normal', bill: 500 } ] },
         ],
         tracking: [
-            { stage: "Report Uploaded", status: "Completed", date: "2023-11-02", details: "Hospital has uploaded your medical reports and treatment details for Appendectomy." },
-            { stage: "AI Verification Completed", status: "Completed", date: "2023-11-02", details: "Arogyadhatha AI has verified your reports for accuracy and confirmed medical necessity based on the diagnosis." },
-            { stage: "Doctor Review / Pre-Authorization", status: "Completed", date: "2023-11-03", details: "Your case was reviewed and approved by an NTR Vaidyaseva-empanelled doctor." },
-            { stage: "Arogyadhatha Verified", status: "Completed", date: "2023-11-03", details: "Your pre-authorization is approved. You are now Arogyadhatha Verified and ready for treatment." },
-            { stage: "Submitted to Aarogyamithra", status: "Completed", date: "2023-11-03", details: "Your verified documents have been submitted to the local Aarogyamithra for final in-hospital coordination." },
-            { stage: "Patient Admitted (Approved)", status: "Completed", date: "2023-11-03", details: "You have been admitted to the hospital. The NTR Vaidyaseva Trust has sanctioned a total amount of ₹50,000 for your Appendectomy procedure." },
-            { stage: "Treatment in Progress", status: "Completed", date: "2023-11-04", details: "Your Appendectomy surgery was successfully completed." },
-            { stage: "Discharge Summary Uploaded", status: "Completed", date: "2023-11-05", details: "Hospital has uploaded your discharge summary and final bill for settlement." },
-            { stage: "Patient OTP & Selfie Verification", status: "Completed", date: "2023-11-05", details: "You have successfully verified your discharge and treatment completion using OTP and Selfie verification." },
-            { stage: "Claim Under Settlement", status: "Completed", date: "2023-11-06", details: "Your verified claim is being processed for payment to the hospital." },
-            { stage: "Claim Settled", status: "Completed", date: "2023-11-06", details: "Payment of ₹40,000 has been released to the hospital." },
-            { stage: "Refund to Government (if any)", status: "Completed", date: "2023-11-07", details: "Hospital returned ₹10,000 unutilized amount from the sanctioned amount to the government." },
-            { stage: "Case Closed", status: "Completed", date: "2023-11-07", details: "Your NTR Vaidyaseva claim is successfully completed. Thank you for using Arogyadhatha." },
+            { stage: "Vaidya Mithra Registration", status: "Completed", date: "2023-11-02", details: "Patient registered at the hospital's NTR Vaidyaseva desk by Aarogyamithra." },
+            { stage: "Cashless Diagnostics", status: "Completed", date: "2023-11-02", details: "Initial diagnostic tests (Blood test, Ultrasound) were conducted on a cashless basis." },
+            { stage: "Preauthorization Request", status: "Completed", date: "2023-11-02", details: "Hospital has submitted a pre-authorization request for Appendectomy." },
+            { stage: "AI Verification (Arogyadhatha)", status: "Completed", date: "2023-11-02", details: "Arogyadhatha AI has verified your reports for accuracy and confirmed medical necessity based on the diagnosis." },
+            { stage: "Preauthorization by Panel Doctor", status: "Completed", date: "2023-11-03", details: "Your case was reviewed and approved by an NTR Vaidyaseva-empanelled doctor." },
+            { stage: "Preauthorization by Trust Doctor", status: "Completed", date: "2023-11-03", details: "Final approval granted by the NTR Vaidyaseva Trust doctor." },
+            { stage: "Surgery/Treatment", status: "Completed", date: "2023-11-04", details: "Your Appendectomy surgery was successfully completed." },
+            { stage: "Cashless Post-op Diagnostics", status: "Completed", date: "2023-11-05", details: "Post-operative diagnostic tests conducted on a cashless basis." },
+            { stage: "Discharge", status: "Completed", date: "2023-11-05", details: "Patient has been discharged from the hospital after successful recovery." },
+            { stage: "Follow up", status: "Completed", date: "2023-11-12", details: "Scheduled for a follow-up visit on Nov 12th." },
+            { stage: "Claim Initiated", status: "Completed", date: "2023-11-06", details: "Final bill and discharge summary submitted to the Trust for claim settlement." },
+            { stage: "Social Audit & Feedback", status: "Completed", date: "2023-11-07", details: "Patient feedback collected and audit completed." },
         ]
     },
     {
@@ -76,22 +76,21 @@ const pastNTRVaidyasevaClaims = [
         sanctionedAmount: 125000,
         finalBillAmount: null,
         refundAmount: null,
-        status: "Doctor Review / Pre-Authorization",
+        status: "Preauthorization by Panel Doctor",
         expenditure: [],
         tracking: [
-            { stage: "Report Uploaded", status: "Completed", date: "2024-03-22", details: "Hospital has uploaded medical reports for Angioplasty." },
-            { stage: "AI Verification Completed", status: "Completed", date: "2024-03-22", details: "Arogyadhatha AI has flagged the reports for manual review due to missing diagnostic details." },
-            { stage: "Doctor Review / Pre-Authorization", status: "Active", date: "2024-03-23", details: "Your case is under review by NTR Vaidyaseva doctors to confirm necessity." },
-            { stage: "Arogyadhatha Verified", status: "Pending", date: null, details: "Pending doctor review." },
-            { stage: "Submitted to Aarogyamithra", status: "Pending", date: null, details: "Pending verification." },
-            { stage: "Patient Admitted", status: "Pending", date: null, details: "Pending pre-authorization." },
-            { stage: "Treatment in Progress", status: "Pending", date: null, details: "Pending admission." },
-            { stage: "Discharge Summary Uploaded", status: "Pending", date: null, details: "Pending treatment completion." },
-            { stage: "Patient OTP & Selfie Verification", status: "Pending", date: null, details: "Pending discharge." },
-            { stage: "Claim Under Settlement", status: "Pending", date: null, details: "Pending patient verification." },
-            { stage: "Claim Settled", status: "Pending", date: null, details: "Pending settlement process." },
-            { stage: "Refund to Government (if any)", status: "Pending", date: null, details: "Claim not yet settled." },
-            { stage: "Case Closed", status: "Pending", date: null, details: "Claim not yet settled." },
+            { stage: "Vaidya Mithra Registration", status: "Completed", date: "2024-03-22", details: "Patient registration completed." },
+            { stage: "Cashless Diagnostics", status: "Completed", date: "2024-03-22", details: "ECG and blood tests conducted." },
+            { stage: "Preauthorization Request", status: "Completed", date: "2024-03-22", details: "Hospital submitted request for Angioplasty." },
+            { stage: "AI Verification (Arogyadhatha)", status: "Active", date: "2024-03-23", details: "Arogyadhatha AI has flagged the reports for manual review due to missing diagnostic details. Awaiting second opinion." },
+            { stage: "Preauthorization by Panel Doctor", status: "Pending", date: null, details: "Pending AI verification and second opinion." },
+            { stage: "Preauthorization by Trust Doctor", status: "Pending", date: null, details: "Pending panel doctor approval." },
+            { stage: "Surgery/Treatment", status: "Pending", date: null, details: "Pending pre-authorization." },
+            { stage: "Cashless Post-op Diagnostics", status: "Pending", date: null, details: "Pending treatment." },
+            { stage: "Discharge", status: "Pending", date: null, details: "Pending treatment completion." },
+            { stage: "Follow up", status: "Pending", date: null, details: "Pending discharge." },
+            { stage: "Claim Initiated", status: "Pending", date: null, details: "Pending discharge." },
+            { stage: "Social Audit & Feedback", status: "Pending", date: null, details: "Pending claim settlement." },
         ]
     }
 ];
@@ -664,5 +663,7 @@ export default function NTRVaidyasevaClaimsPage() {
         </Suspense>
     );
 }
+
+    
 
     
