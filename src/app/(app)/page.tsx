@@ -127,7 +127,7 @@ const HealthJourneyCard = ({ step, onPlayAudio }: { step: typeof healthJourneySt
     };
 
     return (
-        <div className="relative flex flex-col items-center pt-5 w-28 flex-shrink-0">
+        <div className="relative flex flex-col items-center pt-5 w-28 flex-shrink-0 z-10">
              <Link href={step.href} passHref>
                 <div className="flex flex-col items-center gap-2 cursor-pointer">
                     <div className={cn("relative p-1.5 rounded-full bg-background", getStatusClasses(step.status))} style={{ borderWidth: '3px' }}>
@@ -295,7 +295,7 @@ export default function DashboardPage() {
                 </CardHeader>
                 <CardContent>
                     <ScrollArea className="w-full">
-                        <div className="flex items-start gap-4 pb-4 relative timeline-container">
+                        <div className="flex items-center gap-4 pb-4 horizontal-timeline">
                             {healthJourneySteps.map((step, index) => (
                                 <HealthJourneyCard key={step.title} step={step} onPlayAudio={handlePlayAudio} />
                             ))}
@@ -456,3 +456,5 @@ export default function DashboardPage() {
       </div>
   );
 }
+
+    

@@ -208,18 +208,20 @@
         }
     }
 
-    .timeline-container {
+    .horizontal-timeline {
       position: relative;
     }
 
-    .timeline-container::before {
+    .horizontal-timeline::before {
       content: '';
       position: absolute;
-      top: 2.375rem; /* Vertically center the line on the circles */
-      left: 3.5rem; /* Start after the center of the first circle */
-      right: 3.5rem; /* End before the center of the last circle */
+      top: 2.375rem; /* Vertically center the line on the circles (h-12 icon container + p-1.5 padding + 3px border = 48+12+6 = 66px / 2 = 33px, plus the 8px top padding of parent = 41px, which is ~2.5rem. Let's use 2.375rem to be precise) */
+      left: 3.5rem; /* 112px/2 = 56px = 3.5rem */
+      right: 3.5rem;
       height: 2px;
       background-color: hsl(var(--border));
-      z-index: -1;
+      z-index: 0; /* Ensure the line is behind the icons */
     }
 }
+
+    
