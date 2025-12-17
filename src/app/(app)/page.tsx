@@ -105,7 +105,7 @@ const healthJourneySteps = [
     { title: "Symptom Checked", subTitle: "Voice/Text/AI", icon: Search, status: "Completed", href: "/symptom-checker" },
     { title: "Appointment Booked", subTitle: "Doctor/Hospital", icon: CalendarCheck, status: "Booked", href: "/opd-queue" },
     { title: "Lab Tests Suggested", subTitle: "Blood Test/Scan", icon: TestTube, status: "Pending", href: "/lab-reports" },
-    { title: "Lab Reports Received", subTitle: "Normal/High/Low", icon: FileText, status: "Completed", href: "/lab-reports" },
+    { title: "Lab Reports Uploaded", subTitle: "Normal/High/Low", icon: FileText, status: "Completed", href: "/lab-reports" },
     { title: "Report Explanation", subTitle: "AI Telugu Voice", icon: Headset, status: "Completed", href: "/lab-reports" },
     { title: "Diet Guidance", subTitle: "What to Eat/Avoid", icon: Utensils, status: "Active", href: "/medicines" },
     { title: "Solution Plan", subTitle: "Lifestyle/Precautions", icon: Activity, status: "Active", href: "/health-tracker" },
@@ -137,23 +137,19 @@ const HealthJourneyCard = ({ step, onPlayAudio }: { step: typeof healthJourneySt
 
     return (
         <Link href={step.href} passHref>
-            <div className="flex flex-col items-center gap-1 w-32 flex-shrink-0">
+            <div className="flex flex-col items-center gap-1 w-28 flex-shrink-0">
                 <Badge className={cn("text-xs font-semibold", getStatusClasses(step.status))}>
                     {step.status}
                 </Badge>
-                <div className="w-full p-2.5 flex flex-col items-center gap-2 rounded-lg bg-primary/5 border-2 border-primary/20 text-center" style={{backgroundColor: `hsl(var(--primary-foreground))`, borderColor: 'hsl(var(--primary))'}}>
-                    <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center">
-                        <StepIcon className="w-8 h-8 text-primary" style={{color: `hsl(var(--primary))`}}/>
-                    </div>
+                <div className="w-full p-2.5 flex flex-col items-center gap-2 rounded-lg bg-background border-2 text-center" style={{borderColor: 'hsl(var(--primary))'}}>
+                    <StepIcon className="w-8 h-8 text-primary" style={{color: `hsl(var(--primary))`}}/>
                     <p className="font-bold text-sm leading-tight">{step.title}</p>
                     <Separator/>
-                    <Badge className={cn("text-xs font-semibold whitespace-nowrap", getStatusClasses(step.status))}>
-                        {step.subTitle}
-                    </Badge>
+                    <p className="text-xs text-muted-foreground font-semibold">{step.subTitle}</p>
                      <Button 
                         variant="ghost" 
                         size="icon" 
-                        className="rounded-full bg-primary/10 hover:bg-primary/20"
+                        className="rounded-full h-8 w-8 bg-primary/10 hover:bg-primary/20"
                         onClick={(e) => {
                             e.preventDefault();
                             e.stopPropagation();
