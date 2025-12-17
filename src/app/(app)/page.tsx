@@ -107,9 +107,9 @@ const healthJourneySteps = [
     { title: "Lab Tests Suggested", subTitle: "Doctor advised tests", icon: TestTube, status: "Pending", href: "/lab-reports" },
     { title: "Lab Reports Uploaded", subTitle: "Reports received", icon: FileText, status: "Completed", href: "/lab-reports" },
     { title: "Report Explanation", subTitle: "AI explains reports", icon: Headset, status: "Completed", href: "/lab-reports" },
+    { title: "Medicines Prescribed", subTitle: "Medication list ready", icon: Pill, status: "Active", href: "/medicines" },
     { title: "Diet Guidance", subTitle: "Food do's & don'ts", icon: Leaf, status: "Active", href: "/medicines" },
     { title: "Solution Plan", subTitle: "Lifestyle changes", icon: Activity, status: "Active", href: "/health-tracker" },
-    { title: "Medicines Prescribed", subTitle: "Medication list ready", icon: Pill, status: "Active", href: "/medicines" },
     { title: "Medicine Schedule", subTitle: "Daily dose tracking", icon: AlarmClock, status: "Ongoing", href: "/medicines" },
     { title: "Follow-up Reminder", subTitle: "Next visit scheduled", icon: CalendarCheck, status: "Scheduled", href: "/appointments" },
     { title: "Cycle Repeats", subTitle: "Full history saved", icon: Repeat, status: "Loop", href: "/appointments?tab=history" },
@@ -295,7 +295,7 @@ export default function DashboardPage() {
                 </CardHeader>
                 <CardContent>
                     <ScrollArea className="w-full">
-                        <div className="flex items-center gap-4 pb-4 horizontal-timeline">
+                        <div className="flex items-start gap-4 pb-4 horizontal-timeline">
                             {healthJourneySteps.map((step, index) => (
                                 <HealthJourneyCard key={step.title} step={step} onPlayAudio={handlePlayAudio} />
                             ))}
