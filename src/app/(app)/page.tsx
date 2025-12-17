@@ -102,20 +102,21 @@ const carouselSlides = [
 ];
 
 const healthJourneySteps = [
-    { title: "Symptom Checked", subTitle: "AI symptom check", icon: Search, status: "Completed", href: "/symptom-checker" },
-    { title: "Appointment Booked", subTitle: "Doctor visit confirmed", icon: CalendarCheck, status: "Booked", href: "/opd-queue" },
-    { title: "Lab Tests Suggested", subTitle: "Doctor advised tests", icon: TestTube, status: "Pending", href: "/lab-reports" },
-    { title: "Lab Reports Uploaded", subTitle: "Reports received", icon: FileText, status: "Completed", href: "/lab-reports" },
-    { title: "Report Explanation", subTitle: "AI explains reports", icon: Headset, status: "Completed", href: "/lab-reports" },
-    { title: "Medicines Prescribed", subTitle: "Medication list ready", icon: Pill, status: "Active", href: "/medicines" },
-    { title: "Diet Guidance", subTitle: "Food do's & don'ts", icon: Leaf, status: "Active", href: "/medicines" },
-    { title: "Solution Plan", subTitle: "Lifestyle changes", icon: Activity, status: "Active", href: "/health-tracker" },
-    { title: "Medicine Schedule", subTitle: "Daily dose tracking", icon: AlarmClock, status: "Ongoing", href: "/medicines" },
-    { title: "Follow-up Reminder", subTitle: "Next visit scheduled", icon: CalendarCheck, status: "Scheduled", href: "/appointments" },
-    { title: "Cycle Repeats", subTitle: "Full history saved", icon: Repeat, status: "Loop", href: "/appointments?tab=history" },
+    { title: "Symptom Checked", subTitle: "AI symptom check", teluguTitle: "లక్షణాలు తనిఖీ", teluguSubTitle: "AI తో లక్షణాల పరిశీలన", icon: Search, status: "Completed", href: "/symptom-checker" },
+    { title: "Appointment Booked", subTitle: "Doctor visit confirmed", teluguTitle: "అపాయింట్‌మెంట్ బుక్ అయింది", teluguSubTitle: "డాక్టర్ గారితో ఖరారైంది", icon: CalendarCheck, status: "Booked", href: "/opd-queue" },
+    { title: "Lab Tests Suggested", subTitle: "Doctor advised tests", teluguTitle: "టెస్టులు సూచించారు", teluguSubTitle: "డాక్టర్ చెప్పిన టెస్టులు", icon: TestTube, status: "Pending", href: "/lab-reports" },
+    { title: "Lab Reports Uploaded", subTitle: "Reports received", teluguTitle: "రిపోర్టులు వచ్చాయి", teluguSubTitle: "రిపోర్టులు అందుకున్నాం", icon: FileText, status: "Completed", href: "/lab-reports" },
+    { title: "Report Explanation", subTitle: "AI explains reports", teluguTitle: "రిపోర్ట్ వివరణ", teluguSubTitle: "AI రిపోర్టును వివరిస్తుంది", icon: Headset, status: "Completed", href: "/lab-reports" },
+    { title: "Medicines Prescribed", subTitle: "Medication list ready", teluguTitle: "మందులు ఇచ్చారు", teluguSubTitle: "మందుల జాబితా సిద్ధం", icon: Pill, status: "Active", href: "/medicines" },
+    { title: "Diet Guidance", subTitle: "Food do's & don'ts", teluguTitle: "ఆహార సలహా", teluguSubTitle: "ఏం తినాలో, తినకూడదో", icon: Leaf, status: "Active", href: "/medicines" },
+    { title: "Solution Plan", subTitle: "Lifestyle changes", teluguTitle: "పరిష్కార ప్రణాళిక", teluguSubTitle: "జీవనశైలి మార్పులు", icon: Activity, status: "Active", href: "/health-tracker" },
+    { title: "Medicine Schedule", subTitle: "Daily dose tracking", teluguTitle: "మందుల షెడ్యూల్", teluguSubTitle: "రోజువారీ మోతాదు ట్రాకింగ్", icon: AlarmClock, status: "Ongoing", href: "/medicines" },
+    { title: "Follow-up Reminder", subTitle: "Next visit scheduled", teluguTitle: "ఫాలో-అప్ రిమైండర్", teluguSubTitle: "తదుపరి విజిట్ షెడ్యూల్డ్", icon: CalendarCheck, status: "Scheduled", href: "/appointments" },
+    { title: "Cycle Repeats", subTitle: "Full history saved", teluguTitle: "సైకిల్ పునరావృతం", teluguSubTitle: "పూర్తి చరిత్ర సేవ్ చేయబడింది", icon: Repeat, status: "Loop", href: "/appointments?tab=history" },
 ];
 
 const HealthJourneyCard = ({ step, onPlayAudio, isLast }: { step: typeof healthJourneySteps[0], onPlayAudio: (text: string) => void, isLast: boolean }) => {
+    const { language } = useLanguage();
     const getStatusClasses = (status: string) => {
         switch (status) {
             case "Completed": return "border-green-500";
@@ -138,6 +139,8 @@ const HealthJourneyCard = ({ step, onPlayAudio, isLast }: { step: typeof healthJ
         }
     };
 
+    const title = language === 'en' ? step.title : step.teluguTitle;
+
     return (
         <div className="relative flex items-center pt-8 w-28 flex-shrink-0 z-10">
             <div className="flex flex-col items-center">
@@ -152,7 +155,7 @@ const HealthJourneyCard = ({ step, onPlayAudio, isLast }: { step: typeof healthJ
                             </div>
                         </div>
                         <div className="text-center">
-                            <p className="font-bold text-sm">{step.title}</p>
+                            <p className="font-bold text-sm">{title}</p>
                         </div>
                     </div>
                 </Link>
@@ -163,7 +166,8 @@ const HealthJourneyCard = ({ step, onPlayAudio, isLast }: { step: typeof healthJ
                     onClick={(e) => {
                         e.preventDefault();
                         e.stopPropagation();
-                        onPlayAudio(`${step.title}: ${step.subTitle}`);
+                        const textToSpeak = language === 'en' ? `${step.title}: ${step.subTitle}` : `${step.teluguTitle}: ${step.teluguSubTitle}`;
+                        onPlayAudio(textToSpeak);
                     }}
                 >
                     <Volume2 className="w-5 h-5 text-primary" />
