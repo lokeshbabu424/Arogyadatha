@@ -102,67 +102,68 @@ const carouselSlides = [
 ];
 
 const healthJourneySteps = [
-    { title: "Symptom Checked", subTitle: "Voice/Text/AI", icon: Search, status: "Completed", href: "/symptom-checker" },
-    { title: "Appointment Booked", subTitle: "Doctor/Hospital", icon: CalendarCheck, status: "Booked", href: "/opd-queue" },
-    { title: "Lab Tests Suggested", subTitle: "Blood Test/Scan", icon: TestTube, status: "Pending", href: "/lab-reports" },
-    { title: "Lab Reports Uploaded", subTitle: "Normal/High/Low", icon: FileText, status: "Completed", href: "/lab-reports" },
-    { title: "Report Explanation", subTitle: "AI Telugu Voice", icon: Headset, status: "Completed", href: "/lab-reports" },
-    { title: "Diet Guidance", subTitle: "What to Eat/Avoid", icon: Utensils, status: "Active", href: "/medicines" },
-    { title: "Solution Plan", subTitle: "Lifestyle/Precautions", icon: Activity, status: "Active", href: "/health-tracker" },
-    { title: "Medicines Prescribed", subTitle: "Purpose Explained", icon: Pill, status: "Active", href: "/medicines" },
-    { title: "Medicine Schedule", subTitle: "Reminders Set", icon: AlarmClock, status: "Ongoing", href: "/medicines" },
-    { title: "Follow-up Reminder", subTitle: "Next Visit Scheduled", icon: CalendarCheck, status: "Scheduled", href: "/appointments" },
-    { title: "Cycle Repeats", subTitle: "Full History Saved", icon: Repeat, status: "Loop", href: "/appointments" },
+    { title: "Symptom Check", subTitle: "User checked symptoms using AI / voice.", icon: Search, status: "Completed", href: "/symptom-checker", image: "https://picsum.photos/seed/symptom_icon/100/100", dataAiHint: "magnifying glass check" },
+    { title: "Appointment", subTitle: "Doctor or hospital appointment", icon: CalendarCheck, status: "Booked", href: "/opd-queue", image: "https://picsum.photos/seed/appt_icon/100/100", dataAiHint: "calendar plus" },
+    { title: "Lab Tests Suggested", subTitle: "Doctor suggests required lab tests or scans", icon: TestTube, status: "Pending", href: "/lab-reports", image: "https://picsum.photos/seed/lab_icon/100/100", dataAiHint: "test tubes" },
+    { title: "Reports Received", subTitle: "Lab reports are uploaded or received.", icon: FileText, status: "Completed", href: "/lab-reports", image: "https://picsum.photos/seed/report_icon/100/100", dataAiHint: "document checkmark" },
+    { title: "Report Explained", subTitle: "Reports are explained clearly in Telugu voice.", icon: Headset, status: "Active", href: "/lab-reports", image: "https://picsum.photos/seed/explain_icon/100/100", dataAiHint: "customer service" },
+    { title: "Diet Guidance", subTitle: "Lifestyle changes and precautions are given.", icon: Utensils, status: "Active", href: "/medicines", image: "https://picsum.photos/seed/diet_icon/100/100", dataAiHint: "healthy food" },
+    { title: "Solution Plan", subTitle: "Prescribed medicines list is shown.", icon: Activity, status: "Active", href: "/health-tracker", image: "https://picsum.photos/seed/plan_icon/100/100", dataAiHint: "diet plan" },
+    { title: "Medicines Active", subTitle: "Next doctor visit date is reminded.", icon: Pill, status: "Active", href: "/medicines", image: "https://picsum.photos/seed/meds_icon/100/100", dataAiHint: "medicine pills" },
+    { title: "Follow-up Visit", subTitle: "Next doctor visit date is reminded.", icon: CalendarCheck, status: "Scheduled", href: "/appointments", image: "https://picsum.photos/seed/followup_icon/100/100", dataAiHint: "calendar clock" },
 ];
 
 const HealthJourneyCard = ({ step, onPlayAudio }: { step: typeof healthJourneySteps[0], onPlayAudio: (text: string) => void }) => {
     const getStatusClasses = (status: string) => {
         switch (status) {
-            case "Completed":
-                return "bg-green-100 text-green-800 border-green-200";
-            case "Booked":
-            case "Scheduled":
-                return "bg-yellow-100 text-yellow-800 border-yellow-200";
-            case "Pending":
-                return "bg-orange-100 text-orange-800 border-orange-200";
-            case "Active":
-            case "Ongoing":
-            case "Loop":
-                return "bg-blue-100 text-blue-800 border-blue-200";
-            default:
-                return "bg-gray-100 text-gray-800";
+            case "Completed": return "border-green-500";
+            case "Booked": case "Scheduled": return "border-yellow-500";
+            case "Pending": return "border-orange-500";
+            case "Active": case "Ongoing": return "border-blue-500 animate-avatar-pulse";
+            default: return "border-gray-300";
         }
     };
-    const StepIcon = step.icon;
+    const getStatusTextClasses = (status: string) => {
+        switch (status) {
+            case "Completed": return "text-green-600";
+            case "Booked": case "Scheduled": return "text-yellow-600";
+            case "Pending": return "text-orange-600";
+            case "Active": case "Ongoing": return "text-blue-600";
+            default: return "text-gray-500";
+        }
+    };
 
     return (
-        <Link href={step.href} passHref>
-            <div className="flex flex-col items-center gap-1 w-28 flex-shrink-0">
-                <Badge className={cn("text-xs font-semibold", getStatusClasses(step.status))}>
-                    {step.status}
-                </Badge>
-                <div className="w-full p-2.5 flex flex-col items-center gap-2 rounded-lg bg-background border-2 text-center" style={{borderColor: 'hsl(var(--primary))'}}>
-                    <StepIcon className="w-8 h-8 text-primary" style={{color: `hsl(var(--primary))`}}/>
-                    <p className="font-bold text-sm leading-tight">{step.title}</p>
-                    <Separator/>
-                    <p className="text-xs text-muted-foreground font-semibold">{step.subTitle}</p>
-                     <Button 
-                        variant="ghost" 
-                        size="icon" 
-                        className="rounded-full h-8 w-8 bg-primary/10 hover:bg-primary/20"
-                        onClick={(e) => {
-                            e.preventDefault();
-                            e.stopPropagation();
-                            onPlayAudio(`${step.title}: ${step.subTitle}, Status: ${step.status}`);
-                        }}
-                    >
-                        <AudioLines className="w-5 h-5 text-primary" style={{color: `hsl(var(--primary))`}}/>
-                    </Button>
+        <div className="relative flex flex-col items-center pt-5 w-28 flex-shrink-0">
+             <Link href={step.href} passHref>
+                <div className="flex flex-col items-center gap-2 cursor-pointer">
+                    <div className={cn("relative p-1.5 rounded-full bg-background", getStatusClasses(step.status))} style={{ borderWidth: '3px' }}>
+                        <div className="bg-primary/10 rounded-full p-2">
+                           <Image src={step.image} alt={step.title} width={48} height={48} data-ai-hint={step.dataAiHint} className="rounded-full" />
+                        </div>
+                    </div>
+                    <div className="text-center">
+                        <p className={cn("font-bold text-sm", getStatusTextClasses(step.status))}>{step.title}</p>
+                        <p className="text-xs text-muted-foreground">{step.subTitle}</p>
+                    </div>
                 </div>
-            </div>
-        </Link>
+            </Link>
+             <Button
+                variant="ghost"
+                size="icon"
+                className="rounded-full h-9 w-9 bg-primary/10 hover:bg-primary/20 mt-2"
+                onClick={(e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    onPlayAudio(`${step.title}: ${step.subTitle}, Status: ${step.status}`);
+                }}
+            >
+                <AudioLines className="w-5 h-5 text-primary" />
+            </Button>
+        </div>
     );
 };
+
 
 const CircularProgress = ({ percentage, children, size = 100, strokeWidth = 8, color } : { percentage: number | null, children: React.ReactNode, size?: number, strokeWidth?: number, color?: string }) => {
     const validPercentage = (percentage === null || isNaN(percentage)) ? 0 : percentage;
@@ -295,15 +296,15 @@ export default function DashboardPage() {
         </section>
 
         <section>
-            <Card className="shadow-md border-2 border-foreground">
+            <Card className="shadow-md border-2 border-foreground overflow-hidden">
                 <CardHeader className="pb-2">
                     <CardTitle>{language === 'en' ? 'My Health Journey' : 'నా ఆరోగ్య ప్రయాణం'}</CardTitle>
                     <CardDescription className="text-sm">{language === 'en' ? 'Track your health journey step by step, just like tracking an order.' : 'మీ ఆర్డర్‌ను ట్రాక్ చేసినట్లే, మీ ఆరోగ్య ప్రయాణాన్ని దశలవారీగా ట్రాక్ చేయండి.'}</CardDescription>
                 </CardHeader>
                 <CardContent>
                     <ScrollArea className="w-full">
-                        <div className="flex gap-4 pb-4">
-                            {healthJourneySteps.map((step) => (
+                        <div className="flex items-start gap-4 pb-4 relative timeline-container">
+                            {healthJourneySteps.map((step, index) => (
                                 <HealthJourneyCard key={step.title} step={step} onPlayAudio={handlePlayAudio} />
                             ))}
                         </div>

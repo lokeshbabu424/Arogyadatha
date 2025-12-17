@@ -207,4 +207,19 @@
             opacity: 0;
         }
     }
+
+    .timeline-container {
+      position: relative;
+    }
+
+    .timeline-container::before {
+      content: '';
+      position: absolute;
+      top: 2.375rem; /* Adjust to center vertically on the circles */
+      left: 3.5rem; /* Start after the first circle */
+      right: 3.5rem; /* End before the last circle */
+      height: 2px;
+      background-color: hsl(var(--border));
+      z-index: -1;
+    }
 }
