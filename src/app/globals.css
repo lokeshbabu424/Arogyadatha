@@ -215,17 +215,37 @@
     .horizontal-timeline::before {
       content: '';
       position: absolute;
-      top: calc(2rem + (3.5rem / 2)); /* pt-8 + half of icon container height (h-14) */
-      left: 3.5rem; /* Half of w-28 */
+      top: calc(2rem + (3.5rem / 2) + 1.5px);
+      left: 3.5rem; 
       right: 3.5rem;
-      height: 4px; /* Thicker line */
-      background-color: hsl(var(--foreground));
+      height: 4px; 
+      background-color: black;
       z-index: 0;
     }
 
     .dark .horizontal-timeline::before {
-        background-color: hsl(var(--foreground));
+        background-color: white;
+    }
+    
+    .timeline-arrow {
+        position: absolute;
+        top: calc(2rem + (3.5rem / 2) - 10px); /* Center vertically on the line */
+        left: 100%;
+        transform: translateX(-50%);
+        width: 1rem; /* Same as the gap in the parent container */
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .timeline-arrow > svg {
+        width: 1.5rem;
+        height: 1.5rem;
+        color: black;
+        stroke-width: 3;
+    }
+    
+    .dark .timeline-arrow > svg {
+        color: white;
     }
 }
-
-    

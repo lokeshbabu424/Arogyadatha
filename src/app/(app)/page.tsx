@@ -170,9 +170,9 @@ const HealthJourneyCard = ({ step, onPlayAudio, isLast }: { step: typeof healthJ
                 </Button>
             </div>
             {!isLast && (
-              <div className="absolute top-[calc(2rem+1.5rem)] left-full w-4 h-4 text-gray-400">
-                <ChevronRight />
-              </div>
+                <div className="timeline-arrow">
+                    <ChevronRight />
+                </div>
             )}
         </div>
     );
@@ -317,7 +317,7 @@ export default function DashboardPage() {
                 </CardHeader>
                 <CardContent>
                     <ScrollArea className="w-full">
-                        <div className="flex items-start gap-4 pb-4 horizontal-timeline">
+                        <div className="flex items-center gap-4 pb-4 horizontal-timeline">
                             {healthJourneySteps.map((step, index) => (
                                 <HealthJourneyCard key={step.title} step={step} onPlayAudio={handlePlayAudio} isLast={index === healthJourneySteps.length - 1} />
                             ))}
@@ -478,5 +478,3 @@ export default function DashboardPage() {
       </div>
   );
 }
-
-    
