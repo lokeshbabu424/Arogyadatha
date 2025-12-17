@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { HeartPulse, MessageSquare, Siren, Users, TestTube, FlaskConical, LifeBuoy, Stethoscope, Microscope, Pill, Headset, Phone, Link2, CalendarCheck, User, Heart, Baby, Leaf, Droplets, Wind, Brain, LayoutGrid, Activity, FileText, MapPin, UserPlus, Shield, CheckCircle, ChevronLeft, ChevronRight, AlertTriangle, Globe, BookOpenCheck, HandHeart, Users2, Gift, Award, HeartHandshake, Search, AudioLines, Repeat, AlarmClock, Volume2, Mic } from 'lucide-react';
+import { HeartPulse, MessageSquare, Siren, Users, TestTube, FlaskConical, LifeBuoy, Stethoscope, Microscope, Pill, Headset, Phone, Link2, CalendarCheck, User, Heart, Baby, Leaf, Droplets, Wind, Brain, LayoutGrid, Activity, FileText, MapPin, UserPlus, Shield, CheckCircle, ChevronLeft, ChevronRight, AlertTriangle, Globe, BookOpenCheck, HandHeart, Users2, Gift, Award, HeartHandshake, Search, AudioLines, Repeat, AlarmClock, Volume2, Mic, Utensils } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Input } from '@/components/ui/input';
 import { cn } from '@/lib/utils';
@@ -108,7 +108,7 @@ const healthJourneySteps = [
     { title: "Lab Reports Uploaded", subTitle: "Reports received", teluguTitle: "రిపోర్టులు వచ్చాయి", teluguSubTitle: "రిపోర్టులు అందుకున్నాం", icon: FileText, status: "Completed", href: "/lab-reports" },
     { title: "Report Explanation", subTitle: "AI explains reports", teluguTitle: "రిపోర్ట్ వివరణ", teluguSubTitle: "AI రిపోర్టును వివరిస్తుంది", icon: Headset, status: "Completed", href: "/lab-reports" },
     { title: "Medicines Prescribed", subTitle: "Medication list ready", teluguTitle: "మందులు ఇచ్చారు", teluguSubTitle: "మందుల జాబితా సిద్ధం", icon: Pill, status: "Active", href: "/medicines" },
-    { title: "Diet Guidance", subTitle: "Food do's & don'ts", teluguTitle: "ఆహార సలహా", teluguSubTitle: "ఏం తినాలో, తినకూడదో", icon: Leaf, status: "Active", href: "/medicines" },
+    { title: "Diet Guidance", subTitle: "Food do's & don'ts", teluguTitle: "ఆహార సలహా", teluguSubTitle: "ఏం తినాలో, తినకూడదో", icon: Utensils, status: "Active", href: "/medicines" },
     { title: "Solution Plan", subTitle: "Lifestyle changes", teluguTitle: "పరిష్కార ప్రణాళిక", teluguSubTitle: "జీవనశైలి మార్పులు", icon: Activity, status: "Active", href: "/health-tracker" },
     { title: "Medicine Schedule", subTitle: "Daily dose tracking", teluguTitle: "మందుల షెడ్యూల్", teluguSubTitle: "రోజువారీ మోతాదు ట్రాకింగ్", icon: AlarmClock, status: "Ongoing", href: "/medicines" },
     { title: "Follow-up Reminder", subTitle: "Next visit scheduled", teluguTitle: "ఫాలో-అప్ రిమైండర్", teluguSubTitle: "తదుపరి విజిట్ షెడ్యూల్డ్", icon: CalendarCheck, status: "Scheduled", href: "/appointments" },
@@ -117,45 +117,46 @@ const healthJourneySteps = [
 
 const HealthJourneyCard = ({ step, onPlayAudio, isLast }: { step: typeof healthJourneySteps[0], onPlayAudio: (text: string) => void, isLast: boolean }) => {
     const { language } = useLanguage();
-    const getStatusClasses = (status: string) => {
-        switch (status) {
-            case "Completed": return "border-green-500";
-            case "Booked": case "Scheduled": return "border-yellow-500";
-            case "Pending": return "border-orange-500";
-            case "Active": case "Ongoing": return "border-blue-500 animate-avatar-pulse";
-            case "Loop": return "border-purple-500";
-            default: return "border-gray-300";
-        }
-    };
     
-    const getBadgeClasses = (status: string) => {
+    const getStatusBadgeClasses = (status: string) => {
         switch (status) {
             case "Completed": return "bg-green-100 text-green-800 border-green-300";
             case "Booked": case "Scheduled": return "bg-yellow-100 text-yellow-800 border-yellow-300";
             case "Pending": return "bg-orange-100 text-orange-800 border-orange-300";
-            case "Active": case "Ongoing": return "bg-blue-100 text-blue-800 border-blue-300";
+            case "Active": case "Ongoing": return "bg-blue-100 text-blue-800 border-blue-300 animate-pulse";
             case "Loop": return "bg-purple-100 text-purple-800 border-purple-300";
             default: return "bg-gray-100 text-gray-800 border-gray-300";
+        }
+    };
+    
+    const getStatusBorderClasses = (status: string) => {
+        switch (status) {
+            case "Completed": return "border-green-500";
+            case "Booked": case "Scheduled": return "border-yellow-500";
+            case "Pending": return "border-orange-500";
+            case "Active": case "Ongoing": return "border-blue-500";
+            case "Loop": return "border-purple-500";
+            default: return "border-gray-300";
         }
     };
 
     const title = language === 'en' ? step.title : step.teluguTitle;
 
     return (
-        <div className="relative flex items-center pt-8 w-28 flex-shrink-0 z-10">
-            <div className="flex flex-col items-center">
-                <Badge className={cn("absolute -top-1 text-xs px-2 py-0.5 border", getBadgeClasses(step.status))}>
+        <div className="relative flex items-start pt-8 w-28 flex-shrink-0 z-10">
+            <div className="flex flex-col items-center w-full">
+                <Badge className={cn("absolute -top-1 text-xs px-2 py-0.5 border", getStatusBadgeClasses(step.status))}>
                     {step.status}
                 </Badge>
                 <Link href={step.href} passHref>
                     <div className="flex flex-col items-center gap-2 cursor-pointer">
-                        <div className={cn("relative p-1.5 rounded-full bg-background", getStatusClasses(step.status))} style={{ borderWidth: '3px' }}>
+                        <div className={cn("relative p-1.5 rounded-full bg-background", getStatusBorderClasses(step.status))} style={{ borderWidth: '3px' }}>
                             <div className="bg-primary/10 rounded-full p-2 flex items-center justify-center h-12 w-12">
                                <step.icon className="w-7 h-7 text-primary" />
                             </div>
                         </div>
                         <div className="text-center">
-                            <p className="font-bold text-sm">{title}</p>
+                            <p className="font-bold text-sm leading-tight">{title}</p>
                         </div>
                     </div>
                 </Link>
@@ -173,9 +174,9 @@ const HealthJourneyCard = ({ step, onPlayAudio, isLast }: { step: typeof healthJ
                     <Volume2 className="w-5 h-5 text-primary" />
                 </Button>
             </div>
-            {!isLast && (
-                <div className="timeline-arrow">
-                    <ChevronRight />
+             {!isLast && (
+                <div className="timeline-arrow-container">
+                    <ChevronRight className="timeline-arrow-icon" />
                 </div>
             )}
         </div>
@@ -317,16 +318,15 @@ export default function DashboardPage() {
             <Card className="shadow-md border-2 border-foreground overflow-hidden">
                 <CardHeader className="pb-2">
                     <CardTitle>{language === 'en' ? 'My Health Journey' : 'నా ఆరోగ్య ప్రయాణం'}</CardTitle>
-                    <CardDescription className="text-sm">{language === 'en' ? 'Track your health journey step by step, just like tracking an order.' : 'మీ ఆర్డర్‌ను ట్రాక్ చేసినట్లే, మీ ఆరోగ్య ప్రయాణాన్ని దశలవారీగా ట్రాక్ చేయండి.'}</CardDescription>
                 </CardHeader>
-                <CardContent>
+                <CardContent className="pt-2">
                     <ScrollArea className="w-full">
-                        <div className="flex items-center gap-4 pb-4 horizontal-timeline">
+                        <div className="flex items-start gap-4 pb-4 horizontal-timeline-container">
                             {healthJourneySteps.map((step, index) => (
                                 <HealthJourneyCard key={step.title} step={step} onPlayAudio={handlePlayAudio} isLast={index === healthJourneySteps.length - 1} />
                             ))}
                         </div>
-                        <ScrollBar orientation="horizontal" />
+                        <ScrollBar orientation="horizontal" className="invisible" />
                     </ScrollArea>
                 </CardContent>
             </Card>
