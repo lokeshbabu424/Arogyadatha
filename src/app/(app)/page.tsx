@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { HeartPulse, MessageSquare, Siren, Users, TestTube, FlaskConical, LifeBuoy, Stethoscope, Microscope, Pill, Headset, Phone, Link2, CalendarCheck, User, Heart, Baby, Leaf, Droplets, Wind, Brain, LayoutGrid, Activity, FileText, MapPin, UserPlus, Shield, CheckCircle, ChevronLeft, ChevronRight, AlertTriangle, Globe, BookOpenCheck, HandHeart, Users2, Gift, Award, HeartHandshake, Search, AudioLines, Repeat, AlarmClock, Utensils } from 'lucide-react';
+import { HeartPulse, MessageSquare, Siren, Users, TestTube, FlaskConical, LifeBuoy, Stethoscope, Microscope, Pill, Headset, Phone, Link2, CalendarCheck, User, Heart, Baby, Leaf, Droplets, Wind, Brain, LayoutGrid, Activity, FileText, MapPin, UserPlus, Shield, CheckCircle, ChevronLeft, ChevronRight, AlertTriangle, Globe, BookOpenCheck, HandHeart, Users2, Gift, Award, HeartHandshake, Search, AudioLines, Repeat, AlarmClock } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Input } from '@/components/ui/input';
 import { cn } from '@/lib/utils';
@@ -102,15 +102,17 @@ const carouselSlides = [
 ];
 
 const healthJourneySteps = [
-    { title: "Symptom Check", subTitle: "User checked symptoms using AI / voice.", icon: Search, status: "Completed", href: "/symptom-checker", image: "https://picsum.photos/seed/symptom_icon/100/100", dataAiHint: "magnifying glass check" },
-    { title: "Appointment", subTitle: "Doctor or hospital appointment", icon: CalendarCheck, status: "Booked", href: "/opd-queue", image: "https://picsum.photos/seed/appt_icon/100/100", dataAiHint: "calendar plus" },
-    { title: "Lab Tests Suggested", subTitle: "Doctor suggests required lab tests or scans", icon: TestTube, status: "Pending", href: "/lab-reports", image: "https://picsum.photos/seed/lab_icon/100/100", dataAiHint: "test tubes" },
-    { title: "Reports Received", subTitle: "Lab reports are uploaded or received.", icon: FileText, status: "Completed", href: "/lab-reports", image: "https://picsum.photos/seed/report_icon/100/100", dataAiHint: "document checkmark" },
-    { title: "Report Explained", subTitle: "Reports are explained clearly in Telugu voice.", icon: Headset, status: "Active", href: "/lab-reports", image: "https://picsum.photos/seed/explain_icon/100/100", dataAiHint: "customer service" },
-    { title: "Diet Guidance", subTitle: "Lifestyle changes and precautions are given.", icon: Utensils, status: "Active", href: "/medicines", image: "https://picsum.photos/seed/diet_icon/100/100", dataAiHint: "healthy food" },
-    { title: "Solution Plan", subTitle: "Prescribed medicines list is shown.", icon: Activity, status: "Active", href: "/health-tracker", image: "https://picsum.photos/seed/plan_icon/100/100", dataAiHint: "diet plan" },
-    { title: "Medicines Active", subTitle: "Next doctor visit date is reminded.", icon: Pill, status: "Active", href: "/medicines", image: "https://picsum.photos/seed/meds_icon/100/100", dataAiHint: "medicine pills" },
-    { title: "Follow-up Visit", subTitle: "Next doctor visit date is reminded.", icon: CalendarCheck, status: "Scheduled", href: "/appointments", image: "https://picsum.photos/seed/followup_icon/100/100", dataAiHint: "calendar clock" },
+    { title: "Symptom Checked", subTitle: "AI symptom check", icon: Search, status: "Completed", href: "/symptom-checker" },
+    { title: "Appointment Booked", subTitle: "Doctor visit confirmed", icon: CalendarCheck, status: "Booked", href: "/opd-queue" },
+    { title: "Lab Tests Suggested", subTitle: "Doctor advised tests", icon: TestTube, status: "Pending", href: "/lab-reports" },
+    { title: "Lab Reports Uploaded", subTitle: "Reports received", icon: FileText, status: "Completed", href: "/lab-reports" },
+    { title: "Report Explanation", subTitle: "AI explains reports", icon: Headset, status: "Completed", href: "/lab-reports" },
+    { title: "Diet Guidance", subTitle: "Food do's & don'ts", icon: Leaf, status: "Active", href: "/medicines" },
+    { title: "Solution Plan", subTitle: "Lifestyle changes", icon: Activity, status: "Active", href: "/health-tracker" },
+    { title: "Medicines Prescribed", subTitle: "Medication list ready", icon: Pill, status: "Active", href: "/medicines" },
+    { title: "Medicine Schedule", subTitle: "Daily dose tracking", icon: AlarmClock, status: "Ongoing", href: "/medicines" },
+    { title: "Follow-up Reminder", subTitle: "Next visit scheduled", icon: CalendarCheck, status: "Scheduled", href: "/appointments" },
+    { title: "Cycle Repeats", subTitle: "Full history saved", icon: Repeat, status: "Loop", href: "/appointments?tab=history" },
 ];
 
 const HealthJourneyCard = ({ step, onPlayAudio }: { step: typeof healthJourneySteps[0], onPlayAudio: (text: string) => void }) => {
@@ -118,18 +120,9 @@ const HealthJourneyCard = ({ step, onPlayAudio }: { step: typeof healthJourneySt
         switch (status) {
             case "Completed": return "border-green-500";
             case "Booked": case "Scheduled": return "border-yellow-500";
-            case "Pending": return "border-orange-500";
+            case "Pending": case "Loop": return "border-orange-500";
             case "Active": case "Ongoing": return "border-blue-500 animate-avatar-pulse";
             default: return "border-gray-300";
-        }
-    };
-    const getStatusTextClasses = (status: string) => {
-        switch (status) {
-            case "Completed": return "text-green-600";
-            case "Booked": case "Scheduled": return "text-yellow-600";
-            case "Pending": return "text-orange-600";
-            case "Active": case "Ongoing": return "text-blue-600";
-            default: return "text-gray-500";
         }
     };
 
@@ -138,13 +131,12 @@ const HealthJourneyCard = ({ step, onPlayAudio }: { step: typeof healthJourneySt
              <Link href={step.href} passHref>
                 <div className="flex flex-col items-center gap-2 cursor-pointer">
                     <div className={cn("relative p-1.5 rounded-full bg-background", getStatusClasses(step.status))} style={{ borderWidth: '3px' }}>
-                        <div className="bg-primary/10 rounded-full p-2">
-                           <Image src={step.image} alt={step.title} width={48} height={48} data-ai-hint={step.dataAiHint} className="rounded-full" />
+                        <div className="bg-primary/10 rounded-full p-2 flex items-center justify-center h-12 w-12">
+                           <step.icon className="w-7 h-7 text-primary" />
                         </div>
                     </div>
                     <div className="text-center">
-                        <p className={cn("font-bold text-sm", getStatusTextClasses(step.status))}>{step.title}</p>
-                        <p className="text-xs text-muted-foreground">{step.subTitle}</p>
+                        <p className="font-bold text-sm">{step.title}</p>
                     </div>
                 </div>
             </Link>
@@ -155,7 +147,7 @@ const HealthJourneyCard = ({ step, onPlayAudio }: { step: typeof healthJourneySt
                 onClick={(e) => {
                     e.preventDefault();
                     e.stopPropagation();
-                    onPlayAudio(`${step.title}: ${step.subTitle}, Status: ${step.status}`);
+                    onPlayAudio(`${step.title}: ${step.subTitle}`);
                 }}
             >
                 <AudioLines className="w-5 h-5 text-primary" />
