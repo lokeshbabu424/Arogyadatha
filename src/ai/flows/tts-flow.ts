@@ -56,14 +56,14 @@ const textToSpeechFlow = ai.defineFlow(
   },
   async ({ text }) => {
     const { media } = await ai.generate({
-      model: ttsModel,
+      model: googleAI.model('gemini-2.5-flash-preview-tts-turbo'),
       config: {
         responseModalities: ['AUDIO'],
         speechConfig: {
           voiceConfig: {
             prebuiltVoiceConfig: { 
               // Using a voice that aligns with a South Indian English accent
-              voiceName: 'vindemiatrix',
+              voiceName: 'algenib',
             },
           },
         },
@@ -88,3 +88,5 @@ const textToSpeechFlow = ai.defineFlow(
 export async function textToSpeech(input: TTSInput): Promise<TTSOutput> {
   return textToSpeechFlow(input);
 }
+
+    
