@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { HeartPulse, MessageSquare, Siren, Users, TestTube, FlaskConical, LifeBuoy, Stethoscope, Microscope, Pill, Headset, Phone, Link2, CalendarCheck, User, Heart, Baby, Leaf, Droplets, Wind, Brain, LayoutGrid, Activity, FileText, MapPin, UserPlus, Shield, CheckCircle, ChevronLeft, ChevronRight, AlertTriangle, Globe, BookOpenCheck, HandHeart, Users2, Gift, Award, HeartHandshake, Search, AudioLines, Repeat, AlarmClock, Volume2, Mic, Utensils } from 'lucide-react';
+import { HeartPulse, MessageSquare, Siren, Users, TestTube, FlaskConical, LifeBuoy, Stethoscope, Microscope, Pill, Headset, Phone, Link2, CalendarCheck, User, Heart, Baby, Leaf, Droplets, Wind, Brain, LayoutGrid, Activity, FileText, MapPin, UserPlus, Shield, CheckCircle, ChevronLeft, ChevronRight, AlertTriangle, Globe, BookOpenCheck, HandHeart, Users2, Gift, Award, HeartHandshake, Search, Volume2, Repeat, AlarmClock, Utensils } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Input } from '@/components/ui/input';
 import { cn } from '@/lib/utils';
@@ -183,45 +183,6 @@ const HealthJourneyCard = ({ step, onPlayAudio, isLast }: { step: typeof healthJ
     );
 };
 
-
-const CircularProgress = ({ percentage, children, size = 100, strokeWidth = 8, color } : { percentage: number | null, children: React.ReactNode, size?: number, strokeWidth?: number, color?: string }) => {
-    const validPercentage = (percentage === null || isNaN(percentage)) ? 0 : percentage;
-
-    const radius = (size - strokeWidth) / 2;
-    const circumference = radius * 2 * Math.PI;
-    const offset = circumference - (validPercentage / 100) * circumference;
-
-    return (
-        <div className="relative flex items-center justify-center" style={{width: size, height: size}}>
-            <svg width={size} height={size} className="transform -rotate-90">
-                <circle
-                    className="text-muted/30"
-                    stroke="currentColor"
-                    fill="transparent"
-                    strokeWidth={strokeWidth}
-                    r={(size - strokeWidth) / 2}
-                    cx={size/2}
-                    cy={size/2}
-                />
-                {percentage !== null && (
-                    <circle
-                        stroke={color || "hsl(var(--primary))"}
-                        fill="transparent"
-                        strokeWidth={strokeWidth}
-                        strokeDasharray={circumference}
-                        strokeDashoffset={offset}
-                        strokeLinecap="round"
-                        r={radius}
-                        cx={size/2}
-                        cy={size/2}
-                    />
-                )}
-            </svg>
-            <div className="absolute">{children}</div>
-        </div>
-    );
-};
-
 export default function DashboardPage() {
   const plugin = React.useRef(
     Autoplay({ delay: 2000, stopOnInteraction: true })
@@ -277,6 +238,13 @@ export default function DashboardPage() {
       { range: "50% - 69%", meaning: "Needs Consultation" },
   ];
 
+  const getStatusColorClass = (status: string) => {
+    if (status.toLowerCase().includes('healthy') || status.toLowerCase().includes('good')) return "text-green-600 dark:text-green-400";
+    if (status.toLowerCase().includes('monitoring')) return "text-yellow-500 dark:text-yellow-400";
+    if (status.toLowerCase().includes('critical')) return "text-red-500 dark:text-red-400";
+    return "text-muted-foreground";
+  }
+
   return (
     <div className="space-y-6">
         
@@ -315,8 +283,8 @@ export default function DashboardPage() {
         </section>
 
         <section>
-            <Card className="shadow-md border-2 border-foreground overflow-hidden">
-                <CardHeader>
+            <Card className="shadow-md border-2 border-foreground">
+                <CardHeader className="pb-2">
                     <CardTitle className="text-lg font-semibold">{language === 'en' ? 'My Health Journey' : 'నా ఆరోగ్య ప్రయాణం'}</CardTitle>
                 </CardHeader>
                 <CardContent className="p-0">
@@ -351,35 +319,32 @@ export default function DashboardPage() {
                <div className="grid grid-cols-3 sm:grid-cols-3 md:grid-cols-6 gap-2">
                     {organHealthData.map((organ) => (
                          <OrganHealthDialog key={organ.name} organ={organ}>
-                            <Card className="p-2 flex flex-col items-center text-center cursor-pointer hover:bg-muted/50 border-2">
-                                <CircularProgress percentage={organ.healthScore} size={60} strokeWidth={5} color={organ.color}>
-                                    <Image
-                                        src={organ.image}
-                                        alt={organ.name}
-                                        width={30}
-                                        height={30}
-                                        data-ai-hint={organ.dataAiHint}
-                                        className="rounded-full object-cover"
-                                    />
-                                </CircularProgress>
-                                <p className="mt-2 text-xs font-bold">{organ.name}</p>
-                                <p className="font-semibold text-sm" style={{color: organ.color}}>
-                                    {organ.healthScore !== null ? `${organ.healthScore}%` : '--%'}
+                            <Card className="p-2 flex flex-col items-center justify-start text-center cursor-pointer hover:bg-muted/50 border-2 aspect-square">
+                                <Image
+                                    src={organ.image}
+                                    alt={organ.name}
+                                    width={40}
+                                    height={40}
+                                    data-ai-hint={organ.dataAiHint}
+                                    className="object-contain"
+                                />
+                                <p className="mt-2 text-xs font-bold flex-1">{organ.name}</p>
+                                <p className={cn("text-xs font-bold leading-tight", getStatusColorClass(organ.status))}>
+                                    {organ.status}
                                 </p>
-                                <p className="text-xs font-semibold" style={{color: organ.color}}>{organ.status}</p>
                             </Card>
                         </OrganHealthDialog>
                     ))}
                 </div>
                 <Separator className="my-4" />
                 <div className="p-4 rounded-lg border-2 bg-muted/40">
-                  <h3 className="text-base font-semibold mb-1">Health Score Guide</h3>
-                  <p className="text-xs text-muted-foreground mb-3">This guide helps you understand the scores. Do not worry; a human doctor can solve these problems.</p>
+                  <h3 className="text-base font-semibold mb-1">Status Guide</h3>
+                  <p className="text-xs text-muted-foreground mb-3">This guide helps you understand the status. Do not worry; a human doctor can solve these problems.</p>
                   <div className="space-y-2 text-sm">
-                      {scoreGuide.map((item, index) => (
-                          <div key={index} className="flex justify-between border-b pb-2 last:border-b-0">
-                              <span className="font-medium text-muted-foreground">{item.range}</span>
-                              <span className="font-semibold">{item.meaning}</span>
+                      {[['Healthy', 'Good'], ['Needs Monitoring'], ['Needs Critical Attention']].map((statuses, index) => (
+                          <div key={index} className="flex items-center gap-2">
+                              <div className={cn("h-3 w-3 rounded-full", getStatusColorClass(statuses[0]).replace('text-','bg-'))}></div>
+                              <span className="font-medium text-muted-foreground">{statuses.join(' / ')}</span>
                           </div>
                       ))}
                   </div>
@@ -482,3 +447,5 @@ export default function DashboardPage() {
       </div>
   );
 }
+
+    
