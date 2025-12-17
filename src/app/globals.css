@@ -215,12 +215,16 @@
     .horizontal-timeline::before {
       content: '';
       position: absolute;
-      top: 3.125rem; /* Centered vertically: (h-12 icon container + p-1.5 padding + 3px border * 2) -> (48px + 12px + 6px) = 66px. Half of this is 33px. Add 8px top padding = 41px. Then add 8px from pt-5 = 49px. 49px is approx 3.0625rem. Let's use 3.125rem for precision. */
-      left: 3.5rem; /* Half of w-28 = 112px/2 = 56px = 3.5rem */
+      top: calc(2rem + (3.5rem / 2)); /* pt-8 + half of icon container height (h-14) */
+      left: 3.5rem; /* Half of w-28 */
       right: 3.5rem;
       height: 4px; /* Thicker line */
-      background-color: hsl(var(--border) / 0.2);
-      z-index: 0; /* Ensure the line is behind the icons */
+      background-color: hsl(var(--foreground));
+      z-index: 0;
+    }
+
+    .dark .horizontal-timeline::before {
+        background-color: hsl(var(--foreground));
     }
 }
 

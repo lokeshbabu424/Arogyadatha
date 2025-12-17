@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { HeartPulse, MessageSquare, Siren, Users, TestTube, FlaskConical, LifeBuoy, Stethoscope, Microscope, Pill, Headset, Phone, Link2, CalendarCheck, User, Heart, Baby, Leaf, Droplets, Wind, Brain, LayoutGrid, Activity, FileText, MapPin, UserPlus, Shield, CheckCircle, ChevronLeft, ChevronRight, AlertTriangle, Globe, BookOpenCheck, HandHeart, Users2, Gift, Award, HeartHandshake, Search, AudioLines, Repeat, AlarmClock, Volume2 } from 'lucide-react';
+import { HeartPulse, MessageSquare, Siren, Users, TestTube, FlaskConical, LifeBuoy, Stethoscope, Microscope, Pill, Headset, Phone, Link2, CalendarCheck, User, Heart, Baby, Leaf, Droplets, Wind, Brain, LayoutGrid, Activity, FileText, MapPin, UserPlus, Shield, CheckCircle, ChevronLeft, ChevronRight, AlertTriangle, Globe, BookOpenCheck, HandHeart, Users2, Gift, Award, HeartHandshake, Search, AudioLines, Repeat, AlarmClock, Volume2, Mic } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Input } from '@/components/ui/input';
 import { cn } from '@/lib/utils';
@@ -115,13 +115,14 @@ const healthJourneySteps = [
     { title: "Cycle Repeats", subTitle: "Full history saved", icon: Repeat, status: "Loop", href: "/appointments?tab=history" },
 ];
 
-const HealthJourneyCard = ({ step, onPlayAudio }: { step: typeof healthJourneySteps[0], onPlayAudio: (text: string) => void }) => {
+const HealthJourneyCard = ({ step, onPlayAudio, isLast }: { step: typeof healthJourneySteps[0], onPlayAudio: (text: string) => void, isLast: boolean }) => {
     const getStatusClasses = (status: string) => {
         switch (status) {
             case "Completed": return "border-green-500";
             case "Booked": case "Scheduled": return "border-yellow-500";
-            case "Pending": case "Loop": return "border-orange-500";
+            case "Pending": return "border-orange-500";
             case "Active": case "Ongoing": return "border-blue-500 animate-avatar-pulse";
+            case "Loop": return "border-purple-500";
             default: return "border-gray-300";
         }
     };
@@ -135,37 +136,44 @@ const HealthJourneyCard = ({ step, onPlayAudio }: { step: typeof healthJourneySt
             case "Loop": return "bg-purple-100 text-purple-800 border-purple-300";
             default: return "bg-gray-100 text-gray-800 border-gray-300";
         }
-    }
+    };
 
     return (
-        <div className="relative flex flex-col items-center pt-8 w-28 flex-shrink-0 z-10">
-             <Badge className={cn("absolute top-0 text-xs px-2 py-0.5 border", getBadgeClasses(step.status))}>
-                {step.status}
-            </Badge>
-             <Link href={step.href} passHref>
-                <div className="flex flex-col items-center gap-2 cursor-pointer">
-                    <div className={cn("relative p-1.5 rounded-full bg-background", getStatusClasses(step.status))} style={{ borderWidth: '3px' }}>
-                        <div className="bg-primary/10 rounded-full p-2 flex items-center justify-center h-12 w-12">
-                           <step.icon className="w-7 h-7 text-primary" />
+        <div className="relative flex items-center pt-8 w-28 flex-shrink-0 z-10">
+            <div className="flex flex-col items-center">
+                <Badge className={cn("absolute -top-1 text-xs px-2 py-0.5 border", getBadgeClasses(step.status))}>
+                    {step.status}
+                </Badge>
+                <Link href={step.href} passHref>
+                    <div className="flex flex-col items-center gap-2 cursor-pointer">
+                        <div className={cn("relative p-1.5 rounded-full bg-background", getStatusClasses(step.status))} style={{ borderWidth: '3px' }}>
+                            <div className="bg-primary/10 rounded-full p-2 flex items-center justify-center h-12 w-12">
+                               <step.icon className="w-7 h-7 text-primary" />
+                            </div>
+                        </div>
+                        <div className="text-center">
+                            <p className="font-bold text-sm">{step.title}</p>
                         </div>
                     </div>
-                    <div className="text-center">
-                        <p className="font-bold text-sm">{step.title}</p>
-                    </div>
-                </div>
-            </Link>
-             <Button
-                variant="ghost"
-                size="icon"
-                className="rounded-full h-9 w-9 bg-primary/10 hover:bg-primary/20 mt-2"
-                onClick={(e) => {
-                    e.preventDefault();
-                    e.stopPropagation();
-                    onPlayAudio(`${step.title}: ${step.subTitle}`);
-                }}
-            >
-                <Volume2 className="w-5 h-5 text-primary" />
-            </Button>
+                </Link>
+                 <Button
+                    variant="ghost"
+                    size="icon"
+                    className="rounded-full h-9 w-9 bg-primary/10 hover:bg-primary/20 mt-2"
+                    onClick={(e) => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        onPlayAudio(`${step.title}: ${step.subTitle}`);
+                    }}
+                >
+                    <Volume2 className="w-5 h-5 text-primary" />
+                </Button>
+            </div>
+            {!isLast && (
+              <div className="absolute top-[calc(2rem+1.5rem)] left-full w-4 h-4 text-gray-400">
+                <ChevronRight />
+              </div>
+            )}
         </div>
     );
 };
@@ -311,7 +319,7 @@ export default function DashboardPage() {
                     <ScrollArea className="w-full">
                         <div className="flex items-start gap-4 pb-4 horizontal-timeline">
                             {healthJourneySteps.map((step, index) => (
-                                <HealthJourneyCard key={step.title} step={step} onPlayAudio={handlePlayAudio} />
+                                <HealthJourneyCard key={step.title} step={step} onPlayAudio={handlePlayAudio} isLast={index === healthJourneySteps.length - 1} />
                             ))}
                         </div>
                         <ScrollBar orientation="horizontal" />
