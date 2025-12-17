@@ -125,9 +125,23 @@ const HealthJourneyCard = ({ step, onPlayAudio }: { step: typeof healthJourneySt
             default: return "border-gray-300";
         }
     };
+    
+    const getBadgeClasses = (status: string) => {
+        switch (status) {
+            case "Completed": return "bg-green-100 text-green-800 border-green-300";
+            case "Booked": case "Scheduled": return "bg-yellow-100 text-yellow-800 border-yellow-300";
+            case "Pending": return "bg-orange-100 text-orange-800 border-orange-300";
+            case "Active": case "Ongoing": return "bg-blue-100 text-blue-800 border-blue-300";
+            case "Loop": return "bg-purple-100 text-purple-800 border-purple-300";
+            default: return "bg-gray-100 text-gray-800 border-gray-300";
+        }
+    }
 
     return (
-        <div className="relative flex flex-col items-center pt-5 w-28 flex-shrink-0 z-10">
+        <div className="relative flex flex-col items-center pt-8 w-28 flex-shrink-0 z-10">
+             <Badge className={cn("absolute top-0 text-xs px-2 py-0.5 border", getBadgeClasses(step.status))}>
+                {step.status}
+            </Badge>
              <Link href={step.href} passHref>
                 <div className="flex flex-col items-center gap-2 cursor-pointer">
                     <div className={cn("relative p-1.5 rounded-full bg-background", getStatusClasses(step.status))} style={{ borderWidth: '3px' }}>
@@ -456,5 +470,3 @@ export default function DashboardPage() {
       </div>
   );
 }
-
-    
