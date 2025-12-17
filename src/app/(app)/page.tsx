@@ -134,7 +134,7 @@ const HealthJourneyCard = ({ step, onPlayAudio, isLast }: { step: typeof healthJ
             case "Completed": return "border-green-500";
             case "Booked": case "Scheduled": return "border-yellow-500";
             case "Pending": return "border-orange-500";
-            case "Active": case "Ongoing": return "border-blue-500";
+            case "Active": case "Ongoing": return "border-blue-500 animate-pulse";
             case "Loop": return "border-purple-500";
             default: return "border-gray-300";
         }
@@ -143,7 +143,7 @@ const HealthJourneyCard = ({ step, onPlayAudio, isLast }: { step: typeof healthJ
     const title = language === 'en' ? step.title : step.teluguTitle;
 
     return (
-        <div className="relative flex items-start pt-8 w-28 flex-shrink-0 z-10">
+        <div className="relative flex items-start pt-8 w-28 flex-shrink-0">
             <div className="flex flex-col items-center w-full">
                 <Badge className={cn("absolute -top-1 text-xs px-2 py-0.5 border", getStatusBadgeClasses(step.status))}>
                     {step.status}
@@ -174,7 +174,7 @@ const HealthJourneyCard = ({ step, onPlayAudio, isLast }: { step: typeof healthJ
                     <Volume2 className="w-5 h-5 text-primary" />
                 </Button>
             </div>
-             {!isLast && (
+            {!isLast && (
                 <div className="timeline-arrow-container">
                     <ChevronRight className="timeline-arrow-icon" />
                 </div>
@@ -316,12 +316,12 @@ export default function DashboardPage() {
 
         <section>
             <Card className="shadow-md border-2 border-foreground overflow-hidden">
-                <CardHeader className="pb-2">
-                    <CardTitle>{language === 'en' ? 'My Health Journey' : 'నా ఆరోగ్య ప్రయాణం'}</CardTitle>
+                <CardHeader>
+                    <CardTitle className="text-lg font-semibold">{language === 'en' ? 'My Health Journey' : 'నా ఆరోగ్య ప్రయాణం'}</CardTitle>
                 </CardHeader>
-                <CardContent className="pt-2">
+                <CardContent className="p-0">
                     <ScrollArea className="w-full">
-                        <div className="flex items-start gap-4 pb-4 horizontal-timeline-container">
+                        <div className="flex items-start pb-4 horizontal-timeline">
                             {healthJourneySteps.map((step, index) => (
                                 <HealthJourneyCard key={step.title} step={step} onPlayAudio={handlePlayAudio} isLast={index === healthJourneySteps.length - 1} />
                             ))}

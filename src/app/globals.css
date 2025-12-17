@@ -215,7 +215,7 @@
     .horizontal-timeline::before {
       content: '';
       position: absolute;
-      top: calc(2rem + (3.5rem / 2) + 1.5px);
+      top: calc(2rem + (3rem / 2) + 1.5px);
       left: 3.5rem; 
       right: 3.5rem;
       height: 4px; 
@@ -227,25 +227,26 @@
         background-color: white;
     }
     
-    .timeline-arrow {
+    .timeline-arrow-container {
         position: absolute;
-        top: calc(2rem + (3.5rem / 2) - 10px); /* Center vertically on the line */
+        top: calc(2rem + (3rem / 2) - 10px);
         left: 100%;
         transform: translateX(-50%);
-        width: 1rem; /* Same as the gap in the parent container */
+        width: 2.5rem;
         display: flex;
         align-items: center;
         justify-content: center;
+        z-index: 5;
     }
 
-    .timeline-arrow > svg {
+    .timeline-arrow-icon {
         width: 1.5rem;
         height: 1.5rem;
         color: black;
         stroke-width: 3;
     }
     
-    .dark .timeline-arrow > svg {
+    .dark .timeline-arrow-icon {
         color: white;
     }
 }
