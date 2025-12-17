@@ -67,7 +67,7 @@ Then, generate the response object. The 'summary' field MUST be in simple, spoke
 - 'recommendedTests': Mention tests to discuss with a doctor.
 - 'recommendedSpecialist': Recommend the single most appropriate doctor specialty to consult.
 
-Finally, conclude every `summary` with a clear, gentle encouragement to consult a doctor for proper diagnosis and treatment.
+Finally, conclude every 'summary' with a clear, gentle encouragement to consult a doctor for proper diagnosis and treatment.
 `,
 });
 
