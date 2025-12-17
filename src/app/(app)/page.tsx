@@ -1,12 +1,11 @@
 
-
 'use client';
 
 import Link from 'next/link';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { HeartPulse, MessageSquare, Siren, Users, TestTube, FlaskConical, LifeBuoy, Stethoscope, Microscope, Pill, Headset, Phone, Link2, CalendarCheck, User, Heart, Baby, Leaf, Droplets, Wind, Brain, LayoutGrid, Activity, FileText, MapPin, UserPlus, Shield, CheckCircle, ChevronLeft, ChevronRight, AlertTriangle, Globe, BookOpenCheck, HandHeart, Users2, Gift, Award, HeartHandshake, Search, AudioLines } from 'lucide-react';
+import { HeartPulse, MessageSquare, Siren, Users, TestTube, FlaskConical, LifeBuoy, Stethoscope, Microscope, Pill, Headset, Phone, Link2, CalendarCheck, User, Heart, Baby, Leaf, Droplets, Wind, Brain, LayoutGrid, Activity, FileText, MapPin, UserPlus, Shield, CheckCircle, ChevronLeft, ChevronRight, AlertTriangle, Globe, BookOpenCheck, HandHeart, Users2, Gift, Award, HeartHandshake, Search, AudioLines, Repeat, AlarmClock, Utensils } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Input } from '@/components/ui/input';
 import { cn } from '@/lib/utils';
@@ -103,25 +102,32 @@ const carouselSlides = [
 ];
 
 const healthJourneySteps = [
-    { title: "Symptom Checked", subTitle: "Symptom Checked", icon: Search, status: "Completed", href: "/symptom-checker" },
-    { title: "Appointment Booked", subTitle: "Doctor or hospital", icon: CalendarCheck, status: "Booked", href: "/opd-queue" },
-    { title: "Lab Tests Suggested", subTitle: "Lab Tests Suggested", icon: TestTube, status: "Pending", href: "/lab-reports" },
-    { title: "Lab Reports Received", subTitle: "Lab Reports Received", icon: FileText, status: "Active", href: "/lab-reports" },
-    { title: "Report Explained", subTitle: "Solution Plan", icon: Headset, status: "Active", href: "/lab-reports" },
-    { title: "Diet Guidance", subTitle: "Medicine Prescribed", icon: Pill, status: "Ongoing", href: "/medicines" },
+    { title: "Symptom Checked", subTitle: "Voice/Text/AI", icon: Search, status: "Completed", href: "/symptom-checker" },
+    { title: "Appointment Booked", subTitle: "Doctor/Hospital", icon: CalendarCheck, status: "Booked", href: "/opd-queue" },
+    { title: "Lab Tests Suggested", subTitle: "Blood Test/Scan", icon: TestTube, status: "Pending", href: "/lab-reports" },
+    { title: "Lab Reports Received", subTitle: "Normal/High/Low", icon: FileText, status: "Completed", href: "/lab-reports" },
+    { title: "Report Explanation", subTitle: "AI Telugu Voice", icon: Headset, status: "Completed", href: "/lab-reports" },
+    { title: "Diet Guidance", subTitle: "What to Eat/Avoid", icon: Utensils, status: "Active", href: "/medicines" },
+    { title: "Solution Plan", subTitle: "Lifestyle/Precautions", icon: Activity, status: "Active", href: "/health-tracker" },
+    { title: "Medicines Prescribed", subTitle: "Purpose Explained", icon: Pill, status: "Active", href: "/medicines" },
+    { title: "Medicine Schedule", subTitle: "Reminders Set", icon: AlarmClock, status: "Ongoing", href: "/medicines" },
+    { title: "Follow-up Reminder", subTitle: "Next Visit Scheduled", icon: CalendarCheck, status: "Scheduled", href: "/appointments" },
+    { title: "Cycle Repeats", subTitle: "Full History Saved", icon: Repeat, status: "Loop", href: "/appointments" },
 ];
 
 const HealthJourneyCard = ({ step, onPlayAudio }: { step: typeof healthJourneySteps[0], onPlayAudio: (text: string) => void }) => {
     const getStatusClasses = (status: string) => {
         switch (status) {
             case "Completed":
-            case "Active":
                 return "bg-green-100 text-green-800 border-green-200";
             case "Booked":
+            case "Scheduled":
                 return "bg-yellow-100 text-yellow-800 border-yellow-200";
             case "Pending":
                 return "bg-orange-100 text-orange-800 border-orange-200";
+            case "Active":
             case "Ongoing":
+            case "Loop":
                 return "bg-blue-100 text-blue-800 border-blue-200";
             default:
                 return "bg-gray-100 text-gray-800";
@@ -296,6 +302,7 @@ export default function DashboardPage() {
             <Card className="shadow-md border-2 border-foreground">
                 <CardHeader className="pb-2">
                     <CardTitle>{language === 'en' ? 'My Health Journey' : 'నా ఆరోగ్య ప్రయాణం'}</CardTitle>
+                    <CardDescription className="text-sm">{language === 'en' ? 'Track your health journey step by step, just like tracking an order.' : 'మీ ఆర్డర్‌ను ట్రాక్ చేసినట్లే, మీ ఆరోగ్య ప్రయాణాన్ని దశలవారీగా ట్రాక్ చేయండి.'}</CardDescription>
                 </CardHeader>
                 <CardContent>
                     <ScrollArea className="w-full">
