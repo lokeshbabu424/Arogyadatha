@@ -6,10 +6,9 @@ import Link from 'next/link';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { HeartPulse, MessageSquare, Siren, Users, TestTube, FlaskConical, LifeBuoy, Stethoscope, Microscope, Pill, Headset, Phone, Link2, CalendarCheck, User, Heart, Baby, Leaf, Droplets, Wind, Brain, LayoutGrid, Activity, FileText, MapPin, UserPlus, Shield, CheckCircle, ChevronLeft, ChevronRight, AlertTriangle, Globe, BookOpenCheck, HandHeart, Users2, Gift, Award, HeartHandshake } from 'lucide-react';
+import { HeartPulse, MessageSquare, Siren, Users, TestTube, FlaskConical, LifeBuoy, Stethoscope, Microscope, Pill, Headset, Phone, Link2, CalendarCheck, User, Heart, Baby, Leaf, Droplets, Wind, Brain, LayoutGrid, Activity, FileText, MapPin, UserPlus, Shield, CheckCircle, ChevronLeft, ChevronRight, AlertTriangle, Globe, BookOpenCheck, HandHeart, Users2, Gift, Award, HeartHandshake, Search, AudioLines } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Input } from '@/components/ui/input';
-import { Search } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import Image from 'next/image';
 import React, { useRef, useEffect, useState } from 'react';
@@ -24,6 +23,8 @@ import Autoplay from "embla-carousel-autoplay";
 import { Separator } from '@/components/ui/separator';
 import { useLanguage } from '@/context/language-context';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { ScrollArea, ScrollBar } from '@/components/ui/scroll-area';
+import { textToSpeech, TTSOutput } from '@/ai/flows/tts-flow';
 
 
 const quickAccessItems = [
@@ -101,6 +102,66 @@ const carouselSlides = [
     },
 ];
 
+const healthJourneySteps = [
+    { title: "Symptom Checked", subTitle: "Symptom Checked", icon: Search, status: "Completed", href: "/symptom-checker" },
+    { title: "Appointment Booked", subTitle: "Doctor or hospital", icon: CalendarCheck, status: "Booked", href: "/opd-queue" },
+    { title: "Lab Tests Suggested", subTitle: "Lab Tests Suggested", icon: TestTube, status: "Pending", href: "/lab-reports" },
+    { title: "Lab Reports Received", subTitle: "Lab Reports Received", icon: FileText, status: "Active", href: "/lab-reports" },
+    { title: "Report Explained", subTitle: "Solution Plan", icon: Headset, status: "Active", href: "/lab-reports" },
+    { title: "Diet Guidance", subTitle: "Medicine Prescribed", icon: Pill, status: "Ongoing", href: "/medicines" },
+];
+
+const HealthJourneyCard = ({ step, onPlayAudio }: { step: typeof healthJourneySteps[0], onPlayAudio: (text: string) => void }) => {
+    const getStatusClasses = (status: string) => {
+        switch (status) {
+            case "Completed":
+            case "Active":
+                return "bg-green-100 text-green-800 border-green-200";
+            case "Booked":
+                return "bg-yellow-100 text-yellow-800 border-yellow-200";
+            case "Pending":
+                return "bg-orange-100 text-orange-800 border-orange-200";
+            case "Ongoing":
+                return "bg-blue-100 text-blue-800 border-blue-200";
+            default:
+                return "bg-gray-100 text-gray-800";
+        }
+    };
+    const StepIcon = step.icon;
+
+    return (
+        <Link href={step.href} passHref>
+            <div className="flex flex-col items-center gap-1 w-32 flex-shrink-0">
+                <Badge className={cn("text-xs font-semibold", getStatusClasses(step.status))}>
+                    {step.status}
+                </Badge>
+                <div className="w-full p-2.5 flex flex-col items-center gap-2 rounded-lg bg-primary/5 border-2 border-primary/20 text-center" style={{backgroundColor: `hsl(var(--primary-foreground))`, borderColor: 'hsl(var(--primary))'}}>
+                    <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center">
+                        <StepIcon className="w-8 h-8 text-primary" style={{color: `hsl(var(--primary))`}}/>
+                    </div>
+                    <p className="font-bold text-sm leading-tight">{step.title}</p>
+                    <Separator/>
+                    <Badge className={cn("text-xs font-semibold whitespace-nowrap", getStatusClasses(step.status))}>
+                        {step.subTitle}
+                    </Badge>
+                     <Button 
+                        variant="ghost" 
+                        size="icon" 
+                        className="rounded-full bg-primary/10 hover:bg-primary/20"
+                        onClick={(e) => {
+                            e.preventDefault();
+                            e.stopPropagation();
+                            onPlayAudio(`${step.title}: ${step.subTitle}, Status: ${step.status}`);
+                        }}
+                    >
+                        <AudioLines className="w-5 h-5 text-primary" style={{color: `hsl(var(--primary))`}}/>
+                    </Button>
+                </div>
+            </div>
+        </Link>
+    );
+};
+
 const CircularProgress = ({ percentage, children, size = 100, strokeWidth = 8, color } : { percentage: number | null, children: React.ReactNode, size?: number, strokeWidth?: number, color?: string }) => {
     const validPercentage = (percentage === null || isNaN(percentage)) ? 0 : percentage;
 
@@ -146,6 +207,8 @@ export default function DashboardPage() {
   const [api, setApi] = useState<CarouselApi>()
   const [current, setCurrent] = useState(0)
   const { language } = useLanguage();
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+  const [isPlaying, setIsPlaying] = useState(false);
  
   useEffect(() => {
     if (!api) {
@@ -158,6 +221,31 @@ export default function DashboardPage() {
       setCurrent(api.selectedScrollSnap() + 1)
     })
   }, [api])
+
+    const handlePlayAudio = async (text: string) => {
+        if (isPlaying) {
+            audioRef.current?.pause();
+            setIsPlaying(false);
+            return;
+        }
+        try {
+            setIsPlaying(true);
+            const res = await textToSpeech({ text });
+            if (res.audio) {
+                if (!audioRef.current) {
+                    audioRef.current = new Audio();
+                }
+                audioRef.current.src = res.audio;
+                audioRef.current.play();
+                audioRef.current.onended = () => setIsPlaying(false);
+            } else {
+                setIsPlaying(false);
+            }
+        } catch (error) {
+            console.error("Error with text-to-speech:", error);
+            setIsPlaying(false);
+        }
+    };
 
 
   const scoreGuide = [
@@ -200,6 +288,24 @@ export default function DashboardPage() {
                             </Link>
                         ))}
                     </div>
+                </CardContent>
+            </Card>
+        </section>
+
+        <section>
+            <Card className="shadow-md border-2 border-foreground">
+                <CardHeader className="pb-2">
+                    <CardTitle>{language === 'en' ? 'My Health Journey' : 'నా ఆరోగ్య ప్రయాణం'}</CardTitle>
+                </CardHeader>
+                <CardContent>
+                    <ScrollArea className="w-full">
+                        <div className="flex gap-4 pb-4">
+                            {healthJourneySteps.map((step) => (
+                                <HealthJourneyCard key={step.title} step={step} onPlayAudio={handlePlayAudio} />
+                            ))}
+                        </div>
+                        <ScrollBar orientation="horizontal" />
+                    </ScrollArea>
                 </CardContent>
             </Card>
         </section>
