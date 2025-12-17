@@ -9,6 +9,7 @@
 import { ai, ttsModel } from '@/ai/genkit';
 import { z } from 'zod';
 import wav from 'wav';
+import { googleAI } from '@genkit-ai/googleai';
 
 const TTSInputSchema = z.object({
   text: z.string().describe('The text to convert to speech.'),
