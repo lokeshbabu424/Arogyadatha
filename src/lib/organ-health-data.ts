@@ -1,5 +1,8 @@
 
-import React from "react";
+import { Heart, Brain, Wind as Lungs } from 'lucide-react';
+import { LiverIcon } from '@/components/icons/liver-icon';
+import { KidneysIcon } from '@/components/icons/kidneys-icon';
+import { StomachIcon } from '@/components/icons/stomach-icon';
 
 export const organHealthData = [
     {
@@ -15,8 +18,7 @@ export const organHealthData = [
         { name: "Lipid Profile", date: "2024-06-20", result: "Normal" },
         { name: "Blood Pressure", date: "2024-08-18", result: "Normal" },
       ],
-      image: "https://picsum.photos/seed/heart/100/100",
-      dataAiHint: "heart organ",
+      icon: Heart,
       color: "#f59e0b", // Amber 500 for Monitoring
     },
     {
@@ -32,8 +34,7 @@ export const organHealthData = [
         { name: "Ammonia Level Test", date: "2024-07-10", result: "Abnormal" },
         { name: "FibroScan", date: "2023-09-26", result: "Abnormal" },
       ],
-      image: "https://picsum.photos/seed/liver/100/100",
-      dataAiHint: "liver organ",
+      icon: LiverIcon,
       color: "#ef4444", // Red 500 for Critical
     },
     {
@@ -47,8 +48,7 @@ export const organHealthData = [
         { name: "Urinalysis", date: "2024-07-17", result: "Normal" },
         { name: "Kidney Function Test", date: "2024-08-02", result: "Normal" },
       ],
-      image: "https://picsum.photos/seed/kidneys/100/100",
-      dataAiHint: "kidneys organ",
+      icon: KidneysIcon,
       color: "#22c55e", // Green 500 for Good/Excellent
     },
     {
@@ -61,8 +61,7 @@ export const organHealthData = [
       relatedTests: [
         { name: "Chest X-Ray", date: "2024-07-10", result: "Normal" }
       ],
-      image: "https://picsum.photos/seed/lungs/100/100",
-      dataAiHint: "lungs organ",
+      icon: Lungs,
       color: "#22c55e",
     },
     {
@@ -75,8 +74,7 @@ export const organHealthData = [
        relatedTests: [
         { name: "MRI Brain Scan", date: "2024-05-12", result: "Normal" }
       ],
-      image: "https://picsum.photos/seed/brain/100/100",
-      dataAiHint: "brain organ",
+      icon: Brain,
       color: "#22c55e",
     },
     {
@@ -90,10 +88,7 @@ export const organHealthData = [
           { name: "CT Scan Abdomen", date: "2024-02-25", result: "Normal" },
           { name: "Upper GI Endoscopy", date: "2022-03-22", result: "Normal" }
         ],
-        image: "https://picsum.photos/seed/stomach/100/100",
-        dataAiHint: "stomach organ",
+        icon: StomachIcon,
         color: "#22c55e",
     }
 ];
-
-    

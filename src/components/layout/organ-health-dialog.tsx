@@ -18,59 +18,6 @@ import { generateOrganDietPlan, AiOrganDietPlanOutput } from '@/ai/flows/ai-orga
 import { Separator } from '../ui/separator';
 import { medicineSchedule } from '@/lib/medicines-data';
 
-
-const CircularProgress = dynamic(() => Promise.resolve(function CircularProgress({ percentage, children, size = 100, strokeWidth = 8, color } : { percentage: number | null, children: React.ReactNode, size?: number, strokeWidth?: number, color?: string }) {
-    if (percentage === null) {
-      return (
-        <div className="relative flex items-center justify-center" style={{width: size, height: size}}>
-           <svg width={size} height={size} className="transform -rotate-90">
-                <circle
-                    className="text-muted/30"
-                    stroke="currentColor"
-                    fill="transparent"
-                    strokeWidth={strokeWidth}
-                    r={(size - strokeWidth) / 2}
-                    cx={size/2}
-                    cy={size/2}
-                />
-            </svg>
-            <div className="absolute">{children}</div>
-        </div>
-      );
-    }
-    const radius = (size - strokeWidth) / 2;
-    const circumference = radius * 2 * Math.PI;
-    const offset = circumference - (percentage / 100) * circumference;
-
-    return (
-        <div className="relative flex items-center justify-center" style={{width: size, height: size}}>
-            <svg width={size} height={size} className="transform -rotate-90">
-                <circle
-                    className="text-muted/30"
-                    stroke="currentColor"
-                    fill="transparent"
-                    strokeWidth={strokeWidth}
-                    r={radius}
-                    cx={size/2}
-                    cy={size/2}
-                />
-                <circle
-                    stroke={color || "hsl(var(--primary))"}
-                    fill="transparent"
-                    strokeWidth={strokeWidth}
-                    strokeDasharray={circumference}
-                    strokeDashoffset={offset}
-                    strokeLinecap="round"
-                    r={radius}
-                    cx={size/2}
-                    cy={size/2}
-                />
-            </svg>
-            <div className="absolute">{children}</div>
-        </div>
-    );
-}), { ssr: false, loading: () => <Skeleton className="h-20 w-20 rounded-full" /> });
-
 function OrganDietPlanGenerator({ organ }: { organ: any }) {
     const [isPending, startTransition] = useTransition();
     const [dietPlan, setDietPlan] = useState<AiOrganDietPlanOutput | null>(null);
@@ -153,6 +100,7 @@ const getTestResultBadgeClass = (result: string) => {
 
 
 export function OrganHealthDialog({ organ, children }: { organ: any, children: React.ReactNode }) {
+    const Icon = organ.icon;
     return (
         <Dialog>
             <DialogTrigger asChild>
@@ -161,16 +109,9 @@ export function OrganHealthDialog({ organ, children }: { organ: any, children: R
             <DialogContent className="sm:max-w-md border">
                 <DialogHeader>
                     <div className="flex items-center gap-4">
-                        <CircularProgress percentage={organ.healthScore} size={60} strokeWidth={5} color={organ.color}>
-                              <Image
-                                src={organ.image}
-                                alt={organ.name}
-                                width={30}
-                                height={30}
-                                data-ai-hint={organ.dataAiHint}
-                                className="rounded-full object-cover"
-                            />
-                        </CircularProgress>
+                        <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0" style={{backgroundColor: `${organ.color}1A`}}>
+                             <Icon className="h-8 w-8" style={{ color: organ.color }} />
+                        </div>
                         <div>
                              <DialogTitle className="text-2xl">{organ.name} Health</DialogTitle>
                              <div className='flex items-center gap-2 mt-1'>

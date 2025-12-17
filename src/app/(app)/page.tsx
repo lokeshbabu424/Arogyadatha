@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { HeartPulse, MessageSquare, Siren, Users, TestTube, FlaskConical, LifeBuoy, Stethoscope, Microscope, Pill, Headset, Phone, Link2, CalendarCheck, User, Heart, Baby, Leaf, Droplets, Wind, Brain, LayoutGrid, Activity, FileText, MapPin, UserPlus, Shield, CheckCircle, ChevronLeft, ChevronRight, AlertTriangle, Globe, BookOpenCheck, HandHeart, Users2, Gift, Award, HeartHandshake, Search, Volume2, Repeat, AlarmClock, Utensils } from 'lucide-react';
+import { HeartPulse, MessageSquare, Siren, Users, TestTube, FlaskConical, LifeBuoy, Stethoscope, Microscope, Pill, Headset, Phone, Link2, CalendarCheck, User, Heart, Baby, Leaf, Droplets, Wind, Brain, LayoutGrid, Activity, FileText, MapPin, UserPlus, Shield, CheckCircle, ChevronLeft, ChevronRight, AlertTriangle, Globe, BookOpenCheck, HandHeart, Users2, Gift, Award, HeartHandshake, Search, Volume2, Repeat, AlarmClock, Utensils, AudioLines } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Input } from '@/components/ui/input';
 import { cn } from '@/lib/utils';
@@ -105,7 +105,6 @@ const healthJourneySteps = [
     { title: "Symptom Checked", subTitle: "AI symptom check", teluguTitle: "లక్షణాలు తనిఖీ", teluguSubTitle: "AI తో లక్షణాల పరిశీలన", icon: Search, status: "Completed", href: "/symptom-checker" },
     { title: "Appointment Booked", subTitle: "Doctor visit confirmed", teluguTitle: "అపాయింట్‌మెంట్ బుక్ అయింది", teluguSubTitle: "డాక్టర్ గారితో ఖరారైంది", icon: CalendarCheck, status: "Booked", href: "/opd-queue" },
     { title: "Lab Tests Suggested", subTitle: "Doctor advised tests", teluguTitle: "టెస్టులు సూచించారు", teluguSubTitle: "డాక్టర్ చెప్పిన టెస్టులు", icon: TestTube, status: "Pending", href: "/lab-reports" },
-    { title: "Lab Reports Uploaded", subTitle: "Reports received", teluguTitle: "రిపోర్టులు వచ్చాయి", teluguSubTitle: "రిపోర్టులు అందుకున్నాం", icon: FileText, status: "Completed", href: "/lab-reports" },
     { title: "Report Explanation", subTitle: "AI explains reports", teluguTitle: "రిపోర్ట్ వివరణ", teluguSubTitle: "AI రిపోర్టును వివరిస్తుంది", icon: Headset, status: "Completed", href: "/lab-reports" },
     { title: "Medicines Prescribed", subTitle: "Medication list ready", teluguTitle: "మందులు ఇచ్చారు", teluguSubTitle: "మందుల జాబితా సిద్ధం", icon: Pill, status: "Active", href: "/medicines" },
     { title: "Diet Guidance", subTitle: "Food do's & don'ts", teluguTitle: "ఆహార సలహా", teluguSubTitle: "ఏం తినాలో, తినకూడదో", icon: Utensils, status: "Active", href: "/medicines" },
@@ -317,24 +316,22 @@ export default function DashboardPage() {
             </CardHeader>
             <CardContent>
                <div className="grid grid-cols-3 sm:grid-cols-3 md:grid-cols-6 gap-2">
-                    {organHealthData.map((organ) => (
-                         <OrganHealthDialog key={organ.name} organ={organ}>
-                            <Card className="p-2 flex flex-col items-center justify-start text-center cursor-pointer hover:bg-muted/50 border-2 aspect-square">
-                                <Image
-                                    src={organ.image}
-                                    alt={organ.name}
-                                    width={40}
-                                    height={40}
-                                    data-ai-hint={organ.dataAiHint}
-                                    className="object-contain"
-                                />
-                                <p className="mt-2 text-xs font-bold flex-1">{organ.name}</p>
-                                <p className={cn("text-xs font-bold leading-tight", getStatusColorClass(organ.status))}>
-                                    {organ.status}
-                                </p>
-                            </Card>
-                        </OrganHealthDialog>
-                    ))}
+                    {organHealthData.map((organ) => {
+                        const Icon = organ.icon;
+                        return (
+                            <OrganHealthDialog key={organ.name} organ={organ}>
+                                <Card className="p-2 flex flex-col items-center justify-start text-center cursor-pointer hover:bg-muted/50 border-2 aspect-square">
+                                    <div className="w-10 h-10 flex items-center justify-center">
+                                        <Icon className="h-8 w-8" style={{color: organ.color}} />
+                                    </div>
+                                    <p className="mt-2 text-xs font-bold flex-1">{organ.name}</p>
+                                    <p className={cn("text-xs font-bold leading-tight", getStatusColorClass(organ.status))}>
+                                        {organ.status}
+                                    </p>
+                                </Card>
+                            </OrganHealthDialog>
+                        )
+                    })}
                 </div>
                 <Separator className="my-4" />
                 <div className="p-4 rounded-lg border-2 bg-muted/40">
@@ -447,5 +444,3 @@ export default function DashboardPage() {
       </div>
   );
 }
-
-    
