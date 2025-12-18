@@ -142,7 +142,7 @@ const HealthJourneyCard = ({ step, onPlayAudio, onStatusChange }: { step: typeof
     const { language } = useLanguage();
     
     const getStatusClasses = (status: string) => {
-        let badgeClasses = "h-auto cursor-pointer absolute -top-3 z-10 text-xs px-2 py-0.5 border ";
+        let badgeClasses = "h-auto cursor-pointer absolute -top-2 z-10 text-xs px-2 py-0.5 border ";
         let borderClasses = "";
         
         switch (status) {
@@ -182,7 +182,7 @@ const HealthJourneyCard = ({ step, onPlayAudio, onStatusChange }: { step: typeof
 
     return (
         <div className="relative flex flex-col items-center gap-2 text-center">
-            <DropdownMenu>
+             <DropdownMenu>
                 <DropdownMenuTrigger asChild>
                     <Button variant="ghost" className={cn(badge)}>
                         {statusTranslations[step.status]?.[language] || step.status}
@@ -197,7 +197,7 @@ const HealthJourneyCard = ({ step, onPlayAudio, onStatusChange }: { step: typeof
                 </DropdownMenuContent>
             </DropdownMenu>
             
-            <div className="flex flex-col items-center gap-2 mt-2">
+            <div className="flex flex-col items-center gap-2 mt-1">
                 <Link href={step.href} passHref>
                     <div className={cn("relative p-1 rounded-full bg-galaxy-green", border)} style={{ borderWidth: '3px' }}>
                         <div className="bg-galaxy-green rounded-full p-2 flex items-center justify-center h-14 w-14">
@@ -320,20 +320,6 @@ export default function DashboardPage() {
         );
     };
 
-      const handleScrollRight = () => {
-        if (viewportRef.current) {
-            const scrollAmount = 200;
-            viewportRef.current.scrollBy({ left: scrollAmount, behavior: 'smooth' });
-        }
-      };
-
-      const handleScrollLeft = () => {
-        if (viewportRef.current) {
-            const scrollAmount = -200;
-            viewportRef.current.scrollBy({ left: scrollAmount, behavior: 'smooth' });
-        }
-      };
-
 
   return (
     <div className="space-y-6">
@@ -378,33 +364,21 @@ export default function DashboardPage() {
                     <CardTitle className="text-lg font-semibold text-white">My Health Journey</CardTitle>
                 </CardHeader>
                 <CardContent className="p-0">
-                    <div className="relative">
-                        <div className="absolute top-0 left-0 h-full flex items-center pl-2 bg-gradient-to-r from-galaxy-green via-galaxy-green to-transparent w-12 z-20">
-                            <Button variant="ghost" size="icon" className="bg-white/10 hover:bg-white/20 rounded-full h-8 w-8 border border-white/20 text-white" onClick={handleScrollLeft}>
-                                <ChevronLeft className="h-5 w-5" />
-                            </Button>
-                        </div>
-                        <ScrollArea className="w-full" viewportRef={viewportRef}>
-                            <div className="relative px-4">
-                                <div className="flex items-center gap-4 py-4">
-                                    {healthJourneySteps.map((step, index) => (
-                                        <React.Fragment key={step.id}>
-                                            <HealthJourneyCard step={step} onPlayAudio={handlePlayAudio} onStatusChange={handleStatusChange} />
-                                             {index < healthJourneySteps.length - 1 && (
-                                                <div className="timeline-connector" />
-                                            )}
-                                        </React.Fragment>
-                                    ))}
-                                </div>
+                    <ScrollArea className="w-full" viewportRef={viewportRef}>
+                        <div className="relative px-4">
+                            <div className="flex items-center gap-4 py-4">
+                                {healthJourneySteps.map((step, index) => (
+                                    <React.Fragment key={step.id}>
+                                        <HealthJourneyCard step={step} onPlayAudio={handlePlayAudio} onStatusChange={handleStatusChange} />
+                                            {index < healthJourneySteps.length - 1 && (
+                                            <div className="timeline-connector" />
+                                        )}
+                                    </React.Fragment>
+                                ))}
                             </div>
-                            <ScrollBar orientation="horizontal" className="h-2.5 mx-4 timeline-scrollbar" />
-                        </ScrollArea>
-                        <div className="absolute top-0 right-0 h-full flex items-center pr-2 bg-gradient-to-l from-galaxy-green via-galaxy-green to-transparent w-12 z-20">
-                            <Button variant="ghost" size="icon" className="bg-white/10 hover:bg-white/20 rounded-full h-8 w-8 border border-white/20 text-white" onClick={handleScrollRight}>
-                                <ChevronRight className="h-5 w-5" />
-                            </Button>
                         </div>
-                    </div>
+                        <ScrollBar orientation="horizontal" className="h-2.5 mx-4 timeline-scrollbar" />
+                    </ScrollArea>
                 </CardContent>
             </Card>
         </section>
