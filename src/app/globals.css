@@ -213,16 +213,17 @@
     }
     
     .horizontal-timeline {
-      @apply relative flex items-center;
-    }
-    
-    .horizontal-timeline::before {
-      content: '';
-      @apply absolute left-0 right-0 h-1 bg-white;
-      top: calc(2.2rem + (3.5rem / 2) - 2px); /* Adjust top based on button size and desired line position */
-      z-index: 0;
+      @apply relative flex items-center px-4;
     }
 
+    .timeline-line-segment {
+        @apply absolute h-1 bg-white;
+        top: calc(2.2rem + (3.5rem / 2) - 2px);
+        left: 50%;
+        right: -50%;
+        z-index: 0;
+    }
+    
     .timeline-arrow-container {
         position: absolute;
         top: calc(2.2rem + (3.5rem / 2) - 10px); /* Vertical center */
@@ -246,5 +247,14 @@
       background-color: #0c3d25;
       background-image: radial-gradient(circle at 1px 1px, rgba(255,255,255,0.1) 1px, transparent 0);
       background-size: 20px 20px;
+    }
+
+    /* Styling for the visible scrollbar */
+    .timeline-scrollbar > div {
+        background-color: rgba(255, 255, 255, 0.4) !important;
+        border-radius: 5px;
+    }
+    .timeline-scrollbar:hover > div {
+        background-color: rgba(255, 255, 255, 0.6) !important;
     }
 }

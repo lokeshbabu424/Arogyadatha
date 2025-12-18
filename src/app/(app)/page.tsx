@@ -1,4 +1,3 @@
-
 'use client';
 
 import Link from 'next/link';
@@ -114,42 +113,7 @@ const healthJourneySteps = [
     { title: "Cycle Repeats", subTitle: "Full history saved", teluguTitle: "సైకిల్ పునరావృతం", teluguSubTitle: "పూర్తి చరిత్ర సేవ్ చేయబడింది", icon: Repeat, status: "Loop", href: "/appointments?tab=history" },
 ];
 
-const CircularProgress = ({ percentage, children, size = 100, strokeWidth = 8, color } : { percentage: number | null, children: React.ReactNode, size?: number, strokeWidth?: number, color?: string }) => {
-    const validPercentage = (percentage === null || isNaN(percentage)) ? 0 : percentage;
-    const radius = (size - strokeWidth) / 2;
-    const circumference = radius * 2 * Math.PI;
-    const offset = circumference - (validPercentage / 100) * circumference;
-
-    return (
-        <div className="relative flex items-center justify-center" style={{width: size, height: size}}>
-            <svg width={size} height={size} className="transform -rotate-90">
-                <circle
-                    className="text-muted/30"
-                    stroke="currentColor"
-                    fill="transparent"
-                    strokeWidth={strokeWidth}
-                    r={radius}
-                    cx={size/2}
-                    cy={size/2}
-                />
-                <circle
-                    stroke={color || "hsl(var(--primary))"}
-                    fill="transparent"
-                    strokeWidth={strokeWidth}
-                    strokeDasharray={circumference}
-                    strokeDashoffset={offset}
-                    strokeLinecap="round"
-                    r={radius}
-                    cx={size/2}
-                    cy={size/2}
-                />
-            </svg>
-            <div className="absolute">{children}</div>
-        </div>
-    );
-};
-
-const HealthJourneyCard = ({ step, onPlayAudio, isLast }: { step: typeof healthJourneySteps[0], onPlayAudio: (text: string) => void, isLast: boolean }) => {
+const HealthJourneyCard = ({ step, onPlayAudio, isFirst, isLast }: { step: typeof healthJourneySteps[0], onPlayAudio: (text: string) => void, isFirst: boolean, isLast: boolean }) => {
     const { language } = useLanguage();
     
     const getStatusBadgeClasses = (status: string) => {
@@ -186,8 +150,10 @@ const HealthJourneyCard = ({ step, onPlayAudio, isLast }: { step: typeof healthJ
     const title = language === 'en' ? step.title : step.teluguTitle;
 
     return (
-        <div className="relative flex items-start pt-8 w-28 flex-shrink-0">
-            <div className="flex flex-col items-center w-full">
+        <div className="relative flex flex-col items-center pt-8 w-28 flex-shrink-0">
+            {!isFirst && <div className="timeline-line-segment" />}
+            
+            <div className="relative z-10 flex flex-col items-center w-full">
                 <Badge className={cn(getStatusBadgeClasses(step.status))}>
                     {step.status}
                 </Badge>
@@ -217,11 +183,7 @@ const HealthJourneyCard = ({ step, onPlayAudio, isLast }: { step: typeof healthJ
                     <Volume2 className="w-5 h-5 text-white" />
                 </Button>
             </div>
-            {!isLast && (
-                <div className="timeline-arrow-container">
-                    <ChevronRight className="timeline-arrow-icon" />
-                </div>
-            )}
+            {!isLast && <div className="timeline-arrow-container"><ChevronRight className="timeline-arrow-icon" /></div>}
         </div>
     );
 };
@@ -319,10 +281,10 @@ export default function DashboardPage() {
                     <ScrollArea className="w-full">
                         <div className="flex items-start pb-4 horizontal-timeline">
                             {healthJourneySteps.map((step, index) => (
-                                <HealthJourneyCard key={step.title} step={step} onPlayAudio={handlePlayAudio} isLast={index === healthJourneySteps.length - 1} />
+                                <HealthJourneyCard key={step.title} step={step} onPlayAudio={handlePlayAudio} isFirst={index === 0} isLast={index === healthJourneySteps.length - 1} />
                             ))}
                         </div>
-                        <ScrollBar orientation="horizontal" className="invisible" />
+                        <ScrollBar orientation="horizontal" className="h-2.5 bg-white/20 hover:bg-white/30" />
                     </ScrollArea>
                 </CardContent>
             </Card>
@@ -340,16 +302,13 @@ export default function DashboardPage() {
                         return (
                          <OrganHealthDialog key={organ.name} organ={organ}>
                             <Card className="p-2 flex flex-col items-center text-center cursor-pointer hover:bg-muted/50 border">
-                                <CircularProgress percentage={organ.healthScore} size={60} strokeWidth={5} color={organ.color}>
-                                    <Icon className="h-6 w-6" style={{ color: organ.color }} />
-                                </CircularProgress>
+                                <div className="p-2 rounded-full flex items-center justify-center h-12 w-12" style={{backgroundColor: `${organ.color}1A`}}>
+                                    <Icon className="h-7 w-7" style={{ color: organ.color }} />
+                                </div>
                                 <p className="mt-2 text-xs font-bold">{organ.name}</p>
-                                {organ.healthScore !== null ? (
-                                    <p className="font-semibold text-sm" style={{color: organ.color}}>{organ.healthScore}%</p>
-                                ) : (
-                                    <p className="font-semibold text-sm" style={{color: organ.color}}>--%</p>
-                                )}
-                                <p className="text-xs font-semibold" style={{color: organ.color}}>{organ.status}</p>
+                                <Badge className={cn("text-xs mt-1", organ.status.toLowerCase().includes('healthy') || organ.status.toLowerCase().includes('good') ? 'bg-green-100 text-green-800' : organ.status.toLowerCase().includes('monitoring') ? 'bg-yellow-100 text-yellow-800' : 'bg-red-100 text-red-800' )}>
+                                    {organ.status}
+                                </Badge>
                             </Card>
                         </OrganHealthDialog>
                     )})}
