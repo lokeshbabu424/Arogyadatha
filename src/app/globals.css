@@ -24,6 +24,7 @@
     --border: 0 0% 0%;
     --input: 220 13% 91%;
     --ring: 145 60% 30%;
+    --radius: 0.75rem;
     --chart-1: 12 76% 61%;
     --chart-2: 173 58% 39%;
     --chart-3: 197 37% 24%;
@@ -64,6 +65,7 @@
     --border: 0 0% 0%;
     --input: 217.2 32.6% 27.5%;
     --ring: 145 60% 35%;
+    --radius: 0.75rem;
     --chart-1: 220 70% 50%;
     --chart-2: 160 60% 45%;
     --chart-3: 30 80% 55%;
@@ -214,17 +216,6 @@
       position: relative;
     }
 
-    .horizontal-timeline::before {
-      content: '';
-      position: absolute;
-      top: calc(2.2rem + (3rem / 2) + 1.5px); 
-      left: 3.5rem; 
-      right: 3.5rem;
-      height: 4px; 
-      background-color: white;
-      z-index: 0;
-    }
-    
     .timeline-arrow-container {
         position: absolute;
         top: calc(2.2rem + (3rem / 2) - 10px);
