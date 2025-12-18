@@ -196,39 +196,6 @@
         }
     }
     
-    .horizontal-timeline {
-      @apply relative flex items-start px-4;
-    }
-
-    .timeline-item-container {
-      @apply relative flex flex-col items-center flex-shrink-0;
-      width: 7rem; /* 112px */
-    }
-    
-    .timeline-line-segment {
-      content: '';
-      @apply absolute h-1 bg-white;
-      top: calc(1.5rem + (3.5rem / 2)); /* badge height + circle radius */
-      left: 50%;
-      width: 100%;
-      z-index: 0;
-    }
-    
-    .timeline-arrow-container {
-        @apply absolute flex items-center justify-center;
-        top: calc(1.5rem + (3.5rem / 2) - 0.5rem); /* badge height + circle radius - half arrow height */
-        left: 100%;
-        width: 1rem; /* Gap between items */
-        height: 1rem;
-        transform: translateX(-50%);
-        z-index: 5;
-    }
-
-    .timeline-arrow-icon {
-        @apply w-4 h-4 text-white;
-        stroke-width: 3;
-    }
-
     .bg-galaxy-green {
       background-color: #0c3d25;
       background-image: radial-gradient(circle at 1px 1px, rgba(255,255,255,0.1) 1px, transparent 0);

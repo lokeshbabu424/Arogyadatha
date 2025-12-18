@@ -118,12 +118,12 @@ const healthJourneySteps = [
     { title: "Cycle Repeats", subTitle: "Full history saved", teluguTitle: "సైకిల్ పునరావృతం", teluguSubTitle: "పూర్తి చరిత్ర సేవ్ చేయబడింది", icon: Repeat, status: "Loop", href: "/appointments?tab=history" },
 ];
 
-const HealthJourneyCard = ({ step, onPlayAudio, isFirst, isLast }: { step: typeof healthJourneySteps[0], onPlayAudio: (text: string) => void, isFirst: boolean, isLast: boolean }) => {
+const HealthJourneyCard = ({ step, onPlayAudio }: { step: typeof healthJourneySteps[0], onPlayAudio: (text: string) => void }) => {
     const { language } = useLanguage();
     
     const getStatusBadgeClasses = (status: string) => {
         const isBlinking = status === "Active" || status === "Ongoing";
-        let classes = "absolute top-0 z-10 text-xs px-2 py-0.5 border ";
+        let classes = "absolute -top-1 z-10 text-xs px-2 py-0.5 border ";
         
         switch (status) {
             case "Completed": classes += "bg-green-100 text-green-800 border-green-300"; break;
@@ -155,37 +155,33 @@ const HealthJourneyCard = ({ step, onPlayAudio, isFirst, isLast }: { step: typeo
     const title = language === 'en' ? step.title : step.teluguTitle;
 
     return (
-        <div className="timeline-item-container">
-            {!isFirst && <div className="timeline-line-segment" />}
-            <Badge className={cn(getStatusBadgeClasses(step.status))}>
+        <div className="flex flex-col items-center gap-2 relative">
+             <Badge className={cn(getStatusBadgeClasses(step.status))}>
                 {step.status}
             </Badge>
-            <div className="flex flex-col items-center gap-2 mt-6">
-                <Link href={step.href} passHref>
-                    <div className={cn("relative p-1.5 rounded-full bg-galaxy-green", getStatusBorderClasses(step.status))} style={{ borderWidth: '3px' }}>
-                        <div className="bg-galaxy-green rounded-full p-2 flex items-center justify-center h-14 w-14">
-                           <step.icon className="w-7 h-7 text-white" />
-                        </div>
+            <Link href={step.href} passHref>
+                <div className={cn("mt-4 relative p-1.5 rounded-full bg-galaxy-green", getStatusBorderClasses(step.status))} style={{ borderWidth: '3px' }}>
+                    <div className="bg-galaxy-green rounded-full p-2 flex items-center justify-center h-14 w-14">
+                        <step.icon className="w-7 h-7 text-white" />
                     </div>
-                </Link>
-                <div className="text-center">
-                    <p className="font-bold text-sm leading-tight text-white">{title}</p>
                 </div>
-                <Button
-                    variant="ghost"
-                    size="icon"
-                    className="rounded-full h-9 w-9 bg-white/10 hover:bg-white/20"
-                    onClick={(e) => {
-                        e.preventDefault();
-                        e.stopPropagation();
-                        const textToSpeak = language === 'en' ? `${step.title}: ${step.subTitle}` : `${step.teluguTitle}: ${step.teluguSubTitle}`;
-                        onPlayAudio(textToSpeak);
-                    }}
-                >
-                    <Volume2 className="w-5 h-5 text-white" />
-                </Button>
+            </Link>
+            <div className="text-center">
+                <p className="font-bold text-sm leading-tight text-white">{title}</p>
             </div>
-            {!isLast && <div className="timeline-arrow-container"><ChevronRight className="timeline-arrow-icon" /></div>}
+            <Button
+                variant="ghost"
+                size="icon"
+                className="rounded-full h-9 w-9 bg-white/10 hover:bg-white/20"
+                onClick={(e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    const textToSpeak = language === 'en' ? `${step.title}: ${step.subTitle}` : `${step.teluguTitle}: ${step.teluguSubTitle}`;
+                    onPlayAudio(textToSpeak);
+                }}
+            >
+                <Volume2 className="w-5 h-5 text-white" />
+            </Button>
         </div>
     );
 };
@@ -318,9 +314,16 @@ export default function DashboardPage() {
                 </CardHeader>
                 <CardContent className="p-0">
                      <ScrollArea className="w-full">
-                        <div className="flex items-start pb-4 horizontal-timeline px-4">
+                        <div className="flex items-center gap-2 pb-4 horizontal-timeline px-4">
                             {healthJourneySteps.map((step, index) => (
-                                <HealthJourneyCard key={step.title} step={step} onPlayAudio={handlePlayAudio} isFirst={index === 0} isLast={index === healthJourneySteps.length - 1} />
+                                <React.Fragment key={step.title}>
+                                    <HealthJourneyCard step={step} onPlayAudio={handlePlayAudio} />
+                                    {index < healthJourneySteps.length - 1 && (
+                                        <div className="w-4 h-1 bg-white" style={{
+                                            clipPath: 'polygon(0 0, 80% 0, 100% 50%, 80% 100%, 0 100%)'
+                                        }} />
+                                    )}
+                                </React.Fragment>
                             ))}
                         </div>
                         <ScrollBar orientation="horizontal" className="h-2.5 mx-4 visible timeline-scrollbar" />
@@ -335,7 +338,7 @@ export default function DashboardPage() {
                 <CardTitle>{language === 'en' ? 'Organ Health Overview' : 'అవయవాల ఆరోగ్య స్థూలదృష్టి'}</CardTitle>
             </CardHeader>
             <CardContent>
-                <div className="grid grid-cols-3 sm:grid-cols-3 md:grid-cols-6 gap-2">
+                 <div className="grid grid-cols-3 sm:grid-cols-3 md:grid-cols-6 gap-2">
                     {organHealthData.map((organ) => {
                         const Icon = organ.icon;
                         return (
