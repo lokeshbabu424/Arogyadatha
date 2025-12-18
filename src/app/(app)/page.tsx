@@ -142,7 +142,7 @@ const HealthJourneyCard = ({ step, onPlayAudio, onStatusChange }: { step: typeof
     const { language } = useLanguage();
     
     const getStatusClasses = (status: string) => {
-        let badgeClasses = "h-auto cursor-pointer absolute -top-2 z-10 text-xs px-2 py-0.5 border ";
+        let badgeClasses = "h-auto cursor-pointer text-xs px-2 py-0.5 border ";
         let borderClasses = "";
         
         switch (status) {
@@ -181,10 +181,10 @@ const HealthJourneyCard = ({ step, onPlayAudio, onStatusChange }: { step: typeof
     const { badge, border } = getStatusClasses(step.status);
 
     return (
-        <div className="relative flex flex-col items-center gap-2 text-center">
+        <div className="relative flex flex-col items-center gap-2 text-center z-10">
              <DropdownMenu>
                 <DropdownMenuTrigger asChild>
-                    <Button variant="ghost" className={cn(badge)}>
+                    <Button variant="ghost" className={cn(badge, "-mt-4")}>
                         {statusTranslations[step.status]?.[language] || step.status}
                     </Button>
                 </DropdownMenuTrigger>
@@ -197,11 +197,11 @@ const HealthJourneyCard = ({ step, onPlayAudio, onStatusChange }: { step: typeof
                 </DropdownMenuContent>
             </DropdownMenu>
             
-            <div className="flex flex-col items-center gap-2 mt-1">
+            <div className="flex flex-col items-center gap-2">
                 <Link href={step.href} passHref>
-                    <div className={cn("relative p-1 rounded-full bg-primary", border)} style={{ borderWidth: '3px' }}>
-                        <div className="bg-primary rounded-full p-2 flex items-center justify-center h-14 w-14">
-                            <step.icon className="w-7 h-7 text-white" />
+                    <div className={cn("relative p-1 rounded-full bg-white", border)} style={{ borderWidth: '3px' }}>
+                        <div className="bg-white rounded-full p-2 flex items-center justify-center h-14 w-14">
+                            <step.icon className="w-7 h-7 text-black" />
                         </div>
                     </div>
                 </Link>
@@ -365,9 +365,9 @@ export default function DashboardPage() {
                 </CardHeader>
                 <CardContent className="p-0">
                     <ScrollArea className="w-full" viewportRef={viewportRef}>
-                        <div className="relative px-4">
-                             <div className="absolute top-1/2 left-0 w-full h-1 bg-white/80 -translate-y-1/2" style={{top: 'calc(50% - 20px)'}}></div>
-                            <div className="flex items-center gap-4 py-4">
+                        <div className="relative px-4 py-8">
+                             <div className="absolute top-1/2 left-0 w-full h-1.5 bg-white/80 -translate-y-1/2" style={{top: 'calc(50% - 22px)'}}></div>
+                            <div className="flex items-center justify-between gap-4">
                                 {healthJourneySteps.map((step, index) => (
                                     <React.Fragment key={step.id}>
                                         <HealthJourneyCard step={step} onPlayAudio={handlePlayAudio} onStatusChange={handleStatusChange} />
