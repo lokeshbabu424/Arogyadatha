@@ -114,8 +114,8 @@ const healthJourneySteps = [
     { title: "Cycle Repeats", subTitle: "Full history saved", teluguTitle: "సైకిల్ పునరావృతం", teluguSubTitle: "పూర్తి చరిత్ర సేవ్ చేయబడింది", icon: Repeat, status: "Loop", href: "/appointments?tab=history" },
 ];
 
-const CircularProgress = ({ percentage, children, size = 100, strokeWidth = 8, color } : { percentage: number, children: React.ReactNode, size?: number, strokeWidth?: number, color?: string }) => {
-    const validPercentage = isNaN(percentage) ? 0 : percentage;
+const CircularProgress = ({ percentage, children, size = 100, strokeWidth = 8, color } : { percentage: number | null, children: React.ReactNode, size?: number, strokeWidth?: number, color?: string }) => {
+    const validPercentage = (percentage === null || isNaN(percentage)) ? 0 : percentage;
     const radius = (size - strokeWidth) / 2;
     const circumference = radius * 2 * Math.PI;
     const offset = circumference - (validPercentage / 100) * circumference;
@@ -194,7 +194,7 @@ const HealthJourneyCard = ({ step, onPlayAudio, isLast }: { step: typeof healthJ
                 <Link href={step.href} passHref>
                     <div className="flex flex-col items-center gap-2 cursor-pointer">
                         <div className={cn("relative p-1.5 rounded-full bg-galaxy-green", getStatusBorderClasses(step.status))} style={{ borderWidth: '3px' }}>
-                            <div className="bg-galaxy-green rounded-full p-2 flex items-center justify-center h-12 w-12">
+                            <div className="bg-galaxy-green rounded-full p-2 flex items-center justify-center h-14 w-14">
                                <step.icon className="w-7 h-7 text-white" />
                             </div>
                         </div>
@@ -340,7 +340,7 @@ export default function DashboardPage() {
                         return (
                          <OrganHealthDialog key={organ.name} organ={organ}>
                             <Card className="p-2 flex flex-col items-center text-center cursor-pointer hover:bg-muted/50 border">
-                                <CircularProgress percentage={organ.healthScore || 0} size={60} strokeWidth={5} color={organ.color}>
+                                <CircularProgress percentage={organ.healthScore} size={60} strokeWidth={5} color={organ.color}>
                                     <Icon className="h-6 w-6" style={{ color: organ.color }} />
                                 </CircularProgress>
                                 <p className="mt-2 text-xs font-bold">{organ.name}</p>
