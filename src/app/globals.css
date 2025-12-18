@@ -60,9 +60,9 @@
     --muted-foreground: 210 40% 98%;
     --accent: 145 60% 45%;
     --accent-foreground: 210 40% 98%;
-    --destructive: 0 62.8% 30.6%;
+    --destructive: 0 72.2% 50.6%;
     --destructive-foreground: 210 40% 98%;
-    --border: 0 0% 0%;
+    --border: 0 0% 100%;
     --input: 217.2 32.6% 27.5%;
     --ring: 145 60% 35%;
     --radius: 0.75rem;
@@ -208,5 +208,13 @@
     }
     .timeline-scrollbar:hover > div {
         background-color: rgba(255, 255, 255, 0.6) !important;
+    }
+    
+    .timeline-connector {
+        @apply flex items-center flex-1 min-w-[24px] h-[3px] bg-white;
+    }
+
+    .timeline-arrow {
+        @apply w-0 h-0 border-t-[6px] border-t-transparent border-b-[6px] border-b-transparent border-l-[8px] border-l-white;
     }
 }

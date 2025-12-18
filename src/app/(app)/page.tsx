@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { HeartPulse, MessageSquare, Siren, Users, TestTube, FlaskConical, LifeBuoy, Stethoscope, Microscope, Pill, Headset, Activity, FileText, MapPin, UserPlus, Shield, CheckCircle, ChevronLeft, ChevronRight, AlertTriangle, Globe, BookOpenCheck, HandHeart, Users2, Gift, Award, HeartHandshake, Search, Volume2, Repeat, AlarmClock, Utensils, AudioLines, Heart, Baby, Leaf, Droplets, Wind, Brain, LayoutGrid, CalendarCheck, User, Phone, Link2 } from 'lucide-react';
+import { HeartPulse, MessageSquare, Siren, Users, TestTube, FlaskConical, LifeBuoy, Stethoscope, Microscope, Pill, Headset, Activity, FileText, MapPin, UserPlus, Shield, CheckCircle, ChevronLeft, ChevronRight, AlertTriangle, Globe, BookOpenCheck, HandHeart, Users2, Gift, Award, HeartHandshake, Search, Volume2, Repeat, AlarmClock, Utensils as UtensilsIcon, AudioLines, Heart, Baby, Leaf, Droplets, Wind, Brain, LayoutGrid, CalendarCheck, User, Phone, Link2 } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Input } from '@/components/ui/input';
 import { cn } from '@/lib/utils';
@@ -108,67 +108,76 @@ const carouselSlides = [
 const healthJourneySteps = [
     { title: "Symptom Checked", subTitle: "AI symptom check", teluguTitle: "లక్షణాలు తనిఖీ", teluguSubTitle: "AI తో లక్షణాల పరిశీలన", icon: Search, status: "Completed", href: "/symptom-checker" },
     { title: "Appointment Booked", subTitle: "Doctor visit confirmed", teluguTitle: "అపాయింట్‌మెంట్ బుక్ అయింది", teluguSubTitle: "డాక్టర్ గారితో ఖరారైంది", icon: CalendarCheck, status: "Booked", href: "/opd-queue" },
-    { title: "Lab Tests Suggested", subTitle: "Doctor advised tests", teluguTitle: "టెస్టులు సూచించారు", teluguSubTitle: "డాక్టర్ చెప్పిన టెస్టులు", icon: TestTube, status: "Pending", href: "/lab-reports" },
+    { title: "Lab Tests Suggested", subTitle: "Doctor advised tests", teluguTitle: "టెస్టులు సూచించారు", teluguSubTitle: "డాక్టర్ చెప్పిన టెస్టులు", icon: TestTube, status: "Pending", href: "/lab-reports?tests=CBC,Widal" },
     { title: "Report Explanation", subTitle: "AI explains reports", teluguTitle: "రిపోర్ట్ వివరణ", teluguSubTitle: "AI రిపోర్టును వివరిస్తుంది", icon: Headset, status: "Completed", href: "/lab-reports" },
-    { title: "Medicines Prescribed", subTitle: "Medication list ready", teluguTitle: "మందులు ఇచ్చారు", teluguSubTitle: "మందుల జాబితా సిద్ధం", icon: Pill, status: "Active", href: "/medicines" },
-    { title: "Diet Guidance", subTitle: "Food do's & don'ts", teluguTitle: "ఆహార సలహా", teluguSubTitle: "ఏం తినాలో, తినకూడదో", icon: Utensils, status: "Active", href: "/medicines" },
+    { title: "Medicines Prescribed", subTitle: "Medication list ready", teluguTitle: "మందులు ఇచ్చారు", teluguSubTitle: "మందుల జాబితా సిద్ధం", icon: Pill, status: "Active", href: "/medicines?date=2024-08-01" },
+    { title: "Diet Guidance", subTitle: "Food do's & don'ts", teluguTitle: "ఆహార సలహా", teluguSubTitle: "ఏం తినాలో, తినకూడదో", icon: UtensilsIcon, status: "Active", href: "/medicines?action=diet" },
     { title: "Solution Plan", subTitle: "Lifestyle changes", teluguTitle: "పరిష్కార ప్రణాళిక", teluguSubTitle: "జీవనశైలి మార్పులు", icon: Activity, status: "Active", href: "/health-tracker" },
     { title: "Medicine Schedule", subTitle: "Daily dose tracking", teluguTitle: "మందుల షెడ్యూల్", teluguSubTitle: "రోజువారీ మోతాదు ట్రాకింగ్", icon: AlarmClock, status: "Ongoing", href: "/medicines" },
-    { title: "Follow-up Reminder", subTitle: "Next visit scheduled", teluguTitle: "ఫాలో-అప్ రిమైండర్", teluguSubTitle: "తదుపరి విజిట్ షెడ్యూల్డ్", icon: CalendarCheck, status: "Scheduled", href: "/appointments" },
+    { title: "Follow-up Reminder", subTitle: "Next visit scheduled", teluguTitle: "ఫాలో-అప్ రిమైండర్", teluguSubTitle: "తదుపరి విజిట్ షెడ్యూల్డ్", icon: CalendarCheck, status: "Scheduled", href: "/appointments?tab=history" },
     { title: "Cycle Repeats", subTitle: "Full history saved", teluguTitle: "సైకిల్ పునరావృతం", teluguSubTitle: "పూర్తి చరిత్ర సేవ్ చేయబడింది", icon: Repeat, status: "Loop", href: "/appointments?tab=history" },
 ];
 
 const HealthJourneyCard = ({ step, onPlayAudio }: { step: typeof healthJourneySteps[0], onPlayAudio: (text: string) => void }) => {
     const { language } = useLanguage();
     
-    const getStatusBadgeClasses = (status: string) => {
+    const getStatusClasses = (status: string) => {
         const isBlinking = status === "Active" || status === "Ongoing";
-        let classes = "absolute -top-1 z-10 text-xs px-2 py-0.5 border ";
+        let badgeClasses = "absolute -top-1 z-10 text-xs px-2 py-0.5 border ";
+        let borderClasses = "";
         
         switch (status) {
-            case "Completed": classes += "bg-green-100 text-green-800 border-green-300"; break;
-            case "Booked": case "Scheduled": classes += "bg-yellow-100 text-yellow-800 border-yellow-300"; break;
-            case "Pending": classes += "bg-orange-100 text-orange-800 border-orange-300"; break;
-            case "Active": case "Ongoing": classes += "bg-blue-100 text-blue-800 border-blue-300"; break;
-            case "Loop": classes += "bg-purple-100 text-purple-800 border-purple-300"; break;
-            default: classes += "bg-gray-100 text-gray-800 border-gray-300"; break;
+            case "Completed": 
+                badgeClasses += "bg-green-100 text-green-800 border-green-300"; 
+                borderClasses = "border-green-500";
+                break;
+            case "Booked":
+            case "Scheduled": 
+                badgeClasses += "bg-yellow-100 text-yellow-800 border-yellow-300";
+                borderClasses = "border-yellow-500";
+                break;
+            case "Pending": 
+                badgeClasses += "bg-red-100 text-red-800 border-red-300"; 
+                borderClasses = "border-destructive";
+                break;
+            case "Active": 
+            case "Ongoing": 
+                badgeClasses += "bg-blue-100 text-blue-800 border-blue-300";
+                borderClasses = "border-blue-500";
+                break;
+            case "Loop": 
+                badgeClasses += "bg-purple-100 text-purple-800 border-purple-300";
+                borderClasses = "border-purple-500";
+                break;
+            default: 
+                badgeClasses += "bg-gray-100 text-gray-800 border-gray-300";
+                borderClasses = "border-gray-300";
+                break;
         }
 
         if (isBlinking) {
-            classes += " animation-blink";
+            badgeClasses += " animation-blink";
         }
         
-        return classes;
-    };
-    
-    const getStatusBorderClasses = (status: string) => {
-        switch (status) {
-            case "Completed": return "border-green-500";
-            case "Booked": case "Scheduled": return "border-yellow-500";
-            case "Pending": return "border-orange-500";
-            case "Active": case "Ongoing": return "border-blue-500";
-            case "Loop": return "border-purple-500";
-            default: return "border-gray-300";
-        }
+        return { badge: badgeClasses, border: borderClasses };
     };
 
     const title = language === 'en' ? step.title : step.teluguTitle;
+    const { badge, border } = getStatusClasses(step.status);
 
     return (
-        <div className="flex flex-col items-center gap-2 relative">
-             <Badge className={cn(getStatusBadgeClasses(step.status))}>
+        <div className="flex flex-col items-center gap-2 text-center">
+             <Badge className={cn(badge)}>
                 {step.status}
             </Badge>
-            <Link href={step.href} passHref>
-                <div className={cn("mt-4 relative p-1.5 rounded-full bg-galaxy-green", getStatusBorderClasses(step.status))} style={{ borderWidth: '3px' }}>
+            <Link href={step.href} passHref className="flex flex-col items-center gap-2 text-center">
+                <div className={cn("mt-4 relative p-1 rounded-full bg-galaxy-green", border)} style={{ borderWidth: '3px' }}>
                     <div className="bg-galaxy-green rounded-full p-2 flex items-center justify-center h-14 w-14">
                         <step.icon className="w-7 h-7 text-white" />
                     </div>
                 </div>
-            </Link>
-            <div className="text-center">
                 <p className="font-bold text-sm leading-tight text-white">{title}</p>
-            </div>
+            </Link>
             <Button
                 variant="ghost"
                 size="icon"
@@ -187,8 +196,8 @@ const HealthJourneyCard = ({ step, onPlayAudio }: { step: typeof healthJourneySt
 };
 
 
-const CircularProgress = ({ percentage, children, size = 100, strokeWidth = 8, color } : { percentage: number, children: React.ReactNode, size?: number, strokeWidth?: number, color?: string }) => {
-    const validPercentage = isNaN(percentage) ? 0 : percentage;
+const CircularProgress = ({ percentage, children, size = 100, strokeWidth = 8, color } : { percentage: number | null, children: React.ReactNode, size?: number, strokeWidth?: number, color?: string }) => {
+    const validPercentage = (percentage === null || isNaN(percentage)) ? 0 : percentage;
     const radius = (size - strokeWidth) / 2;
     const circumference = radius * 2 * Math.PI;
     const offset = circumference - (validPercentage / 100) * circumference;
@@ -205,7 +214,8 @@ const CircularProgress = ({ percentage, children, size = 100, strokeWidth = 8, c
                     cx={size/2}
                     cy={size/2}
                 />
-                <circle
+               {percentage !== null && (
+                 <circle
                     stroke={color || "hsl(var(--primary))"}
                     fill="transparent"
                     strokeWidth={strokeWidth}
@@ -216,6 +226,7 @@ const CircularProgress = ({ percentage, children, size = 100, strokeWidth = 8, c
                     cx={size/2}
                     cy={size/2}
                 />
+               )}
             </svg>
             <div className="absolute">{children}</div>
         </div>
@@ -313,15 +324,15 @@ export default function DashboardPage() {
                     <CardTitle className="text-lg font-semibold text-white">My Health Journey</CardTitle>
                 </CardHeader>
                 <CardContent className="p-0">
-                     <ScrollArea className="w-full">
+                    <ScrollArea className="w-full">
                         <div className="flex items-center gap-2 pb-4 horizontal-timeline px-4">
                             {healthJourneySteps.map((step, index) => (
                                 <React.Fragment key={step.title}>
                                     <HealthJourneyCard step={step} onPlayAudio={handlePlayAudio} />
-                                    {index < healthJourneySteps.length - 1 && (
-                                        <div className="w-4 h-1 bg-white" style={{
-                                            clipPath: 'polygon(0 0, 80% 0, 100% 50%, 80% 100%, 0 100%)'
-                                        }} />
+                                     {index < healthJourneySteps.length - 1 && (
+                                        <div className="timeline-connector">
+                                            <div className="timeline-arrow"></div>
+                                        </div>
                                     )}
                                 </React.Fragment>
                             ))}
