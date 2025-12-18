@@ -332,31 +332,16 @@ export default function DashboardPage() {
           <Card className="shadow-md border-2 border-foreground">
             <CardHeader className="pb-2">
                 <CardTitle>{language === 'en' ? 'Organ Health Overview' : 'అవయవాల ఆరోగ్య స్థూలదృష్టి'}</CardTitle>
-                <div className="bg-yellow-50 border-yellow-200 rounded-lg p-2 text-xs border">
-                    <div className="flex items-start gap-2">
-                        <AlertTriangle className="h-4 w-4 text-yellow-700 mt-0.5 flex-shrink-0"/>
-                        <p className="text-yellow-800">
-                           {language === 'en' 
-                                ? "I am an AI, and my analysis is based on your uploaded health data—it is not a medical diagnosis. You must always consult a qualified human doctor."
-                                : "నేను AIని, మరియు నా విశ్లేషణ మీ అప్‌లోడ్ చేసిన ఆరోగ్య డేటాపై ఆధారపడి ఉంటుంది—ఇది వైద్య నిర్ధారణ కాదు. మీరు ఎల్లప్పుడూ అర్హతగల మానవ వైద్యుడిని సంప్రదించాలి."}
-                        </p>
-                    </div>
-                </div>
             </CardHeader>
             <CardContent>
-               <div className="grid grid-cols-3 sm:grid-cols-3 md:grid-cols-6 gap-2">
-                    {organHealthData.map((organ) => (
+                <div className="grid grid-cols-3 sm:grid-cols-3 md:grid-cols-6 gap-2">
+                    {organHealthData.map((organ) => {
+                        const Icon = organ.icon;
+                        return (
                          <OrganHealthDialog key={organ.name} organ={organ}>
                             <Card className="p-2 flex flex-col items-center text-center cursor-pointer hover:bg-muted/50 border">
-                                <CircularProgress percentage={organ.healthScore} size={60} strokeWidth={5} color={organ.color}>
-                                    <Image
-                                        src={organ.image}
-                                        alt={organ.name}
-                                        width={30}
-                                        height={30}
-                                        data-ai-hint={organ.dataAiHint}
-                                        className="rounded-full object-cover"
-                                    />
+                                <CircularProgress percentage={organ.healthScore || 0} size={60} strokeWidth={5} color={organ.color}>
+                                    <Icon className="h-6 w-6" style={{ color: organ.color }} />
                                 </CircularProgress>
                                 <p className="mt-2 text-xs font-bold">{organ.name}</p>
                                 {organ.healthScore !== null ? (
@@ -367,21 +352,8 @@ export default function DashboardPage() {
                                 <p className="text-xs font-semibold" style={{color: organ.color}}>{organ.status}</p>
                             </Card>
                         </OrganHealthDialog>
-                    ))}
+                    )})}
                 </div>
-                <Separator className="my-4" />
-                <div className="p-4 rounded-lg border-2 bg-muted/40">
-                  <h3 className="text-base font-semibold mb-1">Status Guide</h3>
-                  <p className="text-xs text-muted-foreground mb-3">This guide helps you understand the status. Do not worry; a human doctor can solve these problems.</p>
-                  <div className="space-y-2 text-sm">
-                      {[['Healthy', 'Good'], ['Needs Monitoring'], ['Needs Critical Attention']].map((statuses, index) => (
-                          <div key={index} className="flex items-center gap-2">
-                              <div className={cn("h-3 w-3 rounded-full", organHealthData.find(o => o.status.toLowerCase().includes(statuses[0].toLowerCase().split(' ')[1]))?.color.replace('text-','bg-'))}></div>
-                              <span className="font-medium text-muted-foreground">{statuses.join(' / ')}</span>
-                          </div>
-                      ))}
-                  </div>
-              </div>
             </CardContent>
           </Card>
         </section>
