@@ -273,6 +273,7 @@ export default function DashboardPage() {
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const [isPlaying, setIsPlaying] = useState(false);
   const [healthJourneySteps, setHealthJourneySteps] = useState(initialHealthJourneySteps);
+  const viewportRef = React.useRef<HTMLDivElement>(null);
  
   useEffect(() => {
     if (!api) {
@@ -319,6 +320,21 @@ export default function DashboardPage() {
         );
     };
 
+      const handleScrollRight = () => {
+        if (viewportRef.current) {
+            const scrollAmount = 200;
+            viewportRef.current.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+        }
+      };
+
+      const handleScrollLeft = () => {
+        if (viewportRef.current) {
+            const scrollAmount = -200;
+            viewportRef.current.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+        }
+      };
+
+
   return (
     <div className="space-y-6">
         
@@ -362,25 +378,39 @@ export default function DashboardPage() {
                     <CardTitle className="text-lg font-semibold text-white">My Health Journey</CardTitle>
                 </CardHeader>
                 <CardContent className="p-0">
-                    <ScrollArea className="w-full">
-                        <div className="relative px-4">
-                             <div className="flex items-center gap-4 pb-4 horizontal-timeline">
-                                {healthJourneySteps.map((step, index) => (
-                                    <React.Fragment key={step.id}>
-                                        <div className="relative flex flex-col items-center">
-                                            <HealthJourneyCard step={step} onPlayAudio={handlePlayAudio} onStatusChange={handleStatusChange} />
-                                        </div>
-                                         {index < healthJourneySteps.length - 1 && (
-                                            <div className="flex-1 flex items-center justify-center timeline-arrow-container">
-                                               {/* This space is for the line which is handled by CSS */}
-                                            </div>
-                                        )}
-                                    </React.Fragment>
-                                ))}
-                            </div>
+                    <div className="relative">
+                        <div className="absolute top-0 left-0 h-full flex items-center pl-2 bg-gradient-to-r from-galaxy-green via-galaxy-green to-transparent w-12 z-10">
+                            <Button variant="ghost" size="icon" className="bg-white/10 hover:bg-white/20 rounded-full h-8 w-8 border border-white/20 text-white" onClick={handleScrollLeft}>
+                                <ChevronLeft className="h-5 w-5" />
+                            </Button>
                         </div>
-                        <ScrollBar orientation="horizontal" className="h-2.5 mx-4 invisible timeline-scrollbar" />
-                    </ScrollArea>
+                        <ScrollArea className="w-full" viewportRef={viewportRef}>
+                            <div className="relative px-4">
+                                <div className="flex items-center gap-4 py-4 horizontal-timeline">
+                                    {healthJourneySteps.map((step, index) => (
+                                        <React.Fragment key={step.id}>
+                                            <div className="relative flex flex-col items-center">
+                                                <HealthJourneyCard step={step} onPlayAudio={handlePlayAudio} onStatusChange={handleStatusChange} />
+                                            </div>
+                                             {index < healthJourneySteps.length - 1 && (
+                                                <div className="flex-1 flex items-center justify-center">
+                                                    <div className="timeline-connector">
+                                                        <div className="timeline-arrow"></div>
+                                                    </div>
+                                                </div>
+                                            )}
+                                        </React.Fragment>
+                                    ))}
+                                </div>
+                            </div>
+                            <ScrollBar orientation="horizontal" className="h-2.5 mx-4 timeline-scrollbar" />
+                        </ScrollArea>
+                        <div className="absolute top-0 right-0 h-full flex items-center pr-2 bg-gradient-to-l from-galaxy-green via-galaxy-green to-transparent w-12 z-10">
+                            <Button variant="ghost" size="icon" className="bg-white/10 hover:bg-white/20 rounded-full h-8 w-8 border border-white/20 text-white" onClick={handleScrollRight}>
+                                <ChevronRight className="h-5 w-5" />
+                            </Button>
+                        </div>
+                    </div>
                 </CardContent>
             </Card>
         </section>
