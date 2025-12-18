@@ -118,14 +118,23 @@ const HealthJourneyCard = ({ step, onPlayAudio, isLast }: { step: typeof healthJ
     const { language } = useLanguage();
     
     const getStatusBadgeClasses = (status: string) => {
+        const isBlinking = status === "Active" || status === "Ongoing";
+        let classes = "absolute -top-1 text-xs px-2 py-0.5 border ";
+        
         switch (status) {
-            case "Completed": return "bg-green-100 text-green-800 border-green-300";
-            case "Booked": case "Scheduled": return "bg-yellow-100 text-yellow-800 border-yellow-300";
-            case "Pending": return "bg-orange-100 text-orange-800 border-orange-300";
-            case "Active": case "Ongoing": return "bg-blue-100 text-blue-800 border-blue-300 animate-pulse";
-            case "Loop": return "bg-purple-100 text-purple-800 border-purple-300";
-            default: return "bg-gray-100 text-gray-800 border-gray-300";
+            case "Completed": classes += "bg-green-100 text-green-800 border-green-300"; break;
+            case "Booked": case "Scheduled": classes += "bg-yellow-100 text-yellow-800 border-yellow-300"; break;
+            case "Pending": classes += "bg-orange-100 text-orange-800 border-orange-300"; break;
+            case "Active": case "Ongoing": classes += "bg-blue-100 text-blue-800 border-blue-300"; break;
+            case "Loop": classes += "bg-purple-100 text-purple-800 border-purple-300"; break;
+            default: classes += "bg-gray-100 text-gray-800 border-gray-300"; break;
         }
+
+        if (isBlinking) {
+            classes += " animation-blink";
+        }
+        
+        return classes;
     };
     
     const getStatusBorderClasses = (status: string) => {
@@ -133,7 +142,7 @@ const HealthJourneyCard = ({ step, onPlayAudio, isLast }: { step: typeof healthJ
             case "Completed": return "border-green-500";
             case "Booked": case "Scheduled": return "border-yellow-500";
             case "Pending": return "border-orange-500";
-            case "Active": case "Ongoing": return "border-blue-500 animate-pulse";
+            case "Active": case "Ongoing": return "border-blue-500";
             case "Loop": return "border-purple-500";
             default: return "border-gray-300";
         }
@@ -144,7 +153,7 @@ const HealthJourneyCard = ({ step, onPlayAudio, isLast }: { step: typeof healthJ
     return (
         <div className="relative flex items-start pt-8 w-28 flex-shrink-0">
             <div className="flex flex-col items-center w-full">
-                <Badge className={cn("absolute -top-1 text-xs px-2 py-0.5 border", getStatusBadgeClasses(step.status))}>
+                <Badge className={cn(getStatusBadgeClasses(step.status))}>
                     {step.status}
                 </Badge>
                 <Link href={step.href} passHref>
@@ -229,13 +238,6 @@ export default function DashboardPage() {
         }
     };
 
-
-  const scoreGuide = [
-      { range: "90% - 95%", meaning: "Excellent" },
-      { range: "80% - 89%", meaning: "Good" },
-      { range: "70% - 79%", meaning: "Somewhat Good" },
-      { range: "50% - 69%", meaning: "Needs Consultation" },
-  ];
 
   const getStatusColorClass = (status: string) => {
     if (status.toLowerCase().includes('healthy') || status.toLowerCase().includes('good')) return "text-green-600 dark:text-green-400";
