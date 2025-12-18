@@ -365,10 +365,12 @@ function InsurancesPageComponent() {
             <Separator />
             
             <Tabs defaultValue="star" className="w-full">
-                <div className="border-2 border-foreground shadow-md rounded-lg p-1 bg-muted">
-                    <TabsList className="grid w-full grid-cols-1">
-                        <TabsTrigger value="star" className="font-bold">Star Health Claims</TabsTrigger>
-                    </TabsList>
+                <div className="sticky top-16 z-10 bg-background pt-2">
+                    <div className="border-2 border-foreground shadow-md rounded-lg p-1 bg-muted">
+                        <TabsList className="grid w-full grid-cols-1">
+                            <TabsTrigger value="star" className="font-bold">Star Health Claims</TabsTrigger>
+                        </TabsList>
+                    </div>
                 </div>
                 
                 <TabsContent value="star" className="mt-6">
@@ -418,5 +420,7 @@ export default function InsurancesPage() {
         </Suspense>
     );
 }
+
+    
 
     

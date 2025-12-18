@@ -601,11 +601,13 @@ function NTRVaidyasevaClaimsPageComponent() {
 
             
              <Tabs defaultValue="claims" className="w-full">
-                <div className="border-2 border-foreground shadow-md rounded-lg p-1 bg-muted">
-                    <TabsList className="grid w-full grid-cols-2">
-                        <TabsTrigger value="claims" className="font-bold">My Claims</TabsTrigger>
-                        <TabsTrigger value="pre-auth" className="font-bold">Pre-Authorization</TabsTrigger>
-                    </TabsList>
+                <div className="sticky top-16 z-10 bg-background pt-2">
+                    <div className="border-2 border-foreground shadow-md rounded-lg p-1 bg-muted">
+                        <TabsList className="grid w-full grid-cols-2">
+                            <TabsTrigger value="claims" className="font-bold">My Claims</TabsTrigger>
+                            <TabsTrigger value="pre-auth" className="font-bold">Pre-Authorization</TabsTrigger>
+                        </TabsList>
+                    </div>
                 </div>
 
                  <TabsContent value="claims" className="mt-6">
@@ -663,6 +665,8 @@ export default function NTRVaidyasevaClaimsPage() {
         </Suspense>
     );
 }
+
+    
 
     
 
