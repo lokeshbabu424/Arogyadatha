@@ -1,10 +1,11 @@
+
 'use client';
 
 import Link from 'next/link';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { HeartPulse, MessageSquare, Siren, Users, TestTube, FlaskConical, LifeBuoy, Stethoscope, Microscope, Pill, Headset, Phone, Link2, CalendarCheck, User, Heart, Baby, Leaf, Droplets, Wind, Brain, LayoutGrid, Activity, FileText, MapPin, UserPlus, Shield, CheckCircle, ChevronLeft, ChevronRight, AlertTriangle, Globe, BookOpenCheck, HandHeart, Users2, Gift, Award, HeartHandshake, Search, Volume2, Repeat, AlarmClock, Utensils, AudioLines } from 'lucide-react';
+import { HeartPulse, MessageSquare, Siren, Users, TestTube, FlaskConical, LifeBuoy, Stethoscope, Microscope, Pill, Headset, Activity, FileText, MapPin, UserPlus, Shield, CheckCircle, ChevronLeft, ChevronRight, AlertTriangle, Globe, BookOpenCheck, HandHeart, Users2, Gift, Award, HeartHandshake, Search, Volume2, Repeat, AlarmClock, Utensils, AudioLines, Heart, Baby, Leaf, Droplets, Wind, Brain, LayoutGrid, CalendarCheck, User, Phone, Link2 } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Input } from '@/components/ui/input';
 import { cn } from '@/lib/utils';
@@ -26,6 +27,7 @@ import { textToSpeech, TTSOutput } from '@/ai/flows/tts-flow';
 import { LiverIcon } from '@/components/icons/liver-icon';
 import { KidneysIcon } from '@/components/icons/kidneys-icon';
 import { StomachIcon } from '@/components/icons/stomach-icon';
+import { Progress } from '@/components/ui/progress';
 
 
 const quickAccessItems = [
@@ -153,44 +155,77 @@ const HealthJourneyCard = ({ step, onPlayAudio, isFirst, isLast }: { step: typeo
     const title = language === 'en' ? step.title : step.teluguTitle;
 
     return (
-        <div className="relative flex items-center pt-8 w-28 flex-shrink-0">
-             {!isFirst && <div className="timeline-line-segment" />}
-            <div className="flex flex-col items-center w-full">
-                <div className="relative flex flex-col items-center">
-                    <Badge className={cn(getStatusBadgeClasses(step.status))}>
-                        {step.status}
-                    </Badge>
-                    <Link href={step.href} passHref>
-                        <div className="flex flex-col items-center gap-2 cursor-pointer mt-5">
-                            <div className={cn("relative p-1.5 rounded-full bg-galaxy-green", getStatusBorderClasses(step.status))} style={{ borderWidth: '3px' }}>
-                                <div className="bg-galaxy-green rounded-full p-2 flex items-center justify-center h-14 w-14">
-                                <step.icon className="w-7 h-7 text-white" />
-                                </div>
-                            </div>
-                            <div className="text-center">
-                                <p className="font-bold text-sm leading-tight text-white">{title}</p>
-                            </div>
+        <div className="timeline-item-container">
+            {!isFirst && <div className="timeline-line-segment" />}
+            <Badge className={cn(getStatusBadgeClasses(step.status))}>
+                {step.status}
+            </Badge>
+            <div className="flex flex-col items-center gap-2 mt-6">
+                <Link href={step.href} passHref>
+                    <div className={cn("relative p-1.5 rounded-full bg-galaxy-green", getStatusBorderClasses(step.status))} style={{ borderWidth: '3px' }}>
+                        <div className="bg-galaxy-green rounded-full p-2 flex items-center justify-center h-14 w-14">
+                           <step.icon className="w-7 h-7 text-white" />
                         </div>
-                    </Link>
-                    <Button
-                        variant="ghost"
-                        size="icon"
-                        className="rounded-full h-9 w-9 bg-white/10 hover:bg-white/20 mt-2"
-                        onClick={(e) => {
-                            e.preventDefault();
-                            e.stopPropagation();
-                            const textToSpeak = language === 'en' ? `${step.title}: ${step.subTitle}` : `${step.teluguTitle}: ${step.teluguSubTitle}`;
-                            onPlayAudio(textToSpeak);
-                        }}
-                    >
-                        <Volume2 className="w-5 h-5 text-white" />
-                    </Button>
+                    </div>
+                </Link>
+                <div className="text-center">
+                    <p className="font-bold text-sm leading-tight text-white">{title}</p>
                 </div>
+                <Button
+                    variant="ghost"
+                    size="icon"
+                    className="rounded-full h-9 w-9 bg-white/10 hover:bg-white/20"
+                    onClick={(e) => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        const textToSpeak = language === 'en' ? `${step.title}: ${step.subTitle}` : `${step.teluguTitle}: ${step.teluguSubTitle}`;
+                        onPlayAudio(textToSpeak);
+                    }}
+                >
+                    <Volume2 className="w-5 h-5 text-white" />
+                </Button>
             </div>
             {!isLast && <div className="timeline-arrow-container"><ChevronRight className="timeline-arrow-icon" /></div>}
         </div>
     );
 };
+
+
+const CircularProgress = ({ percentage, children, size = 100, strokeWidth = 8, color } : { percentage: number, children: React.ReactNode, size?: number, strokeWidth?: number, color?: string }) => {
+    const validPercentage = isNaN(percentage) ? 0 : percentage;
+    const radius = (size - strokeWidth) / 2;
+    const circumference = radius * 2 * Math.PI;
+    const offset = circumference - (validPercentage / 100) * circumference;
+
+    return (
+        <div className="relative flex items-center justify-center" style={{width: size, height: size}}>
+            <svg width={size} height={size} className="transform -rotate-90">
+                <circle
+                    className="text-muted/30"
+                    stroke="currentColor"
+                    fill="transparent"
+                    strokeWidth={strokeWidth}
+                    r={radius}
+                    cx={size/2}
+                    cy={size/2}
+                />
+                <circle
+                    stroke={color || "hsl(var(--primary))"}
+                    fill="transparent"
+                    strokeWidth={strokeWidth}
+                    strokeDasharray={circumference}
+                    strokeDashoffset={offset}
+                    strokeLinecap="round"
+                    r={radius}
+                    cx={size/2}
+                    cy={size/2}
+                />
+            </svg>
+            <div className="absolute">{children}</div>
+        </div>
+    );
+};
+
 
 export default function DashboardPage() {
   const plugin = React.useRef(
@@ -283,12 +318,12 @@ export default function DashboardPage() {
                 </CardHeader>
                 <CardContent className="p-0">
                      <ScrollArea className="w-full">
-                        <div className="flex items-center pb-4 horizontal-timeline px-4">
+                        <div className="flex items-start pb-4 horizontal-timeline px-4">
                             {healthJourneySteps.map((step, index) => (
                                 <HealthJourneyCard key={step.title} step={step} onPlayAudio={handlePlayAudio} isFirst={index === 0} isLast={index === healthJourneySteps.length - 1} />
                             ))}
                         </div>
-                        <ScrollBar orientation="horizontal" className="timeline-scrollbar h-2.5 mx-4" />
+                        <ScrollBar orientation="horizontal" className="h-2.5 mx-4 visible timeline-scrollbar" />
                     </ScrollArea>
                 </CardContent>
             </Card>
@@ -306,13 +341,16 @@ export default function DashboardPage() {
                         return (
                          <OrganHealthDialog key={organ.name} organ={organ}>
                             <Card className="p-2 flex flex-col items-center text-center cursor-pointer hover:bg-muted/50 border">
-                                <div className="p-2 rounded-full flex items-center justify-center h-12 w-12" style={{backgroundColor: `${organ.color}1A`}}>
+                                <CircularProgress percentage={organ.healthScore} size={60} strokeWidth={5} color={organ.color}>
                                     <Icon className="h-7 w-7" style={{ color: organ.color }} />
-                                </div>
+                                </CircularProgress>
                                 <p className="mt-2 text-xs font-bold">{organ.name}</p>
-                                <Badge className={cn("text-xs mt-1", organ.status.toLowerCase().includes('healthy') || organ.status.toLowerCase().includes('good') ? 'bg-green-100 text-green-800' : organ.status.toLowerCase().includes('monitoring') ? 'bg-yellow-100 text-yellow-800' : 'bg-red-100 text-red-800' )}>
-                                    {organ.status}
-                                </Badge>
+                                {organ.healthScore !== null ? (
+                                    <p className="font-semibold text-sm" style={{color: organ.color}}>{organ.healthScore}%</p>
+                                ) : (
+                                    <p className="font-semibold text-sm" style={{color: organ.color}}>--%</p>
+                                )}
+                                <p className="text-xs font-semibold" style={{color: organ.color}}>{organ.status}</p>
                             </Card>
                         </OrganHealthDialog>
                     )})}
