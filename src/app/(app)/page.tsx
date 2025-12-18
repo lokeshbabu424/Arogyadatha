@@ -158,20 +158,20 @@ const HealthJourneyCard = ({ step, onPlayAudio, isLast }: { step: typeof healthJ
                 </Badge>
                 <Link href={step.href} passHref>
                     <div className="flex flex-col items-center gap-2 cursor-pointer">
-                        <div className={cn("relative p-1.5 rounded-full bg-background", getStatusBorderClasses(step.status))} style={{ borderWidth: '3px' }}>
-                            <div className="bg-primary/10 rounded-full p-2 flex items-center justify-center h-12 w-12">
-                               <step.icon className="w-7 h-7 text-primary" />
+                        <div className={cn("relative p-1.5 rounded-full bg-transparent", getStatusBorderClasses(step.status))} style={{ borderWidth: '3px' }}>
+                            <div className="bg-white/10 rounded-full p-2 flex items-center justify-center h-12 w-12">
+                               <step.icon className="w-7 h-7 text-white" />
                             </div>
                         </div>
                         <div className="text-center">
-                            <p className="font-bold text-sm leading-tight">{title}</p>
+                            <p className="font-bold text-sm leading-tight text-white">{title}</p>
                         </div>
                     </div>
                 </Link>
                  <Button
                     variant="ghost"
                     size="icon"
-                    className="rounded-full h-9 w-9 bg-primary/10 hover:bg-primary/20 mt-2"
+                    className="rounded-full h-9 w-9 bg-white/10 hover:bg-white/20 mt-2"
                     onClick={(e) => {
                         e.preventDefault();
                         e.stopPropagation();
@@ -179,7 +179,7 @@ const HealthJourneyCard = ({ step, onPlayAudio, isLast }: { step: typeof healthJ
                         onPlayAudio(textToSpeak);
                     }}
                 >
-                    <Volume2 className="w-5 h-5 text-primary" />
+                    <Volume2 className="w-5 h-5 text-white" />
                 </Button>
             </div>
             {!isLast && (
@@ -240,9 +240,9 @@ export default function DashboardPage() {
 
 
   const getStatusColorClass = (status: string) => {
-    if (status.toLowerCase().includes('healthy') || status.toLowerCase().includes('good')) return "text-green-600 dark:text-green-400";
-    if (status.toLowerCase().includes('monitoring')) return "text-yellow-500 dark:text-yellow-400";
-    if (status.toLowerCase().includes('critical')) return "text-red-500 dark:text-red-400";
+    if (status.toLowerCase().includes('healthy') || status.toLowerCase().includes('good')) return "text-green-400";
+    if (status.toLowerCase().includes('monitoring')) return "text-yellow-400";
+    if (status.toLowerCase().includes('critical')) return "text-red-400";
     return "text-muted-foreground";
   }
 
@@ -284,9 +284,9 @@ export default function DashboardPage() {
         </section>
 
         <section>
-            <Card className="shadow-md border-2 border-foreground">
+             <Card className="shadow-md border-2 border-foreground bg-galaxy-green">
                 <CardHeader className="pb-2">
-                    <CardTitle className="text-lg font-semibold">{language === 'en' ? 'My Health Journey' : 'నా ఆరోగ్య ప్రయాణం'}</CardTitle>
+                    <CardTitle className="text-lg font-semibold text-white">{language === 'en' ? 'My Health Journey' : 'నా ఆరోగ్య ప్రయాణం'}</CardTitle>
                 </CardHeader>
                 <CardContent className="p-0">
                     <ScrollArea className="w-full">

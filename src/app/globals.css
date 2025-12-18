@@ -100,7 +100,7 @@
 
 @layer utilities {
     .animation-blink {
-        animation: blink 1s infinite;
+        animation: blink 0.8s infinite;
     }
 
     @keyframes blink {
@@ -218,21 +218,17 @@
     .horizontal-timeline::before {
       content: '';
       position: absolute;
-      top: calc(2.2rem + (3rem / 2) + 1.5px); /* Adjusted top position */
+      top: calc(2.2rem + (3rem / 2) + 1.5px); 
       left: 3.5rem; 
       right: 3.5rem;
       height: 4px; 
-      background-color: black;
+      background-color: white;
       z-index: 0;
-    }
-
-    .dark .horizontal-timeline::before {
-        background-color: white;
     }
     
     .timeline-arrow-container {
         position: absolute;
-        top: calc(2.2rem + (3rem / 2) - 10px); /* Adjusted top position */
+        top: calc(2.2rem + (3rem / 2) - 10px);
         left: 100%;
         transform: translateX(-50%);
         width: 2.5rem;
@@ -245,11 +241,13 @@
     .timeline-arrow-icon {
         width: 1.5rem;
         height: 1.5rem;
-        color: black;
+        color: white;
         stroke-width: 3;
     }
-    
-    .dark .timeline-arrow-icon {
-        color: white;
+
+    .bg-galaxy-green {
+      background-color: #0c3d25;
+      background-image: radial-gradient(circle at 1px 1px, rgba(255,255,255,0.1) 1px, transparent 0);
+      background-size: 20px 20px;
     }
 }
