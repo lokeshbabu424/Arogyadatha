@@ -142,7 +142,7 @@ const HealthJourneyCard = ({ step, onPlayAudio, onStatusChange }: { step: typeof
     const { language } = useLanguage();
     
     const getStatusClasses = (status: string) => {
-        let badgeClasses = "absolute -top-3 z-10 text-xs px-2 py-0.5 border ";
+        let badgeClasses = "h-auto cursor-pointer absolute -top-3 z-10 text-xs px-2 py-0.5 border ";
         let borderClasses = "";
         
         switch (status) {
@@ -157,7 +157,7 @@ const HealthJourneyCard = ({ step, onPlayAudio, onStatusChange }: { step: typeof
                 break;
             case "Pending": 
                 badgeClasses += "bg-red-100 text-red-800 border-red-300"; 
-                borderClasses = "border-red-500";
+                borderClasses = "border-orange-500";
                 break;
             case "Active": 
             case "Ongoing": 
@@ -181,23 +181,23 @@ const HealthJourneyCard = ({ step, onPlayAudio, onStatusChange }: { step: typeof
     const { badge, border } = getStatusClasses(step.status);
 
     return (
-        <div className="relative flex flex-col items-center gap-2 text-center pt-8">
+        <div className="relative flex flex-col items-center gap-2 text-center">
             <DropdownMenu>
                 <DropdownMenuTrigger asChild>
-                     <Button variant="ghost" className={cn(badge, "h-auto cursor-pointer")}>
-                        {statusTranslations[step.status][language]}
+                    <Button variant="ghost" className={cn(badge)}>
+                        {statusTranslations[step.status]?.[language] || step.status}
                     </Button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent className="w-56">
                     <DropdownMenuRadioGroup value={step.status} onValueChange={(newStatus) => onStatusChange(step.id, newStatus)}>
                         {statusOptions.map(option => (
-                             <DropdownMenuRadioItem key={option} value={option}>{statusTranslations[option][language]}</DropdownMenuRadioItem>
+                             <DropdownMenuRadioItem key={option} value={option}>{statusTranslations[option]?.[language] || option}</DropdownMenuRadioItem>
                         ))}
                     </DropdownMenuRadioGroup>
                 </DropdownMenuContent>
             </DropdownMenu>
             
-            <div className="flex flex-col items-center gap-2">
+            <div className="flex flex-col items-center gap-2 mt-2">
                 <Link href={step.href} passHref>
                     <div className={cn("relative p-1 rounded-full bg-galaxy-green", border)} style={{ borderWidth: '3px' }}>
                         <div className="bg-galaxy-green rounded-full p-2 flex items-center justify-center h-14 w-14">
@@ -386,14 +386,12 @@ export default function DashboardPage() {
                         </div>
                         <ScrollArea className="w-full" viewportRef={viewportRef}>
                             <div className="relative px-4">
-                                <div className="flex items-center gap-4 py-4 horizontal-timeline">
+                                <div className="flex items-center gap-4 py-4">
                                     {healthJourneySteps.map((step, index) => (
                                         <React.Fragment key={step.id}>
                                             <HealthJourneyCard step={step} onPlayAudio={handlePlayAudio} onStatusChange={handleStatusChange} />
                                              {index < healthJourneySteps.length - 1 && (
-                                                <div className="flex-1 h-1 bg-white flex items-center justify-center relative">
-                                                    <div className="timeline-arrow"></div>
-                                                </div>
+                                                <div className="timeline-connector" />
                                             )}
                                         </React.Fragment>
                                     ))}
