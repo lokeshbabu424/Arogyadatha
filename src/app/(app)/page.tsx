@@ -114,6 +114,41 @@ const healthJourneySteps = [
     { title: "Cycle Repeats", subTitle: "Full history saved", teluguTitle: "సైకిల్ పునరావృతం", teluguSubTitle: "పూర్తి చరిత్ర సేవ్ చేయబడింది", icon: Repeat, status: "Loop", href: "/appointments?tab=history" },
 ];
 
+const CircularProgress = ({ percentage, children, size = 100, strokeWidth = 8, color } : { percentage: number, children: React.ReactNode, size?: number, strokeWidth?: number, color?: string }) => {
+    const validPercentage = isNaN(percentage) ? 0 : percentage;
+    const radius = (size - strokeWidth) / 2;
+    const circumference = radius * 2 * Math.PI;
+    const offset = circumference - (validPercentage / 100) * circumference;
+
+    return (
+        <div className="relative flex items-center justify-center" style={{width: size, height: size}}>
+            <svg width={size} height={size} className="transform -rotate-90">
+                <circle
+                    className="text-muted/30"
+                    stroke="currentColor"
+                    fill="transparent"
+                    strokeWidth={strokeWidth}
+                    r={radius}
+                    cx={size/2}
+                    cy={size/2}
+                />
+                <circle
+                    stroke={color || "hsl(var(--primary))"}
+                    fill="transparent"
+                    strokeWidth={strokeWidth}
+                    strokeDasharray={circumference}
+                    strokeDashoffset={offset}
+                    strokeLinecap="round"
+                    r={radius}
+                    cx={size/2}
+                    cy={size/2}
+                />
+            </svg>
+            <div className="absolute">{children}</div>
+        </div>
+    );
+};
+
 const HealthJourneyCard = ({ step, onPlayAudio, isLast }: { step: typeof healthJourneySteps[0], onPlayAudio: (text: string) => void, isLast: boolean }) => {
     const { language } = useLanguage();
     
@@ -158,8 +193,8 @@ const HealthJourneyCard = ({ step, onPlayAudio, isLast }: { step: typeof healthJ
                 </Badge>
                 <Link href={step.href} passHref>
                     <div className="flex flex-col items-center gap-2 cursor-pointer">
-                        <div className={cn("relative p-1.5 rounded-full bg-transparent", getStatusBorderClasses(step.status))} style={{ borderWidth: '3px' }}>
-                            <div className="bg-white/10 rounded-full p-2 flex items-center justify-center h-12 w-12">
+                        <div className={cn("relative p-1.5 rounded-full bg-galaxy-green", getStatusBorderClasses(step.status))} style={{ borderWidth: '3px' }}>
+                            <div className="bg-galaxy-green rounded-full p-2 flex items-center justify-center h-12 w-12">
                                <step.icon className="w-7 h-7 text-white" />
                             </div>
                         </div>
@@ -238,14 +273,6 @@ export default function DashboardPage() {
         }
     };
 
-
-  const getStatusColorClass = (status: string) => {
-    if (status.toLowerCase().includes('healthy') || status.toLowerCase().includes('good')) return "text-green-400";
-    if (status.toLowerCase().includes('monitoring')) return "text-yellow-400";
-    if (status.toLowerCase().includes('critical')) return "text-red-400";
-    return "text-muted-foreground";
-  }
-
   return (
     <div className="space-y-6">
         
@@ -286,7 +313,7 @@ export default function DashboardPage() {
         <section>
              <Card className="shadow-md border-2 border-foreground bg-galaxy-green">
                 <CardHeader className="pb-2">
-                    <CardTitle className="text-lg font-semibold text-white">{language === 'en' ? 'My Health Journey' : 'నా ఆరోగ్య ప్రయాణం'}</CardTitle>
+                    <CardTitle className="text-lg font-semibold text-white">My Health Journey</CardTitle>
                 </CardHeader>
                 <CardContent className="p-0">
                     <ScrollArea className="w-full">
@@ -318,22 +345,29 @@ export default function DashboardPage() {
             </CardHeader>
             <CardContent>
                <div className="grid grid-cols-3 sm:grid-cols-3 md:grid-cols-6 gap-2">
-                    {organHealthData.map((organ) => {
-                        const Icon = organ.icon;
-                        return (
-                            <OrganHealthDialog key={organ.name} organ={organ}>
-                                <Card className="p-2 flex flex-col items-center justify-start text-center cursor-pointer hover:bg-muted/50 border-2 aspect-square">
-                                    <div className="w-10 h-10 flex items-center justify-center">
-                                        <Icon className="h-8 w-8" style={{color: organ.color}} />
-                                    </div>
-                                    <p className="mt-2 text-xs font-bold flex-1">{organ.name}</p>
-                                    <p className={cn("text-xs font-bold leading-tight", getStatusColorClass(organ.status))}>
-                                        {organ.status}
-                                    </p>
-                                </Card>
-                            </OrganHealthDialog>
-                        )
-                    })}
+                    {organHealthData.map((organ) => (
+                         <OrganHealthDialog key={organ.name} organ={organ}>
+                            <Card className="p-2 flex flex-col items-center text-center cursor-pointer hover:bg-muted/50 border">
+                                <CircularProgress percentage={organ.healthScore} size={60} strokeWidth={5} color={organ.color}>
+                                    <Image
+                                        src={organ.image}
+                                        alt={organ.name}
+                                        width={30}
+                                        height={30}
+                                        data-ai-hint={organ.dataAiHint}
+                                        className="rounded-full object-cover"
+                                    />
+                                </CircularProgress>
+                                <p className="mt-2 text-xs font-bold">{organ.name}</p>
+                                {organ.healthScore !== null ? (
+                                    <p className="font-semibold text-sm" style={{color: organ.color}}>{organ.healthScore}%</p>
+                                ) : (
+                                    <p className="font-semibold text-sm" style={{color: organ.color}}>--%</p>
+                                )}
+                                <p className="text-xs font-semibold" style={{color: organ.color}}>{organ.status}</p>
+                            </Card>
+                        </OrganHealthDialog>
+                    ))}
                 </div>
                 <Separator className="my-4" />
                 <div className="p-4 rounded-lg border-2 bg-muted/40">
@@ -342,7 +376,7 @@ export default function DashboardPage() {
                   <div className="space-y-2 text-sm">
                       {[['Healthy', 'Good'], ['Needs Monitoring'], ['Needs Critical Attention']].map((statuses, index) => (
                           <div key={index} className="flex items-center gap-2">
-                              <div className={cn("h-3 w-3 rounded-full", getStatusColorClass(statuses[0]).replace('text-','bg-'))}></div>
+                              <div className={cn("h-3 w-3 rounded-full", organHealthData.find(o => o.status.toLowerCase().includes(statuses[0].toLowerCase().split(' ')[1]))?.color.replace('text-','bg-'))}></div>
                               <span className="font-medium text-muted-foreground">{statuses.join(' / ')}</span>
                           </div>
                       ))}
