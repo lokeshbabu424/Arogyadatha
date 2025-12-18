@@ -128,11 +128,21 @@ const initialHealthJourneySteps = [
 
 const statusOptions = ["Completed", "Booked", "Pending", "Active", "Ongoing", "Scheduled", "Loop"];
 
+const statusTranslations: { [key: string]: { en: string; te: string } } = {
+  "Completed": { en: "Completed", te: "పూర్తయింది" },
+  "Booked": { en: "Booked", te: "బుక్ చేయబడింది" },
+  "Pending": { en: "Pending", te: "పెండింగ్‌లో ఉంది" },
+  "Active": { en: "Active", te: "క్రియాశీలం" },
+  "Ongoing": { en: "Ongoing", te: "కొనసాగుతోంది" },
+  "Scheduled": { en: "Scheduled", te: "షెడ్యూల్ చేయబడింది" },
+  "Loop": { en: "Loop", te: "లూప్" },
+};
+
 const HealthJourneyCard = ({ step, onPlayAudio, onStatusChange }: { step: typeof initialHealthJourneySteps[0], onPlayAudio: (text: string) => void, onStatusChange: (id: number, newStatus: string) => void }) => {
     const { language } = useLanguage();
     
     const getStatusClasses = (status: string) => {
-        let badgeClasses = "absolute -top-1 z-10 text-xs px-2 py-0.5 border ";
+        let badgeClasses = "absolute top-0 z-10 text-xs px-2 py-0.5 border ";
         let borderClasses = "";
         
         switch (status) {
@@ -147,7 +157,7 @@ const HealthJourneyCard = ({ step, onPlayAudio, onStatusChange }: { step: typeof
                 break;
             case "Pending": 
                 badgeClasses += "bg-red-100 text-red-800 border-red-300"; 
-                borderClasses = "border-destructive";
+                borderClasses = "border-orange-500";
                 break;
             case "Active": 
             case "Ongoing": 
@@ -171,17 +181,17 @@ const HealthJourneyCard = ({ step, onPlayAudio, onStatusChange }: { step: typeof
     const { badge, border } = getStatusClasses(step.status);
 
     return (
-        <div className="relative flex flex-col items-center gap-2 text-center pt-8">
+        <div className="relative flex flex-col items-center gap-2 text-center">
             <DropdownMenu>
                 <DropdownMenuTrigger asChild>
                      <Button variant="ghost" className={cn(badge, "h-auto cursor-pointer")}>
-                        {step.status}
+                        {statusTranslations[step.status][language]}
                     </Button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent className="w-56">
                     <DropdownMenuRadioGroup value={step.status} onValueChange={(newStatus) => onStatusChange(step.id, newStatus)}>
                         {statusOptions.map(option => (
-                             <DropdownMenuRadioItem key={option} value={option}>{option}</DropdownMenuRadioItem>
+                             <DropdownMenuRadioItem key={option} value={option}>{statusTranslations[option][language]}</DropdownMenuRadioItem>
                         ))}
                     </DropdownMenuRadioGroup>
                 </DropdownMenuContent>
@@ -356,13 +366,20 @@ export default function DashboardPage() {
                         <div className="relative px-4">
                              <div className="flex items-center gap-4 pb-4 horizontal-timeline">
                                 {healthJourneySteps.map((step, index) => (
-                                    <div key={step.id} className="relative flex items-center">
-                                        <HealthJourneyCard step={step} onPlayAudio={handlePlayAudio} onStatusChange={handleStatusChange} />
-                                    </div>
+                                    <React.Fragment key={step.id}>
+                                        <div className="relative flex flex-col items-center">
+                                            <HealthJourneyCard step={step} onPlayAudio={handlePlayAudio} onStatusChange={handleStatusChange} />
+                                        </div>
+                                         {index < healthJourneySteps.length - 1 && (
+                                            <div className="flex-1 flex items-center justify-center timeline-arrow-container">
+                                               {/* This space is for the line which is handled by CSS */}
+                                            </div>
+                                        )}
+                                    </React.Fragment>
                                 ))}
                             </div>
                         </div>
-                        <ScrollBar orientation="horizontal" className="h-2.5 mx-4 visible timeline-scrollbar" />
+                        <ScrollBar orientation="horizontal" className="h-2.5 mx-4 invisible timeline-scrollbar" />
                     </ScrollArea>
                 </CardContent>
             </Card>
