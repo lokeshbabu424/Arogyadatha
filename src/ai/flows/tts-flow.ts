@@ -57,7 +57,7 @@ const textToSpeechFlow = ai.defineFlow(
   },
   async ({ text }) => {
     const { media } = await ai.generate({
-      model: googleAI.model('gemini-2.5-flash-preview-tts'),
+      model: ttsModel,
       config: {
         responseModalities: ['AUDIO'],
         speechConfig: {
