@@ -196,12 +196,6 @@
         }
     }
     
-    .bg-galaxy-green {
-      background-color: #0c3d25;
-      background-image: radial-gradient(circle at 1px 1px, rgba(255,255,255,0.1) 1px, transparent 0);
-      background-size: 20px 20px;
-    }
-
     .timeline-scrollbar > div {
         background-color: rgba(255, 255, 255, 0.4) !important;
         border-radius: 5px;
@@ -212,25 +206,6 @@
     }
     .timeline-scrollbar {
         opacity: 1 !important;
-    }
-
-    .timeline-connector {
-        flex-grow: 1;
-        height: 4px;
-        background-color: white;
-        position: relative;
-    }
-    
-    .timeline-connector::after {
-        content: '';
-        position: absolute;
-        right: -1px;
-        top: -6px;
-        border: solid white;
-        border-width: 0 4px 4px 0;
-        display: inline-block;
-        padding: 6px;
-        transform: rotate(-45deg);
     }
 
 }

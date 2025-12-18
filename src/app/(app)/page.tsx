@@ -199,8 +199,8 @@ const HealthJourneyCard = ({ step, onPlayAudio, onStatusChange }: { step: typeof
             
             <div className="flex flex-col items-center gap-2 mt-1">
                 <Link href={step.href} passHref>
-                    <div className={cn("relative p-1 rounded-full bg-galaxy-green", border)} style={{ borderWidth: '3px' }}>
-                        <div className="bg-galaxy-green rounded-full p-2 flex items-center justify-center h-14 w-14">
+                    <div className={cn("relative p-1 rounded-full bg-primary", border)} style={{ borderWidth: '3px' }}>
+                        <div className="bg-primary rounded-full p-2 flex items-center justify-center h-14 w-14">
                             <step.icon className="w-7 h-7 text-white" />
                         </div>
                     </div>
@@ -359,20 +359,18 @@ export default function DashboardPage() {
         </section>
 
         <section>
-             <Card className="shadow-md border-2 border-foreground bg-galaxy-green">
+             <Card className="shadow-md border-2 border-foreground bg-primary">
                 <CardHeader className="pb-2">
                     <CardTitle className="text-lg font-semibold text-white">My Health Journey</CardTitle>
                 </CardHeader>
                 <CardContent className="p-0">
                     <ScrollArea className="w-full" viewportRef={viewportRef}>
                         <div className="relative px-4">
+                             <div className="absolute top-1/2 left-0 w-full h-1 bg-white/80 -translate-y-1/2" style={{top: 'calc(50% - 20px)'}}></div>
                             <div className="flex items-center gap-4 py-4">
                                 {healthJourneySteps.map((step, index) => (
                                     <React.Fragment key={step.id}>
                                         <HealthJourneyCard step={step} onPlayAudio={handlePlayAudio} onStatusChange={handleStatusChange} />
-                                            {index < healthJourneySteps.length - 1 && (
-                                            <div className="timeline-connector" />
-                                        )}
                                     </React.Fragment>
                                 ))}
                             </div>
