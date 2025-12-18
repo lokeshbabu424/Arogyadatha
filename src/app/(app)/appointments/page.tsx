@@ -1597,7 +1597,7 @@ function AppointmentsPageComponent() {
                         {showDoctorList ? (
                              <div className="grid grid-cols-1 gap-4">
                                 {filteredDoctors.length > 0 ? filteredDoctors.map((doctor, index) => (
-                                     <Card key={index} className="transition-shadow hover:shadow-md relative overflow-hidden text-black border-2 border-black dark:border-white">
+                                     <Card key={doctor.name} className="transition-shadow hover:shadow-md relative overflow-hidden text-black border-2 border-black dark:border-white">
                                         <CardContent className="p-4 space-y-3">
                                             <div className="flex flex-row items-start gap-4">
                                                 <Avatar className="h-20 w-20 border-2 flex-shrink-0" style={{borderColor: 'hsl(var(--nav-appointments))'}}>
@@ -1733,7 +1733,7 @@ function AppointmentsPageComponent() {
                         <CardContent>
                              <div className="grid grid-cols-1 gap-6">
                                 {filteredAppointments.length > 0 ? filteredAppointments.map((appt: any, index) => (
-                                    <Collapsible key={appt.id} className="rounded-lg bg-background border-2 border-black/20 dark:border-white/20">
+                                    <Collapsible key={`${appt.problem}-${index}`} className="rounded-lg bg-background border-2 border-black/20 dark:border-white/20">
                                         <div className="p-4 cursor-pointer" onClick={(e) => {
                                             const target = e.target as HTMLElement;
                                             if (!target.closest('button')) {
