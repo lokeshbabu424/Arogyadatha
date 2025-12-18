@@ -142,7 +142,7 @@ const HealthJourneyCard = ({ step, onPlayAudio, onStatusChange }: { step: typeof
     const { language } = useLanguage();
     
     const getStatusClasses = (status: string) => {
-        let badgeClasses = "absolute top-0 z-10 text-xs px-2 py-0.5 border ";
+        let badgeClasses = "absolute -top-3 z-10 text-xs px-2 py-0.5 border ";
         let borderClasses = "";
         
         switch (status) {
@@ -157,7 +157,7 @@ const HealthJourneyCard = ({ step, onPlayAudio, onStatusChange }: { step: typeof
                 break;
             case "Pending": 
                 badgeClasses += "bg-red-100 text-red-800 border-red-300"; 
-                borderClasses = "border-orange-500";
+                borderClasses = "border-red-500";
                 break;
             case "Active": 
             case "Ongoing": 
@@ -181,7 +181,7 @@ const HealthJourneyCard = ({ step, onPlayAudio, onStatusChange }: { step: typeof
     const { badge, border } = getStatusClasses(step.status);
 
     return (
-        <div className="relative flex flex-col items-center gap-2 text-center">
+        <div className="relative flex flex-col items-center gap-2 text-center pt-8">
             <DropdownMenu>
                 <DropdownMenuTrigger asChild>
                      <Button variant="ghost" className={cn(badge, "h-auto cursor-pointer")}>
@@ -204,8 +204,8 @@ const HealthJourneyCard = ({ step, onPlayAudio, onStatusChange }: { step: typeof
                             <step.icon className="w-7 h-7 text-white" />
                         </div>
                     </div>
-                    <p className="font-bold text-sm leading-tight text-white">{title}</p>
                 </Link>
+                <p className="font-bold text-sm leading-tight text-white">{title}</p>
                 <Button
                     variant="ghost"
                     size="icon"
@@ -379,7 +379,7 @@ export default function DashboardPage() {
                 </CardHeader>
                 <CardContent className="p-0">
                     <div className="relative">
-                        <div className="absolute top-0 left-0 h-full flex items-center pl-2 bg-gradient-to-r from-galaxy-green via-galaxy-green to-transparent w-12 z-10">
+                        <div className="absolute top-0 left-0 h-full flex items-center pl-2 bg-gradient-to-r from-galaxy-green via-galaxy-green to-transparent w-12 z-20">
                             <Button variant="ghost" size="icon" className="bg-white/10 hover:bg-white/20 rounded-full h-8 w-8 border border-white/20 text-white" onClick={handleScrollLeft}>
                                 <ChevronLeft className="h-5 w-5" />
                             </Button>
@@ -389,14 +389,10 @@ export default function DashboardPage() {
                                 <div className="flex items-center gap-4 py-4 horizontal-timeline">
                                     {healthJourneySteps.map((step, index) => (
                                         <React.Fragment key={step.id}>
-                                            <div className="relative flex flex-col items-center">
-                                                <HealthJourneyCard step={step} onPlayAudio={handlePlayAudio} onStatusChange={handleStatusChange} />
-                                            </div>
+                                            <HealthJourneyCard step={step} onPlayAudio={handlePlayAudio} onStatusChange={handleStatusChange} />
                                              {index < healthJourneySteps.length - 1 && (
-                                                <div className="flex-1 flex items-center justify-center">
-                                                    <div className="timeline-connector">
-                                                        <div className="timeline-arrow"></div>
-                                                    </div>
+                                                <div className="flex-1 h-1 bg-white flex items-center justify-center relative">
+                                                    <div className="timeline-arrow"></div>
                                                 </div>
                                             )}
                                         </React.Fragment>
@@ -405,7 +401,7 @@ export default function DashboardPage() {
                             </div>
                             <ScrollBar orientation="horizontal" className="h-2.5 mx-4 timeline-scrollbar" />
                         </ScrollArea>
-                        <div className="absolute top-0 right-0 h-full flex items-center pr-2 bg-gradient-to-l from-galaxy-green via-galaxy-green to-transparent w-12 z-10">
+                        <div className="absolute top-0 right-0 h-full flex items-center pr-2 bg-gradient-to-l from-galaxy-green via-galaxy-green to-transparent w-12 z-20">
                             <Button variant="ghost" size="icon" className="bg-white/10 hover:bg-white/20 rounded-full h-8 w-8 border border-white/20 text-white" onClick={handleScrollRight}>
                                 <ChevronRight className="h-5 w-5" />
                             </Button>
