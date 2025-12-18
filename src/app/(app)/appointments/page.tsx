@@ -1672,12 +1672,12 @@ function AppointmentsPageComponent() {
                 <TabsContent value="history" className="mt-6">
                      <Card className="border-2 border-black/20 dark:border-white/20">
                         <CardHeader>
-                             <div className="flex items-center justify-between gap-2">
+                            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                                 <div className='flex items-center gap-2'>
                                   <History className="h-6 w-6"/>
                                   <h2 className="text-2xl font-bold">{t.historyTitle}</h2>
                                 </div>
-                                <Button size="sm" onClick={() => handleOpenForm(-1, undefined, true)} className="border-2 border-black/20 dark:border-white/20">
+                                <Button size="sm" onClick={() => handleOpenForm(-1, undefined, true)} className="border-2 border-black/20 dark:border-white/20 w-full sm:w-auto">
                                     <PlusCircle className="mr-2 h-4 w-4" /> {t.addNewProblem}
                                 </Button>
                             </div>
