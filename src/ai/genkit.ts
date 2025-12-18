@@ -9,6 +9,6 @@ export const ai = genkit({
   model: 'googleai/gemini-2.0-flash',
 });
 
-export const ttsModel = googleAI.model('gemini-2.5-flash-preview-tts-turbo');
+export const ttsModel = googleAI.model('gemini-1.5-flash-preview-tts');
 
     
