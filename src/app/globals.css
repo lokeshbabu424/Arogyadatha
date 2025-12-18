@@ -210,11 +210,22 @@
         background-color: rgba(255, 255, 255, 0.6) !important;
     }
     
-    .timeline-connector {
-        @apply flex items-center flex-1 min-w-[24px] h-[3px] bg-white;
+    .horizontal-timeline {
+        position: relative;
     }
 
-    .timeline-arrow {
-        @apply w-0 h-0 border-t-[6px] border-t-transparent border-b-[6px] border-b-transparent border-l-[8px] border-l-white;
+    .horizontal-timeline::before {
+        content: '';
+        position: absolute;
+        top: 66px; /* Adjust this to vertically center the line with the circles */
+        left: 0;
+        right: 0;
+        height: 4px; /* Thickness of the line */
+        background-color: white;
+        z-index: 0;
+    }
+
+    .timeline-connector {
+        @apply hidden; /* We don't need individual connectors anymore */
     }
 }

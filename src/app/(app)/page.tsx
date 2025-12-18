@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { HeartPulse, MessageSquare, Siren, Users, TestTube, FlaskConical, LifeBuoy, Stethoscope, Microscope, Pill, Headset, Activity, FileText, MapPin, UserPlus, Shield, CheckCircle, ChevronLeft, ChevronRight, AlertTriangle, Globe, BookOpenCheck, HandHeart, Users2, Gift, Award, HeartHandshake, Search, Volume2, Repeat, AlarmClock, Utensils as UtensilsIcon, AudioLines, Heart, Baby, Leaf, Droplets, Wind, Brain, LayoutGrid, CalendarCheck, User, Phone, Link2 } from 'lucide-react';
+import { HeartPulse, MessageSquare, Siren, Users, TestTube, FlaskConical, LifeBuoy, Stethoscope, Microscope, Pill, Headset, Activity, FileText, MapPin, UserPlus, Shield, CheckCircle, ChevronLeft, ChevronRight, AlertTriangle, Globe, BookOpenCheck, HandHeart, Users2, Gift, Award, HeartHandshake, Search, Volume2, Repeat, AlarmClock, Utensils, AudioLines, Heart, Baby, Leaf, Droplets, Wind, Brain, LayoutGrid, CalendarCheck, User, Phone, Link2 } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Input } from '@/components/ui/input';
 import { cn } from '@/lib/utils';
@@ -28,6 +28,14 @@ import { LiverIcon } from '@/components/icons/liver-icon';
 import { KidneysIcon } from '@/components/icons/kidneys-icon';
 import { StomachIcon } from '@/components/icons/stomach-icon';
 import { Progress } from '@/components/ui/progress';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu"
 
 
 const quickAccessItems = [
@@ -105,24 +113,25 @@ const carouselSlides = [
     },
 ];
 
-const healthJourneySteps = [
-    { title: "Symptom Checked", subTitle: "AI symptom check", teluguTitle: "లక్షణాలు తనిఖీ", teluguSubTitle: "AI తో లక్షణాల పరిశీలన", icon: Search, status: "Completed", href: "/symptom-checker" },
-    { title: "Appointment Booked", subTitle: "Doctor visit confirmed", teluguTitle: "అపాయింట్‌మెంట్ బుక్ అయింది", teluguSubTitle: "డాక్టర్ గారితో ఖరారైంది", icon: CalendarCheck, status: "Booked", href: "/opd-queue" },
-    { title: "Lab Tests Suggested", subTitle: "Doctor advised tests", teluguTitle: "టెస్టులు సూచించారు", teluguSubTitle: "డాక్టర్ చెప్పిన టెస్టులు", icon: TestTube, status: "Pending", href: "/lab-reports?tests=CBC,Widal" },
-    { title: "Report Explanation", subTitle: "AI explains reports", teluguTitle: "రిపోర్ట్ వివరణ", teluguSubTitle: "AI రిపోర్టును వివరిస్తుంది", icon: Headset, status: "Completed", href: "/lab-reports" },
-    { title: "Medicines Prescribed", subTitle: "Medication list ready", teluguTitle: "మందులు ఇచ్చారు", teluguSubTitle: "మందుల జాబితా సిద్ధం", icon: Pill, status: "Active", href: "/medicines?date=2024-08-01" },
-    { title: "Diet Guidance", subTitle: "Food do's & don'ts", teluguTitle: "ఆహార సలహా", teluguSubTitle: "ఏం తినాలో, తినకూడదో", icon: UtensilsIcon, status: "Active", href: "/medicines?action=diet" },
-    { title: "Solution Plan", subTitle: "Lifestyle changes", teluguTitle: "పరిష్కార ప్రణాళిక", teluguSubTitle: "జీవనశైలి మార్పులు", icon: Activity, status: "Active", href: "/health-tracker" },
-    { title: "Medicine Schedule", subTitle: "Daily dose tracking", teluguTitle: "మందుల షెడ్యూల్", teluguSubTitle: "రోజువారీ మోతాదు ట్రాకింగ్", icon: AlarmClock, status: "Ongoing", href: "/medicines" },
-    { title: "Follow-up Reminder", subTitle: "Next visit scheduled", teluguTitle: "ఫాలో-అప్ రిమైండర్", teluguSubTitle: "తదుపరి విజిట్ షెడ్యూల్డ్", icon: CalendarCheck, status: "Scheduled", href: "/appointments?tab=history" },
-    { title: "Cycle Repeats", subTitle: "Full history saved", teluguTitle: "సైకిల్ పునరావృతం", teluguSubTitle: "పూర్తి చరిత్ర సేవ్ చేయబడింది", icon: Repeat, status: "Loop", href: "/appointments?tab=history" },
+const initialHealthJourneySteps = [
+    { id: 1, title: "Symptom Checked", subTitle: "AI symptom check", teluguTitle: "లక్షణాలు తనిఖీ", teluguSubTitle: "AI తో లక్షణాల పరిశీలన", icon: Search, status: "Completed", href: "/symptom-checker" },
+    { id: 2, title: "Appointment Booked", subTitle: "Doctor visit confirmed", teluguTitle: "అపాయింట్‌మెంట్ బుక్ అయింది", teluguSubTitle: "డాక్టర్ గారితో ఖరారైంది", icon: CalendarCheck, status: "Booked", href: "/opd-queue" },
+    { id: 3, title: "Lab Tests Suggested", subTitle: "Doctor advised tests", teluguTitle: "టెస్టులు సూచించారు", teluguSubTitle: "డాక్టర్ చెప్పిన టెస్టులు", icon: TestTube, status: "Pending", href: "/lab-reports?tests=CBC,Widal" },
+    { id: 4, title: "Report Explanation", subTitle: "AI explains reports", teluguTitle: "రిపోర్ట్ వివరణ", teluguSubTitle: "AI రిపోర్టును వివరిస్తుంది", icon: Headset, status: "Completed", href: "/lab-reports" },
+    { id: 5, title: "Medicines Prescribed", subTitle: "Medication list ready", teluguTitle: "మందులు ఇచ్చారు", teluguSubTitle: "మందుల జాబితా సిద్ధం", icon: Pill, status: "Active", href: "/medicines?date=2024-08-01" },
+    { id: 6, title: "Diet Guidance", subTitle: "Food do's & don'ts", teluguTitle: "ఆహార సలహా", teluguSubTitle: "ఏం తినాలో, తినకూడదో", icon: Utensils, status: "Active", href: "/medicines?action=diet" },
+    { id: 7, title: "Solution Plan", subTitle: "Lifestyle changes", teluguTitle: "పరిష్కార ప్రణాళిక", teluguSubTitle: "జీవనశైలి మార్పులు", icon: Activity, status: "Active", href: "/health-tracker" },
+    { id: 8, title: "Medicine Schedule", subTitle: "Daily dose tracking", teluguTitle: "మందుల షెడ్యూల్", teluguSubTitle: "రోజువారీ మోతాదు ట్రాకింగ్", icon: AlarmClock, status: "Ongoing", href: "/medicines" },
+    { id: 9, title: "Follow-up Reminder", subTitle: "Next visit scheduled", teluguTitle: "ఫాలో-అప్ రిమైండర్", teluguSubTitle: "తదుపరి విజిట్ షెడ్యూల్డ్", icon: CalendarCheck, status: "Scheduled", href: "/appointments?tab=history" },
+    { id: 10, title: "Cycle Repeats", subTitle: "Full history saved", teluguTitle: "సైకిల్ పునరావృతం", teluguSubTitle: "పూర్తి చరిత్ర సేవ్ చేయబడింది", icon: Repeat, status: "Loop", href: "/appointments?tab=history" },
 ];
 
-const HealthJourneyCard = ({ step, onPlayAudio }: { step: typeof healthJourneySteps[0], onPlayAudio: (text: string) => void }) => {
+const statusOptions = ["Completed", "Booked", "Pending", "Active", "Ongoing", "Scheduled", "Loop"];
+
+const HealthJourneyCard = ({ step, onPlayAudio, onStatusChange }: { step: typeof initialHealthJourneySteps[0], onPlayAudio: (text: string) => void, onStatusChange: (id: number, newStatus: string) => void }) => {
     const { language } = useLanguage();
     
     const getStatusClasses = (status: string) => {
-        const isBlinking = status === "Active" || status === "Ongoing";
         let badgeClasses = "absolute -top-1 z-10 text-xs px-2 py-0.5 border ";
         let borderClasses = "";
         
@@ -142,7 +151,7 @@ const HealthJourneyCard = ({ step, onPlayAudio }: { step: typeof healthJourneySt
                 break;
             case "Active": 
             case "Ongoing": 
-                badgeClasses += "bg-blue-100 text-blue-800 border-blue-300";
+                badgeClasses += "bg-blue-100 text-blue-800 border-blue-300 animation-blink";
                 borderClasses = "border-blue-500";
                 break;
             case "Loop": 
@@ -154,10 +163,6 @@ const HealthJourneyCard = ({ step, onPlayAudio }: { step: typeof healthJourneySt
                 borderClasses = "border-gray-300";
                 break;
         }
-
-        if (isBlinking) {
-            badgeClasses += " animation-blink";
-        }
         
         return { badge: badgeClasses, border: borderClasses };
     };
@@ -166,31 +171,45 @@ const HealthJourneyCard = ({ step, onPlayAudio }: { step: typeof healthJourneySt
     const { badge, border } = getStatusClasses(step.status);
 
     return (
-        <div className="flex flex-col items-center gap-2 text-center">
-             <Badge className={cn(badge)}>
-                {step.status}
-            </Badge>
-            <Link href={step.href} passHref className="flex flex-col items-center gap-2 text-center">
-                <div className={cn("mt-4 relative p-1 rounded-full bg-galaxy-green", border)} style={{ borderWidth: '3px' }}>
-                    <div className="bg-galaxy-green rounded-full p-2 flex items-center justify-center h-14 w-14">
-                        <step.icon className="w-7 h-7 text-white" />
+        <div className="relative flex flex-col items-center gap-2 text-center pt-8">
+            <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                     <Button variant="ghost" className={cn(badge, "h-auto cursor-pointer")}>
+                        {step.status}
+                    </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent className="w-56">
+                    <DropdownMenuRadioGroup value={step.status} onValueChange={(newStatus) => onStatusChange(step.id, newStatus)}>
+                        {statusOptions.map(option => (
+                             <DropdownMenuRadioItem key={option} value={option}>{option}</DropdownMenuRadioItem>
+                        ))}
+                    </DropdownMenuRadioGroup>
+                </DropdownMenuContent>
+            </DropdownMenu>
+            
+            <div className="flex flex-col items-center gap-2">
+                <Link href={step.href} passHref>
+                    <div className={cn("relative p-1 rounded-full bg-galaxy-green", border)} style={{ borderWidth: '3px' }}>
+                        <div className="bg-galaxy-green rounded-full p-2 flex items-center justify-center h-14 w-14">
+                            <step.icon className="w-7 h-7 text-white" />
+                        </div>
                     </div>
-                </div>
-                <p className="font-bold text-sm leading-tight text-white">{title}</p>
-            </Link>
-            <Button
-                variant="ghost"
-                size="icon"
-                className="rounded-full h-9 w-9 bg-white/10 hover:bg-white/20"
-                onClick={(e) => {
-                    e.preventDefault();
-                    e.stopPropagation();
-                    const textToSpeak = language === 'en' ? `${step.title}: ${step.subTitle}` : `${step.teluguTitle}: ${step.teluguSubTitle}`;
-                    onPlayAudio(textToSpeak);
-                }}
-            >
-                <Volume2 className="w-5 h-5 text-white" />
-            </Button>
+                    <p className="font-bold text-sm leading-tight text-white">{title}</p>
+                </Link>
+                <Button
+                    variant="ghost"
+                    size="icon"
+                    className="rounded-full h-9 w-9 bg-white/10 hover:bg-white/20"
+                    onClick={(e) => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        const textToSpeak = language === 'en' ? `${step.title}: ${step.subTitle}` : `${step.teluguTitle}: ${step.teluguSubTitle}`;
+                        onPlayAudio(textToSpeak);
+                    }}
+                >
+                    <Volume2 className="w-5 h-5 text-white" />
+                </Button>
+            </div>
         </div>
     );
 };
@@ -243,6 +262,7 @@ export default function DashboardPage() {
   const { language } = useLanguage();
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const [isPlaying, setIsPlaying] = useState(false);
+  const [healthJourneySteps, setHealthJourneySteps] = useState(initialHealthJourneySteps);
  
   useEffect(() => {
     if (!api) {
@@ -279,6 +299,14 @@ export default function DashboardPage() {
             console.error("Error with text-to-speech:", error);
             setIsPlaying(false);
         }
+    };
+    
+    const handleStatusChange = (id: number, newStatus: string) => {
+        setHealthJourneySteps(prevSteps => 
+            prevSteps.map(step => 
+                step.id === id ? { ...step, status: newStatus } : step
+            )
+        );
     };
 
   return (
@@ -325,17 +353,14 @@ export default function DashboardPage() {
                 </CardHeader>
                 <CardContent className="p-0">
                     <ScrollArea className="w-full">
-                        <div className="flex items-center gap-2 pb-4 horizontal-timeline px-4">
-                            {healthJourneySteps.map((step, index) => (
-                                <React.Fragment key={step.title}>
-                                    <HealthJourneyCard step={step} onPlayAudio={handlePlayAudio} />
-                                     {index < healthJourneySteps.length - 1 && (
-                                        <div className="timeline-connector">
-                                            <div className="timeline-arrow"></div>
-                                        </div>
-                                    )}
-                                </React.Fragment>
-                            ))}
+                        <div className="relative px-4">
+                             <div className="flex items-center gap-4 pb-4 horizontal-timeline">
+                                {healthJourneySteps.map((step, index) => (
+                                    <div key={step.id} className="relative flex items-center">
+                                        <HealthJourneyCard step={step} onPlayAudio={handlePlayAudio} onStatusChange={handleStatusChange} />
+                                    </div>
+                                ))}
+                            </div>
                         </div>
                         <ScrollBar orientation="horizontal" className="h-2.5 mx-4 visible timeline-scrollbar" />
                     </ScrollArea>
