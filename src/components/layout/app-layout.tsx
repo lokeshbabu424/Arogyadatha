@@ -421,13 +421,8 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
       <AiAssistantDialog />
       <footer className="fixed bottom-0 z-20 w-full bg-background border-t">
         <div className="relative">
-            <div className="absolute top-0 left-0 h-full flex items-center pl-2 bg-gradient-to-r from-background via-background to-transparent w-12 z-10">
-                <Button variant="ghost" size="icon" className="bg-background hover:bg-muted rounded-full h-8 w-8 border" onClick={handleScrollLeft}>
-                    <ChevronLeft className="h-5 w-5 text-foreground" />
-                </Button>
-            </div>
             <ScrollArea className="w-full" viewportRef={viewportRef}>
-                <nav className="flex w-max py-1 px-12 justify-center">
+                <nav className="flex w-max py-1 px-4 justify-center">
                     {visibleMenuItems.map((item, index) => {
                         const isActive = isClient && pathname === item.href;
                         const isSpecial = item.label === 'Emergency' || item.label === 'Blood Bank' || item.label === 'Crowd Funding';
@@ -458,13 +453,8 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
                        );
                     })}
                 </nav>
-                <ScrollBar orientation="horizontal" className="invisible" />
+                <ScrollBar orientation="horizontal" className="h-2.5 mx-4" />
             </ScrollArea>
-             <div className="absolute top-0 right-0 h-full flex items-center pr-2 bg-gradient-to-l from-background via-background to-transparent w-12 z-10">
-                <Button variant="ghost" size="icon" className="bg-background hover:bg-muted rounded-full h-8 w-8 border" onClick={handleScrollRight}>
-                    <ChevronRight className="h-5 w-5 text-foreground" />
-                </Button>
-            </div>
         </div>
       </footer>
     </div>

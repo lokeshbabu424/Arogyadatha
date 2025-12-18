@@ -373,17 +373,19 @@ function OpdQueueContent() {
             </div>
             
             <Tabs defaultValue={defaultTab} className="w-full">
-                <div className="border-2 border-foreground shadow-md rounded-lg p-1 bg-muted">
-                    <TabsList className="grid w-full grid-cols-2">
-                        <TabsTrigger value="opd-status" className="font-bold flex items-center gap-2">
-                            <HospitalIcon className="h-4 w-4"/> {t[language].hospitalVisit}
-                             {opdAppointments.length > 0 && <Badge className="ml-1 h-5 w-5 p-0 flex items-center justify-center rounded-full">{opdAppointments.length}</Badge>}
-                        </TabsTrigger>
-                        <TabsTrigger value="video-call" className="font-bold flex items-center gap-2">
-                            <Video className="h-4 w-4"/> {t[language].videoCall}
-                             {videoAppointments.length > 0 && <Badge className="ml-1 h-5 w-5 p-0 flex items-center justify-center rounded-full">{videoAppointments.length}</Badge>}
-                        </TabsTrigger>
-                    </TabsList>
+                <div className="sticky top-16 z-10 bg-background pt-2">
+                    <div className="border-2 border-foreground shadow-md rounded-lg p-1 bg-muted">
+                        <TabsList className="grid w-full grid-cols-2">
+                            <TabsTrigger value="opd-status" className="font-bold flex items-center gap-2">
+                                <HospitalIcon className="h-4 w-4"/> {t[language].hospitalVisit}
+                                 {opdAppointments.length > 0 && <Badge className="ml-1 h-5 w-5 p-0 flex items-center justify-center rounded-full">{opdAppointments.length}</Badge>}
+                            </TabsTrigger>
+                            <TabsTrigger value="video-call" className="font-bold flex items-center gap-2">
+                                <Video className="h-4 w-4"/> {t[language].videoCall}
+                                 {videoAppointments.length > 0 && <Badge className="ml-1 h-5 w-5 p-0 flex items-center justify-center rounded-full">{videoAppointments.length}</Badge>}
+                            </TabsTrigger>
+                        </TabsList>
+                    </div>
                 </div>
                 <TabsContent value="opd-status" className="mt-6">
                     <div className="space-y-6">
