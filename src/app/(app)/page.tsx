@@ -23,6 +23,9 @@ import { useLanguage } from '@/context/language-context';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { ScrollArea, ScrollBar } from '@/components/ui/scroll-area';
 import { textToSpeech, TTSOutput } from '@/ai/flows/tts-flow';
+import { LiverIcon } from '@/components/icons/liver-icon';
+import { KidneysIcon } from '@/components/icons/kidneys-icon';
+import { StomachIcon } from '@/components/icons/stomach-icon';
 
 
 const quickAccessItems = [
@@ -118,7 +121,7 @@ const HealthJourneyCard = ({ step, onPlayAudio, isFirst, isLast }: { step: typeo
     
     const getStatusBadgeClasses = (status: string) => {
         const isBlinking = status === "Active" || status === "Ongoing";
-        let classes = "absolute -top-1 text-xs px-2 py-0.5 border ";
+        let classes = "absolute top-0 z-10 text-xs px-2 py-0.5 border ";
         
         switch (status) {
             case "Completed": classes += "bg-green-100 text-green-800 border-green-300"; break;
@@ -150,38 +153,39 @@ const HealthJourneyCard = ({ step, onPlayAudio, isFirst, isLast }: { step: typeo
     const title = language === 'en' ? step.title : step.teluguTitle;
 
     return (
-        <div className="relative flex flex-col items-center pt-8 w-28 flex-shrink-0">
-            {!isFirst && <div className="timeline-line-segment" />}
-            
-            <div className="relative z-10 flex flex-col items-center w-full">
-                <Badge className={cn(getStatusBadgeClasses(step.status))}>
-                    {step.status}
-                </Badge>
-                <Link href={step.href} passHref>
-                    <div className="flex flex-col items-center gap-2 cursor-pointer">
-                        <div className={cn("relative p-1.5 rounded-full bg-galaxy-green", getStatusBorderClasses(step.status))} style={{ borderWidth: '3px' }}>
-                            <div className="bg-galaxy-green rounded-full p-2 flex items-center justify-center h-14 w-14">
-                               <step.icon className="w-7 h-7 text-white" />
+        <div className="relative flex items-center pt-8 w-28 flex-shrink-0">
+             {!isFirst && <div className="timeline-line-segment" />}
+            <div className="flex flex-col items-center w-full">
+                <div className="relative flex flex-col items-center">
+                    <Badge className={cn(getStatusBadgeClasses(step.status))}>
+                        {step.status}
+                    </Badge>
+                    <Link href={step.href} passHref>
+                        <div className="flex flex-col items-center gap-2 cursor-pointer mt-5">
+                            <div className={cn("relative p-1.5 rounded-full bg-galaxy-green", getStatusBorderClasses(step.status))} style={{ borderWidth: '3px' }}>
+                                <div className="bg-galaxy-green rounded-full p-2 flex items-center justify-center h-14 w-14">
+                                <step.icon className="w-7 h-7 text-white" />
+                                </div>
+                            </div>
+                            <div className="text-center">
+                                <p className="font-bold text-sm leading-tight text-white">{title}</p>
                             </div>
                         </div>
-                        <div className="text-center">
-                            <p className="font-bold text-sm leading-tight text-white">{title}</p>
-                        </div>
-                    </div>
-                </Link>
-                 <Button
-                    variant="ghost"
-                    size="icon"
-                    className="rounded-full h-9 w-9 bg-white/10 hover:bg-white/20 mt-2"
-                    onClick={(e) => {
-                        e.preventDefault();
-                        e.stopPropagation();
-                        const textToSpeak = language === 'en' ? `${step.title}: ${step.subTitle}` : `${step.teluguTitle}: ${step.teluguSubTitle}`;
-                        onPlayAudio(textToSpeak);
-                    }}
-                >
-                    <Volume2 className="w-5 h-5 text-white" />
-                </Button>
+                    </Link>
+                    <Button
+                        variant="ghost"
+                        size="icon"
+                        className="rounded-full h-9 w-9 bg-white/10 hover:bg-white/20 mt-2"
+                        onClick={(e) => {
+                            e.preventDefault();
+                            e.stopPropagation();
+                            const textToSpeak = language === 'en' ? `${step.title}: ${step.subTitle}` : `${step.teluguTitle}: ${step.teluguSubTitle}`;
+                            onPlayAudio(textToSpeak);
+                        }}
+                    >
+                        <Volume2 className="w-5 h-5 text-white" />
+                    </Button>
+                </div>
             </div>
             {!isLast && <div className="timeline-arrow-container"><ChevronRight className="timeline-arrow-icon" /></div>}
         </div>
@@ -278,13 +282,13 @@ export default function DashboardPage() {
                     <CardTitle className="text-lg font-semibold text-white">My Health Journey</CardTitle>
                 </CardHeader>
                 <CardContent className="p-0">
-                    <ScrollArea className="w-full">
-                        <div className="flex items-start pb-4 horizontal-timeline">
+                     <ScrollArea className="w-full">
+                        <div className="flex items-center pb-4 horizontal-timeline px-4">
                             {healthJourneySteps.map((step, index) => (
                                 <HealthJourneyCard key={step.title} step={step} onPlayAudio={handlePlayAudio} isFirst={index === 0} isLast={index === healthJourneySteps.length - 1} />
                             ))}
                         </div>
-                        <ScrollBar orientation="horizontal" className="h-2.5 bg-white/20 hover:bg-white/30" />
+                        <ScrollBar orientation="horizontal" className="timeline-scrollbar h-2.5 mx-4" />
                     </ScrollArea>
                 </CardContent>
             </Card>
