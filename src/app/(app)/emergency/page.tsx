@@ -126,6 +126,13 @@ function ReportIncidentDialog() {
                                 <Loader2 className="h-8 w-8 animate-spin text-primary" />
                                 <p className="mt-2 font-semibold">Sending location and photo to nearby emergency services...</p>
                              </div>
+                             <Alert>
+                                <ShieldAlert className="h-4 w-4" />
+                                <AlertTitle className="font-bold">How it works</AlertTitle>
+                                <AlertDescription>
+                                    Your photo and GPS location will be sent securely via API to the nearest emergency dispatch center. This is not a WhatsApp message.
+                                </AlertDescription>
+                            </Alert>
                             <Button onClick={handleNextStep} disabled={isProcessing} className="w-full" variant="destructive">
                                 {isProcessing ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
                                 {isProcessing ? 'Sending...' : 'Confirm & Send Alert'}
